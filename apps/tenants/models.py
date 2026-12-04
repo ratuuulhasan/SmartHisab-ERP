@@ -1,0 +1,74 @@
+from django.conf import settings
+from django.db import models
+
+
+class Business(models.Model):
+    name = models.CharField(max_length=120)
+    active = models.BooleanField(default=True)
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+
+
+class Owned(models.Model):
+    business = models.ForeignKey(Business, on_delete=models.CASCADE)
+
+    class Meta:
+        abstract = True
+        constraints = [models.UniqueConstraint(fields=["business", "id"], name="%(class)s_scope_id")]
+
+
+class NamedRecord(Owned):
+    name = models.CharField(max_length=120)
+
+    class Meta(Owned.Meta):
+        abstract = True
+        constraints = [*Owned.Meta.constraints,
+                       models.UniqueConstraint(fields=["business", "name"], name="%(class)s_scope_name")]
+
+    def __str__(self):
+        return self.name
+
+
+class Branch(NamedRecord):
+    pass
+
+
+class Warehouse(NamedRecord):
+    branch = models.ForeignKey(Branch, on_delete=models.PROTECT)
+
+
+class Grant(models.TextChoices):
+    BRANCH_CREATE = "branch.create", "Create branches"
+    BRANCH_EDIT = "branch.edit", "Rename assigned branches"
+    WAREHOUSE_VIEW = "warehouse.view", "View warehouses"
+    WAREHOUSE_CREATE = "warehouse.create", "Create warehouses"
+    WAREHOUSE_EDIT = "warehouse.edit", "Rename warehouses"
+
+
+class Role(NamedRecord):
+    grants = models.JSONField(default=list, blank=True)
+
+
+class Membership(Owned):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    role = models.ForeignKey(Role, on_delete=models.PROTECT, null=True)
+    active = models.BooleanField(default=True)
+
+    class Meta(Owned.Meta):
+        constraints = [*Owned.Meta.constraints,
+                       models.UniqueConstraint(fields=["business", "user"], name="membership_business_user")]
+
+
+class BranchAccess(Owned):
+    membership = models.ForeignKey(Membership, on_delete=models.CASCADE)
+    branch = models.ForeignKey(Branch, on_delete=models.CASCADE)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["membership", "branch"], name="branch_access_once")]
+
+
+class AccessEvent(models.Model):
+    business = models.ForeignKey(Business, on_delete=models.PROTECT)
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    action = models.CharField(max_length=40)
+    target_id = models.PositiveBigIntegerField()
+    occurred_at = models.DateTimeField(auto_now_add=True)

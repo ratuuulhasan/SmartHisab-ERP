@@ -1,4 +1,8 @@
 # Relational design
+## Implemented in Phase 01
+authentication_user has a normalized unique email identity. authentication_authattempt keeps keyed digests, counters and expiry for throttling. tenants_business records its owner and activation flag. Membership is unique per business/user. An ordinary membership references one tenant role containing an allowlisted set of actions. BranchAccess links a member and branch within that business. Branch and warehouse names are unique within a business. Warehouse references one branch. AccessEvent records business, actor, action, target ID and time. PostgreSQL migration 0002 enforces four composite ownership references. Additional commercial settings, document codes and operational tables below belong to future migrations.
+
+## Target schema
 Logical design ahead of migrations. Primary keys are surrogate IDs. Tenant rows carry a required business_id including line items, events and projections. Use protected references for historical data. Where a child stores both business_id and a parent key, enforce matching ownership at write time and with PostgreSQL composite foreign keys to UNIQUE(business_id,id) on the parent. Verify these constraints in migrations and on upgrades. Archive referenced master data. Timestamp and attribute posted records to actor and source.
 
 |Relations|Keys, relationships and constraints|

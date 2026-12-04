@@ -1,0 +1,78 @@
+from django.core.exceptions import PermissionDenied, ValidationError
+from django.db import transaction
+from django.shortcuts import get_object_or_404
+
+from apps.authentication.models import User
+from .context import resolve
+from .models import AccessEvent, Branch, BranchAccess, Business, Grant, Membership, Role, Warehouse
+
+
+def save_record(record):
+    record.full_clean()
+    record.save()
+    return record
+
+
+@transaction.atomic
+def open_business(user, name):
+    if not User.objects.filter(pk=user.pk, is_active=True).exists():
+        raise PermissionDenied
+    business = save_record(Business(owner=user, name=name))
+    Membership.objects.create(business=business, user=user)
+    AccessEvent.objects.create(business=business, actor=user, action="business.create", target_id=business.pk)
+    return business
+
+
+@transaction.atomic
+def manage(user, session, action, values, *, expected_business, expected_branch, target=None):
+    ctx = resolve(user, session, lock=True)
+    if (expected_business, expected_branch) != (ctx.business.pk, session.get("branch")):
+        raise PermissionDenied("Your active workspace changed. Reload this page.")
+    record = _change_record(ctx, action, values, target)
+    AccessEvent.objects.create(business=ctx.business, actor=user, action=f"{action}.save", target_id=record.pk)
+    return record
+
+
+def _change_record(ctx, action, values, target):
+    if action in ("business", "role", "member"):
+        if not ctx.owner:
+            raise PermissionDenied
+        if action == "business":
+            ctx.business.name = values["name"]
+            return save_record(ctx.business)
+        if action == "role":
+            role = get_object_or_404(Role, business=ctx.business, pk=target) if target else Role(business=ctx.business)
+            if set(values["grants"]) - set(Grant.values):
+                raise ValidationError("Unknown permission.")
+            role.name = values["name"]
+            role.grants = sorted(set(values["grants"]))
+            return save_record(role)
+        account = User.objects.filter(email=values["email"].strip().lower(), is_active=True).first()
+        if not account or account.pk == ctx.business.owner_id:
+            raise ValidationError("Enter an eligible registered member email.")
+        role = get_object_or_404(Role, business=ctx.business, pk=values["role"].pk)
+        requested = {row.pk for row in values["branches"]}
+        allowed = list(ctx.branches().filter(pk__in=requested))
+        if len(allowed) != len(requested):
+            raise PermissionDenied
+        member, _ = Membership.objects.update_or_create(business=ctx.business, user=account,
+                                                       defaults={"role": role, "active": values["active"]})
+        BranchAccess.objects.filter(business=ctx.business, membership=member).delete()
+        BranchAccess.objects.bulk_create([BranchAccess(business=ctx.business, membership=member, branch=b) for b in allowed])
+        return member
+
+    operation = "edit" if target else "create"
+    if action not in ("branch", "warehouse") or not ctx.allows(f"{action}.{operation}"):
+        raise PermissionDenied
+    if action == "branch":
+        record = get_object_or_404(ctx.branches(), pk=target) if target else Branch(business=ctx.business)
+    else:
+        if ctx.branch is None:
+            raise ValidationError("Select a branch first.")
+        rows = Warehouse.objects.filter(business=ctx.business, branch=ctx.branch)
+        record = get_object_or_404(rows, pk=target) if target else Warehouse(business=ctx.business, branch=ctx.branch)
+    record.name = values["name"]
+    save_record(record)
+    if action == "branch" and not target and not ctx.owner:
+        BranchAccess.objects.create(business=ctx.business, membership=ctx.membership, branch=record)
+    return record

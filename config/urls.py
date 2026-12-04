@@ -1,0 +1,28 @@
+from django.contrib.auth import views as auth
+from django.urls import path
+
+from apps.authentication.views import Login, Reset
+from apps.tenants import api, views
+
+urlpatterns = [
+    path("", views.home, name="home"),
+    path("accounts/login/", Login.as_view(), name="login"),
+    path("accounts/logout/", auth.LogoutView.as_view(), name="logout"),
+    path("accounts/register/", Reset.as_view(register=True, template_name="registration/register.html"), name="register"),
+    path("accounts/reset/", Reset.as_view(), name="password_reset"),
+    path("accounts/reset/sent/", auth.PasswordResetDoneView.as_view(), name="password_reset_done"),
+    path("accounts/reset/<uidb64>/<token>/", auth.PasswordResetConfirmView.as_view(), name="password_reset_confirm"),
+    path("accounts/reset/complete/", auth.PasswordResetCompleteView.as_view(), name="password_reset_complete"),
+    path("business/new/", views.business_create, name="business-create"),
+    path("switch/<str:kind>/", views.switch, name="switch"),
+    path("manage/<str:action>/", views.manage, name="manage"),
+    path("manage/<str:action>/<int:target>/", views.manage, name="edit"),
+    path("api/v1/auth/login/", api.sign_in),
+    path("api/v1/auth/logout/", api.sign_out),
+    path("api/v1/auth/me/", api.me),
+    path("api/v1/businesses/", api.businesses),
+    path("api/v1/businesses/switch/", api.business_switch),
+    path("api/v1/branches/", api.branches),
+    path("api/v1/branches/switch/", api.branch_switch),
+    path("api/v1/warehouses/", api.warehouses),
+]

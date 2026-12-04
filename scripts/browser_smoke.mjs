@@ -1,0 +1,72 @@
+// Optional local QA client for Chrome's debugging pipe. No network debugging port.
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { setTimeout as delay } from 'node:timers/promises';
+
+const { CHROME_BIN, PROFILE, BASE_URL, TEST_PASSWORD, OWN_BUSINESS, FOREIGN_BUSINESS } = process.env;
+const chrome = spawn(CHROME_BIN, ['--headless', '--disable-gpu', '--no-first-run', '--disable-background-networking',
+    '--remote-debugging-pipe', '--user-data-dir=' + PROFILE, 'about:blank'],
+    { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'], windowsHide: true });
+const exited = once(chrome, 'exit');
+const pending = new Map();
+let buffer = '';
+let nextId = 0;
+chrome.stdio[4].setEncoding('utf8').on('data', chunk => {
+    buffer += chunk;
+    let boundary;
+    while ((boundary = buffer.indexOf('\0')) >= 0) {
+        const message = JSON.parse(buffer.slice(0, boundary));
+        buffer = buffer.slice(boundary + 1);
+        const task = pending.get(message.id);
+        if (task) {
+            pending.delete(message.id);
+            if (message.error) task.reject(Error(message.error.message));
+            else task.resolve(message.result);
+        }
+    }
+});
+function command(method, params = {}, sessionId) {
+    const id = ++nextId;
+    return new Promise((resolve, reject) => {
+        pending.set(id, { resolve, reject });
+        chrome.stdio[3].write(JSON.stringify({ id, method, params, sessionId }) + '\0');
+    });
+}
+try {
+    const { targetId } = await command('Target.createTarget', { url: 'about:blank' });
+    const { sessionId } = await command('Target.attachToTarget', { targetId, flatten: true });
+    async function evaluate(expression) {
+        const answer = await command('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }, sessionId);
+        assert.ok(!answer.exceptionDetails, answer.exceptionDetails?.text);
+        return answer.result.value;
+    }
+    async function waitFor(expression) {
+        for (let attempt = 0; attempt < 100; attempt++) {
+            if (await evaluate(expression)) return;
+            await delay(80);
+        }
+        throw Error('Browser page did not reach the expected state');
+    }
+    await command('Page.navigate', { url: BASE_URL + '/accounts/login/' }, sessionId);
+    await waitFor("document.querySelector('#id_password') !== null");
+    await waitFor("getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() === '#b51030'");
+    await evaluate(`document.querySelector('#id_username').value='browser@example.invalid';
+        document.querySelector('#id_password').value=${JSON.stringify(TEST_PASSWORD)};
+        document.querySelector('#id_password').form.requestSubmit();`);
+    await waitFor("Boolean(document.querySelector('#business'))");
+    assert.equal(await evaluate("document.body.innerText.includes('Private shop')"), false);
+    await evaluate(`document.querySelector('#business').value=${JSON.stringify(OWN_BUSINESS)};
+        document.querySelector('#business').form.requestSubmit();`);
+    await waitFor("document.querySelector('h1')?.textContent === 'Browser test shop'");
+    assert.ok(await evaluate("document.querySelector('#branch').innerText.includes('Main outlet')"));
+    const status = await evaluate(`fetch('/api/v1/businesses/switch/', {method:'POST',
+        headers:{'Content-Type':'application/json','X-CSRFToken':document.querySelector('[name=csrfmiddlewaretoken]').value},
+        body:JSON.stringify({business_id:${Number(FOREIGN_BUSINESS)}})}).then(r=>r.status)`);
+    assert.equal(status, 404);
+    assert.equal(await evaluate("fetch('/api/v1/auth/me/').then(r=>r.json()).then(x=>x.business_id)"), Number(OWN_BUSINESS));
+    console.log('PASS Chrome login, workspace selection, branch list and rejected foreign switch');
+} finally {
+    await command('Browser.close');
+    await exited;
+}

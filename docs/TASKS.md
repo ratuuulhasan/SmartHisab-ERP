@@ -6,8 +6,8 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 |---|---|---|
 |P00-001|completed|Initialize Git and isolated interpreter|
 |P00-002|completed|Define requirements, architecture, verification and continuity|
-|P01-001|pending|Pin reviewed Django 5.2/DRF/driver/test tools, configure environments and create initial custom User migration|
-|P01-002|pending|Implement login/reset, membership, roles, branches, warehouses and authorized switching|
+|P01-001|completed|Pin reviewed Django 5.2/DRF/driver/test tools, configure environments and create initial custom User migration|
+|P01-002|completed|Implement login/reset, membership, roles, branches, warehouses and authorized switching|
 |P02-001|pending|Implement platform portal, versioned packages, invoices, trials, quotas and lifecycle|
 |P02-002|pending|Implement manual verification, coupons, support grants, tickets, announcements, branding and maintenance|
 |P03-001|pending|Implement catalogue, units, configurable attributes, combos, variants and images|

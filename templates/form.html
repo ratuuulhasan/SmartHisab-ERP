@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block content %}<h1>{{ title }}</h1><section><form method="post">{% csrf_token %}
+<input type="hidden" name="business" value="{{ ctx.business.pk }}"><input type="hidden" name="branch" value="{{ ctx.branch.pk }}">
+{{ form.as_p }}<button>Save</button></form></section>{% endblock %}

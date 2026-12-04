@@ -1,0 +1,107 @@
+from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied, ValidationError
+from django.http import Http404, HttpResponseBadRequest
+from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
+
+from . import services
+from .context import memberships, resolve, switch_branch, switch_business
+from .forms import MemberForm, NameForm, RoleForm
+from .models import Grant
+
+
+@login_required
+def home(request):
+    data = {"memberships": memberships(request.user)}
+    if request.session.get("business"):
+        try:
+            ctx = resolve(request.user, request.session)
+        except Http404:
+            request.session.pop("branch", None)
+            request.session.pop("business", None)
+        else:
+            data.update(ctx=ctx, branches=ctx.branches(), grants=[g for g in Grant.values if ctx.allows(g)])
+            if ctx.branch and ctx.allows(Grant.WAREHOUSE_VIEW):
+                data["warehouses"] = ctx.warehouses()
+            if ctx.owner:
+                data["roles"] = ctx.business.role_set.order_by("name")
+                data["members"] = ctx.business.membership_set.select_related("user", "role").order_by("user__email")
+    return render(request, "workspace.html", data)
+
+
+@login_required
+@require_POST
+def switch(request, kind):
+    try:
+        pk = int(request.POST["id"])
+    except (ValueError, KeyError):
+        return HttpResponseBadRequest("Select a location or business.")
+    if kind == "business":
+        switch_business(request, pk)
+    elif kind == "branch":
+        if str(request.session.get("business")) != request.POST.get("business"):
+            raise PermissionDenied
+        switch_branch(request, pk)
+    else:
+        raise Http404
+    return redirect("home")
+
+
+@login_required
+def business_create(request):
+    form = NameForm(request.POST if request.method == "POST" else None)
+    if request.method == "POST" and form.is_valid():
+        business = services.open_business(request.user, form.cleaned_data["name"])
+        switch_business(request, business.pk)
+        return redirect("home")
+    return render(request, "form.html", {"form": form, "title": "Create business"})
+
+
+@login_required
+def manage(request, action, target=None):
+    ctx = resolve(request.user, request.session)
+    initial = {}
+    if action in ("business", "member", "role"):
+        if not ctx.owner:
+            raise PermissionDenied
+        if action == "business":
+            initial["name"] = ctx.business.name
+        if target and action == "role":
+            role = get_object_or_404(ctx.business.role_set, pk=target)
+            initial = {"name": role.name, "grants": role.grants}
+        if target and action == "member":
+            member = get_object_or_404(ctx.business.membership_set.exclude(user_id=ctx.business.owner_id), pk=target)
+            initial = {"email": member.user.email, "role": member.role_id, "active": member.active,
+                       "branches": member.branchaccess_set.values_list("branch_id", flat=True)}
+    elif action in ("branch", "warehouse"):
+        operation = "edit" if target else "create"
+        if not ctx.allows(f"{action}.{operation}"):
+            raise PermissionDenied
+        if action == "warehouse" and not ctx.branch:
+            raise Http404
+        if target:
+            rows = ctx.branches() if action == "branch" else ctx.business.warehouse_set.filter(branch=ctx.branch)
+            initial["name"] = get_object_or_404(rows, pk=target).name
+    else:
+        raise Http404
+    args = [request.POST if request.method == "POST" else None]
+    if action == "member":
+        form = MemberForm(*args, context=ctx, initial=initial)
+        if target:
+            form.fields["email"].disabled = True
+    elif action == "role":
+        form = RoleForm(*args, initial=initial)
+    else:
+        form = NameForm(*args, initial=initial)
+    if request.method == "POST" and form.is_valid():
+        if (request.POST.get("business"), request.POST.get("branch")) != (
+                str(ctx.business.pk), str(ctx.branch.pk) if ctx.branch else ""):
+            raise PermissionDenied("Workspace changed. Reload the form.")
+        try:
+            services.manage(request.user, request.session, action, form.cleaned_data, target=target,
+                            expected_business=ctx.business.pk, expected_branch=ctx.branch.pk if ctx.branch else None)
+        except ValidationError as exc:
+            form.add_error(None, " ".join(exc.messages))
+        else:
+            return redirect("home")
+    return render(request, "form.html", {"form": form, "ctx": ctx, "title": f"Manage {action}"})

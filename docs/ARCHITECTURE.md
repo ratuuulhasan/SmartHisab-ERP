@@ -9,7 +9,12 @@ For stock or financial commands the service opens one atomic transaction, claims
 ## Planned source layout
 config/settings separates base, development, testing and production. apps/authentication owns custom User. apps/tenants, businesses, branches and users own context and grants. subscriptions and platform_admin serve the operator. Product, inventory, purchasing, sales, POS, payments and accounting apps expose services for mutations and selectors for reads. Dedicated apps own CRM, integrations, exports, support, audit and jobs. Each app keeps migrations, tests and its own API serializers and views. Shared templates, static, locale, private storage and scripts have separate roots. Establish application directories with their first working components.
 
-## Jobs
+## Phase 01 service conventions
+The session stores selected business and branch IDs. Read handlers obtain a fresh TenantContext through apps.tenants.context.resolve. The business selector for switching starts from active memberships. A successful business switch clears the branch. A role grants independent actions within assigned branches. Business ownership supplies administrative authority only after an active membership check. Platform flags confer no tenant grants.
+
+Tenant mutations accept the actor, session, expected scope, typed form values and optional target key. The service locks the authorized business, reloads membership, compares expected business and branch, resolves targets from scoped selectors and writes the change and audit event in one transaction. The GET form and service each check access. Keep Django views and future API actions on the same service. A tenant-wide admin action requires owner authority; future delegated access administration needs a separate non-escalation policy.
+
+## Background execution
 Persist event, tenant, dedupe key, attempts, available time, lease expiry and last sanitized error. Workers lease bounded batches with row locks and skip locked rows on PostgreSQL. Commit claims before network I/O. Recover expired leases, back off on transient failure, surface exhausted retries. Recheck tenant status and current permission before releasing exports. A timed-out payment enters reconciliation before further capture attempts.
 
 ## Dependencies

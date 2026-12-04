@@ -1,31 +1,31 @@
-# Engineering handover · Phase 00
-Repository initialized on main in the originally empty workspace. The owner selected PostgreSQL and authorized verified updates to origin at https://github.com/ratuuulhasan/SmartHisab-ERP.git. The initial remote head/branch listing was empty. Phase 00 introduces no runtime endpoint, business module, schema migration or application dependency. The local .venv is ignored. No production resource was changed.
+# Engineering handover · Phase 01
+The main branch contains the Phase 01 Django application. Development uses an ignored SQLite file by default. Production requires PostgreSQL and TLS. No live service was deployed. Use PROJECT_STATUS.md for counts and KNOWN_ISSUES.md for unverified hosting work.
 
-## Files in this baseline
-Root: AGENTS.md, README.md, CHANGELOG.md and .gitignore. Under docs: SRS.md, FEATURES.md, ARCHITECTURE.md, DATABASE_SCHEMA.md, API_SPEC.md, BUSINESS_RULES.md, SECURITY.md, UI_GUIDELINES.md, TESTING.md, ROADMAP.md, TASKS.md, PROJECT_STATUS.md, HANDOVER.md, DECISIONS.md, KNOWN_ISSUES.md, CPANEL_DEPLOYMENT.md and RELEASE_CHECKLIST.md.
+## Files and responsibilities
+- manage.py, config/settings, config/urls.py, config/api_errors.py, config/wsgi.py, .env.example, requirements files and pytest.ini configure the application.
+- apps/authentication owns User, normalized email login, database-backed throttling and password setup/reset. apps/tenants owns models, verified context, grants, forms, mutation services, audit, HTML/API views and migrations.
+- templates and static supply accounts, workspace selection and management screens. tests exercise identity, tenant/branch boundaries, audit, HTTP contracts and PostgreSQL constraints. scripts/check_postgres.py starts and stops a disposable local cluster. scripts/check_browser.py and browser_smoke.mjs run a disposable Chrome browser workflow.
+- README, CHANGELOG, THIRD_PARTY, ARCHITECTURE, API_SPEC, openapi.json, BUSINESS_RULES, DECISIONS, KNOWN_ISSUES, TASKS, TESTING and PROJECT_STATUS record the accepted baseline.
 
-## Resume from the repository root
+## Reproduce
+From the repository root, activate the venv or call its interpreter directly. PostgreSQL verification requires initdb, pg_ctl, psql, createdb and a loadable libpq. Run as a regular OS user permitted to start a local server and create temporary files. The script uses a private temporary data directory, loopback port and generated credentials. It leaves the existing PostgreSQL instance untouched.
+
 ```powershell
 git status --short --branch
-git remote -v
-git log -1 --oneline
-Get-Content docs/PROJECT_STATUS.md,docs/TASKS.md
-.\.venv\Scripts\python.exe --version
-.\.venv\Scripts\python.exe -m pip --version
-psql --version
-pg_isready -h localhost -t 2
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe manage.py check
+.\.venv\Scripts\python.exe manage.py migrate --noinput
+.\.venv\Scripts\python.exe manage.py migrate --check
+.\.venv\Scripts\python.exe manage.py makemigrations --check --dry-run
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe scripts/check_postgres.py
+$env:CHROME_BIN = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
+.\.venv\Scripts\python.exe scripts/check_browser.py
+.\.venv\Scripts\python.exe manage.py runserver
 ```
 
-A separate Windows sandbox identity initialized Git. If Git reports dubious ownership, use the following command for this trusted checkout, substituting the required Git subcommand for status. This does not change global trust.
-```powershell
-$trustedCheckout = (Get-Location).Path.Replace('\', '/')
-git -c "safe.directory=$trustedCheckout" status --short --branch
-```
+The optional browser check uses Node 22+ as a local Chrome test client. Production uses Python/WSGI. For the deployment configuration check, export .env.example variables in the process environment and run `python manage.py check --deploy --settings=config.settings.production`. For sandbox Git ownership errors, pass a per-command safe.directory for this specific trusted checkout (K-004).
 
-## Next authorized boundary
-Wait for Phase 01 instruction. Then start P01-001: review and pin compatible packages and licenses, implement Django settings with custom identity in the first migration, and validate a clean PostgreSQL migration using a dedicated development/test database. No application credentials were supplied. Follow D-001 through D-007 and the posting contracts before implementing transactional features.
-
-## Verification scope
-The manifest, nine local documentation links, 14 roadmap gates, all 28 task IDs/states, 40 module entries and 25 functional requirements passed the PowerShell checks. Git confirmed the venv, local environment file and backup dump paths are ignored.
-
-Manifest and internal links, phase/task references, ignore behavior and absence of runtime modules are Phase 00 checks. Python and pip were run via the project venv. The PostgreSQL check establishes listener readiness only. Django tests, PostgreSQL login, migration execution and deployment checks await their implementation phases.
+## Next implementation step
+Wait at the Phase 01 boundary. P02-001 begins with package/feature definitions, immutable plan versions, cycle prices and subscription state constraints. Integrate entitlement checks at the existing mutation services before exposing packages. Business.access grants in Phase 01 are tenant roles; platform privileges and subscription entitlements are separate boundaries.

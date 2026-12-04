@@ -1,8 +1,11 @@
 # Project status · 2026-12-05
-Current phase: 00, documentation and repository baseline. Current task: P00-002, completed. Completed modules: none. Application phases 01–13 are pending. Migration state: no models or migrations. No Django tests exist or ran; no Django test failures recorded.
+Phase 01 completed through P01-002. Completed scope: Django environments, custom email identity, registration/login/reset/logout, session API, active memberships, verified business/branch selection, business and location management, tenant roles, assignment/revocation, scoped permissions and access events. The posting service contracts are design deliverables. Financial and inventory posting will be implemented in Phase 04.
 
-Last verification: local Python 3.13.17 virtual environment, pip 26.2.2 and SQLite 3.50.4. Git 2.56.0.windows.4 and psql client 19.0 available. pg_isready reported localhost:5432 accepting connections. Review the handover for documentation checks and Git ownership context.
+## Acceptance evidence
+- Fresh PostgreSQL 19.0 cluster, SCRAM login and isolated non-superuser database owner. All migrations applied, migrate --check passed, makemigrations --check --dry-run reported no changes. 21 tests passed.
+- Local SQLite migrated. 17 tests passed; four direct PostgreSQL constraint tests skipped. Current test failures: zero.
+- Headless Chrome exercised login, owner workspace selection, assigned branch visibility and rejection of a second business ID, preserving the original session scope.
+- pip check and Django development system checks passed. Production check --deploy returned security.W021 for disabled HSTS preload. See K-005.
+- Migrations: authentication/0001_initial; tenants/0001_initial, 0002_scope_constraints, 0003_accessevent; built-in auth, sessions and contenttypes migrations.
 
-Phase 00 validation passed for 17 required docs, 3 root Markdown files, 9 relative links, 14 phase gates, 28 task IDs and states, 40 catalogue entries and 25 functional requirements. Git ignore checks covered the local venv, environment file and database backup.
-
-Phase 00 has no open implementation blocker. Authenticated PostgreSQL checks belong to Phase 01 (K-001). Next exact task is P01-001, after the owner's next phase instruction.
+Phase 01 blockers: none. SMTP delivery and cPanel host acceptance require staging. Phases 02–13 remain pending. Next task P02-001 starts after the owner's next phase instruction. First bounded step: define versioned package, feature, cycle price and subscription models and their constraint tests.

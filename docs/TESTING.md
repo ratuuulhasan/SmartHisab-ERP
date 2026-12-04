@@ -1,4 +1,7 @@
 # Verification strategy
+## Phase 01 execution
+Run pytest from the repository root with requirements-dev.txt installed. The development profile defaults to SQLite. scripts/check_postgres.py verifies clean migrations, migration drift and the same suite against a private PostgreSQL cluster with a separate application role. scripts/check_browser.py uses Chrome over its local debugging pipe, an ephemeral HTTP server and isolated data to exercise sign-in and tenant switching. Commands and prerequisites are in [HANDOVER.md](HANDOVER.md).
+
 Use pytest and Django TestCase for deterministic services/forms/selectors, TransactionTestCase or pytest transaction-enabled tests with independent PostgreSQL connections for commit/lock behavior. SQLite is useful for quick local checks. Use isolated databases, deterministic fixtures, clock injection and explicit barriers in race tests. Report engine/version, command, collected/passed/failed/skipped counts and migration state.
 
 |Workflow|Required evidence|

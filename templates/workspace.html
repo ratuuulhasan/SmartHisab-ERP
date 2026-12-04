@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block content %}
+<h1>{% if ctx %}{{ ctx.business.name }}{% else %}Choose a business{% endif %}</h1>
+<section><form method="post" action="{% url 'switch' 'business' %}">{% csrf_token %}
+<label for="business">Business</label><select name="id" id="business" required><option value="">Choose business</option>
+{% for m in memberships %}<option value="{{ m.business_id }}" {% if m.business_id == ctx.business.pk %}selected{% endif %}>{{ m.business.name }}</option>{% endfor %}</select>
+<button>Open business</button></form><p><a href="{% url 'business-create' %}">Create business</a></p></section>
+{% if ctx %}<section><h2>Branches</h2><form method="post" action="{% url 'switch' 'branch' %}">{% csrf_token %}
+<input type="hidden" name="business" value="{{ ctx.business.pk }}"><label for="branch">Active branch</label><select name="id" id="branch" required>
+<option value="">Choose branch</option>{% for b in branches %}<option value="{{ b.pk }}" {% if b.pk == ctx.branch.pk %}selected{% endif %}>{{ b.name }}</option>{% endfor %}</select><button>Open branch</button></form>
+{% if 'branch.create' in grants %}<p><a href="{% url 'manage' 'branch' %}">Add branch</a></p>{% endif %}
+{% if ctx.branch and 'branch.edit' in grants %}<a href="{% url 'edit' 'branch' ctx.branch.pk %}">Edit {{ ctx.branch.name }}</a>{% endif %}</section>
+{% if ctx.branch %}<section><h2>{{ ctx.branch.name }} warehouses</h2>{% if 'warehouse.view' in grants %}<ul>{% for w in warehouses %}<li>{{ w.name }} {% if 'warehouse.edit' in grants %}<a href="{% url 'edit' 'warehouse' w.pk %}">Edit</a>{% endif %}</li>{% empty %}<li>No warehouses yet.</li>{% endfor %}</ul>{% endif %}
+{% if 'warehouse.create' in grants %}<a href="{% url 'manage' 'warehouse' %}">Add warehouse</a>{% endif %}</section>{% endif %}
+{% if ctx.owner %}<section><h2>Business access</h2><nav><a href="{% url 'manage' 'business' %}">Edit business name</a><a href="{% url 'manage' 'role' %}">Create role</a><a href="{% url 'manage' 'member' %}">Assign or update member access</a></nav>
+<h3>Roles</h3><ul>{% for r in roles %}<li><a href="{% url 'edit' 'role' r.pk %}">{{ r.name }}</a></li>{% empty %}<li>No custom roles.</li>{% endfor %}</ul>
+<h3>Members</h3><ul>{% for m in members %}<li>{{ m.user.email }} · {% if m.user_id == ctx.business.owner_id %}Owner{% else %}{{ m.role }} · <a href="{% url 'edit' 'member' m.pk %}">Edit access</a>{% endif %}{% if not m.active %} · Inactive{% endif %}</li>{% endfor %}</ul></section>{% endif %}
+{% endif %}{% endblock %}
