@@ -1,0 +1,17 @@
+# Verification strategy
+Use pytest and Django TestCase for deterministic services/forms/selectors, TransactionTestCase or pytest transaction-enabled tests with independent PostgreSQL connections for commit/lock behavior. SQLite is useful for quick local checks. Use isolated databases, deterministic fixtures, clock injection and explicit barriers in race tests. Report engine/version, command, collected/passed/failed/skipped counts and migration state.
+
+|Workflow|Required evidence|
+|---|---|
+|Identity and scope|Reset, login, switch, revocation, two businesses with same SKU, restricted branches and forged related IDs across browser/API/admin/media/jobs.|
+|Subscriptions|Trials, date boundaries, duplicate renewal, downgrade, concurrent last seat, suspension and post-expiry exports.|
+|Catalogue and inventory|Variants, conversion, rounding residual, weighted cost, stock rebuild, batch/serial trace and concurrent last unit.|
+|Buying and selling|Posted purchase and sale journals, forced rollback at each write boundary, duplicate keys, split/partial payments, cash change, credit limit and dues.|
+|Corrections|Partial and excessive returns under race, original cost/tax, exchange, transfer in transit, damage and count adjustment.|
+|Accounting|Balance per journal, reversals across periods, locked periods, AR/AP control totals, cash flow and as-of reports.|
+|Files and jobs|Dry-run import, duplicate rows, malformed data, formula-safe exports, tenant download revocation and lease expiry.|
+|Adapters|Signature, event replay, timeout after remote success, mapping conflict, provider sandbox and redacted logs.|
+|Browser|Keyboard POS, scan, retry after timeout, mobile, Bangla receipt, branch switching, accessibility and print preview.|
+|Operations|Migrate empty and prior release PostgreSQL database, deploy checks, measured queries, independent backup restore and ledger reconciliation.|
+
+Phase 00 verifies documentation, local tools, virtual environment and Git state. Record these independently of future Django test runs.

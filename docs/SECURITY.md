@@ -1,0 +1,16 @@
+# Security boundaries
+Threats include a cashier escalating branch privileges, leaked export URLs, replayed payment callbacks, stale support sessions and data exposure through shared projections. Deny by default. Establish tenant scope before all lookups, including form options, related object fields, report aggregations and async results. Cache keys carry business, branch and permission context. Platform staff use separate permissions; Django admin tenant models require scoped querysets, relation choices and actions or stay unregistered.
+
+|Boundary|Control and required proof|
+|---|---|
+|Session and reset|Django password hashing, generic reset responses, one-time expiring token, session rotation, inactivity policy and optional privileged MFA. Rate limit by identity and source using shared state. Test revocation and enumeration resistance.|
+|Support|Business or designated authority grants named staff a purpose, scoped actions, start/end and revocation. Record real actor and effective scope on each action. Expiry applies to active sessions and queued work.|
+|Browser|Template escaping, safe HTMX fragments, CSRF, secure HttpOnly cookies, SameSite, HTTPS redirect, explicit hosts/origins, clickjacking protection and DEBUG off. Trust proxy headers only from configured hosting proxy.|
+|Tenant and branch|Reload membership, entitlement and assignment each operation; related IDs constrained in DB. Lists, searches, hints, direct downloads and admin must pass two-tenant tests.|
+|Files|Private storage outside the web root, opaque names, allowlisted format, signature/size and image decode validation. Authorize download at access time. Public catalogue exposes explicitly published projections only.|
+|External events|Verify provider signature on raw body, timestamp/window where supported, dedupe by provider account/event and reconcile amount, currency and invoice. Reject unverifiable events.|
+|Jobs and imports|Store actor and scope, reauthorize execution and result access. Limit file rows, expanded archive size and retry attempts. Neutralize formula-like text including leading whitespace/control characters on export.|
+|Audit and secrets|Log action, outcome and correlation IDs. Redact bodies, customer details, tokens, cookies, reset links and payment data. Separate protected configuration, rotate secrets and restrict log/backup readers.|
+|Deployment|Least-privilege PostgreSQL role, scoped migration authority, TLS, private media, verified backups, dependency review and production deployment checks.|
+
+Security acceptance requires tests for list/detail/create/update, foreign references, branch filters, exports, private files, jobs, admin, support expiry and invalid webhook replay. Use controlled fixtures and no production data. Record findings and fixes before release.

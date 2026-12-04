@@ -1,0 +1,30 @@
+# Planned API contract
+Base /api/v1/. JSON uses decimal strings, ISO dates and offset-aware timestamps. Version incompatible changes separately. Browser sessions require CSRF for unsafe methods. External clients use individually revocable, scoped, expiring credentials over TLS. Hash credentials at rest. Resolve active business and permitted branches server-side on every request. No endpoints implemented in Phase 00.
+
+|Method and relative route|Input and outcome|
+|---|---|
+|POST auth/login/, auth/logout/ · GET auth/me/|Credentials/session; login and logout rotate or invalidate session. me returns authorized context.|
+|GET businesses/, branches/ · POST businesses/switch/, branches/switch/|Select membership or assigned branch; reject invalid context without modifying session.|
+|GET dashboard/summary/|Date range and permitted branches; aggregate posted sources, suppress restricted margins.|
+|GET/POST products/ · GET/PATCH products/{id}/ · GET products/barcode/|Scoped variants and validated fields; barcode query value resolves within active tenant.|
+|GET inventory/stock/, inventory/movements/|Warehouse, variant and as-of filters; signed quantity/value and source references.|
+|POST purchases/, sales/ · POST purchases/{id}/post/, sales/{id}/post/|Create draft then post validated revision; return number and immutable posting references.|
+|POST pos/hold/, pos/holds/{id}/resume/, pos/checkout/|Hold scoped cart, resume with revision, checkout with shift, server prices and tenders.|
+|POST returns/sales/, returns/purchases/, exchanges/|Original line IDs, qty, disposition, reason, settlement; reject excess eligibility.|
+|POST transfers/, transfers/{id}/approve/, transfers/{id}/dispatch/, transfers/{id}/receive/, transfers/{id}/cancel/|Validate role, both locations as required, state and quantities.|
+|POST adjustments/, adjustments/{id}/approve/, payments/, fund-transfers/|Validate related objects and open accounts, finalize once.|
+|GET contacts/, accounts/, accounting/ledger/ · POST accounting/journals/{id}/reverse/|Scoped search, authorized dates; reversal requires reason and open period.|
+|GET reports/profit-loss/, reports/balance-sheet/, reports/stock/|Explicit scope and cutoff returned with results.|
+|GET subscriptions/current/ · POST subscriptions/renew/|Effective terms or new renewal invoice. Payment confirmation is separate.|
+|POST imports/, imports/{id}/apply/, exports/ · GET jobs/{id}/|Validate uploads, asynchronous processing and authorized result download.|
+|POST webhooks/payments/{adapter}/, webhooks/woocommerce/{connection}/|Resolve configured connection, verify raw body/event and enqueue durable event.|
+|GET/POST platform/plans/, platform/businesses/, platform/support-grants/|Separate platform permissions, audited modifications.|
+
+## Example checkout
+POST pos/checkout/ requires Idempotency-Key and a body such as:
+```json
+{"shift_id":7,"warehouse_id":3,"customer_id":42,"lines":[{"variant_id":9,"quantity":"2.000000"}],"tenders":[{"account_id":5,"amount":"200.00"}]}
+```
+First success: HTTP 201 with sale_id, invoice_number, currency, total, paid, due and receipt_url. Identical replay: HTTP 200 with the same receipt. A competing request with different content: 409 idempotency_conflict. A failed stock check returns 409 insufficient_stock without creating a receipt. Use idempotency for posting, payment and externally retried actions.
+
+Lists return count, next, previous and results, with stable ID tie-break sorting, bounded page size and allowlisted filters. Errors use {code, detail, fields, request_id}; use 400 for invalid fields, 401 for absent external credentials, 403 for forbidden actions/CSRF, 404 for inaccessible objects, 409 for state conflicts and 429 for throttled requests. Implement OpenAPI schemas, examples and contract tests alongside each endpoint.

@@ -1,0 +1,16 @@
+# System architecture
+A single Django deployment serves two URL spaces and layouts, platform operations and tenant business. DRF under /api/v1/ shares domain services with Django forms and HTMX fragments. Store data in one PostgreSQL database. An external scheduler invokes short database-backed job runs. Browser assets use Bootstrap 5, HTMX, vanilla JS and Chart.js without a server-side JS runtime.
+
+## Request and posting boundaries
+Authentication yields an identity. Context resolution validates the active membership, business status and branch assignment. A selector starts from authorized rows before applying search, pagination or related joins. Forms and serializers scope related choices. A command service checks grants and entitlements again, checks related ownership and enforces invariants inside the transaction. Views translate domain outcomes into HTML or API responses.
+
+For stock or financial commands the service opens one atomic transaction, claims the command key, locks relevant records in the documented order, snapshots prices/cost/tax, posts movements, allocations and a balanced journal, writes audit and outbox, then commits. Failure rolls everything back. The job runner delivers external effects after commit. Platform billing has separate models, permissions and reports.
+
+## Planned source layout
+config/settings separates base, development, testing and production. apps/authentication owns custom User. apps/tenants, businesses, branches and users own context and grants. subscriptions and platform_admin serve the operator. Product, inventory, purchasing, sales, POS, payments and accounting apps expose services for mutations and selectors for reads. Dedicated apps own CRM, integrations, exports, support, audit and jobs. Each app keeps migrations, tests and its own API serializers and views. Shared templates, static, locale, private storage and scripts have separate roots. Establish application directories with their first working components.
+
+## Jobs
+Persist event, tenant, dedupe key, attempts, available time, lease expiry and last sanitized error. Workers lease bounded batches with row locks and skip locked rows on PostgreSQL. Commit claims before network I/O. Recover expired leases, back off on transient failure, surface exhausted retries. Recheck tenant status and current permission before releasing exports. A timed-out payment enters reconciliation before further capture attempts.
+
+## Dependencies
+Phase 00 adds no application dependencies or vendored assets. Phase 01 selects patched Django 5.2, DRF, psycopg and test tooling. Later phases review Bootstrap, HTMX, Chart.js, OpenPyXL, ReportLab, Pillow, python-barcode and qrcode at first use, including bundled fonts and transitive notices. Record exact pins, upstream license and compatibility evidence in the inventory before distribution. [Django database support](https://docs.djangoproject.com/en/5.2/ref/databases/) · [Python compatibility](https://docs.djangoproject.com/en/5.2/faq/install/)

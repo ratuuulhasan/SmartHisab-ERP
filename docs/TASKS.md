@@ -1,0 +1,34 @@
+# Task backlog
+
+Allowed states are pending, in-progress, blocked and completed. Set blocked only with an issue and an unblock condition. Each row is a work package; split into smaller uniquely numbered tasks before implementation when needed. Within a phase task 002 depends on 001. Phase gates and required tests are in [ROADMAP.md](ROADMAP.md).
+
+|ID|State|Deliverable|
+|---|---|---|
+|P00-001|completed|Initialize Git and isolated interpreter|
+|P00-002|completed|Define requirements, architecture, verification and continuity|
+|P01-001|pending|Pin reviewed Django 5.2/DRF/driver/test tools, configure environments and create initial custom User migration|
+|P01-002|pending|Implement login/reset, membership, roles, branches, warehouses and authorized switching|
+|P02-001|pending|Implement platform portal, versioned packages, invoices, trials, quotas and lifecycle|
+|P02-002|pending|Implement manual verification, coupons, support grants, tickets, announcements, branding and maintenance|
+|P03-001|pending|Implement catalogue, units, configurable attributes, combos, variants and images|
+|P03-002|pending|Implement price resolution, scoped barcode lookup, bulk labels and print UI|
+|P04-001|pending|Implement contact credit, chart/control accounts, journal posting kernel, movements and weighted-average balances|
+|P04-002|pending|Implement opening balances, purchase orders, receipts, landed cost, partial payments and supplier ledgers|
+|P05-001|pending|Implement tenders, shifts, credit checks, quotes, orders, delivery state and invoicing|
+|P05-002|pending|Implement keyboard checkout, hold/resume, sale posting, browser/PDF receipts and collections|
+|P06-001|pending|Implement partial returns, refunds, store credit and exchange settlement|
+|P06-002|pending|Implement transfer approval/transit/receipt, adjustments, stock counts and compensations|
+|P07-001|pending|Implement account maintenance, fiscal periods, closing, reversal, expenses, income and bank matching|
+|P07-002|pending|Implement trial balance, P&L, balance sheet, cash flow, tax and AR/AP reconciliation|
+|P08-001|pending|Build real dashboards, report filters, pagination, localization and responsive themes|
+|P08-002|pending|Build templates, dry-run imports, safe exports and permission-checked print/download flows|
+|P09-001|pending|Build CRM, memberships, promotions, loyalty and gift-card ledgers|
+|P09-002|pending|Build employee commissions, notification templates, reminders and opt-in public QR catalogue|
+|P10-001|pending|Implement verified payment, SMS, SMTP and courier adapters with reconciliation|
+|P10-002|pending|Implement WooCommerce variation, price, stock, order/customer mapping and conflict/retry flows|
+|P11-001|pending|Implement enabled restaurant tables, modifiers, kitchen orders and retail warranty/repair workflows|
+|P11-002|pending|Scope and test additional optional manufacturing/payroll and specialized workflows per enabled template|
+|P12-001|pending|Exercise browser, tenant security, dependency, migration, locking and concurrency suites|
+|P12-002|pending|Measure query plans and load, repair findings, drill backup recovery and reconcile|
+|P13-001|pending|Prepare pinned requirements, Passenger entry point, production settings, static/media and cron deployment|
+|P13-002|pending|Rehearse upgrade, restore and rollback; assemble licenses, release notes, demo and acceptance evidence|
