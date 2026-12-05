@@ -1,0 +1,20 @@
+.pos-heading,.pos-grid,.pos-item,#products {display:grid;gap:.7rem}
+.pos-heading {grid-template-columns:1fr auto auto;align-items:center}
+.pos-grid {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#station {background:white;padding:1rem;overflow:auto}
+#station section,#station details {padding:.8rem;border:1px solid #ddd;border-radius:.4rem;margin:.5rem 0}
+#station label {display:block;margin:.5rem 0}
+#station button {cursor:pointer}
+#products {grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));margin:1rem 0}
+#products button {padding:.8rem;text-align:start}
+.pos-item {grid-template-columns:1fr 1fr;align-items:end;border-bottom:1px solid #ddd;padding:.4rem}
+.pos-item input {max-width:8rem}
+#checkout {background:var(--primary,#b51030);color:white;font-weight:bold;padding:.75rem}
+#total {font-size:1.2rem;font-weight:bold}
+#status {color:#99102e}
+.receipt {font:12px/1.4 system-ui,sans-serif;margin:1rem auto;overflow-wrap:anywhere}
+.receipt h1,.receipt h2 {font-size:1.2em}
+.receipt section {border-bottom:1px dashed #666;padding:.4em 0;break-inside:avoid}
+.receipt b {float:right}
+@media(max-width:720px){.pos-grid,.pos-heading {grid-template-columns:1fr}}
+@media print {.print-controls {display:none}.receipt {margin:0;width:100%}}

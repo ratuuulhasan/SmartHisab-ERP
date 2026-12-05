@@ -1,4 +1,10 @@
-# Engineering handover · Phase 04
+# Engineering handover · Phase 05
+
+Started from clean commit 8fdc11d. The pos app owns register, shift, tax rule, saved cart and receipt models, the server pricing and posting services, and the POS web/API entry points. The trading ledger supplies stock movements, balances, control accounts, audit and outbox records. The catalogue supplies variations and applicable prices. Templates under templates/pos and static/pos.js and pos.css implement the cashier workflow. Financial input is recomputed on the server. Receipt numbers, component valuation and tender allocation are fixed at posting.
+
+Apply trading/0003_movement_average_precision and pos/0001_initial and 0002_posting_integrity with normal Django migrations. Historical balances and purchase entries require no conversion. Run the PostgreSQL and Chrome commands below, then consult PROJECT_STATUS.md for accepted results. Enable the POS feature on the relevant subscription edition and grant pos.sell to cashiers. Setup staff also need pos.setup. Optional grants are pos.discount and pos.credit. Use a branch register attached to a stocked warehouse. Manual bank acceptance, physical device compatibility and staging load are recorded in KNOWN_ISSUES.md.
+
+## Phase 04 history
 
 The pre-Phase 05 database review confirmed that manage.py, WSGI, pytest and the browser runner all resolve to PostgreSQL. The historical local development file is outside Git and unused by Django. No persistent target database was supplied for transferring legacy data. See PROJECT_STATUS.md for the verification result.
 
@@ -49,6 +55,6 @@ npm.cmd ci --prefix scripts --ignore-scripts
 The browser check uses Node 24+ as a local Chrome test client. Production uses Python/WSGI. For the deployment configuration check, export .env.example variables in the process environment and run `python manage.py check --deploy --settings=config.settings.production`. For sandbox Git ownership errors, pass a per-command safe.directory for this specific trusted checkout (K-004).
 
 ## Next implementation step
-Await Phase 05 authorization. P05-001 starts with payment tenders, cashier shifts and order/invoice lifecycle using the accepted Phase 04 posting rules.
+Await Phase 06 authorization. P06-001 starts with original invoice eligibility and line/component cost snapshots for partial returns, refunds, store credit and linked exchange settlement.
 
 For local Phase 02 operator setup, run `python manage.py createsuperuser`, then open /platform/ and publish an offer. Select its trial in Platform settings. The owner billing page is available from the selected workspace. Run `python manage.py schedule_subscription_expiry --limit 200` and `python manage.py schedule_subscription_renewals --limit 200` with that environment's credentials. Live cron and provider-side payment verification were outside this local run.

@@ -1,5 +1,7 @@
 # Relational design
 
+Phase 05 adds pos_register, pos_shift, pos_producttax, pos_savedcart and pos_receipt. The receipt owns the immutable checkout snapshot and references one trading document and one shift. Stock movements, paired journal entries and posting events remain in trading. PostgreSQL enforces open-shift uniqueness, scoped foreign keys, settlement equality, matching cashier and warehouse, and immutable receipts and closed shifts. Migration 0002 requires the Phase 04 ledger functions.
+
 Phase 04 adds trading_contact, trading_controlaccount, trading_document, trading_orderline, trading_balance, trading_movement, trading_journaltransfer and trading_postingevent. Document.source links receipt to order, payment to open item and reversal to the original. JournalTransfer points to one debit and one credit account. Joining its document supplies contact, date, currency, actor and branch. A balance is unique per warehouse/variant. PostgreSQL migration 0002 adds composite ownership references, immutable ledger triggers and sealed-document checks.
 
 Catalogue 0001 creates tenant-owned Category, Brand, Unit, Attribute, Option, Product, Variant, Selection, Component, ProductImage, PriceGroup and PriceRule. A selection links a variant to an attribute option. Components link a combo product to constituent variants and quantities. Price rules reference a variant and optional group and branch. Catalogue 0002 enforces tenant-matching references and canonical identifiers on PostgreSQL. See apps/catalogue/migrations for exact keys and checks.

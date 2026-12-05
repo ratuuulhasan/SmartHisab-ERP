@@ -1,5 +1,11 @@
 # SmartHisab ERP
 
+## Point of sale
+
+Enable POS in the business's subscription edition. Give cashiers the POS selling grant and grant credit or discounts where appropriate. Choose a branch, open **Point of sale** and configure a register for a stocked warehouse. A POS setup user can also set product-specific tax rates. Open a shift with the physical opening count. Scan a barcode and press Enter, or search by name/SKU and choose a variant. F2 focuses the scanner input.
+
+Review the calculated total, enter cash and/or a manually recorded bank payment, then complete the sale. A customer and adequate credit are required for a balance due. Carts can be held, saved as a quotation or confirmed as an order. Open the invoice to print at 58 mm, 80 mm or A4, or save a PDF from the print dialog. Use the document ID on the receipt for a later collection. At shift end enter the physical drawer count.
+
 ## Stock and purchasing
 
 Enable purchasing on the business's subscription edition and select a branch. In **Stock and purchasing**, add a customer or supplier, set customer credit, and choose the branch warehouse. Post opening stock or place an order, then receive one or more deliveries. Enter freight charged by the supplier on the receipt. Each receipt shows the remaining payable. Record partial payments against that receipt and follow the contact ledger or SKU stock card back to its source documents. Monetary amounts use BDT.

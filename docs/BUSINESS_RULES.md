@@ -1,5 +1,11 @@
 # Posting and commercial rules
 
+### POS and drawer
+
+The current sale uses the active branch, the cashier's open register warehouse and today's business date. Scan exact barcodes or select a variant from search. The server applies branch and quantity pricing. Authorized fixed BDT line discounts precede the proportional header discount, with half-up cent rounding in variant order. Reject lines below their minimum price. A configured product rate is either inclusive or exclusive. An unconfigured product has zero output tax.
+
+Cash may exceed the amount left after bank tender, with the excess recorded as change. Record outstanding sale credit only for a customer with enough business-wide credit and a cashier with the credit grant. Collections allocate to one eligible invoice. Shift cash includes opening float, cash retained from sales and subsequent cash collections. Duplicate request keys return the original receipt after rechecking authorization, including after shift close. A different normalized command under the same key conflicts.
+
 ### Buying and opening balances
 
 An order fixes stock-unit quantity and six-decimal unit cost. Receiving compares ordered quantity with unreversed receipts under the business lock. The receipt value uses the change in rounded cumulative merchandise cost, so splitting a delivery preserves its total. Same-supplier freight is apportioned by cumulative value in variant order. A zero-value receipt is valid for free stock, and cannot carry freight without a positive merchandise base.

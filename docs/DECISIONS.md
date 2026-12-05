@@ -1,5 +1,12 @@
 # Decision record
 
+## Phase 05
+
+- D-022. POS uses the Phase 04 business lock, stock projections, paired journal legs and posting event. Post gross receivables against net sales and output tax, then clear the paid portion to Cash and Bank. A stock issue debits cost of goods sold and credits Stock at its warehouse average. Service lines incur no stock movement.
+- D-023. A register belongs to one warehouse. Each cashier and each register has at most one open shift within a business. Opening float is an existing drawer count. Expected close includes net cash from sales and later collections. The count preserves any variance for later accounting review.
+- D-024. Holds, quotations and orders save cart intent, a priced snapshot and a revision. They reserve no stock. Resuming reprices the cart. Checkout delivers the whole cart and links one invoice. The receipt snapshots item names, variants, actual prices, discounts, tax, component quantities and costs, tenders and change.
+- D-025. Use a tenant register prefix and immutable document ID for receipt numbers. Bank/card amounts acknowledge externally completed payments manually. The three print layouts use the browser print dialog and its Save PDF destination.
+
 ## Phase 04
 
 - D-018. PostgreSQL is the sole runtime database for development, browser smoke tests, concurrency acceptance and production. Retain historical phase results. Test clusters use generated credentials and temporary data directories.

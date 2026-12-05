@@ -103,7 +103,8 @@ class Movement(Owned):
     variant = link(Variant)
     qty = quantity()
     value = amount()
-    unit_cost = quantity()
+    # A capitalized receipt can carry up to 18 integer digits of value on one millionth of a unit.
+    unit_cost = models.DecimalField(max_digits=31, decimal_places=6, default=0)
     freight = amount()
 
     class Meta(Owned.Meta):

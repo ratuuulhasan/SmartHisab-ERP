@@ -24,7 +24,8 @@ LABELS = {"order": "Purchase order", "receive": "Receive goods", "payment": "Sup
           "opening": "Opening stock", "opening_ap": "Opening supplier due",
           "opening_ar": "Opening customer due", "reverse": "Reverse posting"}
 ACCOUNTS = {"Stock": "asset", "Cash": "asset", "Bank": "asset", "Receivables": "asset",
-            "Payables": "liability", "Opening equity": "equity"}
+            "Payables": "liability", "Opening equity": "equity", "Sales": "income",
+            "Output tax": "liability", "Cost of goods sold": "expense"}
 CENT = Decimal(".01")
 MAX_AMOUNT = Decimal("999999999999999999.99")
 MAX_QTY = Decimal("999999999999.999999")
@@ -206,7 +207,7 @@ def _post(user, session, business, branch, operation, raw):
     if operation == "opening_ar":
         check_credit(contact, total)
     if operation == "reverse":
-        if source.operation in {"reverse","order"} or source.followups.exclude(followups__operation="reverse").exists():
+        if source.operation not in {"receive","payment","opening","opening_ar","opening_ap"} or source.followups.exclude(followups__operation="reverse").exists():
             raise ValidationError("Reverse dependent payments first or select a posted transaction.")
         if source.followups.filter(followups__date__gt=data["date"]).exists():
             raise ValidationError("Reversal date precedes a dependent payment reversal.")

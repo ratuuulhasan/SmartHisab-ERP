@@ -1,5 +1,14 @@
 # Project status · 2026-12-05
 
+## Phase 05 complete
+
+P05-001 and P05-002 passed local acceptance. Completed scope includes the register and shift workflows, held carts, quotations and orders, POS checkout, receipts and collections. There are no outstanding Phase 05 test failures or blockers. Next exact task is P06-001, pending Phase 06 authorization.
+
+- PostgreSQL 19.0 passed **72 tests in 43.60 seconds**. Two independent cashiers competing for the last stock committed one sale. Replaying an identical key returned one receipt and one movement. A simulated failure at the posting event rolled back the invoice, tender, journal, stock change and draft delivery.
+- Tests exercised server price and quantity-tier selection for size variants, inclusive/exclusive tax, discounts, credit limits, later collections, change, combo valuation, fractional stock, cancelled subscription access, branch boundaries and drawer counts. Production accounting and tax review still require staging acceptance.
+- Migrations trading/0003_movement_average_precision, pos/0001_initial and pos/0002_posting_integrity applied to disposable PostgreSQL databases. The Phase 04 opening movement, balance, balanced journal and event survived upgrade. Django system, migration consistency, model drift and Python dependency checks passed.
+- Chrome on PostgreSQL passed consecutive barcode scans, hold/resume, split payment, 5.05 BDT change and a 114.95 BDT drawer close. Verified a single-column layout at 390 px and measured the generated 58 mm, 80 mm and A4 PDF page sizes. Physical hardware and live bank capture remain unverified under K-011.
+
 ### Database review before Phase 05
 
 Checked the Phase 04 checkout, Git history, settings, dependencies, migrations, test runners and cPanel runbook. Both runtime profiles use the Django PostgreSQL backend and psycopg. No MySQL implementation was found. The only correction was to historical wording in DECISIONS.md. On isolated PostgreSQL 19.0, the upgrade and migration checks succeeded, all 63 tests passed in 58.98 seconds, and Chrome passed login, tenant selection, label, purchasing and payment workflows. Live hosting and persistent development data were outside this verification. P05-001 awaits authorization.

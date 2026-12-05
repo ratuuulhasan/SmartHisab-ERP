@@ -2,6 +2,7 @@
 <h1>{% if ctx %}{{ ctx.business.name }}{% else %}Choose a business{% endif %}</h1>
 {% if catalogue_read %}<nav><a href="{% url 'catalogue' ctx.business.pk %}">Product catalogue</a></nav>{% endif %}
 {% if trading_read %}<nav><a href="{% url 'trade' ctx.business.pk ctx.branch.pk %}">Stock and purchasing</a></nav>{% endif %}
+{% if pos_read %}<nav><a href="{% url 'pos' ctx.business.pk ctx.branch.pk %}">Point of sale</a></nav>{% endif %}
 <section><form method="post" action="{% url 'switch' 'business' %}">{% csrf_token %}
 <label for="business">Business</label><select name="id" id="business" required><option value="">Choose business</option>
 {% for m in memberships %}<option value="{{ m.business_id }}" {% if m.business_id == ctx.business.pk %}selected{% endif %}>{{ m.business.name }}</option>{% endfor %}</select>

@@ -58,7 +58,8 @@ def main():
                 "u = Unit.objects.create(business=b, name='Each', dimension='count')\n"
                 "p = Product.objects.create(business=b, name='Existing goods', kind='simple', unit=u)\n"
                 "Variant.objects.create(business=b, product=p, sku='UPGRADE', barcode='001234', retail=25)")
-            run(sys.executable, "manage.py", "migrate", "--noinput")
+            run(sys.executable, "manage.py", "migrate", "trading", "0002", "--noinput")
+            run(sys.executable, "manage.py", "migrate", "subscriptions", "0006", "--noinput")
             run(sys.executable, "manage.py", "shell", "-c",
                 "from apps.subscriptions.models import Account, Coverage, Price\n"
                 "from apps.tenants.models import Branch, Membership\n"
@@ -70,6 +71,30 @@ def main():
                 "assert Coverage.objects.filter(kind='legacy',edition__sellable=False).count() == 2\n"
                 "assert Branch.objects.count() == Membership.objects.count() == 2 and not Price.objects.exists()\n"
                 "print('PASS Phase 01 upgrade: both workspaces, memberships, branches and suspension preserved')")
+            run(sys.executable, "manage.py", "shell", "-c",
+                "from uuid import uuid4\n"
+                "from decimal import Decimal\n"
+                "from django.utils import timezone\n"
+                "from django.db import transaction\n"
+                "from apps.catalogue.models import Variant\n"
+                "from apps.tenants.models import Branch, Warehouse\n"
+                "from apps.trading.models import Document, PostingEvent\n"
+                "from apps.trading.services import move, entry\n"
+                "v=Variant.objects.get(sku='UPGRADE'); b=v.business; branch=Branch.objects.get(business=b)\n"
+                "with transaction.atomic():\n"
+                "    w=Warehouse.objects.create(business=b, branch=branch, name='Prior stockroom')\n"
+                "    d=Document.objects.create(business=b, branch=branch, warehouse=w, actor=b.owner, "
+                "key=uuid4(), digest='a'*64, operation='opening', date=timezone.localdate(), total=12)\n"
+                "    move(d,v,3,Decimal('12.00'),4,0); entry(d,'Stock','Opening equity',12)\n"
+                "    PostingEvent.objects.create(business=b, document=d)")
+            run(sys.executable, "manage.py", "migrate", "--noinput")
+            run(sys.executable, "manage.py", "shell", "-c",
+                "from apps.trading.models import Balance, Document, PostingEvent\n"
+                "from apps.pos.models import Receipt, Shift\n"
+                "d=Document.objects.get(operation='opening'); balance=Balance.objects.get(variant__sku='UPGRADE')\n"
+                "assert balance.qty==d.movements.get().qty==3 and balance.value==d.journal.get().amount==12\n"
+                "assert PostingEvent.objects.filter(document=d).exists() and not Receipt.objects.exists() and not Shift.objects.exists()\n"
+                "print('PASS Phase 04 upgrade: opening stock, ledger, journal and event preserved')")
             run(sys.executable, "manage.py", "migrate", "--check")
             run(sys.executable, "manage.py", "check")
             run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")

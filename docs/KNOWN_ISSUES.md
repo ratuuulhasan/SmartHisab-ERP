@@ -1,5 +1,7 @@
 # Open issues
 
+- K-011. POS records cash and manually acknowledged bank/card payments in BDT. Browser printing and PDF output can be exercised locally. Each physical thermal printer, driver, roll length and scanner still needs a device test. Live acquiring, fiscal certification and returns have separate acceptance gates. Count discrepancies are retained for review.
+
 - K-009. Phase 04 supports BDT, stock-unit receipts, same-supplier freight and manually recorded Cash/Bank payments. External bank settlement, supplier returns, period locking and tax configuration have separate phase gates. Staging performance at peak purchase volume has not been measured.
 - K-010. The development profile now requires PostgreSQL environment variables. Verification uses disposable clusters. An existing development database requires its owner's connection settings before applying migrations there. Historical SQLite files are preserved.
 Phase 02 recovery reconciled the stale Phase 01 handover with the working tree and local migration recorder. The interrupted terminal result could not be recovered. Replacement test runs are recorded in PROJECT_STATUS.md.

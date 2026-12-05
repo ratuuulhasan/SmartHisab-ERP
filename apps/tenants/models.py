@@ -37,6 +37,10 @@ class Warehouse(NamedRecord):
 
 
 class Grant(models.TextChoices):
+    POS_SELL = "pos.sell", "Operate own shift and issue sales"
+    POS_SETUP = "pos.setup", "Configure registers and product tax"
+    POS_DISCOUNT = "pos.discount", "Apply sales discounts"
+    POS_CREDIT = "pos.credit", "Sell on customer credit"
     TRADE_VIEW = "trade.view", "Read branch stock, costs and contact ledgers"
     CONTACT_EDIT = "contact.edit", "Maintain business contacts and credit limits"
     STOCK_OPEN = "stock.open", "Post opening stock and contact balances"

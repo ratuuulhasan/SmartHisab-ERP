@@ -1,5 +1,9 @@
 # API contract
 
+### Point of sale
+
+The session API under `/api/v1/pos/{business}/{branch}/` requires the selected branch, POS entitlement and action grants. Use GET items/ with q or barcode, POST preview/ for server pricing, then POST checkout/ with the reviewed expected total, current shift, tender amounts and UUID. Supply the UUID as key or Idempotency-Key. A sale or identical replay returns HTTP 200 with document id, number, total, original due and receipt URL. Key reuse for different content returns 409. The same rule applies to collect/. POST save/ stores held carts, quotations or orders and GET draft/{id}/ restores a cashier's own draft. Include its revision when updating or delivering it. Register, tax, open and close operations use CSRF-protected POST requests. See openapi.json for the operation schemas.
+
 ### Stock and purchasing
 
 Session clients POST JSON to `/api/v1/trade/{business}/{branch}/{operation}/` with CSRF. The path must match the selected session scope. Each operation requires its own grant, the purchasing entitlement, a UUID `key` and an ISO business `date`. The published OpenAPI schemas list the accepted fields. Order and opening lines use the product's stock unit. Receiving takes quantities against an immutable order and optional same-supplier freight. A payment identifies its payable source, amount and Cash or Bank control account.

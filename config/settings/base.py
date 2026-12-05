@@ -7,6 +7,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles", "rest_framework", "apps.authentication", "apps.tenants", "apps.subscriptions",
     "apps.catalogue",
     "apps.trading",
+    "apps.pos",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware", "django.contrib.sessions.middleware.SessionMiddleware",

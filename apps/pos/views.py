@@ -1,0 +1,104 @@
+from decimal import localcontext
+from collections.abc import Mapping
+from django.contrib.auth.decorators import login_required
+from django.core.exceptions import ValidationError
+from django.core.paginator import Paginator
+from django.db.models import Q
+from django.http import Http404
+from django.shortcuts import get_object_or_404, render
+from django.urls import reverse
+from rest_framework import serializers
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+
+from apps.catalogue.models import Product
+from apps.catalogue.selectors import selling_price, variants
+from apps.tenants.models import Warehouse
+from apps.trading.models import Contact
+from apps.trading.services import KeyConflict
+from config.api_errors import error_response
+from .models import Receipt, Register, SavedCart
+from .operations import operate
+from .pricing import Cart, price_cart, validated
+from .services import outstanding, own_shifts, post, scope, shift_cash, snapshot
+
+
+@login_required
+def station(request,business,branch):
+    ctx = scope(request.user,request.session,business,branch)
+    shifts = own_shifts(ctx,request.user)
+    active = shifts.filter(closed=None).first()
+    drafts = SavedCart.objects.filter(business=ctx.business,branch=ctx.branch,cashier=request.user)
+    receipts = Receipt.objects.filter(business=ctx.business,document__branch=ctx.branch)
+    if not ctx.owner:
+        receipts = receipts.filter(document__actor=request.user)
+    return render(request,"pos/station.html",{"ctx":ctx,"shift":active,"expected":shift_cash(active) if active else None,
+        "last":shifts.exclude(closed=None).order_by("-closed").first(), "setup":ctx.allows("pos.setup"),
+        "discounts":ctx.allows("pos.discount"), "registers":Register.objects.filter(business=ctx.business,warehouse__branch=ctx.branch),
+        "warehouses":Warehouse.objects.filter(business=ctx.business,branch=ctx.branch),
+        "customers":Contact.objects.filter(business=ctx.business,customer=True).order_by("name"),
+        "products":Product.objects.filter(business=ctx.business,active=True).order_by("name") if ctx.allows("pos.setup") else [],
+        "drafts":Paginator(drafts.order_by("-pk"),25).get_page(request.GET.get("draft_page")),
+        "receipts":Paginator(receipts.select_related("document").order_by("-pk"),25).get_page(request.GET.get("invoice_page"))})
+
+
+@api_view(["GET"])
+def lookup(request,business,branch):
+    ctx = scope(request.user,request.session,business,branch)
+    rows = variants(ctx).filter(product__active=True)
+    if code := request.query_params.get("barcode"):
+        rows = rows.filter(barcode=code.strip().upper())
+    elif query := request.query_params.get("q","").strip():
+        rows = rows.filter(Q(product__name__icontains=query[:160])|Q(sku__icontains=query[:160])|Q(barcode=query[:160]))
+    return Response([{"variant":v.pk,"sku":v.sku,"name":v.product.name,"price":str(selling_price(v)),
+                      "options":", ".join(s.option.name for s in v.attributes)} for v in rows[:40]])
+
+
+@api_view(["GET"])
+def draft(request,business,branch,pk):
+    ctx = scope(request.user,request.session,business,branch)
+    row = get_object_or_404(SavedCart,business=ctx.business,branch=ctx.branch,cashier=request.user,pk=pk,invoice=None)
+    return Response({"id":row.pk,"revision":row.revision,"label":row.label,"kind":row.kind,**row.payload})
+
+
+@api_view(["POST"])
+def command(request,business,branch,operation):
+    try:
+        if operation in {"checkout","collect"}:
+            data = request.data
+            if header := request.headers.get("Idempotency-Key"):
+                if not isinstance(data, Mapping) or ("key" in data and str(data["key"]) != header):
+                    raise ValidationError("Idempotency key does not match the request.")
+                data = data.copy()
+                data["key"] = header
+            result = post(request.user,request.session,business,branch,
+                          "sale" if operation == "checkout" else "collection",data)
+            return Response({"id":result.document_id,"number":result.number,"total":str(result.document.total),
+                "due":str(result.due),"url":reverse("pos-receipt",args=[business,branch,result.document_id,"80mm"])})
+        if operation == "preview":
+            ctx = scope(request.user,request.session,business,branch)
+            with localcontext() as precision:
+                precision.prec = 50
+                _,rows,total = price_cart(ctx,validated(Cart,request.data))
+            return Response(snapshot({"lines":rows,"total":total,"tax":sum(row["tax"] for row in rows)}))
+        if operation not in {"register","tax","open","close","save"}:
+            raise Http404
+        row = operate(request.user,request.session,business,branch,operation,request.data)
+        return Response({"id":row.pk})
+    except KeyConflict as exc:
+        return error_response("idempotency_conflict",exc.messages[0],409)
+    except ValidationError as exc:
+        raise serializers.ValidationError(exc.messages) from exc
+
+
+@login_required
+def receipt(request,business,branch,pk,paper):
+    ctx = scope(request.user,request.session,business,branch)
+    if paper not in {"58mm","80mm","a4"}:
+        raise Http404
+    rows = Receipt.objects.filter(business=ctx.business,document__branch=ctx.branch)
+    if not ctx.owner:
+        rows = rows.filter(document__actor=request.user)
+    row = get_object_or_404(rows,document_id=pk)
+    return render(request,"pos/receipt.html",{"row":row,"doc":row.document,"paper":paper,"ctx":ctx,
+                                               "outstanding":outstanding(row),"sizes":["58mm","80mm","a4"]})

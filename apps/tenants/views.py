@@ -29,6 +29,7 @@ def home(request):
         else:
             terms = policy(ctx.business)
             data["catalogue_read"] = terms.permits("catalogue") and ctx.allows("product.view")
+            data["pos_read"] = ctx.branch and terms.permits("pos") and ctx.allows("pos.sell")
             data["trading_read"] = ctx.branch and terms.permits("purchasing") and ctx.allows("trade.view")
             data.update(ctx=ctx, terms=terms, team_read=terms.permits("team"), team_write=terms.permits("team", "write"),
                         business_write=terms.permits("business", "write"), branch_read=terms.permits("branch"),

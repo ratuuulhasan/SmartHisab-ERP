@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · Phase 05
+
+Added the branch POS, barcode and variant search, discounts, product tax, holds, quotations and sales orders. Atomic checkout posts weighted-average stock issues, revenue, output tax, tenders, customer due and cost of goods sold. Added cashier register shifts, credit collections, invoice history and 58 mm, 80 mm and A4 browser receipts. Added PostgreSQL race, rollback and upgrade checks and a Chrome scanner-to-receipt workflow.
+
 ## Unreleased · Phase 04
 
 Added contacts, business-wide credit limits, opening stock and contact balances, purchase orders, partial goods receipts, landed cost, supplier dues and partial payments. Posting updates inventory, control accounts, audit and a durable event in one transaction. Added compensating reversals, branch ledgers, weighted-average stock values and PostgreSQL race tests. Development and Chrome acceptance now use PostgreSQL.

@@ -1,0 +1,9 @@
+{% load static %}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ row.number }}</title>
+<link rel="stylesheet" href="{% static 'pos.css' %}"><style>@page { size: {% if paper == 'a4' %}A4{% else %}{{ paper }} 200mm{% endif %}; margin: 2mm; } .receipt {max-width:{% if paper == 'a4' %}190mm{% elif paper == '58mm' %}54mm{% else %}76mm{% endif %}}</style></head><body>
+<nav class="print-controls"><a href="{% url 'pos' ctx.business.pk ctx.branch.pk %}">Point of sale</a> {% for size in sizes %}<a href="{% url 'pos-receipt' ctx.business.pk ctx.branch.pk doc.pk size %}">{{ size|upper }}</a> {% endfor %}<button onclick="window.print()">Print / Save PDF</button></nav>
+<article class="receipt"><h1>{{ row.snapshot.business }}</h1><p>{{ row.snapshot.branch }} · {{ doc.date }}</p><h2>{% if doc.operation == 'collection' %}Collection{% else %}Sales invoice{% endif %} {{ row.number }}</h2><p>Document #{{ doc.pk }} · Shift #{{ row.shift_id }}{% if doc.source_id %} · For invoice #{{ doc.source_id }}{% endif %}</p>
+{% if row.snapshot.customer %}<p>{{ row.snapshot.customer }}</p>{% endif %}
+{% for l in row.snapshot.lines %}<section><strong>{{ l.name }}</strong> · {{ l.sku }}<br>{{ l.qty }} × {{ l.price }} <b>{{ l.total }}</b><br><small>Discount {{ l.discount }} + {{ l.invoice_discount }} · Tax {{ l.tax }}</small></section>{% endfor %}
+<p>Tax {{ row.snapshot.tax }}<br><strong>Total {{ doc.total }} {{ doc.currency }}</strong></p>
+<p>Cash received {{ row.snapshot.cash_received }}<br>Change {{ row.change }}<br>Bank {{ row.bank }}<br>Due at posting {{ row.due }}</p>{% if doc.operation == 'sale' %}<p>Current outstanding {{ outstanding|floatformat:2 }}</p>{% endif %}
+{% if row.snapshot.notes %}<p>{{ row.snapshot.notes }}</p>{% endif %}</article></body></html>
