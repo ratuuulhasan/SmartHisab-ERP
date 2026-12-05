@@ -1,5 +1,9 @@
 # Project status · 2026-12-05
 
+### Database review before Phase 05
+
+Checked the Phase 04 checkout, Git history, settings, dependencies, migrations, test runners and cPanel runbook. Both runtime profiles use the Django PostgreSQL backend and psycopg. No MySQL implementation was found. The only correction was to historical wording in DECISIONS.md. On isolated PostgreSQL 19.0, the upgrade and migration checks succeeded, all 63 tests passed in 58.98 seconds, and Chrome passed login, tenant selection, label, purchasing and payment workflows. Live hosting and persistent development data were outside this verification. P05-001 awaits authorization.
+
 ## Phase 04 complete
 
 P04-001 and P04-002 passed local acceptance. The current phase ends with contacts and credit, inventory valuation, stock and contact openings, purchase orders, receiving, AP allocation and payment, journal pairs and reversals. There are no open Phase 04 test failures or blockers. The next exact task is P05-001, pending the owner's Phase 05 instruction.
