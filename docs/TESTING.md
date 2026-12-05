@@ -1,4 +1,6 @@
 # Verification strategy
+
+For catalogue acceptance, run tests/test_catalogue.py on SQLite and run scripts/check_postgres.py for database constraints and independent-connection duplicate SKU creation. For print verification install the scripts/package-lock.json dependencies with `npm ci --prefix scripts --ignore-scripts` on Node 24+, set CHROME_BIN and run scripts/check_browser.py. It creates a product, decodes print-layout images and invokes Chrome PDF generation in a disposable workspace.
 ## Phase 02 execution
 The PostgreSQL runner first migrates to Phase 01, creates active and suspended fixture businesses and upgrades them. It verifies account backfill and retained records, then executes the suite on a fresh test database. Two independent connections race the last branch slot and payment approval. Other checks cover entitlement denial, expiry without cron, grace boundaries, renewal replay, historical pricing, immutable settlement, CSRF-protected form workflows, support expiry, ownership, storage/usage limits and coupon calculations. The optional Chrome smoke creates an actual renewal invoice.
 

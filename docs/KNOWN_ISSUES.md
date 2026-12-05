@@ -6,6 +6,7 @@ Phase 02 recovery reconciled the stale Phase 01 handover with the working tree a
 
 |ID|Impact|Resolution evidence|
 |---|---|---|
+|K-007|Phase 03 browser label output is verified on Chrome with digital decoding. Printer margins, thermal contrast and physical scanner compatibility remain unverified.|Record printer and scanner models and verify actual A4 and 58 mm output under K-003 before advertising device compatibility.|
 |K-001 (resolved locally)|Authenticated PostgreSQL 19.0 role, schema migrations and isolation constraints verified.|Reproduce from a fresh cluster with scripts/check_postgres.py. Hosting credentials and TLS remain staging checks under K-002.|
 |K-002|Hosting provider capabilities and capacity are unknown.|Confirm Python/Passenger, PostgreSQL connectivity/TLS, cron, private storage and backup access before staging.|
 |K-003|Live provider accounts, printer hardware, tax treatment and legal text have no acceptance evidence.|Record sandbox and hardware results, commercial/legal review and applicable release limitations.|

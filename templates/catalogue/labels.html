@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Print labels{% endblock %}{% block content %}
+<style>
+.labels {display:grid;grid-template-columns:repeat(3,60mm);gap:2mm;max-width:100%;overflow:auto}
+.labels.thermal {grid-template-columns:50mm}.label {box-sizing:border-box;padding:2mm;text-align:center;border:1px solid #ddd;break-inside:avoid;font:10pt/1.2 sans-serif}.label img {display:block;margin:auto;max-width:100%;height:15mm}.label p {margin:1mm 0;overflow-wrap:anywhere}
+@media print {@page {size:{% if layout == 'thermal' %}58mm 40mm{% else %}A4 portrait{% endif %};margin:3mm}header,.print-controls {display:none}body,main,.labels {margin:0;padding:0;background:white;overflow:visible;max-width:none}.label {border:0}.thermal .label {break-after:page}.thermal .label:last-child {break-after:auto}}
+</style><div class="print-controls"><a href="{% url 'catalogue-labels' ctx.business.pk %}">Label selection</a><h1>Label preview</h1><button type="button" onclick="window.print()">Print</button></div>
+<div class="labels {{ layout }}">{% for l in labels %}<div class="label"><p>{{ l.name }} · {{ l.sku }}</p><img src="{{ l.image }}" alt="Encoded {{ l.code }}"><p>{{ l.code }}</p></div>{% endfor %}</div>{% endblock %}

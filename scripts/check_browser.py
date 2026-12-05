@@ -26,6 +26,7 @@ def main():
         django.setup()
         from apps.authentication.models import User
         from apps.tenants.models import Branch
+        from apps.catalogue.models import Unit
         from apps.tenants.services import open_business
 
         call_command("migrate", verbosity=0)
@@ -37,13 +38,14 @@ def main():
         password = secrets.token_urlsafe(30)
         actor = User.objects.create_user("browser@example.invalid", password)
         first = open_business(actor, "Browser test shop")
+        Unit.objects.create(business=first, name="Each", dimension="count")
         Branch.objects.create(business=first, name="Main outlet")
         other = open_business(User.objects.create_user("other@example.invalid"), "Private shop")
         with make_server("127.0.0.1", 0, StaticFilesHandler(get_wsgi_application())) as server:
             worker = Thread(target=server.serve_forever, daemon=True)
             worker.start()
             try:
-                subprocess.run(["node", ROOT / "scripts/browser_smoke.mjs"], check=True, timeout=60,
+                subprocess.run(["node", ROOT / "scripts/browser_smoke.mjs"], check=True, timeout=90,
                                env=dict(os.environ, BASE_URL=f"http://127.0.0.1:{server.server_port}",
                                         PROFILE=str(Path(work) / "chrome"), TEST_PASSWORD=password,
                                         OWN_BUSINESS=str(first.pk), FOREIGN_BUSINESS=str(other.pk)))

@@ -1,4 +1,8 @@
 # SmartHisab ERP
+
+## Product catalogue
+
+Publish a package edition with the catalogue feature and select a workspace covered by that edition. Grant staff product viewing and the relevant editing, pricing, cost, label or import permissions. In Catalogue setup, add a unit before creating the first product. Variable products use configurable options such as size or colour. Print Code 128 or QR labels through the browser, or download a CSV/XLSX template to validate up to 500 new-product rows without applying changes.
 ## Platform setup
 
 After migrating, create a platform administrator with `python manage.py createsuperuser` and sign in at `/platform/`. Publish a package with its features, limits, trial/grace days, currency and cycle prices. Select its trial in Platform settings to start new businesses automatically. Earlier Phase 01 businesses retain their access on a private legacy edition. New businesses without a trial can still open their billing page and request an invoice.

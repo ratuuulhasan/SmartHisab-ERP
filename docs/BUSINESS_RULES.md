@@ -1,4 +1,6 @@
 # Posting and commercial rules
+
+Catalogue identifiers retain leading zeros and normalize letters to uppercase. Variable variants must share their first variant's attribute axes and have distinct combinations. Combo quantities must be positive, with each eligible constituent SKU listed once. Date-limited prices include the start date and exclude the end date. Resolve eligible prices by branch specificity, group specificity, largest qualifying quantity and most recent start, then row ID. Catalogue cost is private reference data. Inventory valuation begins with posted movements in Phase 04.
 ## Common posting contract
 Command includes actor, verified business/branch, operation, idempotency key, document revision and business date. Persist a unique command record with normalized payload hash. Recheck access before returning a previous result. Replay of an identical authorized request returns the same document. A changed payload under the same key conflicts. One atomic commit writes document, source-linked stock movement, payment/allocation, balanced journal, audit and durable outbox. Crash before commit leaves no posting; retry after commit retrieves the result.
 

@@ -2,9 +2,12 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
+import { createRequire } from 'node:module';
 import { setTimeout as delay } from 'node:timers/promises';
 
 const { CHROME_BIN, PROFILE, BASE_URL, TEST_PASSWORD, OWN_BUSINESS, FOREIGN_BUSINESS } = process.env;
+const { BinaryBitmap, HybridBinarizer, MultiFormatReader, RGBLuminanceSource } =
+    createRequire(import.meta.url)('@zxing/library');
 const chrome = spawn(CHROME_BIN, ['--headless', '--disable-gpu', '--no-first-run', '--disable-background-networking',
     '--remote-debugging-pipe', '--user-data-dir=' + PROFILE, 'about:blank'],
     { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'], windowsHide: true });
@@ -68,9 +71,53 @@ try {
     await evaluate("document.querySelector('a[href^=\"/billing/\"]').click()");
     await waitFor("Boolean(document.querySelector('#id_price'))");
     await evaluate("const priceSelect = document.querySelector('#id_price'); priceSelect.selectedIndex = 1; priceSelect.form.requestSubmit()");
-    await waitFor("document.body.innerText.includes('Invoice #')");
+    await waitFor("document.body?.innerText.includes('Invoice #')");
     assert.ok(await evaluate("document.body.innerText.includes('99.00 BDT')"));
     console.log('PASS Chrome login, workspace selection, scoped branches, rejected foreign switch and owner renewal invoice');
+    const catalogue = BASE_URL + '/catalogue/' + OWN_BUSINESS + '/';
+    await command('Page.navigate', { url: catalogue + 'manage/create/' }, sessionId);
+    await waitFor("Boolean(document.querySelector('#id_sku'))");
+    await evaluate(`document.querySelector('#id_name').value='Browser product';
+        document.querySelector('#id_kind').value='simple';
+        document.querySelector('#id_unit').selectedIndex=1;
+        document.querySelector('#id_sku').value='BROWSER-SKU';
+        document.querySelector('#id_barcode').value='000123456789';
+        document.querySelector('#id_retail').value='19.95';
+        document.querySelector('#id_sku').form.requestSubmit()`);
+    await waitFor("document.querySelector('h1')?.textContent === 'Browser product'");
+    for (const [style, layout] of [['barcode', 'a4'], ['qr', 'thermal']]) {
+        await command('Page.navigate', { url: catalogue + 'labels/' }, sessionId);
+        await waitFor("Boolean(document.querySelector('#id_variants'))");
+        await evaluate(`document.querySelector('#id_variants').options[0].selected=true;
+            document.querySelector('#id_style').value='${style}';
+            document.querySelector('#id_layout').value='${layout}';
+            document.querySelector('#id_variants').form.requestSubmit()`);
+        await waitFor("document.querySelector('.label img')?.naturalWidth > 0");
+        await command('Emulation.setEmulatedMedia', { media: 'print' }, sessionId);
+        const clip = await evaluate(`(() => {const r = document.querySelector('.label').getBoundingClientRect();
+            return {x:r.x + scrollX, y:r.y + scrollY, width:r.width, height:r.height, scale:3}})()`);
+        const shot = await command('Page.captureScreenshot', { format: 'png', clip }, sessionId);
+        const pixels = await evaluate(`(async () => {
+            const image = new Image();
+            image.src = 'data:image/png;base64,' + ${JSON.stringify(shot.data)};
+            await image.decode();
+            const canvas = document.createElement('canvas');
+            canvas.width = image.width;
+            canvas.height = image.height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(image, 0, 0);
+            const rgba = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+            const gray = Array.from({length: rgba.length / 4}, (_, i) => rgba[i * 4]);
+            return {width: canvas.width, height: canvas.height, gray};
+        })()`);
+        const source = new RGBLuminanceSource(Uint8ClampedArray.from(pixels.gray), pixels.width, pixels.height);
+        const decoded = new MultiFormatReader().decodeWithState(new BinaryBitmap(new HybridBinarizer(source)));
+        assert.equal(decoded.getText(), '000123456789');
+        const pdf = await command('Page.printToPDF', { preferCSSPageSize: true }, sessionId);
+        assert.equal(Buffer.from(pdf.data,'base64').subarray(0,5).toString(), '%PDF-');
+        await command('Emulation.setEmulatedMedia', { media: 'screen' }, sessionId);
+        console.log('PASS Chrome printed and decoded', style, 'for', layout);
+    }
 } finally {
     await command('Browser.close');
     await exited;

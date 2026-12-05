@@ -10,8 +10,8 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 |P01-002|completed|Implement login/reset, membership, roles, branches, warehouses and authorized switching|
 |P02-001|completed|Implement platform portal, versioned packages, invoices, trials, quotas and lifecycle|
 |P02-002|completed|Implement manual verification, coupons, support grants, tickets, announcements, branding and maintenance; pass recovery acceptance|
-|P03-001|pending|Implement catalogue, units, configurable attributes, combos, variants and images|
-|P03-002|pending|Implement price resolution, scoped barcode lookup, bulk labels and print UI|
+|P03-001|completed|Implement tenant catalogue, conversions, configurable attributes, combos, variants and private metered images|
+|P03-002|completed|Verified price resolution, scoped lookup, Chrome label printing and decoding, and CSV/XLSX template validation on the P03-001 foundation. Results in PROJECT_STATUS.md.|
 |P04-001|pending|Implement contact credit, chart/control accounts, journal posting kernel, movements and weighted-average balances|
 |P04-002|pending|Implement opening balances, purchase orders, receipts, landed cost, partial payments and supplier ledgers|
 |P05-001|pending|Implement tenders, shifts, credit checks, quotes, orders, delivery state and invoicing|

@@ -1,4 +1,12 @@
 # Project status · 2026-12-05
+Phase 03 is complete through P03-002. The catalogue, scoped pricing, browser labels and import previews are available. No active task or failing test remains at the phase boundary. P04-001 is pending separate authorization.
+
+- PostgreSQL 19.0 passed 50 tests in 29.38s, including concurrent duplicate SKU creation. The upgrade preserved both earlier businesses, memberships, branches and suspension. Catalogue migrations 0001 and 0002 applied. No migration drift.
+- SQLite passed 42 tests in 27.32s. Eight backend-specific tests were skipped. Both catalogue migrations are applied in the development database. Django and pip checks passed.
+- Chrome created a product, generated A4 and 58 mm PDFs and decoded the Code 128 and QR images in print layout, preserving leading zeros. Physical printer and scanner verification remains under K-003.
+- Full import application, inventory quantities and accounting posting remain scheduled for later phases. The local Phase 03 acceptance has no blockers.
+
+## Earlier baseline
 Phase 02 is complete through P02-002. During recovery the last commit was bc07709. Subscription implementation and three locally applied migrations were present while the handover still described Phase 01. The terminal result from the interrupted process was unavailable, so both suites were rerun.
 
 ## Phase 02 acceptance

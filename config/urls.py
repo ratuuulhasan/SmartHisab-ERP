@@ -5,6 +5,7 @@ from apps.authentication.views import Login, Reset
 from apps.tenants import api, views
 
 urlpatterns = [
+    path("", include("apps.catalogue.urls")),
     path("", include("apps.subscriptions.urls")),
     path("", views.home, name="home"),
     path("accounts/login/", Login.as_view(), name="login"),

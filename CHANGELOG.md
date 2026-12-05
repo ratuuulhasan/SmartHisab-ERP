@@ -1,4 +1,8 @@
 # Changelog
+
+## Unreleased · Phase 03
+
+Added tenant product catalogues, variants, combo composition, unit conversions, private images, price groups and branch/quantity pricing. Added product APIs, searchable lists, printable Code 128/QR labels and validated CSV/XLSX previews. Verified PostgreSQL uniqueness under concurrent creation, scoped permissions and browser print output.
 ## Unreleased · Phase 02
 Added the platform portal, versioned packages, configurable trials and limits, dated coverage, tenant entitlement checks, subscription invoices, manual verification and opt-in scheduled renewals. Added owner support, scoped grants, notices, branding, maintenance and workspace export policies. Recovered the interrupted changes and verified the Phase 01 upgrade path.
 

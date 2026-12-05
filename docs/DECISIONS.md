@@ -1,4 +1,10 @@
 # Decision record
+
+## Phase 03
+
+- D-015. One product owns one initial variant created atomically. Variable products reuse the same attribute axes for subsequent variants. Canonical SKU and barcode uniqueness is per business.
+- D-016. The most specific applicable branch wins, then pricing group, quantity threshold and effective start date. A variant's retail price is the fallback.
+- D-017. Private product images are re-encoded and metered in the database. Browser printing supplies label output. CSV and Excel previews validate the first variant without persisting rows.
 ## Phase 02
 
 - D-011. Preserve existing Phase 01 workspaces on a private legacy edition. Fresh workspaces without a configured trial begin pending. The platform owner chooses commercial terms.

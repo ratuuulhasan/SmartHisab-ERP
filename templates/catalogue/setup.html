@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<a href="{% url 'catalogue' ctx.business.pk %}">Product catalogue</a><h1>Catalogue settings</h1>
+{% for key, rows in tables %}<section><h2>{{ key|capfirst }}</h2>
+{% if key == 'group' %}{% if can_price %}<a href="{% url 'catalogue-new' ctx.business.pk key %}">Add price group</a>{% endif %}
+{% elif can_edit %}<a href="{% url 'catalogue-new' ctx.business.pk key %}">Add {{ key }}</a>{% endif %}
+<ul>{% for r in rows %}<li>{{ r }}{% if key == 'unit' %} · {{ r.dimension }}{% if r.root_id %} · {{ r.factor }} {{ r.root }}{% endif %}{% endif %}</li>{% empty %}<li>None configured.</li>{% endfor %}</ul></section>{% endfor %}
+<section><h2>Convert units</h2><form method="get">{{ converter.as_p }}<button>Convert</button></form>{% if converted != None %}<p>Converted quantity: {{ converted }}</p>{% endif %}</section>{% endblock %}

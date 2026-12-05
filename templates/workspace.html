@@ -1,5 +1,6 @@
 {% extends "base.html" %}{% block content %}
 <h1>{% if ctx %}{{ ctx.business.name }}{% else %}Choose a business{% endif %}</h1>
+{% if catalogue_read %}<nav><a href="{% url 'catalogue' ctx.business.pk %}">Product catalogue</a></nav>{% endif %}
 <section><form method="post" action="{% url 'switch' 'business' %}">{% csrf_token %}
 <label for="business">Business</label><select name="id" id="business" required><option value="">Choose business</option>
 {% for m in memberships %}<option value="{{ m.business_id }}" {% if m.business_id == ctx.business.pk %}selected{% endif %}>{{ m.business.name }}</option>{% endfor %}</select>

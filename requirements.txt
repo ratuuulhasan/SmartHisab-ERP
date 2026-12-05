@@ -5,3 +5,10 @@ tzdata==2026.6
 djangorestframework==3.18.3
 psycopg==3.3.9
 typing_extensions==4.15.0; python_version < "3.13"
+Pillow==13.0.0
+python-barcode==0.16.1
+qrcode==8.2
+colorama==0.4.6; sys_platform == "win32"
+openpyxl==3.1.5
+et-xmlfile==2.0.0
+defusedxml==0.7.1

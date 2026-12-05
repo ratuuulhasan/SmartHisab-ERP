@@ -9,6 +9,7 @@ from apps.tenants.models import Business
 
 
 class Feature(models.TextChoices):
+    CATALOGUE = "catalogue", "Product catalogue"
     BUSINESS = "business", "Business settings"
     BRANCH = "branch", "Branches"
     WAREHOUSE = "warehouse", "Warehouses"

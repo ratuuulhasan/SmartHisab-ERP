@@ -28,6 +28,7 @@ def home(request):
             request.session.pop("business", None)
         else:
             terms = policy(ctx.business)
+            data["catalogue_read"] = terms.permits("catalogue") and ctx.allows("product.view")
             data.update(ctx=ctx, terms=terms, team_read=terms.permits("team"), team_write=terms.permits("team", "write"),
                         business_write=terms.permits("business", "write"), branch_read=terms.permits("branch"),
                         branches=ctx.branches() if terms.permits("branch") else [],

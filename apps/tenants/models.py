@@ -37,6 +37,12 @@ class Warehouse(NamedRecord):
 
 
 class Grant(models.TextChoices):
+    PRODUCT_VIEW = "product.view", "View products and selling prices"
+    PRODUCT_EDIT = "product.edit", "Manage products and catalogue settings"
+    PRODUCT_COST = "product.cost", "View and maintain purchase costs"
+    PRODUCT_PRICE = "product.price", "Manage selling price rules"
+    PRODUCT_LABEL = "product.label", "Print product labels"
+    PRODUCT_IMPORT = "product.import", "Download and validate import templates"
     BRANCH_CREATE = "branch.create", "Create branches"
     BRANCH_EDIT = "branch.edit", "Rename assigned branches"
     WAREHOUSE_VIEW = "warehouse.view", "View warehouses"

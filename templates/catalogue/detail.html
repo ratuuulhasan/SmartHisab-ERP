@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}{{ product.name }}{% endblock %}{% block content %}<a href="{% url 'catalogue' ctx.business.pk %}">Product catalogue</a>
+<h1>{{ product.name }}</h1><p>{{ product.get_kind_display }} · {{ product.unit }}{% if product.brand %} · {{ product.brand }}{% endif %}{% if product.category %} · {{ product.category }}{% endif %}{% if not product.active %} · Archived{% endif %}</p>
+{% if can_edit %}<nav><a href="{% url 'catalogue-edit' ctx.business.pk 'edit' product.pk %}">Edit product</a>
+{% if product.kind == 'variable' %}<a href="{% url 'catalogue-edit' ctx.business.pk 'variant' product.pk %}">Add variant</a>{% endif %}
+<a href="{% url 'catalogue-edit' ctx.business.pk 'image' product.pk %}">Add image</a></nav>{% endif %}
+{% for image in images %}<figure><img src="{% url 'catalogue-image' ctx.business.pk image.pk %}" width="180" alt="{{ image.alt }}">{% if can_edit %}<figcaption><a href="{% url 'catalogue-edit' ctx.business.pk 'remove-image' image.pk %}">Remove image</a></figcaption>{% endif %}</figure>{% endfor %}
+<section><h2>Variants</h2>{% for v in items %}<article><h3>{{ v.sku }}</h3><p>Barcode {{ v.barcode }} · Selling price {{ v.display_price }}{% if can_cost %} · Purchase cost {{ v.cost|default_if_none:"unset" }}{% endif %}</p>
+{% for s in v.attributes %}<span>{{ s.option }} </span>{% endfor %}
+<nav>{% if can_edit %}<a href="{% url 'catalogue-edit' ctx.business.pk 'edit-variant' v.pk %}">Edit variant</a>{% endif %}
+{% if can_price %}<a href="{% url 'catalogue-edit' ctx.business.pk 'price' v.pk %}">Add price rule</a>{% endif %}</nav></article>{% endfor %}</section>
+{% if product.kind == 'combo' %}<section><h2>Components</h2><ul>{% for c in parts %}<li>{{ c.variant.sku }} × {{ c.quantity }}</li>{% endfor %}</ul>{% if can_edit %}<a href="{% url 'catalogue-edit' ctx.business.pk 'components' product.pk %}">Edit components</a>{% endif %}</section>{% endif %}
+<section><h2>Price rules</h2><ul>{% for r in rules %}<li>{{ r.variant.sku }} · {{ r.amount }} from {{ r.min_quantity }} units · {{ r.group|default:"All groups" }} · {{ r.branch|default:"All branches" }} · {{ r.starts }} to {{ r.ends|default:"open ended" }}
+{% if can_price %}{% if ctx.owner or r.branch_id %}<a href="{% url 'catalogue-edit' ctx.business.pk 'edit-price' r.pk %}">Edit rule</a>{% endif %}{% endif %}</li>{% empty %}<li>No price overrides.</li>{% endfor %}</ul></section>{% endblock %}

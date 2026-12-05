@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<a href="{% url 'catalogue' ctx.business.pk %}">Product catalogue</a><h1>Product import templates</h1>
+<nav><a href="{% url 'catalogue-template' ctx.business.pk 'csv' %}">Download CSV</a><a href="{% url 'catalogue-template' ctx.business.pk 'xlsx' %}">Download Excel</a></nav>
+<section><h2>Validate a template</h2><p>Enter one new product and its first variant per row. Use the exact unit, category and brand names configured for this business. Keep SKU and barcode as text.</p>
+<p>For variable products, enter options as JSON, for example <code>{"Size":"42","Color":"Black"}</code>. For combos, list existing component SKUs and quantities, for example <code>SHOE-42,1;SOCKS,2</code>.</p>
+<p>Validation previews up to 500 rows without saving products.</p><form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button>Validate rows</button></form></section>
+{% if results %}<section><h2>Validation results</h2><ul>{% for number, errors in results %}<li>Row {{ number }} · {% if errors %}{{ errors|join:" · " }}{% else %}Valid{% endif %}</li>{% endfor %}</ul></section>{% endif %}{% endblock %}

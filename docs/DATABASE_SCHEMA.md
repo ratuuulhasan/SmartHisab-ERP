@@ -1,4 +1,6 @@
 # Relational design
+
+Catalogue 0001 creates tenant-owned Category, Brand, Unit, Attribute, Option, Product, Variant, Selection, Component, ProductImage, PriceGroup and PriceRule. A selection links a variant to an attribute option. Components link a combo product to constituent variants and quantities. Price rules reference a variant and optional group and branch. Catalogue 0002 enforces tenant-matching references and canonical identifiers on PostgreSQL. See apps/catalogue/migrations for exact keys and checks.
 ## Implemented in Phase 01
 authentication_user has a normalized unique email identity. authentication_authattempt keeps keyed digests, counters and expiry for throttling. tenants_business records its owner and activation flag. Membership is unique per business/user. An ordinary membership references one tenant role containing an allowlisted set of actions. BranchAccess links a member and branch within that business. Branch and warehouse names are unique within a business. Warehouse references one branch. AccessEvent records business, actor, action, target ID and time. PostgreSQL migration 0002 enforces four composite ownership references. Additional commercial settings, document codes and operational tables below belong to future migrations.
 

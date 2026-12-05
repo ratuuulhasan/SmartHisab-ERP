@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Product catalogue{% endblock %}{% block content %}
+<a href="/">Workspace</a><h1>Product catalogue</h1><p>{{ ctx.business.name }}{% if ctx.branch %} · {{ ctx.branch.name }}{% endif %}</p>
+<nav>{% if can_edit %}<a href="{% url 'catalogue-new' ctx.business.pk 'create' %}">Create product</a>{% endif %}
+<a href="{% url 'catalogue-setup' ctx.business.pk %}">Catalogue settings</a>
+{% if can_labels %}<a href="{% url 'catalogue-labels' ctx.business.pk %}">Print labels</a>{% endif %}
+{% if can_import %}<a href="{% url 'catalogue-import' ctx.business.pk %}">Import templates</a>{% endif %}</nav>
+<section><form method="get" class="filters">{{ filter.as_p }}<button>Apply filters</button></form></section>
+<section><h2>Products ({{ page.paginator.count }})</h2>
+{% for p in page %}<article><h3><a href="{% url 'catalogue-detail' ctx.business.pk p.pk %}">{{ p.name }}</a></h3><p>{{ p.get_kind_display }} · {{ p.unit.name }}{% if p.category %} · {{ p.category }}{% endif %}{% if p.brand %} · {{ p.brand }}{% endif %}{% if not p.active %} · Archived{% endif %}</p>
+<ul>{% for v in p.items %}<li>{{ v.sku }} · {{ v.display_price }}{% for s in v.attributes %} · {{ s.option.name }}{% endfor %}</li>{% endfor %}</ul></article>
+{% empty %}<p>No products match this selection.</p>{% endfor %}
+<nav>{% if page.has_previous %}<a href="?{{ query }}&amp;page={{ page.previous_page_number }}">Previous</a>{% endif %}{% if page.has_next %}<a href="?{{ query }}&amp;page={{ page.next_page_number }}">Next</a>{% endif %}</nav></section>{% endblock %}
