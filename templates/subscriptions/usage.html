@@ -1,0 +1,3 @@
+{% if usage %}<section><h2>Subscription usage</h2><table><thead><tr><th>Resource</th><th>Used</th><th>Limit</th></tr></thead><tbody>
+{% for resource, used, limit in usage %}<tr><th scope="row">{{ resource }}</th><td>{{ used }}</td><td>{{ limit|default_if_none:"Unlimited" }}</td></tr>{% endfor %}
+</tbody></table></section>{% endif %}

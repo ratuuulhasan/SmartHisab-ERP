@@ -1,4 +1,6 @@
 # API contract
+Phase 02 adds two owner-only session operations under /api/v1/subscriptions/. GET current/ resolves the active business, term, state, end time and export permission. POST renew/ accepts business_id, price_id, a UUID key and optional coupon. Repeating an identical request returns the original invoice. A different payload under the same key is rejected. A quote remains open until verified, withdrawn or voided. Operator administration and support use CSRF-protected Django forms.
+
 Phase 01 implements eight browser-session operations. The [OpenAPI contract](openapi.json) covers login, logout, current identity, business/branch selection and authorized location lists. Obtain the CSRF cookie from the login page and submit its value on unsafe requests. A branch switch includes both business_id and branch_id to detect stale tabs. The framework may reject CSRF before request processing. The remaining routes below are roadmap contracts.
 Base /api/v1/. JSON uses decimal strings, ISO dates and offset-aware timestamps. Version incompatible changes separately. Browser sessions require CSRF for unsafe methods. External clients use individually revocable, scoped, expiring credentials over TLS. Hash credentials at rest. Resolve active business and permitted branches server-side on every request. No endpoints implemented in Phase 00.
 

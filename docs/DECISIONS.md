@@ -1,4 +1,11 @@
 # Decision record
+## Phase 02
+
+- D-011. Preserve existing Phase 01 workspaces on a private legacy edition. Fresh workspaces without a configured trial begin pending. The platform owner chooses commercial terms.
+- D-012. Store package revisions, calendar-cycle prices and dated coverage separately. Enforce access from actual timestamps and serialize quota checks, settlement and scheduled changes on the business row. The cron projection supplies dashboard counts.
+- D-013. Manual verification requires a separate operator and an exact invoice amount/currency. Protect verified references across invoices and retain settled billing history on PostgreSQL. External gateway capture is scheduled for Phase 10.
+- D-014. Support grants expose a read-only branch/warehouse count summary to one named active staff account for up to 24 hours. The business owner can revoke access immediately. Each successful access has an audit entry.
+
 |ID|Decision|Consequence|
 |---|---|---|
 |D-001|Owner confirmed PostgreSQL for production, integration tests and cPanel hosting. SQLite is local-only.|Use Django PostgreSQL backend and psycopg; test constraints, locking, migrations, backup and restore on PostgreSQL.|

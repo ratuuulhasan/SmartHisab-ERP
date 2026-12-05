@@ -4,7 +4,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parents[2]
 INSTALLED_APPS = [
     "django.contrib.auth", "django.contrib.contenttypes", "django.contrib.sessions",
-    "django.contrib.staticfiles", "rest_framework", "apps.authentication", "apps.tenants",
+    "django.contrib.staticfiles", "rest_framework", "apps.authentication", "apps.tenants", "apps.subscriptions",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware", "django.contrib.sessions.middleware.SessionMiddleware",
@@ -16,7 +16,8 @@ WSGI_APPLICATION = "config.wsgi.application"
 TEMPLATES = [{"BACKEND": "django.template.backends.django.DjangoTemplates",
               "DIRS": [BASE_DIR / "templates"], "APP_DIRS": True,
               "OPTIONS": {"context_processors": ["django.template.context_processors.request",
-                                                  "django.contrib.auth.context_processors.auth"]}}]
+                                                  "django.contrib.auth.context_processors.auth",
+                                                  "apps.subscriptions.branding.platform_brand"]}}]
 AUTH_USER_MODEL = "authentication.User"
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation." + name} for name in

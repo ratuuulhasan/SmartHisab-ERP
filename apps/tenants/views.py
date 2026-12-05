@@ -8,11 +8,18 @@ from . import services
 from .context import memberships, resolve, switch_branch, switch_business
 from .forms import MemberForm, NameForm, RoleForm
 from .models import Grant
+from apps.subscriptions.policy import policy, require_access
 
 
 @login_required
 def home(request):
     data = {"memberships": memberships(request.user)}
+    from apps.subscriptions.models import Announcement, SupportGrant
+    from django.utils import timezone
+    data["announcements"] = Announcement.objects.order_by("-pk")[:5]
+    if request.user.is_staff:
+        data["support_grants"] = SupportGrant.objects.filter(operator=request.user, ends__gt=timezone.now(),
+            revoked=False, business__active=True).select_related("business")
     if request.session.get("business"):
         try:
             ctx = resolve(request.user, request.session)
@@ -20,10 +27,15 @@ def home(request):
             request.session.pop("branch", None)
             request.session.pop("business", None)
         else:
-            data.update(ctx=ctx, branches=ctx.branches(), grants=[g for g in Grant.values if ctx.allows(g)])
-            if ctx.branch and ctx.allows(Grant.WAREHOUSE_VIEW):
+            terms = policy(ctx.business)
+            data.update(ctx=ctx, terms=terms, team_read=terms.permits("team"), team_write=terms.permits("team", "write"),
+                        business_write=terms.permits("business", "write"), branch_read=terms.permits("branch"),
+                        branches=ctx.branches() if terms.permits("branch") else [],
+                        grants=[g for g in Grant.values if ctx.allows(g) and terms.permits(g.split(".")[0],
+                                "read" if g == Grant.WAREHOUSE_VIEW else "write")])
+            if ctx.branch and ctx.allows(Grant.WAREHOUSE_VIEW) and terms.permits("warehouse"):
                 data["warehouses"] = ctx.warehouses()
-            if ctx.owner:
+            if ctx.owner and terms.permits("team"):
                 data["roles"] = ctx.business.role_set.order_by("name")
                 data["members"] = ctx.business.membership_set.select_related("user", "role").order_by("user__email")
     return render(request, "workspace.html", data)
@@ -60,6 +72,7 @@ def business_create(request):
 @login_required
 def manage(request, action, target=None):
     ctx = resolve(request.user, request.session)
+    require_access(ctx.business, {"role": "team", "member": "team"}.get(action, action), "write")
     initial = {}
     if action in ("business", "member", "role"):
         if not ctx.owner:
@@ -71,8 +84,9 @@ def manage(request, action, target=None):
             initial = {"name": role.name, "grants": role.grants}
         if target and action == "member":
             member = get_object_or_404(ctx.business.membership_set.exclude(user_id=ctx.business.owner_id), pk=target)
-            initial = {"email": member.user.email, "role": member.role_id, "active": member.active,
-                       "branches": member.branchaccess_set.values_list("branch_id", flat=True)}
+            initial = {"email": member.user.email, "role": member.role_id, "active": member.active}
+            if policy(ctx.business).permits("branch"):
+                initial["branches"] = member.branchaccess_set.values_list("branch_id", flat=True)
     elif action in ("branch", "warehouse"):
         operation = "edit" if target else "create"
         if not ctx.allows(f"{action}.{operation}"):

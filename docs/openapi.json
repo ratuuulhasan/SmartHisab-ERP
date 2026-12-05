@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "SmartHisab ERP session API",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "servers": [
     {
@@ -10,6 +10,142 @@
     }
   ],
   "paths": {
+    "/subscriptions/current/": {
+      "get": {
+        "summary": "Read the selected business owner's effective subscription",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "business_id",
+                    "state",
+                    "edition_id",
+                    "ends",
+                    "export"
+                  ],
+                  "properties": {
+                    "business_id": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "state": {
+                      "type": "string"
+                    },
+                    "edition_id": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "ends": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time"
+                    },
+                    "export": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid input, unavailable owner context or invoice conflict."
+          }
+        }
+      }
+    },
+    "/subscriptions/renew/": {
+      "post": {
+        "summary": "Issue an owner-authorized renewal invoice",
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "invoice_id",
+                    "status",
+                    "total",
+                    "currency"
+                  ],
+                  "properties": {
+                    "invoice_id": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "total": {
+                      "type": "string"
+                    },
+                    "currency": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid input, unavailable owner context or invoice conflict."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "business_id",
+                  "price_id",
+                  "key"
+                ],
+                "properties": {
+                  "business_id": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "price_id": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "key": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "coupon": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/auth/login/": {
       "post": {
         "summary": "Sign in",

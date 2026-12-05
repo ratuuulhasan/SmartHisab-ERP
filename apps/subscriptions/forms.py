@@ -1,0 +1,110 @@
+from decimal import Decimal
+
+from django import forms
+from django.core.validators import RegexValidator
+from .models import Announcement, Coupon, Edition, Feature, PlatformSettings, Price, RESOURCES
+
+
+class PublishForm(forms.Form):
+    name = forms.CharField(max_length=100, label="Package name (reuse to publish a revision)")
+    features = forms.MultipleChoiceField(choices=Feature.choices, widget=forms.CheckboxSelectMultiple)
+    currency = forms.CharField(max_length=3, initial="BDT", validators=[RegexValidator("^[A-Z]{3}$")])
+    trial_days = forms.IntegerField(min_value=0, max_value=365, initial=0)
+    grace_days = forms.IntegerField(min_value=0, max_value=365, initial=0)
+    expired_read = forms.BooleanField(required=False, initial=True, label="Allow workspace reads after expiry")
+    expired_export = forms.BooleanField(required=False, label="Allow owner data export after expiry")
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for key in RESOURCES:
+            self.fields[key] = forms.IntegerField(required=False, min_value=1 if key == "users" else 0,
+                max_value=2**63-1, help_text="Leave blank for unlimited.")
+        for months, label in [(1, "Monthly"), (3, "Quarterly"), (12, "Yearly")]:
+            self.fields[f"price_{months}"] = forms.DecimalField(label=label + " price", required=False,
+                max_digits=14, decimal_places=2, min_value=Decimal("0.01"))
+
+    def clean(self):
+        data = super().clean()
+        data["limits"] = {key: data[key] for key in RESOURCES if data.get(key) is not None}
+        data["prices"] = {m: data[f"price_{m}"] for m in (1, 3, 12) if data.get(f"price_{m}") is not None}
+        if not data["prices"]:
+            raise forms.ValidationError("Enter at least one billing cycle price.")
+        if "warehouse" in data.get("features", []) and "branch" not in data["features"]:
+            raise forms.ValidationError("Warehouses require branch access.")
+        return data
+
+
+class SettingsForm(forms.ModelForm):
+    class Meta:
+        model = PlatformSettings
+        fields = ["name", "color", "maintenance", "trial"]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["trial"].queryset = Edition.objects.filter(sellable=True, trial_days__gt=0)
+
+
+class CouponForm(forms.ModelForm):
+    class Meta:
+        model = Coupon
+        fields = ["code", "percent", "ends"]
+
+    def clean_code(self):
+        return self.cleaned_data["code"].upper()
+
+
+class AnnouncementForm(forms.ModelForm):
+    class Meta:
+        model = Announcement
+        fields = ["title", "body"]
+
+
+class RenewalForm(forms.Form):
+    price = forms.ModelChoiceField(queryset=Price.objects.filter(edition__sellable=True).select_related("edition__package"))
+    coupon = forms.CharField(max_length=50, required=False)
+    key = forms.UUIDField(widget=forms.HiddenInput)
+
+
+class ReceiptForm(forms.Form):
+    reference = forms.CharField(max_length=100)
+    amount = forms.DecimalField(max_digits=14, decimal_places=2)
+    currency = forms.CharField(max_length=3)
+
+
+class ConfirmWithdrawal(forms.Form):
+    confirm = forms.BooleanField(label="Withdraw this unpaid invoice")
+
+
+class ScheduleForm(forms.Form):
+    price = forms.ModelChoiceField(queryset=Price.objects.filter(edition__sellable=True),
+                                   required=False, empty_label="Disable scheduled invoices")
+    lead_days = forms.IntegerField(min_value=0, max_value=28, label="Days before coverage ends")
+
+
+class VerificationForm(forms.Form):
+    decision = forms.ChoiceField(choices=[("approve", "Verify payment"), ("reject", "Reject payment")])
+    reason = forms.CharField(max_length=250, label="Verification evidence or rejection reason")
+
+
+class TrialForm(forms.Form):
+    edition = forms.ModelChoiceField(queryset=Edition.objects.filter(sellable=True, trial_days__gt=0))
+
+
+class OnboardForm(forms.Form):
+    name = forms.CharField(max_length=120)
+    owner_email = forms.EmailField()
+
+
+class TicketForm(forms.Form):
+    subject = forms.CharField(max_length=120)
+    body = forms.CharField(max_length=4000, widget=forms.Textarea)
+
+
+class ReplyForm(forms.Form):
+    body = forms.CharField(max_length=4000, widget=forms.Textarea)
+
+
+class GrantForm(forms.Form):
+    staff_email = forms.EmailField()
+    purpose = forms.CharField(max_length=200)
+    hours = forms.IntegerField(min_value=1, max_value=24)

@@ -1,4 +1,7 @@
 # Changelog
+## Unreleased · Phase 02
+Added the platform portal, versioned packages, configurable trials and limits, dated coverage, tenant entitlement checks, subscription invoices, manual verification and opt-in scheduled renewals. Added owner support, scoped grants, notices, branding, maintenance and workspace export policies. Recovered the interrupted changes and verified the Phase 01 upgrade path.
+
 ## Unreleased · Phase 01
 Added email accounts, password setup/reset, browser and session API login, business workspaces, scoped branch/warehouse management, per-business roles, membership revocation, access auditing and PostgreSQL isolation constraints. Added development/production settings, local PostgreSQL acceptance runner and tenant regression tests.
 

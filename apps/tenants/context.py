@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import get_object_or_404
 from .models import AccessEvent, Branch, Business, Membership, Warehouse
+from apps.subscriptions.policy import require_access
 
 
 def memberships(user):
@@ -33,6 +34,7 @@ class TenantContext:
         return rows.order_by("name", "pk")
 
     def warehouses(self):
+        require_access(self.business, "warehouse")
         if not self.allows("warehouse.view"):
             raise PermissionDenied
         return Warehouse.objects.filter(business=self.business, branch=self.branch).order_by("name", "pk")
@@ -61,5 +63,6 @@ def switch_branch(request, pk):
     # Permit recovery if the previous branch assignment was revoked.
     member = get_object_or_404(memberships(request.user), business_id=request.session.get("business"))
     branch = get_object_or_404(TenantContext(member, None).branches(), pk=pk)
+    require_access(member.business, "branch")
     AccessEvent.objects.create(business=member.business, actor=request.user, action="branch.switch", target_id=pk)
     request.session["branch"] = branch.pk

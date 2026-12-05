@@ -1,4 +1,7 @@
 # Verification strategy
+## Phase 02 execution
+The PostgreSQL runner first migrates to Phase 01, creates active and suspended fixture businesses and upgrades them. It verifies account backfill and retained records, then executes the suite on a fresh test database. Two independent connections race the last branch slot and payment approval. Other checks cover entitlement denial, expiry without cron, grace boundaries, renewal replay, historical pricing, immutable settlement, CSRF-protected form workflows, support expiry, ownership, storage/usage limits and coupon calculations. The optional Chrome smoke creates an actual renewal invoice.
+
 ## Phase 01 execution
 Run pytest from the repository root with requirements-dev.txt installed. The development profile defaults to SQLite. scripts/check_postgres.py verifies clean migrations, migration drift and the same suite against a private PostgreSQL cluster with a separate application role. scripts/check_browser.py uses Chrome over its local debugging pipe, an ephemeral HTTP server and isolated data to exercise sign-in and tenant switching. Commands and prerequisites are in [HANDOVER.md](HANDOVER.md).
 

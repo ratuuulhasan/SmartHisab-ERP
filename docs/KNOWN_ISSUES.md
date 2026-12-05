@@ -1,4 +1,9 @@
 # Open issues
+Phase 02 recovery reconciled the stale Phase 01 handover with the working tree and local migration recorder. The interrupted terminal result could not be recovered. Replacement test runs are recorded in PROJECT_STATUS.md.
+
+- K-007. Production cron cadence, backlog monitoring and bank reconciliation procedures require staging/operator validation. Manual receipt approval records the operator's decision. Payment-provider verification belongs to Phase 10.
+- K-008. Storage-byte and usage-unit limits have a transactional metering service and tests. Future upload and transaction modules must call it when they produce billable usage. The owner export currently contains Phase 01 workspace configuration.
+
 |ID|Impact|Resolution evidence|
 |---|---|---|
 |K-001 (resolved locally)|Authenticated PostgreSQL 19.0 role, schema migrations and isolation constraints verified.|Reproduce from a fresh cluster with scripts/check_postgres.py. Hosting credentials and TLS remain staging checks under K-002.|

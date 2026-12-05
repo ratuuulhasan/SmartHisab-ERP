@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block content %}<h1>{{ ticket.subject }}</h1>{% for r in ticket.reply_set.all %}<section><strong>{{ r.author.email }}</strong> · {{ r.created }}<p>{{ r.body }}</p></section>{% endfor %}
+{% if ticket.closed %}<p>Ticket closed.</p>{% else %}<form method="post">{% csrf_token %}{{ form.as_p }}<button>Reply</button></form><form method="post">{% csrf_token %}<button name="close" value="1">Close ticket</button></form>{% endif %}{% endblock %}

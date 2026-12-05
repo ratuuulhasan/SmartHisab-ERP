@@ -65,7 +65,12 @@ try {
         body:JSON.stringify({business_id:${Number(FOREIGN_BUSINESS)}})}).then(r=>r.status)`);
     assert.equal(status, 404);
     assert.equal(await evaluate("fetch('/api/v1/auth/me/').then(r=>r.json()).then(x=>x.business_id)"), Number(OWN_BUSINESS));
-    console.log('PASS Chrome login, workspace selection, branch list and rejected foreign switch');
+    await evaluate("document.querySelector('a[href^=\"/billing/\"]').click()");
+    await waitFor("Boolean(document.querySelector('#id_price'))");
+    await evaluate("const priceSelect = document.querySelector('#id_price'); priceSelect.selectedIndex = 1; priceSelect.form.requestSubmit()");
+    await waitFor("document.body.innerText.includes('Invoice #')");
+    assert.ok(await evaluate("document.body.innerText.includes('99.00 BDT')"));
+    console.log('PASS Chrome login, workspace selection, scoped branches, rejected foreign switch and owner renewal invoice');
 } finally {
     await command('Browser.close');
     await exited;

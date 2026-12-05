@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}<a href="/">Workspace</a><h1>{{ business.name }} subscription</h1>
+<section><h2>{{ terms.state|capfirst }}</h2>{% if terms.term %}<p>{{ terms.term.edition }} · coverage ends {{ terms.term.ends|default:"without a scheduled cutoff" }}</p>{% endif %}
+{% if export_allowed %}<a href="{% url 'workspace-export' business.pk %}">Export workspace records</a>{% endif %}
+<form method="post" action="{% url 'billing-action' business.pk 'renew' %}">{% csrf_token %}{{ renew.as_p }}<button>Request subscription invoice</button></form></section>
+<section><h2>Invoices</h2><p><a href="{% url 'billing-action' business.pk 'schedule' %}">Configure scheduled renewal invoices</a></p>{% for i in invoices %}<h3>Invoice #{{ i.pk }}</h3><p>{{ i.created }} · {{ i.price.edition }} · {{ i.price.get_months_display }}</p><p>Subtotal {{ i.subtotal }} · Discount {{ i.discount }} · Total {{ i.total }} {{ i.currency }} · {{ i.status }}</p>
+{% for receipt in i.payment_set.all %}<p>{{ receipt.reference }} · {{ receipt.status }} · {{ receipt.reason }}</p>{% endfor %}{% if i.status == "open" %}<nav><a href="{% url 'billing-target' business.pk 'receipt' i.pk %}">Submit manual payment</a><a href="{% url 'billing-target' business.pk 'withdraw' i.pk %}">Withdraw invoice</a></nav>{% endif %}{% empty %}<p>No subscription invoices.</p>{% endfor %}</section>
+{% include "subscriptions/usage.html" %}
+<section><h2>Support</h2><nav><a href="{% url 'billing-action' business.pk 'ticket' %}">Open ticket</a><a href="{% url 'billing-action' business.pk 'grant' %}">Authorize summary access</a></nav>
+{% for t in tickets %}<p><a href="{% url 'billing-ticket' business.pk t.pk %}">{{ t.subject }}</a> · {{ t.closed|yesno:"Closed,Open" }}</p>{% endfor %}
+{% for g in grants %}<p>{{ g.operator.email }} · {{ g.purpose }} · until {{ g.ends }}</p><form method="post" action="{% url 'support-revoke' business.pk g.pk %}">{% csrf_token %}<button>Revoke access</button></form>{% endfor %}</section>{% endblock %}

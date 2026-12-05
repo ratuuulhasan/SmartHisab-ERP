@@ -3,6 +3,7 @@ from django.db import transaction
 from django.shortcuts import get_object_or_404
 
 from apps.authentication.models import User
+from apps.subscriptions.policy import onboard, check_mutation, policy
 from .context import resolve
 from .models import AccessEvent, Branch, BranchAccess, Business, Grant, Membership, Role, Warehouse
 
@@ -19,6 +20,7 @@ def open_business(user, name):
         raise PermissionDenied
     business = save_record(Business(owner=user, name=name))
     Membership.objects.create(business=business, user=user)
+    onboard(business)
     AccessEvent.objects.create(business=business, actor=user, action="business.create", target_id=business.pk)
     return business
 
@@ -37,6 +39,7 @@ def _change_record(ctx, action, values, target):
     if action in ("business", "role", "member"):
         if not ctx.owner:
             raise PermissionDenied
+        check_mutation(ctx, action, values, target)
         if action == "business":
             ctx.business.name = values["name"]
             return save_record(ctx.business)
@@ -52,18 +55,23 @@ def _change_record(ctx, action, values, target):
             raise ValidationError("Enter an eligible registered member email.")
         role = get_object_or_404(Role, business=ctx.business, pk=values["role"].pk)
         requested = {row.pk for row in values["branches"]}
+        manage_branches = policy(ctx.business).permits("branch")
+        if requested and not manage_branches:
+            raise PermissionDenied
         allowed = list(ctx.branches().filter(pk__in=requested))
         if len(allowed) != len(requested):
             raise PermissionDenied
         member, _ = Membership.objects.update_or_create(business=ctx.business, user=account,
                                                        defaults={"role": role, "active": values["active"]})
-        BranchAccess.objects.filter(business=ctx.business, membership=member).delete()
-        BranchAccess.objects.bulk_create([BranchAccess(business=ctx.business, membership=member, branch=b) for b in allowed])
+        if manage_branches:
+            BranchAccess.objects.filter(business=ctx.business, membership=member).delete()
+            BranchAccess.objects.bulk_create([BranchAccess(business=ctx.business, membership=member, branch=b) for b in allowed])
         return member
 
     operation = "edit" if target else "create"
     if action not in ("branch", "warehouse") or not ctx.allows(f"{action}.{operation}"):
         raise PermissionDenied
+    check_mutation(ctx, action, values, target)
     if action == "branch":
         record = get_object_or_404(ctx.branches(), pk=target) if target else Branch(business=ctx.business)
     else:

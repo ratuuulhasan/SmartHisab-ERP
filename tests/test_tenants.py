@@ -9,7 +9,7 @@ pytestmark = pytest.mark.django_db
 
 
 @pytest.fixture
-def setup(client):
+def setup(client, configured_trial):
     owner = User.objects.create_user("owner@example.com")
     worker = User.objects.create_user("worker@example.com")
     shop = open_business(owner, "North Traders")

@@ -79,7 +79,10 @@ def business_switch(request):
 
 @api_view(["GET"])
 def branches(request):
-    return listing(request, resolve(request.user, request.session).branches().values("id", "name"))
+    from apps.subscriptions.policy import require_access
+    ctx = resolve(request.user, request.session)
+    require_access(ctx.business, "branch")
+    return listing(request, ctx.branches().values("id", "name"))
 
 
 @api_view(["POST"])

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}<a href="{% url 'platform' %}">Platform administration</a><h1>{{ business.name }}</h1>
+<section><h2>Subscription</h2><p>{{ terms.state|capfirst }} · {{ business.owner.email }}</p>{% if terms.term %}<p>{{ terms.term.edition }} · {{ terms.term.ends|default:"No end date" }}</p>{% endif %}
+<form method="post" action="{% url 'platform-business-action' business.pk 'trial' %}">{% csrf_token %}{{ trial.as_p }}<button>Start trial</button></form></section>
+{% include "subscriptions/usage.html" %}
+<section><h2>Business status</h2><nav>{% if business.active %}<form method="post" action="{% url 'platform-business-action' business.pk 'suspend' %}">{% csrf_token %}<button>Suspend business</button></form>{% else %}<form method="post" action="{% url 'platform-business-action' business.pk 'activate' %}">{% csrf_token %}<button>Activate business</button></form>{% endif %}
+<form method="post" action="{% url 'platform-business-action' business.pk 'cancel' %}">{% csrf_token %}<button>Cancel subscription and close unpaid invoices</button></form></nav></section>
+<section><h2>Invoice history</h2>{% for i in invoices %}<p>#{{ i.pk }} · {{ i.total }} {{ i.currency }} · {{ i.status }}</p>{% empty %}<p>No invoices.</p>{% endfor %}
+<h3>Payment history</h3>{% for p in payments %}<p>{{ p.reference }} · {{ p.status }} {% if p.status == "pending" %}<a href="{% url 'platform-verify' p.pk %}">Review</a>{% endif %}</p>{% empty %}<p>No payments.</p>{% endfor %}</section>{% endblock %}

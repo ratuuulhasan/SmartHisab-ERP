@@ -1,4 +1,10 @@
 # SmartHisab ERP
+## Platform setup
+
+After migrating, create a platform administrator with `python manage.py createsuperuser` and sign in at `/platform/`. Publish a package with its features, limits, trial/grace days, currency and cycle prices. Select its trial in Platform settings to start new businesses automatically. Earlier Phase 01 businesses retain their access on a private legacy edition. New businesses without a trial can still open their billing page and request an invoice.
+
+The owner selects Subscription and support from their workspace, requests an invoice, then submits a manual payment reference. A separate administrator verifies the receipt against external evidence. Owners can also schedule renewal invoices, open support tickets and grant time-limited summary access. Cron commands are documented in the [deployment guide](docs/CPANEL_DEPLOYMENT.md).
+
 Commercial subscription ERP for independent businesses with multiple branches and warehouses. Phase 01 provides email accounts and tenant workspaces. Owners manage roles, membership and locations from the workspace.
 
 ## Getting started on Windows

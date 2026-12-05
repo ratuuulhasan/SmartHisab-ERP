@@ -18,7 +18,7 @@ def test_published_operations_resolve_to_their_session_views():
 
 
 @pytest.mark.django_db
-def test_audit_is_atomic_and_input_scope_is_required(client):
+def test_audit_is_atomic_and_input_scope_is_required(client, configured_trial):
     user = User.objects.create_user("audit@example.com")
     business = open_business(user, "Audit example")
     client.force_login(user)

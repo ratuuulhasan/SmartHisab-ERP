@@ -1,5 +1,11 @@
-# Engineering handover · Phase 01
-The main branch contains the Phase 01 Django application. Development uses an ignored SQLite file by default. Production requires PostgreSQL and TLS. No live service was deployed. Use PROJECT_STATUS.md for counts and KNOWN_ISSUES.md for unverified hosting work.
+# Engineering handover · Phase 02
+The recovered application includes Phase 01 identity/tenancy and Phase 02 SaaS administration. Development uses an ignored SQLite file by default. Production requires PostgreSQL and TLS. Use PROJECT_STATUS.md for counts and KNOWN_ISSUES.md for unverified hosting work.
+
+## Recovery and subscription files
+
+Git history ended at bc07709 when recovery began. Untracked subscription code, portal templates and tests were present alongside modified tenant entry points. The migration recorder showed subscriptions 0001–0003 applied. Recovery preserved those files, added incremental migrations 0004–0006, and repaired billing history constraints, invoice withdrawal/replay, legacy conversion, metering maintenance and branch data visibility. No new packages were required.
+
+apps/subscriptions/models.py defines package editions, prices, coverage, schedules, invoices, receipts, metering, support and audit. billing.py handles posting and review. policy.py enforces access and quotas. support.py owns the ticket/grant services. views.py, api.py, forms.py and templates/subscriptions expose operator and owner workflows. The management commands process due timestamps. The tenant forms, selectors, views and services apply effective entitlements. tests/test_subscriptions.py and tests/test_platform_workflows.py cover the new rules. The PostgreSQL runner now verifies an upgrade as well as fresh installation. Chrome exercises renewal through the owner form.
 
 ## Files and responsibilities
 - manage.py, config/settings, config/urls.py, config/api_errors.py, config/wsgi.py, .env.example, requirements files and pytest.ini configure the application.
@@ -28,4 +34,6 @@ $env:CHROME_BIN = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
 The optional browser check uses Node 22+ as a local Chrome test client. Production uses Python/WSGI. For the deployment configuration check, export .env.example variables in the process environment and run `python manage.py check --deploy --settings=config.settings.production`. For sandbox Git ownership errors, pass a per-command safe.directory for this specific trusted checkout (K-004).
 
 ## Next implementation step
-Wait at the Phase 01 boundary. P02-001 begins with package/feature definitions, immutable plan versions, cycle prices and subscription state constraints. Integrate entitlement checks at the existing mutation services before exposing packages. Business.access grants in Phase 01 are tenant roles; platform privileges and subscription entitlements are separate boundaries.
+Stop at the Phase 02 boundary. P03-001 is pending the owner's next instruction. Begin by designing tenant-owned categories, brands, units and product variants with business-scoped constraints and permission tests. Use the existing grant and subscription services at the product entry points.
+
+For local Phase 02 operator setup, run `python manage.py createsuperuser`, then open /platform/ and publish an offer. Select its trial in Platform settings. The owner billing page is available from the selected workspace. Run `python manage.py schedule_subscription_expiry --limit 200` and `python manage.py schedule_subscription_renewals --limit 200` with that environment's credentials. Live cron and provider-side payment verification were outside this local run.

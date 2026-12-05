@@ -1,5 +1,6 @@
 from django import forms
 from .models import Grant
+from apps.subscriptions.policy import policy
 
 
 class NameForm(forms.Form):
@@ -20,3 +21,6 @@ class MemberForm(forms.Form):
         super().__init__(*args, **kwargs)
         self.fields["role"].queryset = context.business.role_set.order_by("name")
         self.fields["branches"].queryset = context.branches()
+        if not policy(context.business).permits("branch"):
+            self.fields["branches"].queryset = self.fields["branches"].queryset.none()
+            self.fields["branches"].widget = forms.MultipleHiddenInput()

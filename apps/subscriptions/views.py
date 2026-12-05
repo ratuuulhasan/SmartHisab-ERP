@@ -1,0 +1,218 @@
+from functools import wraps
+from uuid import uuid4
+
+from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied, ValidationError
+from django.core.paginator import Paginator
+from django.db import transaction
+from django.db.models import Count, Sum
+from django.http import Http404, JsonResponse
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
+from django.views.decorators.http import require_POST
+
+from apps.authentication.models import User
+from apps.tenants.models import Business
+from apps.tenants.services import open_business
+from . import billing, forms, support
+from .models import (Account, Announcement, Coupon, Edition, Event, Invoice, Payment, PlatformSettings,
+                     SupportGrant, Ticket)
+from .policy import audit, policy, require_access, usage
+
+
+def platform(view):
+    @login_required
+    @wraps(view)
+    def checked(request, *args, **kwargs):
+        billing.operator(request.user)
+        return view(request, *args, **kwargs)
+    return checked
+
+
+def owner_business(request, pk):
+    if request.session.get("business") != pk:
+        raise PermissionDenied("Select this business first.")
+    return billing.owner(request.user, pk)
+
+
+def edit_form(request, title, form, save, success, *, portal=False):
+    if request.method == "POST" and form.is_valid():
+        try:
+            with transaction.atomic():
+                save(form.cleaned_data)
+        except ValidationError as exc:
+            form.add_error(None, " ".join(exc.messages))
+        else:
+            return redirect(success)
+    return render(request, "subscriptions/form.html", {"form": form, "title": title, "portal": portal})
+
+
+@platform
+def dashboard(request):
+    rows = Business.objects.order_by("name", "pk")
+    search = request.GET.get("q", "").strip()
+    if search:
+        rows = rows.filter(name__icontains=search)
+    receipts = Payment.objects.filter(status="verified").values("currency").annotate(total=Sum("amount")).order_by("currency")
+    return render(request, "subscriptions/platform.html", {
+        "businesses": Paginator(rows, 30).get_page(request.GET.get("page")), "search": search,
+        "business_count": Business.objects.count(), "states": Account.objects.values("state").annotate(total=Count("pk")).order_by("state"),
+        "receipts": receipts, "payments": Payment.objects.filter(status="pending").select_related("invoice__business").order_by("pk")[:50],
+        "editions": Edition.objects.filter(sellable=True).select_related("package").prefetch_related("price_set"),
+        "events": Event.objects.select_related("actor", "business").order_by("-pk")[:30],
+        "tickets": Ticket.objects.filter(closed=False).select_related("business").order_by("pk")[:50],
+        "coupons": Coupon.objects.filter(ends__gt=timezone.now()).order_by("code"),
+    })
+
+
+@platform
+def configure(request, action):
+    post = request.POST if request.method == "POST" else None
+    if action == "plan":
+        return edit_form(request, "Publish package revision", forms.PublishForm(post),
+                         lambda v: billing.publish(request.user, v), "platform", portal=True)
+    if action == "business":
+        def create(values):
+            user = get_object_or_404(User, email=values["owner_email"].lower(), is_active=True)
+            business = open_business(user, values["name"])
+            audit(request.user, business, "platform.onboard", user.pk)
+        return edit_form(request, "Register business", forms.OnboardForm(post), create, "platform", portal=True)
+    if action == "settings":
+        config = PlatformSettings.objects.filter(pk=1).first() or PlatformSettings(pk=1)
+        form = forms.SettingsForm(post, instance=config)
+    elif action == "coupon":
+        form = forms.CouponForm(post)
+    elif action == "announcement":
+        form = forms.AnnouncementForm(post)
+    else:
+        raise Http404
+    def save(values):
+        row = form.save()
+        audit(request.user, None, "platform." + action, row.pk)
+    return edit_form(request, action.capitalize(), form, save, "platform", portal=True)
+
+
+@platform
+def business_detail(request, pk):
+    business = get_object_or_404(Business, pk=pk)
+    terms = policy(business)
+    return render(request, "subscriptions/business.html", {
+        "business": business, "terms": terms, "usage": usage(business, terms), "trial": forms.TrialForm(),
+        "invoices": Invoice.objects.filter(business=business).order_by("-pk"),
+        "payments": Payment.objects.filter(invoice__business=business).order_by("-pk"),
+    })
+
+
+@platform
+@require_POST
+def business_action(request, pk, action):
+    if action == "trial":
+        form = forms.TrialForm(request.POST)
+        return edit_form(request, "Start trial", form, lambda v: billing.start_trial(request.user, pk, v["edition"]),
+                         f"/platform/business/{pk}/", portal=True)
+    if action not in ("activate", "suspend", "cancel"):
+        raise Http404
+    billing.business_status(request.user, pk, action)
+    return redirect("platform-business", pk=pk)
+
+
+@platform
+def verify(request, pk):
+    payment = get_object_or_404(Payment.objects.select_related("invoice__business"), pk=pk)
+    title = f"Review {payment.reference} · {payment.amount} {payment.currency} · {payment.invoice.business.name}"
+    return edit_form(request, title, forms.VerificationForm(request.POST or None),
+        lambda v: billing.review(request.user, pk, v["decision"] == "approve", v["reason"]), "platform", portal=True)
+
+
+@login_required
+def account(request, pk):
+    business = owner_business(request, pk)
+    terms = policy(business)
+    return render(request, "subscriptions/account.html", {"business": business, "terms": terms,
+        "usage": usage(business, terms) if terms.permits(mode="read") else [], "export_allowed": terms.permits(mode="export"),
+        "renew": forms.RenewalForm(initial={"key": uuid4()}), "invoices": Invoice.objects.filter(business=business).prefetch_related("payment_set").order_by("-pk"),
+        "grants": SupportGrant.objects.filter(business=business, revoked=False, ends__gt=timezone.now()).select_related("operator"),
+        "tickets": Ticket.objects.filter(business=business).order_by("-pk")})
+
+
+@login_required
+def account_form(request, pk, action, target=None):
+    business = owner_business(request, pk)
+    post = request.POST if request.method == "POST" else None
+    done = f"/billing/{pk}/"
+    if action == "schedule":
+        settings = Account.objects.get(business=business)
+        form = forms.ScheduleForm(post, initial={"price": settings.renewal_price_id, "lead_days": settings.renewal_lead_days})
+        return edit_form(request, "Schedule renewal invoices", form,
+                         lambda v: billing.recurring(request.user, pk, v["price"], v["lead_days"]), done)
+    if action == "renew":
+        return edit_form(request, "Request renewal", forms.RenewalForm(post, initial={"key": uuid4()}),
+            lambda v: billing.issue(request.user, pk, v["price"].pk, v["key"], v["coupon"]), done)
+    if action == "receipt":
+        invoice = get_object_or_404(Invoice, business=business, pk=target)
+        form = forms.ReceiptForm(post, initial={"amount": invoice.total, "currency": invoice.currency})
+        return edit_form(request, f"Submit payment for invoice {invoice.pk}", form,
+            lambda v: billing.submit(request.user, pk, invoice.pk, v["reference"], v["amount"], v["currency"]), done)
+    if action == "withdraw":
+        invoice = get_object_or_404(Invoice, business=business, pk=target)
+        return edit_form(request, f"Withdraw invoice {invoice.pk}", forms.ConfirmWithdrawal(post),
+                         lambda _: billing.void_invoice(request.user, pk, invoice.pk), done)
+    if action == "ticket":
+        return edit_form(request, "Open support ticket", forms.TicketForm(post), lambda v: support.ticket(request.user, pk, v), done)
+    if action == "grant":
+        return edit_form(request, "Authorize read-only support summary", forms.GrantForm(post),
+                         lambda v: support.grant(request.user, pk, v), done)
+    raise Http404
+
+
+@login_required
+@require_POST
+@transaction.atomic
+def revoke(request, pk, target):
+    business = owner_business(request, pk)
+    row = get_object_or_404(SupportGrant.objects.select_for_update(), business=business, pk=target)
+    row.revoked = True
+    row.save(update_fields=["revoked"])
+    audit(request.user, business, "support.revoke", row.pk)
+    return redirect("billing", pk=pk)
+
+
+@login_required
+def tickets(request, target, pk=None):
+    if pk is None:
+        billing.operator(request.user)
+        row = get_object_or_404(Ticket, pk=target)
+    else:
+        business = owner_business(request, pk)
+        row = get_object_or_404(Ticket, pk=target, business=business)
+    form = forms.ReplyForm(request.POST or None)
+    if request.method == "POST" and (request.POST.get("close") or form.is_valid()):
+        try:
+            body = None if request.POST.get("close") else form.cleaned_data["body"]
+            support.respond(request.user, target, pk, body)
+        except ValidationError as exc:
+            form.add_error(None, " ".join(exc.messages))
+        else:
+            return redirect(request.path)
+    return render(request, "subscriptions/ticket.html", {"ticket": row, "form": form})
+
+
+@login_required
+def inspect(request, target):
+    return render(request, "subscriptions/summary.html", support.inspect(request.user, target))
+
+
+@login_required
+def export(request, pk):
+    business = owner_business(request, pk)
+    require_access(business, mode="export")
+    audit(request.user, business, "workspace.export", pk)
+    data = {"business": business.name, "branches": list(business.branch_set.values("id", "name")),
+            "warehouses": list(business.warehouse_set.values("id", "name", "branch_id")),
+            "roles": list(business.role_set.values("id", "name", "grants")),
+            "memberships": list(business.membership_set.values("id", "user__email", "active", "role_id")),
+            "branch_access": list(business.branchaccess_set.values("membership_id", "branch_id"))}
+    response = JsonResponse(data)
+    response["Content-Disposition"] = f'attachment; filename="workspace-{pk}.json"'
+    response["Cache-Control"] = "private, no-store"
+    return response

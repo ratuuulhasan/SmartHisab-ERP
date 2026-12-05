@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Platform administration{% endblock %}{% block content %}
+<h1>Platform administration</h1><nav><a href="{% url 'platform-configure' 'business' %}">Register business</a>
+<a href="{% url 'platform-configure' 'plan' %}">Publish package</a><a href="{% url 'platform-configure' 'coupon' %}">Create coupon</a>
+<a href="{% url 'platform-configure' 'announcement' %}">Post announcement</a><a href="{% url 'platform-configure' 'settings' %}">Platform settings</a></nav>
+<section><h2>Subscriptions</h2><p>{{ business_count }} registered businesses</p><ul>{% for row in states %}<li>{{ row.state|capfirst }} · {{ row.total }}</li>{% endfor %}</ul>
+<h3>Verified collections</h3>{% for row in receipts %}<p>{{ row.currency }} {{ row.total }}</p>{% empty %}<p>No verified payments.</p>{% endfor %}</section>
+<section><h2>Businesses</h2><form method="get"><label for="q">Search businesses</label><input id="q" name="q" value="{{ search }}"><button>Search</button></form>
+<ul>{% for b in businesses %}<li><a href="{% url 'platform-business' b.pk %}">{{ b.name }}</a></li>{% empty %}<li>No businesses found.</li>{% endfor %}</ul>
+{% if businesses.has_previous %}<a href="?q={{ search|urlencode }}&amp;page={{ businesses.previous_page_number }}">Previous</a>{% endif %}
+{% if businesses.has_next %}<a href="?q={{ search|urlencode }}&amp;page={{ businesses.next_page_number }}">Next</a>{% endif %}</section>
+<section><h2>Packages</h2>{% for e in editions %}<h3>{{ e }}</h3><p>{{ e.trial_days }} trial days · {{ e.grace_days }} grace days</p>
+<ul>{% for p in e.price_set.all %}<li>{{ p.get_months_display }} · {{ p.amount }} {{ p.currency }}</li>{% endfor %}</ul>
+<p>{{ e.features|join:", " }}</p>{% for k,v in e.limits.items %}<span>{{ k }} · {{ v }} </span>{% endfor %}{% empty %}<p>No packages published.</p>{% endfor %}
+<h3>Active coupons</h3>{% for c in coupons %}<p>{{ c.code }} · {{ c.percent }}% · until {{ c.ends }}</p>{% empty %}<p>No active coupons.</p>{% endfor %}</section>
+<section><h2>Payments awaiting verification</h2><ul>{% for p in payments %}<li><a href="{% url 'platform-verify' p.pk %}">{{ p.invoice.business.name }} · {{ p.reference }} · {{ p.currency }} {{ p.amount }}</a></li>{% empty %}<li>No pending payments.</li>{% endfor %}</ul></section>
+<section><h2>Open support tickets</h2>{% for t in tickets %}<p><a href="{% url 'platform-ticket' t.pk %}">{{ t.business.name }} · {{ t.subject }}</a></p>{% empty %}<p>No open tickets.</p>{% endfor %}</section>
+<section><h2>Recent platform activity</h2><ul>{% for e in events %}<li>{{ e.at }} · {{ e.actor.email|default:"Scheduler" }} · {{ e.action }} · {{ e.detail }}</li>{% empty %}<li>No events yet.</li>{% endfor %}</ul></section>{% endblock %}

@@ -1,10 +1,11 @@
 from django.contrib.auth import views as auth
-from django.urls import path
+from django.urls import include, path
 
 from apps.authentication.views import Login, Reset
 from apps.tenants import api, views
 
 urlpatterns = [
+    path("", include("apps.subscriptions.urls")),
     path("", views.home, name="home"),
     path("accounts/login/", Login.as_view(), name="login"),
     path("accounts/logout/", auth.LogoutView.as_view(), name="logout"),

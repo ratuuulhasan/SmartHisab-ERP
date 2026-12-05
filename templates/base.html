@@ -1,5 +1,5 @@
 {% load static %}<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}Workspace{% endblock %} · SmartHisab ERP</title><link rel="stylesheet" href="{% static 'app.css' %}"></head>
-<body><header><a href="/">SmartHisab ERP</a>{% if user.is_authenticated %}<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Sign out</button></form>{% endif %}</header>
-<main>{% block content %}{% endblock %}</main></body></html>
+<body style="--primary:{{ branding.color|default:'#B51030' }}"><header><a href="/">{{ branding.name|default:"SmartHisab ERP" }}</a>{% if user.is_superuser %}<a href="{% url 'platform' %}">Platform</a>{% endif %}{% if user.is_authenticated %}<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Sign out</button></form>{% endif %}</header>
+<main>{% if branding.maintenance %}<p role="status">Maintenance in progress. Workspace changes are paused.</p>{% endif %}{% block content %}{% endblock %}</main></body></html>
