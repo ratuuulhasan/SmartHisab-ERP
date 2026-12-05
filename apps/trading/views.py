@@ -1,0 +1,169 @@
+import uuid
+
+from django import forms
+from django.contrib.auth.decorators import login_required
+from django.core.exceptions import ValidationError
+from django.db import transaction
+from django.db.models import Sum
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
+from django.views.decorators.http import require_http_methods
+from rest_framework import serializers
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+
+from apps.catalogue.models import Variant
+from config.api_errors import error_response
+from apps.tenants.models import AccessEvent, Warehouse
+from . import services
+from .models import Balance, Contact, Document, JournalTransfer, Movement
+
+
+class ContactForm(forms.ModelForm):
+    class Meta:
+        model = Contact
+        fields = ["name","customer","supplier","credit_limit"]
+
+
+@transaction.atomic
+def save_contact(request, business, branch, pk):
+    ctx = services.scope(request.user, request.session, business, branch, "contact.edit", write=True)
+    row = get_object_or_404(Contact, business=ctx.business, pk=pk) if pk else Contact(business=ctx.business)
+    old_roles = row.customer, row.supplier
+    form = ContactForm(request.POST, instance=row)
+    if form.is_valid():
+        if pk and ((old_roles[0] and not row.customer) or (old_roles[1] and not row.supplier)):
+            form.add_error(None, "Existing contact roles must be retained.")
+        elif not row.customer and row.credit_limit:
+            form.add_error("credit_limit", "Only customers can receive credit.")
+        elif pk and services.credit_available(row) < 0:
+            form.add_error("credit_limit", "Limit is below current receivables.")
+        elif Contact.objects.filter(business=ctx.business, name=row.name).exclude(pk=pk).exists():
+            form.add_error("name", "This contact already exists.")
+        else:
+            form.save()
+            AccessEvent.objects.create(business=ctx.business, actor=request.user, action="contact.save", target_id=row.pk)
+            return form, True
+    return form, False
+
+
+@login_required
+@require_http_methods(["GET","POST"])
+def contact(request, business, branch, pk=None):
+    ctx = services.scope(request.user, request.session, business, branch, "contact.edit")
+    if request.method == "POST":
+        form, saved = save_contact(request, business, branch, pk)
+        if saved:
+            return redirect("trade", business, branch)
+    else:
+        form = ContactForm(instance=get_object_or_404(Contact, business=ctx.business, pk=pk) if pk else None)
+    return render(request, "trading/contact.html", {"form": form,"ctx":ctx})
+
+
+def branch_documents(ctx):
+    return Document.objects.filter(business=ctx.business, branch=ctx.branch)
+
+
+@login_required
+def workspace(request, business, branch):
+    ctx = services.scope(request.user, request.session, business, branch)
+    docs = branch_documents(ctx)
+    contacts = Contact.objects.filter(business=ctx.business).order_by("name")
+    balances = Balance.objects.filter(business=ctx.business, warehouse__branch=ctx.branch).select_related("warehouse","variant")
+    return render(request, "trading/workspace.html", {"ctx":ctx, "contacts":contacts, "balances": balances,
+                  "docs":docs.select_related("contact").order_by("-pk"), "edit":ctx.allows("contact.edit"),
+                  "actions":[(op,services.LABELS[op]) for op, grant in services.GRANTS.items() if ctx.allows(grant)]})
+
+
+@login_required
+def ledger(request, business, branch, pk):
+    ctx = services.scope(request.user, request.session, business, branch)
+    party = get_object_or_404(Contact, business=ctx.business, pk=pk)
+    entries = JournalTransfer.objects.filter(document__in=branch_documents(ctx), document__contact=party)
+    entries = entries.select_related("document","debit","credit").order_by("document__date","pk")
+    supplier_due = sum((p.amount if p.credit.name == "Payables" else -p.amount)
+                       for p in entries if "Payables" in (p.debit.name, p.credit.name))
+    receivable = sum((p.amount if p.debit.name == "Receivables" else -p.amount)
+                     for p in entries if "Receivables" in (p.debit.name, p.credit.name))
+    return render(request, "trading/ledger.html", {"ctx":ctx,"party":party,"entries":entries,"due":supplier_due,
+                                                    "receivable":receivable})
+
+
+@login_required
+def stock_card(request, business, branch, pk):
+    ctx = services.scope(request.user, request.session, business, branch)
+    balance = get_object_or_404(Balance, business=ctx.business, warehouse__branch=ctx.branch, pk=pk)
+    rows = Movement.objects.filter(business=ctx.business, warehouse=balance.warehouse, variant=balance.variant)
+    return render(request, "trading/stock.html", {"ctx":ctx, "balance":balance,
+                  "rows":rows.select_related("document").order_by("document__date","pk")})
+
+
+@login_required
+def detail(request, business, branch, pk):
+    ctx = services.scope(request.user, request.session, business, branch)
+    doc = get_object_or_404(branch_documents(ctx), pk=pk)
+    due = None
+    if doc.operation in {"receive","opening_ap"}:
+        due = services.account_due(doc)
+    order_rows = []
+    for line in doc.order_lines.select_related("variant"):
+        received = Movement.objects.filter(document__source=doc, variant=line.variant).exclude(document__followups__operation="reverse")
+        remaining = line.qty - (received.aggregate(v=Sum("qty"))["v"] or 0)
+        order_rows.append((line,remaining))
+    return render(request, "trading/detail.html", {"ctx":ctx,"doc":doc,"due":due,"order_rows":order_rows})
+
+
+def choices(ctx, operation):
+    docs = branch_documents(ctx).exclude(followups__operation="reverse")
+    kinds = {"receive":["order"], "payment":["receive","opening_ap"],
+             "reverse":["receive","payment","opening","opening_ar","opening_ap"]}
+    return {"contacts":Contact.objects.filter(business=ctx.business, **({"customer":True} if operation=="opening_ar" else {"supplier":True})),
+            "warehouses":Warehouse.objects.filter(business=ctx.business, branch=ctx.branch),
+            "sources":docs.filter(operation__in=kinds.get(operation, [])).order_by("-pk"),
+            "variants":Variant.objects.filter(business=ctx.business, product__active=True, product__kind__in=["simple","variable"]).select_related("product__unit")}
+
+
+@login_required
+@require_http_methods(["GET","POST"])
+def editor(request, business, branch, operation):
+    if operation not in services.GRANTS:
+        from django.http import Http404
+        raise Http404
+    ctx = services.scope(request.user, request.session, business, branch, services.GRANTS[operation])
+    fields = services.FIELDS[operation]
+    error = None
+    key = request.POST.get("key") or uuid.uuid4()
+    if request.method == "POST":
+        data = {k: request.POST.get(k) for k in (fields | {"key","date"}) - {"lines"}}
+        if operation == "receive":
+            data["landed"] = request.POST.get("landed") or "0"
+        if "lines" in fields:
+            columns = ["variant","qty"] if operation == "receive" else ["variant","qty","unit_cost"]
+            rows = zip(*(request.POST.getlist(c) for c in columns), strict=True)
+            try:
+                data["lines"] = [dict(zip(columns,row)) for row in rows if any(row)]
+            except ValueError:
+                error = "Each line needs matching fields."
+        if not error:
+            try:
+                doc = services.post(request.user, request.session, business, branch, operation, data)
+                return redirect("trade-doc", business, branch, doc.pk)
+            except (ValidationError, serializers.ValidationError) as exc:
+                error = getattr(exc, "detail", None) or exc.messages
+    return render(request, "trading/post.html", {"ctx":ctx, "op":operation,"label":services.LABELS[operation],"fields":fields,"key":key,
+                  "today":timezone.localdate().isoformat(),"error":error, **choices(ctx, operation)})
+
+
+@api_view(["POST"])
+def action(request, business, branch, operation):
+    if operation not in services.GRANTS:
+        return Response({"detail":"Unknown operation."},status=404)
+    try:
+        doc = services.post(request.user, request.session, business, branch, operation, request.data)
+    except services.KeyConflict as exc:
+        return error_response("idempotency_conflict", exc.messages[0], 409)
+    except ValidationError as exc:
+        raise serializers.ValidationError(exc.messages) from exc
+    return Response({"id":doc.pk, "operation":doc.operation, "total":format(doc.total,".2f"), "currency":doc.currency,
+                     "movements":list(doc.movements.order_by("pk").values_list("pk",flat=True)),
+                     "journal":list(doc.journal.order_by("pk").values_list("pk",flat=True))})

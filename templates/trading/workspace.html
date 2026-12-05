@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<h1>Stock and purchasing · {{ ctx.branch.name }}</h1>
+<nav>{% for op,label in actions %}<a href="{% url 'trade-post' ctx.business.pk ctx.branch.pk op %}">{{ label }}</a> {% endfor %}</nav>
+<h2>Stock balances</h2><table><thead><tr><th>Warehouse</th><th>SKU</th><th>Quantity</th><th>Value (BDT)</th><th>Weighted-average unit cost</th></tr></thead><tbody>
+{% for row in balances %}<tr><td>{{ row.warehouse }}</td><td><a href="{% url 'trade-stock' ctx.business.pk ctx.branch.pk row.pk %}">{{ row.variant }}</a></td><td>{{ row.qty }}</td><td>{{ row.value }}</td><td>{{ row.average|floatformat:6 }}</td></tr>{% empty %}<tr><td colspan="5">No stock posted.</td></tr>{% endfor %}</tbody></table>
+<h2>Contacts</h2>{% if edit %}<a href="{% url 'trade-contact' ctx.business.pk ctx.branch.pk %}">Add contact</a>{% endif %}
+<ul>{% for party in contacts %}<li><a href="{% url 'trade-ledger' ctx.business.pk ctx.branch.pk party.pk %}">{{ party }}</a>
+{% if edit %}<a href="{% url 'trade-contact-edit' ctx.business.pk ctx.branch.pk party.pk %}">Edit</a>{% endif %}</li>{% empty %}<li>No contacts yet.</li>{% endfor %}</ul>
+<h2>Purchase and stock documents</h2><ul>{% for doc in docs %}<li><a href="{% url 'trade-doc' ctx.business.pk ctx.branch.pk doc.pk %}">{{ doc }}</a> · {{ doc.date }} · {{ doc.contact|default:"" }} · {{ doc.total }} {{ doc.currency }}</li>{% empty %}<li>No documents posted.</li>{% endfor %}</ul>
+{% endblock %}

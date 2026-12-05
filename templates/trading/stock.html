@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<h1>{{ balance.variant }} · {{ balance.warehouse }}</h1>
+<p>On hand {{ balance.qty }} · Carrying value {{ balance.value }} BDT</p>
+<table><thead><tr><th>Date</th><th>Document</th><th>Quantity change</th><th>Value change (BDT)</th><th>Allocated freight (BDT)</th></tr></thead>
+<tbody>{% for row in rows %}<tr><td>{{ row.document.date }}</td><td><a href="{% url 'trade-doc' ctx.business.pk ctx.branch.pk row.document_id %}">{{ row.document }}</a></td><td>{{ row.qty }}</td><td>{{ row.value }}</td><td>{{ row.freight }}</td></tr>{% endfor %}</tbody></table>
+{% endblock %}

@@ -37,6 +37,13 @@ class Warehouse(NamedRecord):
 
 
 class Grant(models.TextChoices):
+    TRADE_VIEW = "trade.view", "Read branch stock, costs and contact ledgers"
+    CONTACT_EDIT = "contact.edit", "Maintain business contacts and credit limits"
+    STOCK_OPEN = "stock.open", "Post opening stock and contact balances"
+    PURCHASE_ORDER = "purchase.order", "Place purchase orders"
+    PURCHASE_RECEIVE = "purchase.receive", "Receive purchase orders"
+    PURCHASE_PAY = "purchase.pay", "Record supplier payments"
+    TRADE_REVERSE = "trade.reverse", "Reverse stock and payable postings"
     PRODUCT_VIEW = "product.view", "View products and selling prices"
     PRODUCT_EDIT = "product.edit", "Manage products and catalogue settings"
     PRODUCT_COST = "product.cost", "View and maintain purchase costs"

@@ -36,6 +36,9 @@ def main():
                 f"CREATE ROLE phase_one LOGIN CREATEDB PASSWORD '{password}';", text=True)
             run("createdb", "-O", "phase_one", "phase_one")
             env.update(PGDATABASE="phase_one", PGUSER="phase_one", PGPASSWORD=password)
+            if "--browser" in sys.argv:
+                run(sys.executable, "-c", "from scripts.check_browser import main; main()")
+                return
             run("psql", "-X", "-c", "SELECT current_user, current_database(), version()")
             # Exercise the upgrade path on the disposable database before creating the fresh pytest DB.
             run(sys.executable, "manage.py", "migrate", "tenants", "0003", "--noinput")
@@ -47,15 +50,28 @@ def main():
                 "    b = Business.objects.create(name='Phase 01 fixture', owner=u, active=active)\n"
                 "    Membership.objects.create(business=b, user=u)\n"
                 "    Branch.objects.create(business=b, name='Existing outlet')")
+            run(sys.executable, "manage.py", "migrate", "catalogue", "0002", "--noinput")
+            run(sys.executable, "manage.py", "shell", "-c",
+                "from apps.catalogue.models import Product, Unit, Variant\n"
+                "from apps.tenants.models import Business\n"
+                "b = Business.objects.get(active=True)\n"
+                "u = Unit.objects.create(business=b, name='Each', dimension='count')\n"
+                "p = Product.objects.create(business=b, name='Existing goods', kind='simple', unit=u)\n"
+                "Variant.objects.create(business=b, product=p, sku='UPGRADE', barcode='001234', retail=25)")
             run(sys.executable, "manage.py", "migrate", "--noinput")
             run(sys.executable, "manage.py", "shell", "-c",
                 "from apps.subscriptions.models import Account, Coverage, Price\n"
                 "from apps.tenants.models import Branch, Membership\n"
+                "from apps.catalogue.models import Variant\n"
+                "from apps.trading.models import Balance, Document\n"
+                "assert Variant.objects.get(sku='UPGRADE').barcode == '001234'\n"
+                "assert not Balance.objects.exists() and not Document.objects.exists()\n"
                 "assert set(Account.objects.values_list('state', flat=True)) == {'legacy','suspended'}\n"
                 "assert Coverage.objects.filter(kind='legacy',edition__sellable=False).count() == 2\n"
                 "assert Branch.objects.count() == Membership.objects.count() == 2 and not Price.objects.exists()\n"
                 "print('PASS Phase 01 upgrade: both workspaces, memberships, branches and suspension preserved')")
             run(sys.executable, "manage.py", "migrate", "--check")
+            run(sys.executable, "manage.py", "check")
             run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")
             run(sys.executable, "-m", "pytest", "-q")
         finally:

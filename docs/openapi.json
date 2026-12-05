@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "SmartHisab ERP session API",
-    "version": "0.3.0"
+    "version": "0.4.0"
   },
   "servers": [
     {
@@ -10,6 +10,659 @@
     }
   ],
   "paths": {
+    "/trade/{business}/{branch}/order/": {
+      "post": {
+        "summary": "Post order in the selected branch",
+        "parameters": [
+          {
+            "name": "business",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "branch",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "date": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "warehouse": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "contact": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "lines": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/OrderStockLine"
+                    },
+                    "minItems": 1,
+                    "maxItems": 100
+                  }
+                },
+                "required": [
+                  "key",
+                  "date",
+                  "warehouse",
+                  "contact",
+                  "lines"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Posted document or authorized identical replay",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TradingResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid fields or ineligible document"
+          },
+          "403": {
+            "description": "Scope, grant or subscription denied"
+          },
+          "404": {
+            "description": "Source unavailable"
+          },
+          "409": {
+            "description": "Key reused with different payload"
+          }
+        }
+      }
+    },
+    "/trade/{business}/{branch}/receive/": {
+      "post": {
+        "summary": "Post receive in the selected branch",
+        "parameters": [
+          {
+            "name": "business",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "branch",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "date": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "source": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "lines": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/ReceivedStockLine"
+                    },
+                    "minItems": 1,
+                    "maxItems": 100
+                  },
+                  "landed": {
+                    "type": "string",
+                    "pattern": "^[0-9]+(\\.[0-9]+)?$"
+                  }
+                },
+                "required": [
+                  "key",
+                  "date",
+                  "source",
+                  "lines"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Posted document or authorized identical replay",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TradingResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid fields or ineligible document"
+          },
+          "403": {
+            "description": "Scope, grant or subscription denied"
+          },
+          "404": {
+            "description": "Source unavailable"
+          },
+          "409": {
+            "description": "Key reused with different payload"
+          }
+        }
+      }
+    },
+    "/trade/{business}/{branch}/payment/": {
+      "post": {
+        "summary": "Post payment in the selected branch",
+        "parameters": [
+          {
+            "name": "business",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "branch",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "date": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "source": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "amount": {
+                    "type": "string",
+                    "pattern": "^[0-9]+(\\.[0-9]+)?$"
+                  },
+                  "account": {
+                    "enum": [
+                      "Cash",
+                      "Bank"
+                    ]
+                  }
+                },
+                "required": [
+                  "key",
+                  "date",
+                  "source",
+                  "amount",
+                  "account"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Posted document or authorized identical replay",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TradingResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid fields or ineligible document"
+          },
+          "403": {
+            "description": "Scope, grant or subscription denied"
+          },
+          "404": {
+            "description": "Source unavailable"
+          },
+          "409": {
+            "description": "Key reused with different payload"
+          }
+        }
+      }
+    },
+    "/trade/{business}/{branch}/opening/": {
+      "post": {
+        "summary": "Post opening in the selected branch",
+        "parameters": [
+          {
+            "name": "business",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "branch",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "date": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "warehouse": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "lines": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/OrderStockLine"
+                    },
+                    "minItems": 1,
+                    "maxItems": 100
+                  }
+                },
+                "required": [
+                  "key",
+                  "date",
+                  "warehouse",
+                  "lines"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Posted document or authorized identical replay",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TradingResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid fields or ineligible document"
+          },
+          "403": {
+            "description": "Scope, grant or subscription denied"
+          },
+          "404": {
+            "description": "Source unavailable"
+          },
+          "409": {
+            "description": "Key reused with different payload"
+          }
+        }
+      }
+    },
+    "/trade/{business}/{branch}/opening_ap/": {
+      "post": {
+        "summary": "Post opening_ap in the selected branch",
+        "parameters": [
+          {
+            "name": "business",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "branch",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "date": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "contact": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "amount": {
+                    "type": "string",
+                    "pattern": "^[0-9]+(\\.[0-9]+)?$"
+                  }
+                },
+                "required": [
+                  "key",
+                  "date",
+                  "contact",
+                  "amount"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Posted document or authorized identical replay",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TradingResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid fields or ineligible document"
+          },
+          "403": {
+            "description": "Scope, grant or subscription denied"
+          },
+          "404": {
+            "description": "Source unavailable"
+          },
+          "409": {
+            "description": "Key reused with different payload"
+          }
+        }
+      }
+    },
+    "/trade/{business}/{branch}/opening_ar/": {
+      "post": {
+        "summary": "Post opening_ar in the selected branch",
+        "parameters": [
+          {
+            "name": "business",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "branch",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "date": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "contact": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "amount": {
+                    "type": "string",
+                    "pattern": "^[0-9]+(\\.[0-9]+)?$"
+                  }
+                },
+                "required": [
+                  "key",
+                  "date",
+                  "contact",
+                  "amount"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Posted document or authorized identical replay",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TradingResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid fields or ineligible document"
+          },
+          "403": {
+            "description": "Scope, grant or subscription denied"
+          },
+          "404": {
+            "description": "Source unavailable"
+          },
+          "409": {
+            "description": "Key reused with different payload"
+          }
+        }
+      }
+    },
+    "/trade/{business}/{branch}/reverse/": {
+      "post": {
+        "summary": "Post reverse in the selected branch",
+        "parameters": [
+          {
+            "name": "business",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "branch",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "date": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "source": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "key",
+                  "date",
+                  "source"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Posted document or authorized identical replay",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TradingResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid fields or ineligible document"
+          },
+          "403": {
+            "description": "Scope, grant or subscription denied"
+          },
+          "404": {
+            "description": "Source unavailable"
+          },
+          "409": {
+            "description": "Key reused with different payload"
+          }
+        }
+      }
+    },
     "/products/": {
       "get": {
         "summary": "List products in the selected business",
@@ -1020,6 +1673,89 @@
   },
   "components": {
     "schemas": {
+      "TradingResult": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "operation": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "total": {
+            "type": "string",
+            "pattern": "^[0-9]+(\\.[0-9]+)?$"
+          },
+          "movements": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "journal": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "required": [
+          "id",
+          "operation",
+          "currency",
+          "total",
+          "movements",
+          "journal"
+        ],
+        "additionalProperties": false
+      },
+      "OrderStockLine": {
+        "type": "object",
+        "properties": {
+          "variant": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "qty": {
+            "type": "string",
+            "pattern": "^[0-9]+(\\.[0-9]+)?$"
+          },
+          "unit_cost": {
+            "type": "string",
+            "pattern": "^[0-9]+(\\.[0-9]+)?$"
+          }
+        },
+        "required": [
+          "variant",
+          "qty",
+          "unit_cost"
+        ],
+        "additionalProperties": false
+      },
+      "ReceivedStockLine": {
+        "type": "object",
+        "properties": {
+          "variant": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "qty": {
+            "type": "string",
+            "pattern": "^[0-9]+(\\.[0-9]+)?$"
+          }
+        },
+        "required": [
+          "variant",
+          "qty"
+        ],
+        "additionalProperties": false
+      },
       "CatalogueProduct": {
         "type": "object",
         "properties": {

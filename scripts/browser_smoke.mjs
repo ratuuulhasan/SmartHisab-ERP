@@ -118,6 +118,30 @@ try {
         await command('Emulation.setEmulatedMedia', { media: 'screen' }, sessionId);
         console.log('PASS Chrome printed and decoded', style, 'for', layout);
     }
+    await command('Page.navigate', { url: BASE_URL + '/' }, sessionId);
+    await waitFor("Boolean(document.querySelector('#branch'))");
+    await evaluate("const branchSelect=document.querySelector('#branch'); branchSelect.selectedIndex=1; branchSelect.form.requestSubmit()");
+    await waitFor("Boolean(document.querySelector('a[href^=\"/trade/\"]'))");
+    const trade = await evaluate("document.querySelector('a[href^=\"/trade/\"]').href");
+    async function openForm(path, selector) {
+        await command('Page.navigate', { url: trade + path }, sessionId);
+        await waitFor('Boolean(document.querySelector(' + JSON.stringify(selector) + '))');
+    }
+    await openForm('contacts/new/', '#id_supplier');
+    await evaluate("document.querySelector('#id_name').value='Browser supplier'; document.querySelector('#id_supplier').checked=true; document.querySelector('#id_supplier').form.requestSubmit()");
+    await waitFor("document.body?.innerText.includes('Browser supplier')");
+    await openForm('post/order/', '[name=unit_cost]');
+    await evaluate("document.querySelector('[name=variant]').selectedIndex=1; document.querySelector('[name=qty]').value='5'; document.querySelector('[name=unit_cost]').value='10'; document.querySelector('[name=qty]').form.requestSubmit()");
+    await waitFor("document.body?.innerText.includes('Remaining 5')");
+    await openForm('post/receive/', '[name=landed]');
+    await evaluate("document.querySelector('[name=variant]').selectedIndex=1; document.querySelector('[name=qty]').value='3'; document.querySelector('[name=landed]').value='3'; document.querySelector('[name=qty]').form.requestSubmit()");
+    await waitFor("document.body?.innerText.includes('Supplier due 33.00 BDT')");
+    await openForm('post/payment/', '[name=account]');
+    await evaluate("document.querySelector('[name=amount]').value='10'; document.querySelector('[name=amount]').form.requestSubmit()");
+    await waitFor("document.body?.innerText.includes('Debit Payables')");
+    await evaluate("document.querySelector('main a[href*=\"/documents/\"]').click()");
+    await waitFor("document.body?.innerText.includes('Supplier due 23.00 BDT')");
+    console.log('PASS Chrome supplier, purchase order, partial receipt, freight, payment and remaining due on PostgreSQL');
 } finally {
     await command('Browser.close');
     await exited;

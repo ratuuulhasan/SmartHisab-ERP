@@ -1,5 +1,11 @@
 # Posting and commercial rules
 
+### Buying and opening balances
+
+An order fixes stock-unit quantity and six-decimal unit cost. Receiving compares ordered quantity with unreversed receipts under the business lock. The receipt value uses the change in rounded cumulative merchandise cost, so splitting a delivery preserves its total. Same-supplier freight is apportioned by cumulative value in variant order. A zero-value receipt is valid for free stock, and cannot carry freight without a positive merchandise base.
+
+Opening stock debits Stock and credits Opening equity. Receiving debits Stock and credits Payables. Supplier payments debit Payables and credit Cash or Bank. Opening supplier and customer dues use Payables and Receivables against Opening equity. A customer limit of zero allows no outstanding credit. The current credit check includes all business branches. A compensating posting swaps the original accounts and negates its movements. Reverse active payments before reversing their receipt. A stock reversal requires its movements to be the latest on the affected balances. Dates may not precede their source or later stock movements. Each positive journal transfer represents one debit and one equal credit.
+
 Catalogue identifiers retain leading zeros and normalize letters to uppercase. Variable variants must share their first variant's attribute axes and have distinct combinations. Combo quantities must be positive, with each eligible constituent SKU listed once. Date-limited prices include the start date and exclude the end date. Resolve eligible prices by branch specificity, group specificity, largest qualifying quantity and most recent start, then row ID. Catalogue cost is private reference data. Inventory valuation begins with posted movements in Phase 04.
 ## Common posting contract
 Command includes actor, verified business/branch, operation, idempotency key, document revision and business date. Persist a unique command record with normalized payload hash. Recheck access before returning a previous result. Replay of an identical authorized request returns the same document. A changed payload under the same key conflicts. One atomic commit writes document, source-linked stock movement, payment/allocation, balanced journal, audit and durable outbox. Crash before commit leaves no posting; retry after commit retrieves the result.

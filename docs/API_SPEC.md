@@ -1,5 +1,11 @@
 # API contract
 
+### Stock and purchasing
+
+Session clients POST JSON to `/api/v1/trade/{business}/{branch}/{operation}/` with CSRF. The path must match the selected session scope. Each operation requires its own grant, the purchasing entitlement, a UUID `key` and an ISO business `date`. The published OpenAPI schemas list the accepted fields. Order and opening lines use the product's stock unit. Receiving takes quantities against an immutable order and optional same-supplier freight. A payment identifies its payable source, amount and Cash or Bank control account.
+
+Success and an identical replay return HTTP 200 with the document ID, operation, currency, total, journal pair IDs and movement IDs. Reusing a key for different content returns 409. Exceeding remaining quantity, open payable or available credit returns 400. Business and branch IDs in URLs never establish authorization.
+
 Phase 03 serves products under the active session business. GET products/ accepts q, kind, category, brand, status, group, quantity and page, with 25 products per page. GET products/barcode/?code=... requires an active product. Both return decimal price strings and omit cost for callers without product.cost. POST products/ creates the product and first variant together. Use tenant-local IDs for unit, category, brand and options, and newline-delimited SKU,quantity pairs for combo components. PATCH products/{id}/ accepts name, brand, category and active. Send business_id on both writes and branch_id when a branch is selected.
 Phase 02 adds two owner-only session operations under /api/v1/subscriptions/. GET current/ resolves the active business, term, state, end time and export permission. POST renew/ accepts business_id, price_id, a UUID key and optional coupon. Repeating an identical request returns the original invoice. A different payload under the same key is rejected. A quote remains open until verified, withdrawn or voided. Operator administration and support use CSRF-protected Django forms.
 

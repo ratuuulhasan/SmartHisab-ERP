@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<a href="{% url 'trade' ctx.business.pk ctx.branch.pk %}">Stock and purchasing</a>
+<h1>{{ doc }}</h1><p>{{ doc.date }} · {{ ctx.branch.name }} · {{ doc.contact|default:"" }} · {{ doc.warehouse|default:"" }}</p>
+<p>Total {{ doc.total }} {{ doc.currency }}{% if doc.landed %} including freight {{ doc.landed }}{% endif %}</p>
+{% if due != None %}<p>Supplier due {{ due|floatformat:2 }} BDT</p>{% endif %}
+{% if doc.source_id %}<a href="{% url 'trade-doc' ctx.business.pk ctx.branch.pk doc.source_id %}">Source {{ doc.source }}</a>{% endif %}
+{% for line,remaining in order_rows %}<p>{{ line.variant }} · Ordered {{ line.qty }} at {{ line.unit_cost }} · Remaining {{ remaining }}</p>{% endfor %}
+{% for row in doc.movements.all %}<p>{{ row.variant }} · Stock movement {{ row.qty }} · Value {{ row.value }}</p>{% endfor %}
+{% for pair in doc.journal.all %}<p>Debit {{ pair.debit }} · Credit {{ pair.credit }} · {{ pair.amount }}</p>{% endfor %}{% endblock %}

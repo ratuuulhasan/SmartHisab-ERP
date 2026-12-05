@@ -1,4 +1,4 @@
-"""Optional Chrome smoke test. Set CHROME_BIN and put Node 22+ on PATH."""
+"""Chrome acceptance on a disposable PostgreSQL cluster. Set CHROME_BIN and use Node 24+."""
 import os
 from pathlib import Path
 import secrets
@@ -15,17 +15,15 @@ os.environ["DJANGO_SETTINGS_MODULE"] = "config.settings.development"
 
 def main():
     import django
-    from django.conf import settings
     from django.core.management import call_command
     from django.core.wsgi import get_wsgi_application
     from django.contrib.staticfiles.handlers import StaticFilesHandler
     from django.db import connections
 
     with tempfile.TemporaryDirectory(prefix="smarthisab-browser-") as work:
-        settings.DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": Path(work) / "smoke.sqlite3"}}
         django.setup()
         from apps.authentication.models import User
-        from apps.tenants.models import Branch
+        from apps.tenants.models import Branch, Warehouse
         from apps.catalogue.models import Unit
         from apps.tenants.services import open_business
 
@@ -39,7 +37,8 @@ def main():
         actor = User.objects.create_user("browser@example.invalid", password)
         first = open_business(actor, "Browser test shop")
         Unit.objects.create(business=first, name="Each", dimension="count")
-        Branch.objects.create(business=first, name="Main outlet")
+        branch = Branch.objects.create(business=first, name="Main outlet")
+        Warehouse.objects.create(business=first, branch=branch, name="Main warehouse")
         other = open_business(User.objects.create_user("other@example.invalid"), "Private shop")
         with make_server("127.0.0.1", 0, StaticFilesHandler(get_wsgi_application())) as server:
             worker = Thread(target=server.serve_forever, daemon=True)
@@ -56,4 +55,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    subprocess.run([sys.executable, ROOT / "scripts/check_postgres.py", "--browser"], check=True)

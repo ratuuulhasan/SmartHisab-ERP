@@ -1,5 +1,12 @@
 # Decision record
 
+## Phase 04
+
+- D-018. PostgreSQL is the sole runtime database for development, browser smoke tests, concurrency acceptance and production. Retain historical phase results. Test clusters use generated credentials and temporary data directories.
+- D-019. Serialize trading writes on the verified business row, then process stock lines in variant order. Purchase orders are immutable quantity and unit-cost commitments. Each partial receipt is a new payable document linked to the order. Each payment allocates to one receipt or opening payable. The business UUID and normalized payload identify retries.
+- D-020. Record a journal transfer as two protected tenant account references and one positive BDT amount. The paired representation balances by construction. Seal the document with a durable posting event. PostgreSQL protects posted rows from changes and rejects new lines for sealed documents.
+- D-021. Maintain quantity and carrying value per warehouse and variant. Compute the average from those values. Capitalize freight charged by the same supplier, allocating rounded cumulative shares by line value in variant order. Contact credit exposure spans all branches. A branch ledger displays only that branch's postings.
+
 ## Phase 03
 
 - D-015. One product owns one initial variant created atomically. Variable products reuse the same attribute axes for subsequent variants. Canonical SKU and barcode uniqueness is per business.

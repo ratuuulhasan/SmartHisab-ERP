@@ -1,11 +1,17 @@
-# Engineering handover · Phase 03
+# Engineering handover · Phase 04
+
+Started from clean commit 1af4b73. The trading app contains models, posting services, session routes, contact forms and branch read views. Its two migrations add the schema and PostgreSQL protection for posted records. Templates under templates/trading and static/trade-lines.js support multiline orders and receipts. The tenant workspace, grants and subscription features expose the new workflows. tests/test_trading.py exercises valuation, rollback, idempotency, allocation, reversals, scope and independent PostgreSQL connections. The browser and migration runners now exercise the purchase flow and a populated catalogue upgrade respectively. Exact results are in PROJECT_STATUS.md.
+
+For local acceptance use the project interpreter to run `scripts/check_postgres.py`. Install the existing locked browser QA dependencies, set CHROME_BIN, then run `scripts/check_browser.py`. Both create their own temporary PostgreSQL cluster. For an ongoing workspace, export PGHOST, PGPORT, PGUSER, PGPASSWORD and PGDATABASE for a dedicated PostgreSQL database before running the manage.py commands below. Select or publish an edition with purchasing, assign the relevant trade grants, choose a branch and open Stock and purchasing. Create a stock unit, product, branch warehouse and supplier before receiving goods.
+
+## Phase 03 history
 
 Recovery began at 2738a7f with an uncommitted catalogue app, browser workflows, tests and migrations. The development database already recorded both catalogue migrations. Review found stale handover and API documentation, a failing browser label decoder and invalid JSON shapes that could raise a server error. The fixes preserve the original migrations and business data.
 
 The catalogue app owns models, migrations, scoped selectors, forms, mutation services, private image delivery, label generation, template validation, HTML views and session API. Its entry points are wired through config, workspace navigation, tenant grants and subscription features. Tests live in tests/test_catalogue.py and tests/test_contracts.py. The browser harness and its locked test-only dependencies live in scripts/. PROJECT_STATUS.md records the accepted results. To exercise the UI, select a business with the catalogue entitlement, add a unit under catalogue setup and create a product.
 
 ## Earlier implementation
-The recovered application includes Phase 01 identity/tenancy and Phase 02 SaaS administration. Development uses an ignored SQLite file by default. Production requires PostgreSQL and TLS. Use PROJECT_STATUS.md for counts and KNOWN_ISSUES.md for unverified hosting work.
+The recovered application includes Phase 01 identity/tenancy and Phase 02 SaaS administration. Phase 04 switched development to PostgreSQL. Production requires PostgreSQL and TLS. Use PROJECT_STATUS.md for counts and KNOWN_ISSUES.md for unverified hosting work.
 
 ## Recovery and subscription files
 
@@ -41,6 +47,6 @@ npm.cmd ci --prefix scripts --ignore-scripts
 The browser check uses Node 24+ as a local Chrome test client. Production uses Python/WSGI. For the deployment configuration check, export .env.example variables in the process environment and run `python manage.py check --deploy --settings=config.settings.production`. For sandbox Git ownership errors, pass a per-command safe.directory for this specific trusted checkout (K-004).
 
 ## Next implementation step
-Await Phase 04 authorization. Start P04-001 with contact credit and chart/control accounts, then implement the journal posting kernel, immutable stock movements and weighted-average balances against the existing posting contracts.
+Await Phase 05 authorization. P05-001 starts with payment tenders, cashier shifts and order/invoice lifecycle using the accepted Phase 04 posting rules.
 
 For local Phase 02 operator setup, run `python manage.py createsuperuser`, then open /platform/ and publish an offer. Select its trial in Platform settings. The owner billing page is available from the selected workspace. Run `python manage.py schedule_subscription_expiry --limit 200` and `python manage.py schedule_subscription_renewals --limit 200` with that environment's credentials. Live cron and provider-side payment verification were outside this local run.

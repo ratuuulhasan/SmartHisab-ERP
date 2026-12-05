@@ -1,5 +1,16 @@
 # Project status · 2026-12-05
-Phase 03 is complete through P03-002. The catalogue, scoped pricing, browser labels and import previews are available. No active task or failing test remains at the phase boundary. P04-001 is pending separate authorization.
+
+## Phase 04 complete
+
+P04-001 and P04-002 passed local acceptance. The current phase ends with contacts and credit, inventory valuation, stock and contact openings, purchase orders, receiving, AP allocation and payment, journal pairs and reversals. There are no open Phase 04 test failures or blockers. The next exact task is P05-001, pending the owner's Phase 05 instruction.
+
+- PostgreSQL 19.0. `scripts/check_postgres.py` passed all 63 tests in 62.12 seconds. Independent connections verified receipt replay, over-receiving, overpayment, concurrent credit and two different orders updating one stock balance. Injected write failures left no partial posting.
+- Migrations trading/0001_initial and 0002_ledger_integrity applied on an isolated PostgreSQL upgrade database and a fresh test database. Existing tenant data and a catalogue SKU/barcode survived the upgrade without creating financial openings. Migrate --check, model drift and Django system checks passed. Pip reported no broken requirements.
+- Chrome on PostgreSQL posted an order, partial delivery with freight and payment. The receipt due fell from 33.00 to 23.00 BDT. Earlier login, subscription and label checks also passed.
+- The first run uncovered an invalid test fixture that attempted to edit a published subscription edition. The corrected test exercises expiry and a new edition through the existing immutability rules. No shared or deployed database was migrated. Staging and operational limits are recorded in KNOWN_ISSUES.md.
+
+## Phase 03 baseline
+Phase 03 completed through P03-002. The catalogue, scoped pricing, browser labels and import previews are available.
 
 - PostgreSQL 19.0 passed 50 tests in 29.38s, including concurrent duplicate SKU creation. The upgrade preserved both earlier businesses, memberships, branches and suspension. Catalogue migrations 0001 and 0002 applied. No migration drift.
 - SQLite passed 42 tests in 27.32s. Eight backend-specific tests were skipped. Both catalogue migrations are applied in the development database. Django and pip checks passed.

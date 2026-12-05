@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · Phase 04
+
+Added contacts, business-wide credit limits, opening stock and contact balances, purchase orders, partial goods receipts, landed cost, supplier dues and partial payments. Posting updates inventory, control accounts, audit and a durable event in one transaction. Added compensating reversals, branch ledgers, weighted-average stock values and PostgreSQL race tests. Development and Chrome acceptance now use PostgreSQL.
+
 ## Unreleased · Phase 03
 
 Added tenant product catalogues, variants, combo composition, unit conversions, private images, price groups and branch/quantity pricing. Added product APIs, searchable lists, printable Code 128/QR labels and validated CSV/XLSX previews. Verified PostgreSQL uniqueness under concurrent creation, scoped permissions and browser print output.

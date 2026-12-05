@@ -1,4 +1,7 @@
 # Open issues
+
+- K-009. Phase 04 supports BDT, stock-unit receipts, same-supplier freight and manually recorded Cash/Bank payments. External bank settlement, supplier returns, period locking and tax configuration have separate phase gates. Staging performance at peak purchase volume has not been measured.
+- K-010. The development profile now requires PostgreSQL environment variables. Verification uses disposable clusters. An existing development database requires its owner's connection settings before applying migrations there. Historical SQLite files are preserved.
 Phase 02 recovery reconciled the stale Phase 01 handover with the working tree and local migration recorder. The interrupted terminal result could not be recovered. Replacement test runs are recorded in PROJECT_STATUS.md.
 
 - K-007. Production cron cadence, backlog monitoring and bank reconciliation procedures require staging/operator validation. Manual receipt approval records the operator's decision. Payment-provider verification belongs to Phase 10.

@@ -1,5 +1,9 @@
 # SmartHisab ERP
 
+## Stock and purchasing
+
+Enable purchasing on the business's subscription edition and select a branch. In **Stock and purchasing**, add a customer or supplier, set customer credit, and choose the branch warehouse. Post opening stock or place an order, then receive one or more deliveries. Enter freight charged by the supplier on the receipt. Each receipt shows the remaining payable. Record partial payments against that receipt and follow the contact ledger or SKU stock card back to its source documents. Monetary amounts use BDT.
+
 ## Product catalogue
 
 Publish a package edition with the catalogue feature and select a workspace covered by that edition. Grant staff product viewing and the relevant editing, pricing, cost, label or import permissions. In Catalogue setup, add a unit before creating the first product. Variable products use configurable options such as size or colour. Print Code 128 or QR labels through the browser, or download a CSV/XLSX template to validate up to 500 new-product rows without applying changes.
@@ -13,7 +17,7 @@ Commercial subscription ERP for independent businesses with multiple branches an
 
 ## Getting started on Windows
 
-From the repository root, use the project interpreter directly. To recreate it with a compatible Python installation, run:
+Provide PostgreSQL connection variables for a dedicated development database, then use the project interpreter from the repository root. To recreate it with a compatible Python installation, run:
 
 ```powershell
 py -3.13 -m venv .venv
@@ -27,6 +31,6 @@ git status --short --branch
 
 Open http://127.0.0.1:8000/ and choose Create account. Local development writes email to the ignored .local-mail directory; open the setup link there, sign in, then create a business and branch. A second user registers separately; the owner can assign their email a role and branches. Only the local development profile uses file-based email.
 
-On POSIX use `python3.13 -m venv .venv` and `.venv/bin/python`. Install libpq accessible to the Python process. For PostgreSQL development export PGDATABASE, PGUSER, PGPASSWORD, PGHOST and optionally PGPORT. With PGDATABASE unset, development uses SQLite. Production reads the variables in .env.example from the environment, requires PostgreSQL with verified TLS and uses STARTTLS SMTP. Supply the trusted database root certificate via libpq configuration.
+On POSIX use `python3.13 -m venv .venv` and `.venv/bin/python`. Install libpq accessible to the Python process. For PostgreSQL development export PGDATABASE, PGUSER, PGPASSWORD, PGHOST and optionally PGPORT. Set these variables for development before running manage.py. The acceptance runner creates a disposable PostgreSQL cluster with its own credentials. Production reads the variables in .env.example from the environment, requires PostgreSQL with verified TLS and uses STARTTLS SMTP. Supply the trusted database root certificate via libpq configuration.
 
 Read the [current status](docs/PROJECT_STATUS.md), [handover](docs/HANDOVER.md), [phase gates](docs/ROADMAP.md) and [task backlog](docs/TASKS.md). Product scope is in the [SRS](docs/SRS.md) and [feature catalogue](docs/FEATURES.md).
