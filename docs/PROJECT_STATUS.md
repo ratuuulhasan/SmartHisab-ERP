@@ -1,6 +1,14 @@
 # Project status · 2026-12-06
 
-## Phase 06 complete
+## Phase 07 complete
+
+P07-001 and P07-002 passed local acceptance. The final PostgreSQL 19.0 suite passed **91 tests in 67.52 seconds**. Stock valuation and AR/AP matched independently calculated control balances. Trial balance and balance sheet balanced. Closed-period rejection, concurrent close versus post, cross-period reversal, bank matching, branch isolation and frozen account classifications passed. The historical upgrade fixture produced 21 BDT profit, 8 BDT stock and 25 BDT cash from earlier journals.
+
+Applied accounting/0001_initial and accounting/0002_period_guards on disposable PostgreSQL. Migration consistency, model drift, Django system checks and pip check passed. Chrome passed accounting, purchase, POS, returns and workspace workflows. No outstanding local failures or Phase 07 blockers. A persistent deployment database and production bank statements were outside this verification. Next exact task is P08-001, starting with database-backed dashboard metrics after authorization.
+
+Recovery began at 69d6c57 with nine tracked edits and an untracked accounting app and templates. The earlier posting integrations and migration files existed, but accounting-specific tests, upgrade results and continuity records were missing. The first PostgreSQL verification passed 89 tests. A subsequent run caught a new permission test using the wrong Django session fixture call. The fixture has been corrected. Chrome passed creating an account, posting a 7.25 BDT expense and reading it back in profit and loss.
+
+## Phase 06 history
 
 P06-001 and P06-002 passed local acceptance on 2026-12-06. PostgreSQL 19.0 passed **84 tests in 59.13 seconds**. Independent connections exercised competing returns and transfer receipt versus recall. The suite reconciled original component costs after catalogue changes, stock movements, account balances and settlements. The distinct reviewer and tenant membership checks passed.
 

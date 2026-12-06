@@ -1,4 +1,12 @@
-# Engineering handover · Phase 06
+# Engineering handover · Phase 07
+
+Recovery started at 69d6c57 with nine modified tracked files and untracked accounting services, views, templates and two migrations. The backlog still showed both Phase 07 tasks pending. There were no accounting tests or Phase 07 handover. Recovery retained that work, checked posting guards, and added regression coverage for earlier business modules, migration upgrades, independent PostgreSQL sessions and Chrome.
+
+The accounting app owns account metadata, fiscal years and periods, voucher reasons, bank statements and matches. Financial statements read posted trading journal pairs. POS, purchasing and corrections share period checks and the PostgreSQL document guard. Historical journals need no rewrite. Apply accounting/0001_initial and accounting/0002_period_guards with the regular migration runner. Existing subscription editions must explicitly include accounting for access.
+
+From the repository root run `.\.venv\Scripts\python.exe scripts/check_postgres.py`. Set `CHROME_BIN` to the Chrome executable, then run `.\.venv\Scripts\python.exe scripts/check_browser.py`. Both use isolated PostgreSQL data directories. See PROJECT_STATUS.md for results and KNOWN_ISSUES.md for bank and staging constraints.
+
+## Phase 06 history
 
 Recovery began at b8d876e with the corrections models, proposal and posting services, and two uncommitted generated migrations present. The Phase 05 status and backlog still described P06-001 as pending. No correction routes, templates, receipt credit guard upgrade or Phase 06 tests existed. Preserve the original schema migrations and apply corrections/0002_posting_guards after corrections/0001_initial and pos/0003_receipt_credit.
 
@@ -64,6 +72,6 @@ npm.cmd ci --prefix scripts --ignore-scripts
 The browser check uses Node 24+ as a local Chrome test client. Production uses Python/WSGI. For the deployment configuration check, export .env.example variables in the process environment and run `python manage.py check --deploy --settings=config.settings.production`. For sandbox Git ownership errors, pass a per-command safe.directory for this specific trusted checkout (K-004).
 
 ## Next implementation step
-Await Phase 07 authorization. P07-001 starts with chart/account maintenance and fiscal periods, followed by period locking, closing, journal reversals, expenses, income and bank matching.
+Await Phase 08 authorization. P08-001 starts with database-backed dashboard metrics and report filters.
 
 For local Phase 02 operator setup, run `python manage.py createsuperuser`, then open /platform/ and publish an offer. Select its trial in Platform settings. The owner billing page is available from the selected workspace. Run `python manage.py schedule_subscription_expiry --limit 200` and `python manage.py schedule_subscription_renewals --limit 200` with that environment's credentials. Live cron and provider-side payment verification were outside this local run.

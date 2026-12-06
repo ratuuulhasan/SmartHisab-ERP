@@ -30,6 +30,7 @@ def home(request):
             terms = policy(ctx.business)
             data["catalogue_read"] = terms.permits("catalogue") and ctx.allows("product.view")
             data["pos_read"] = ctx.branch and terms.permits("pos") and ctx.allows("pos.sell")
+            data["books_read"] = ctx.branch and terms.permits("accounting") and ctx.allows("books.view")
             data["corrections_read"] = ctx.branch and terms.permits("corrections") and any(
                 ctx.allows(g) for g in ("correct.request","correct.approve","correct.post"))
             data["trading_read"] = ctx.branch and terms.permits("purchasing") and ctx.allows("trade.view")

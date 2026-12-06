@@ -9,6 +9,7 @@ INSTALLED_APPS = [
     "apps.trading",
     "apps.pos",
     "apps.corrections",
+    "apps.accounting",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware", "django.contrib.sessions.middleware.SessionMiddleware",

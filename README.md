@@ -1,5 +1,11 @@
 # SmartHisab ERP
 
+## Financial books
+
+Enable **Financial books and statements** on the subscription edition and select a branch. Grant `books.view` to readers, `books.post` to posting staff and `books.bank` to statement reviewers. The business owner maintains the chart and fiscal calendar. Create an expense or income account before posting the first voucher. Every amount is in BDT.
+
+Use the general ledger to inspect source document IDs, reasons and account balances. Allocate customer or supplier payments to a specific open item. In **Bank reconciliation**, compare unmatched pair IDs with the bank statement and enter each matching date, signed amount and reference. Verify the closing balance before finalizing. Lock the periods after review and close the fiscal year when all its periods are locked.
+
 ## Returns and stock control
 
 Enable the corrections feature on the applicable subscription edition. In the branch workspace open **Returns and stock control**. Assign request, approval and posting grants to the appropriate users. Each proposal needs a reason and a different approver. For a return select the original invoice or goods receipt and use **Use all remaining quantities**, then reduce quantities for a partial return. Review the settlement before posting. Cash refunds and exchanges use an open cashier shift. Posted credit notes show the due reduction, refund, credit and replacement allocation.

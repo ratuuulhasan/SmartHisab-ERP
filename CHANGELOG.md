@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · Phase 07
+
+Added tenant chart maintenance, fiscal years and period locks, accounting vouchers, payment allocations, reversals and bank statement matching. Added dated ledgers, trial balance, income statement, balance sheet, cash flow, output tax, inventory and AR/AP reconciliation. Purchase, checkout and return services share the fiscal lock and open-item rules. Historical journals keep their original IDs.
+
 ## Unreleased · Phase 06
 
 Added linked returns and credit notes, drawer refunds, customer/supplier credit redemption, net-settled exchanges and purchase return variance posting. Added stock control requests with independent approval, transit balances, receipt and recall, signed physical count sheets and stock adjustments. Recovered the interrupted implementation and updated the PostgreSQL receipt guard for credit tender.

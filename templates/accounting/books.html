@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<h1>{{ title }}</h1><p>{{ ctx.business.name }} · {{ ctx.branch.name }} · BDT</p>
+<nav aria-label="Financial statements">{% for key,label in reports.items %}<a href="{% url 'books' ctx.business.pk ctx.branch.pk key %}">{{ label }}</a> {% endfor %}</nav>
+<form method="get">{{ filters.as_p }}<button>Apply filters</button></form>
+{% for table in tables %}<section><h2>{{ table.title }}</h2><div style="overflow-x:auto"><table><thead><tr>{% for h in table.headings %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead><tbody>
+{% for row in table.rows %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% empty %}<tr><td colspan="9">No matching postings.</td></tr>{% endfor %}</tbody></table></div></section>{% endfor %}
+{% if actions %}<h2>Accounting actions</h2><nav>{% for key,label in actions.items %}<a href="{% url 'book-action' ctx.business.pk ctx.branch.pk key %}">{{ label }}</a> {% endfor %}</nav>{% endif %}
+{% if periods %}<h2>Fiscal periods</h2><ul>{% for p in periods %}<li>{{ p.start }} — {{ p.end }} · {% if p.locked %}Locked{% else %}Open{% endif %}{% if p.year.closed %} · Year closed{% endif %}</li>{% endfor %}</ul>{% endif %}
+{% endblock %}

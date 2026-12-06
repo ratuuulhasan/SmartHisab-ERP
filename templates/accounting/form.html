@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<a href="{% url 'books' ctx.business.pk ctx.branch.pk 'trial' %}">Financial books</a>
+<h1>{{ title }}</h1><p>{{ ctx.business.name }} · {{ ctx.branch.name }} · BDT</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}
+{% if confirm_final %}<p><label><input type="checkbox" required> I have reviewed the dates and figures and want to finalize this record.</label></p>{% endif %}
+<button type="submit">{{ title }}</button></form>
+{% endblock %}

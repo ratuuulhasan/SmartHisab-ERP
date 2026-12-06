@@ -11,6 +11,7 @@ from django.shortcuts import get_object_or_404
 from django.utils import timezone
 
 from apps.catalogue.models import Component
+from apps.accounting.calendar import require_open
 from apps.subscriptions.policy import require_access
 from apps.tenants.context import resolve
 from apps.tenants.models import AccessEvent
@@ -37,7 +38,8 @@ def own_shifts(ctx, user):
 
 
 def outstanding(receipt):
-    collected = receipt.document.followups.filter(operation="collection").aggregate(total=Sum("total"))["total"] or 0
+    collected = receipt.document.followups.filter(operation__in=["collection","book_collect"]).exclude(
+        followups__operation="reverse").aggregate(total=Sum("total"))["total"] or 0
     returned = receipt.document.followups.filter(operation="sale_return").aggregate(v=Sum("settlement__applied_due"))["v"] or 0
     return receipt.due - collected - returned
 
@@ -147,6 +149,7 @@ def _post(ctx,user,op,raw, *, exchange_credit=Decimal(0)):
         if not ctx.allows("pos.credit") or not customer:
             raise PermissionDenied("A credit grant and customer are required.")
         check_credit(customer,due)
+    require_open(ctx.business, timezone.localdate())
     doc = Document.objects.create(business=ctx.business,branch=ctx.branch,warehouse=shift.register.warehouse,
                                   actor=user,contact=customer,source=source,operation=op,key=data["key"],
                                   digest=digest,date=timezone.localdate(),total=total)

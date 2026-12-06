@@ -121,7 +121,15 @@ def main():
                 "r=Receipt.objects.get(number='PRIOR-1'); b=Balance.objects.get(variant__sku='UPGRADE')\n"
                 "assert r.cash==25 and r.credit==0 and r.snapshot['lines'][0]['stock'][0]['cost']=='4.00'\n"
                 "assert b.qty==2 and b.value==8 and r.document.journal.count()==3 and not Request.objects.exists()\n"
-                "print('PASS Phase 05 upgrade: prior receipt, original costs, drawer tender and stock preserved')")
+                "print('PASS Phase 05 upgrade: prior receipt, original costs, drawer tender and stock preserved')\n"
+                "from apps.accounting.reports import report\n"
+                "from apps.tenants.context import resolve\n"
+                "ctx=resolve(r.document.actor,{'business':r.business_id,'branch':r.document.branch_id})\n"
+                "args=(r.document.date,r.document.date)\n"
+                "assert report(ctx,'profit',*args)[0]['rows'][-1][-1]==21\n"
+                "assert report(ctx,'stock',*args)[1]['rows']==[(8,8,0)]\n"
+                "assert report(ctx,'cash',*args)[0]['rows'][-1][-1]==25\n"
+                "print('PASS Financial reports read pre-accounting POS and stock entries without rewriting history')")
             run(sys.executable, "manage.py", "migrate", "--check")
             run(sys.executable, "manage.py", "check")
             run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")

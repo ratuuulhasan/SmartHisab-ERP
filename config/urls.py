@@ -9,6 +9,7 @@ urlpatterns = [
     path("", include("apps.trading.urls")),
     path("", include("apps.pos.urls")),
     path("", include("apps.corrections.urls")),
+    path("", include("apps.accounting.urls")),
     path("", include("apps.subscriptions.urls")),
     path("", views.home, name="home"),
     path("accounts/login/", Login.as_view(), name="login"),

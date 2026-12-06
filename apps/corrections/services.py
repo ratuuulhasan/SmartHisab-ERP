@@ -102,6 +102,8 @@ def effect(ctx,user,req,name,key,digest,shift):
         total = money(sum((abs(value) for _,_,value in changes),start=Decimal(0)))
         operation = {"dispatch":"transfer_out","receive":"transfer_in","recall":"transfer_recall"}[name] if req.kind=="transfer" else req.kind
     location = req.destination if name=="receive" else req.warehouse
+    from apps.accounting.calendar import require_open
+    require_open(ctx.business, timezone.localdate())
     doc = Document.objects.create(business=ctx.business,branch=ctx.branch,warehouse=location,
                                   contact=req.source.contact if is_return else None,source=req.source,
                                   operation=operation,key=key,digest=digest,actor=user,date=timezone.localdate(),total=total)

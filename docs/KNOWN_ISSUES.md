@@ -1,5 +1,7 @@
 # Open issues
 
+- K-013. Phase 07 reconciles one BDT Bank control balance per branch against manually entered statements. The first statement starts from zero and includes the opening deposit. Subsequent statements continue the previous closing balance. Separate external bank accounts, automated feeds and statutory filing require additional scope or review. Finalized statements and period locks are permanent. Confirm branch mappings, opening balances, reporting volume and operating procedures in staging.
+
 - K-012. Bank refunds are manual records. Confirm provider settlement outside the ERP before recording a bank refund. Quarantined quantity and recoverable value are recorded on the return lines. A subsequent quarantine repair or disposal workflow is outside Phase 06. Cross-branch transfers are received from the destination branch. After receipt, initiate a separately approved transfer for stock that physically moves back.
 
 - K-011. POS records cash and manually acknowledged bank/card payments in BDT. Browser printing and PDF output can be exercised locally. Each physical thermal printer, driver, roll length and scanner still needs a device test. Live acquiring, fiscal certification and returns have separate acceptance gates. Count discrepancies are retained for review.

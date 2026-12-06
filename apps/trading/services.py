@@ -12,6 +12,7 @@ from django.utils import timezone
 from rest_framework import serializers
 
 from apps.catalogue.models import Variant
+from apps.accounting.calendar import require_open
 from apps.subscriptions.policy import require_access
 from apps.tenants.context import resolve
 from apps.tenants.models import AccessEvent, Warehouse
@@ -102,7 +103,7 @@ def account_due(doc):
     """Receipt/opening payable less active payments applied to that exact document."""
     if doc.followups.filter(operation="reverse").exists():
         return Decimal(0)
-    settled = doc.followups.filter(operation="payment").exclude(followups__operation="reverse")
+    settled = doc.followups.filter(operation__in=["payment","book_pay","book_collect"]).exclude(followups__operation="reverse")
     returned = doc.followups.filter(operation="purchase_return").aggregate(v=Sum("settlement__applied_due"))["v"] or 0
     return doc.total - (settled.aggregate(value=Sum("total"))["value"] or 0) - returned
 
@@ -224,6 +225,7 @@ def _post(user, session, business, branch, operation, raw):
         if source.followups.filter(followups__date__gt=data["date"]).exists():
             raise ValidationError("Reversal date precedes a dependent payment reversal.")
         total = source.total
+    require_open(ctx.business, data["date"])
     doc = Document.objects.create(business=ctx.business, branch=ctx.branch, actor=user, key=data["key"], digest=digest,
                                   operation=operation, source=source, warehouse=warehouse, contact=contact,
                                   date=data["date"], total=total, landed=freight)

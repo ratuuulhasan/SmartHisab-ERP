@@ -1,5 +1,11 @@
 # Decision record
 
+## Phase 07
+
+- D-030. Retain the Phase 04 immutable debit/credit pairs and posting-event seal. Code existing control accounts without rewriting historical rows. Tenant-defined accounts have a unique code, fixed class and fixed cash flow classification. Archiving preserves historical reporting and reversal.
+- D-031. Fiscal years contain calendar-month periods with partial first and last months when needed. Closing freezes the defined dates across branches and posting modules. An open-period reversal preserves the original. The balance sheet derives prior and current earnings from posted results, so annual closing creates no duplicate income or equity journal.
+- D-032. Allocate a payment to one eligible open item per posting key. Bank reconciliation uses branch bank ledger pairs, signed statement amounts and immutable matches. Uncleared deposits and withdrawals carry forward. Internal cash-to-bank transfers cancel in consolidated cash flow.
+
 ## Phase 06
 
 - D-026. Require a reason and a second authorized user to approve a proposal. Its original content is immutable. Revalidate quantities, scope, credit and stock at posting under the existing business lock. Persist command UUIDs, action results and audit history.

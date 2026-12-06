@@ -61,7 +61,8 @@ def contact(request, business, branch, pk=None):
 
 
 def branch_documents(ctx):
-    return Document.objects.filter(business=ctx.business, branch=ctx.branch)
+    # Purchasing can read allocations against its open items; general accounting vouchers use books permissions.
+    return Document.objects.filter(business=ctx.business, branch=ctx.branch).exclude(memo__isnull=False,contact__isnull=True)
 
 
 @login_required

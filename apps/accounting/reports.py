@@ -1,0 +1,157 @@
+from collections import defaultdict
+from decimal import Decimal
+from django.core.exceptions import PermissionDenied, ValidationError
+from django.db.models import Q, Sum
+
+from apps.trading.models import Document, JournalTransfer, Movement
+from .chart import TENDER, chart
+from .models import BankMatch, FiscalYear, Statement
+
+ZERO = Decimal("0.00")
+REPORTS = {"trial":"Trial balance","profit":"Profit and loss","balance":"Balance sheet","cash":"Cash flow",
+           "ledger":"General ledger","parties":"Customer and supplier subledgers","tax":"Output tax",
+           "bank":"Bank reconciliation","chart":"Chart of accounts","stock":"Inventory reconciliation"}
+
+
+def table(title, headings, rows):
+    return {"title":title,"headings":headings,"rows":list(rows)}
+
+
+def open_items(docs):
+    balances = defaultdict(lambda: [ZERO,ZERO])
+    for d in docs.filter(contact__isnull=False).select_related("source__source","receipt","settlement").iterator():
+        op,sign,original = d.operation,1,d
+        if op=="reverse" and d.source_id:
+            original,op,sign = d.source,d.source.operation,-1
+        ar = ap = ZERO
+        if op=="sale":
+            ar = original.receipt.due
+        elif op=="opening_ar":
+            ar = original.total
+        elif op in ("receive","opening_ap"):
+            ap = original.total
+        elif op in ("collection","book_collect"):
+            ar = -original.total
+        elif op in ("payment","book_pay"):
+            ap = -original.total
+        elif op=="sale_return":
+            ar = -original.settlement.applied_due
+        elif op=="purchase_return":
+            ap = -original.settlement.applied_due
+        balances[d.contact_id][0] += sign*ar
+        balances[d.contact_id][1] += sign*ap
+    return balances
+
+
+def report(ctx,kind,start,end,*,all_branches=False,account="",contact=None):
+    if all_branches and not ctx.owner:
+        raise PermissionDenied
+    if kind not in REPORTS or start>end:
+        raise ValidationError("Invalid report or date range.")
+    chart_rows = chart(ctx.business)
+    if account and account not in chart_rows:
+        raise ValidationError("Unknown chart account.")
+    docs = Document.objects.filter(business=ctx.business,date__lte=end,postingevent__isnull=False)
+    if not all_branches:
+        docs = docs.filter(branch=ctx.branch)
+    pairs = JournalTransfer.objects.filter(business=ctx.business,document__in=docs)
+    if contact:
+        docs = docs.filter(contact_id=contact)
+        pairs = pairs.filter(document__contact_id=contact)
+    def grouped(query):
+        return query.values_list("debit__name","credit__name").annotate(value=Sum("amount")).order_by()
+    def turnover(query):
+        out = defaultdict(lambda:[ZERO,ZERO])
+        for debit,credit,value in grouped(query):
+            out[debit][0] += value
+            out[credit][1] += value
+        return out
+    if kind=="chart":
+        return [table("Chart",["Code","Account","Class","Cash flow","Active"],
+                      ((r["code"],r["name"],r["kind"],r["flow"],r["active"]) for r in sorted(chart_rows.values(),key=lambda r:r["code"])))]
+    before = pairs.filter(document__date__lt=start)
+    during = pairs.filter(document__date__gte=start)
+    opening,current = turnover(before),turnover(during)
+    def net(row):
+        return row[0]-row[1]
+    names = sorted(set(opening)|set(current),key=lambda n:chart_rows[n]["code"])
+    balances = {n:net(opening[n])+net(current[n]) for n in names}
+    if kind=="trial":
+        rows = [(n,net(opening[n]),*current[n],max(balances[n],ZERO),max(-balances[n],ZERO)) for n in names]
+        totals = ["Total",*(sum(col,ZERO) for col in zip(*(r[1:] for r in rows)))] if rows else ["Total",*[ZERO]*5]
+        return [table("Trial balance",["Account","Opening (Dr − Cr)","Debits","Credits","Closing Dr","Closing Cr"],[*rows,totals])]
+    if kind=="profit":
+        rows = [(n,chart_rows[n]["kind"],-net(current[n])) for n in names if chart_rows[n]["kind"] in ("income","expense")]
+        return [table("Recognized results",["Account","Class","Income / (expense)"],[*rows,("Net profit","",sum((r[2] for r in rows),ZERO))])]
+    if kind=="balance":
+        year = FiscalYear.objects.filter(business=ctx.business,start__lte=end,end__gte=end).first()
+        cutoff = year.start if year else end.replace(month=1,day=1)
+        prior = turnover(pairs.filter(document__date__lt=cutoff))
+        results = [n for n in names if chart_rows[n]["kind"] in ("income","expense")]
+        retained = -sum((net(prior[n]) for n in results),ZERO)
+        profit = -sum((balances[n] for n in results),ZERO)-retained
+        assets = [(n,v) for n,v in balances.items() if chart_rows[n]["kind"]=="asset"]
+        claims = [(n,-v) for n,v in balances.items() if chart_rows[n]["kind"] in ("liability","equity")]
+        claims.extend([("Prior earnings",retained),("Fiscal year earnings",profit)])
+        return [table("Assets",["Account","BDT"],[*assets,("Total assets",sum((r[1] for r in assets),ZERO))]),
+                table("Liabilities and equity",["Account","BDT"],[*claims,("Total liabilities and equity",sum((r[1] for r in claims),ZERO))])]
+    if kind=="cash":
+        flows = defaultdict(lambda:ZERO)
+        for debit,credit,value in grouped(during):
+            if (debit in TENDER)!=(credit in TENDER):
+                other = credit if debit in TENDER else debit
+                flows[chart_rows[other]["flow"]] += value if debit in TENDER else -value
+        return [table("Cash and bank",["Classification","BDT"],[
+            ("Opening",sum((net(opening[n]) for n in TENDER),ZERO)),
+            *((name,flows[name]) for name in ("operating","investing","financing")),
+            ("Closing",sum((balances.get(n,ZERO) for n in TENDER),ZERO))])]
+    if kind=="parties":
+        items = open_items(docs)
+        controls = defaultdict(lambda:[ZERO,ZERO])
+        labels = dict(docs.exclude(contact=None).values_list("contact_id","contact__name"))
+        for pk,debit,credit,value in pairs.values_list("document__contact_id","debit__name","credit__name").annotate(v=Sum("amount")).order_by():
+            controls[pk][0] += value*((debit=="Receivables")-(credit=="Receivables"))
+            controls[pk][1] += value*((credit=="Payables")-(debit=="Payables"))
+        ids = set(items)|{pk for pk,v in controls.items() if any(v)}
+        rows = [(labels.get(pk,"Unassigned"),*items[pk],*controls[pk],items[pk][0]-controls[pk][0],items[pk][1]-controls[pk][1]) for pk in sorted(ids,key=lambda x:x or 0)]
+        return [table("Open items versus control accounts",["Contact","AR open","AP open","AR ledger","AP ledger","AR difference","AP difference"],rows)]
+    if kind=="stock":
+        values = Movement.objects.filter(business=ctx.business,document__in=docs).values_list(
+            "warehouse__name").annotate(value=Sum("value")).order_by("warehouse__name")
+        warehouses = list(values)
+        stock = sum((v for _,v in warehouses),ZERO)
+        book = balances.get("Stock",ZERO)
+        return [table("Stock on hand",["Warehouse","Movement value"],warehouses),
+                table("Inventory control",["Movement value","Stock ledger","Difference"],[(stock,book,stock-book)])]
+    if kind=="bank":
+        statements = Statement.objects.filter(business=ctx.business,end__lte=end)
+        if not all_branches:
+            statements = statements.filter(branch=ctx.branch)
+        unsettled = pairs.filter(Q(debit__name="Bank")|Q(credit__name="Bank")).filter(Q(bankmatch__isnull=True)|Q(bankmatch__statement__end__gt=end))
+        cleared = sum((s.closing for s in statements.order_by("branch_id","-end").distinct("branch_id")),ZERO)
+        pending = [(p.pk,p.document.date,p.document_id,p.amount if p.debit.name=="Bank" else -p.amount)
+                   for p in unsettled.select_related("debit","document").order_by("document__date","pk")]
+        book = balances.get("Bank",ZERO)
+        return [table("Reconciliation as of end date",["Bank ledger","Statement balance","Outstanding","Difference"],
+                      [(book,cleared,sum((row[-1] for row in pending),ZERO),book-cleared-sum((row[-1] for row in pending),ZERO))]),
+                table("Unmatched bank entries",["Pair ID","Date","Document","Signed BDT"],pending),
+                table("Final statements",["Start","End","Opening","Closing"],statements.order_by("-end").values_list("start","end","opening","closing")),
+                table("Cleared entries",["Statement","Date","Bank reference","Pair ID","BDT"],
+                      BankMatch.objects.filter(statement__in=statements).order_by("date","pk").values_list("statement_id","date","reference","pair_id","value"))]
+    if kind=="tax":
+        account = "Output tax"
+    logs = during.select_related("document__contact","document__memo","debit","credit")
+    if account:
+        logs = logs.filter(Q(debit__name=account)|Q(credit__name=account))
+    running = net(opening[account]) if account else None
+    rows = []
+    for p in logs.order_by("document__date","document_id","pk"):
+        if account:
+            running += p.amount if p.debit.name==account else -p.amount
+        memo = getattr(p.document,"memo",None)
+        rows.append((p.document.date,p.document_id,p.document.operation,memo.reason if memo else "",p.document.contact or "",p.debit.name,p.credit.name,p.amount,running if account else ""))
+    ledger = table(account or "All postings",["Date","Document","Operation","Reason","Contact","Debit","Credit","BDT","Balance (Dr − Cr)"],rows)
+    if kind=="tax":
+        return [table("Output tax payable",["Opening","Debits","Credits","Closing"],
+                      [(-net(opening[account]),*current[account],-balances.get(account,ZERO))]),ledger]
+    return [ledger]

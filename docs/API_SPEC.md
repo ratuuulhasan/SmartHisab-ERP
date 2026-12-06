@@ -1,5 +1,11 @@
 # API contract
 
+### Financial books
+
+Session endpoints under `/api/v1/books/{business}/{branch}/` require the accounting entitlement and `books.view`. GET `reports/{kind}/` returns titled tables, column headings and row cells. Dates use ISO format and BDT amounts are serialized as strings. Supply start/end for the reporting interval, account or contact for the general ledger, and contact for subledgers. Owners can request all_branches. Balance sheet, bank and inventory use the end date. Profit and loss and cash flow use the full interval.
+
+POST `actions/{operation}/` accepts the fields in openapi.json. Posting and reconciliation take a caller-generated UUID key. An identical replay returns the existing ID. Changed content with the same key gives HTTP 409. Accounting setup requires the owner. Bank reconciliation requires books.bank. Other vouchers require books.post. Send the CSRF header for session writes.
+
 ### Returns and stock control
 
 Use `/api/v1/corrections/{business}/{branch}/` with session authentication and CSRF. GET eligible/{id}/ returns the remaining quantities from a sale or purchase receipt. GET count-sheet/{id}/ takes a warehouse ID and issues the required physical count cutoff_token. POST requests/ takes key, kind, warehouse, reason and lines. Returns identify the original source and payout method. Exchanges include replacement cart lines and any extra cash/bank. Transfers identify a destination warehouse. Count lines contain observed quantities, and adjustment lines contain signed changes.

@@ -37,6 +37,9 @@ class Warehouse(NamedRecord):
 
 
 class Grant(models.TextChoices):
+    BOOK_VIEW = "books.view", "Read branch books and reports"
+    BOOK_POST = "books.post", "Post and reverse accounting entries"
+    BOOK_BANK = "books.bank", "Reconcile branch bank statements"
     CORRECT_REQUEST = "correct.request", "Request stock changes and returns"
     CORRECT_APPROVE = "correct.approve", "Approve or reject stock changes and returns"
     CORRECT_POST = "correct.post", "Post approved returns, dispatch and receive stock"

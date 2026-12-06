@@ -18,8 +18,8 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 |P05-002|completed|Verified scanner cart, hold/resume, discounts, taxes, split tender, atomic journal/stock posting, replay, last-stock races and all three receipt sizes on PostgreSQL and Chrome|
 |P06-001|completed|Verified linked full/partial sales and purchase returns, rounding residuals, credit redemption, drawer refund and atomic exchange settlement on PostgreSQL|
 |P06-002|completed|Verified independent approval, transit custody, competing receipt and recall, adjustments and physical count cutoffs on PostgreSQL|
-|P07-001|pending|Implement account maintenance, fiscal periods, closing, reversal, expenses, income and bank matching|
-|P07-002|pending|Implement trial balance, P&L, balance sheet, cash flow, tax and AR/AP reconciliation|
+|P07-001|completed|Verified chart maintenance, period and year close, reversals, vouchers, allocations and bank matching on PostgreSQL|
+|P07-002|completed|Verified dated financial statements, stock, tax, AR/AP reconciliation, branch scope and historical upgrade. Chrome posted and reported an expense.|
 |P08-001|pending|Build real dashboards, report filters, pagination, localization and responsive themes|
 |P08-002|pending|Build templates, dry-run imports, safe exports and permission-checked print/download flows|
 |P09-001|pending|Build CRM, memberships, promotions, loyalty and gift-card ledgers|

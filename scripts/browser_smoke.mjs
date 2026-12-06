@@ -193,6 +193,18 @@ try {
     await evaluate("const reason=document.querySelector('[name=reason]');reason.value='Customer returned item';reason.form.elements.payout.value='bank';reason.form.requestSubmit()");
     await waitFor("document.querySelector('h1')?.textContent.startsWith('Sales return #')");
     const returnUrl = await evaluate('location.href');
+    const books = pos.replace('/pos/', '/books/');
+    await command('Page.navigate',{url:books+'actions/account/'},sessionId);
+    await waitFor("Boolean(document.querySelector('#id_code'))");
+    await evaluate("const f=document.querySelector('#id_code').form; f.elements.code.value='5490'; f.elements.name.value='Shop supplies'; f.elements.kind.value='expense'; f.requestSubmit()");
+    await waitFor("document.querySelector('h1')?.textContent==='General ledger'");
+    await command('Page.navigate',{url:books+'actions/expense/'},sessionId);
+    await waitFor("Boolean(document.querySelector('#id_debit'))");
+    await evaluate("const f=document.querySelector('#id_debit').form; f.elements.debit.value='Shop supplies'; f.elements.credit.value='Bank'; f.elements.amount.value='7.25'; f.elements.reason.value='Packaging'; f.requestSubmit()");
+    await waitFor("document.querySelector('td') && document.body.innerText.includes('Shop supplies')");
+    await command('Page.navigate',{url:books+'reports/profit/'},sessionId);
+    await waitFor("document.querySelector('tbody')?.innerText.includes('-7.25')");
+    console.log('PASS Chrome chart account, posted expense and profit and loss report');
     await evaluate("document.querySelector('header form').requestSubmit()");
     await command('Page.navigate',{url:BASE_URL+'/accounts/login/'},sessionId);
     await waitFor("Boolean(document.querySelector('#id_password'))");

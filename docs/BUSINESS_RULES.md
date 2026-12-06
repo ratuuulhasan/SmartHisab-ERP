@@ -1,5 +1,11 @@
 # Posting and commercial rules
 
+### Financial statements and close
+
+Read only documents with a posting event. Trial balance carries the opening debit-minus-credit balance, period debits and credits, and ending debit or credit. Profit and loss includes posted revenue, returns, cost of goods sold and expenses. Balance sheet carries earlier earnings into equity and shows earnings since fiscal year start separately. The calendar year supplies that start when no fiscal year covers the report date. Cash flow classifies external cash movements by the counter-account and excludes internal cash/bank movements. Reconcile inventory movements and contact open items to their own control accounts at the report end date.
+
+Owners define fiscal years and lock elapsed periods across all branches, including branches without accounting access. Dates outside explicitly locked periods remain open for authorized postings. Reverse accounting vouchers in an open period using the opposite legs; reverse stock and sale effects through their originating modules. Back-office cash allocations affect the cash control account independently of a cashier shift. Use the POS collection workflow for a physical cashier drawer. Bank matching associates posted pairs with bank evidence without generating a second cash entry.
+
 ### Posted returns and stock control
 
 Return Clearing bridges the reversing entries and their settlement. Each posted return clears to zero. An original invoice's collectible due excludes collections and applied return credit. Supplier payable uses the equivalent purchase allocation. Store credit is a named customer liability; supplier credit is a named supplier asset. Redeeming either checks the contact's available balance while holding the business lock. Cash refunds reduce the posting cashier's open drawer. Exchanges first reduce original due, then apply the remaining entitlement to the new POS sale. A difference uses the approved settlement method or the replacement sale's tender/credit rules.
