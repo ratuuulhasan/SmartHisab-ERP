@@ -25,11 +25,13 @@ from .models import AccountDetail, BankMatch, FiscalYear, Memo, Period, Statemen
 SETUP = {"year","lock","close","account","archive"}
 
 
-def scope(user, session, business, branch, op=None, *, lock=False):
+def scope(user, session, business, branch, op=None, *, lock=False, export=False):
     ctx = resolve(user, session, lock=lock)
     if ctx.business.pk!=business or not ctx.branch or ctx.branch.pk!=branch or not ctx.allows("books.view"):
         raise PermissionDenied
-    require_access(ctx.business,"accounting","write" if op else "read")
+    if export and not ctx.allows("books.export"):
+        raise PermissionDenied
+    require_access(ctx.business,"accounting","export" if export else "write" if op else "read")
     if op in SETUP and not ctx.owner:
         raise PermissionDenied
     if op and op not in SETUP and not ctx.allows("books.bank" if op=="reconcile" else "books.post"):

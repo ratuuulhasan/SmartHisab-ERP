@@ -1,17 +1,18 @@
-{% extends "base.html" %}{% block content %}
+{% extends "base.html" %}{% load books_ui %}{% block content %}
+{% if books_read %}<nav><a href="{% url 'books' ctx.business.pk ctx.branch.pk 'dashboard' %}">{{ "Business dashboard"|ui }}</a></nav>{% endif %}
 <h1>{% if ctx %}{{ ctx.business.name }}{% else %}Choose a business{% endif %}</h1>
-{% if catalogue_read %}<nav><a href="{% url 'catalogue' ctx.business.pk %}">Product catalogue</a></nav>{% endif %}
-{% if trading_read %}<nav><a href="{% url 'trade' ctx.business.pk ctx.branch.pk %}">Stock and purchasing</a></nav>{% endif %}
-{% if pos_read %}<nav><a href="{% url 'pos' ctx.business.pk ctx.branch.pk %}">Point of sale</a></nav>{% endif %}
-{% if corrections_read %}<nav><a href="{% url 'corrections' ctx.business.pk ctx.branch.pk %}">Returns and stock control</a></nav>{% endif %}
-{% if books_read %}<nav><a href="{% url 'books' ctx.business.pk ctx.branch.pk 'trial' %}">Financial books</a></nav>{% endif %}
+{% if catalogue_read %}<nav><a href="{% url 'catalogue' ctx.business.pk %}">{{ "Product catalogue"|ui }}</a></nav>{% endif %}
+{% if trading_read %}<nav><a href="{% url 'trade' ctx.business.pk ctx.branch.pk %}">{{ "Stock and purchasing"|ui }}</a></nav>{% endif %}
+{% if pos_read %}<nav><a href="{% url 'pos' ctx.business.pk ctx.branch.pk %}">{{ "Point of sale"|ui }}</a></nav>{% endif %}
+{% if corrections_read %}<nav><a href="{% url 'corrections' ctx.business.pk ctx.branch.pk %}">{{ "Returns and stock control"|ui }}</a></nav>{% endif %}
+{% if books_read %}<nav><a href="{% url 'books' ctx.business.pk ctx.branch.pk 'trial' %}">{{ "Financial books"|ui }}</a></nav>{% endif %}
 <section><form method="post" action="{% url 'switch' 'business' %}">{% csrf_token %}
-<label for="business">Business</label><select name="id" id="business" required><option value="">Choose business</option>
+<label for="business">{{ "Business"|ui }}</label><select name="id" id="business" required><option value="">{{ "Choose business"|ui }}</option>
 {% for m in memberships %}<option value="{{ m.business_id }}" {% if m.business_id == ctx.business.pk %}selected{% endif %}>{{ m.business.name }}</option>{% endfor %}</select>
-<button>Open business</button></form><p><a href="{% url 'business-create' %}">Create business</a></p></section>
-{% for item in announcements %}<section><h2>{{ item.title }}</h2><p>{{ item.body }}</p></section>{% endfor %}{% for grant in support_grants %}<p><a href="{% url 'support-summary' grant.pk %}">Authorized summary · {{ grant.business.name }}</a></p>{% endfor %}{% if ctx %}{% if ctx.owner %}<p><a href="{% url 'billing' ctx.business.pk %}">Subscription and support</a> · {{ terms.state }}</p>{% endif %}{% if branch_read %}<section><h2>Branches</h2><form method="post" action="{% url 'switch' 'branch' %}">{% csrf_token %}
-<input type="hidden" name="business" value="{{ ctx.business.pk }}"><label for="branch">Active branch</label><select name="id" id="branch" required>
-<option value="">Choose branch</option>{% for b in branches %}<option value="{{ b.pk }}" {% if b.pk == ctx.branch.pk %}selected{% endif %}>{{ b.name }}</option>{% endfor %}</select><button>Open branch</button></form>
+<button>{{ "Open business"|ui }}</button></form><p><a href="{% url 'business-create' %}">{{ "Create business"|ui }}</a></p></section>
+{% for item in announcements %}<section><h2>{{ item.title }}</h2><p>{{ item.body }}</p></section>{% endfor %}{% for grant in support_grants %}<p><a href="{% url 'support-summary' grant.pk %}">Authorized summary · {{ grant.business.name }}</a></p>{% endfor %}{% if ctx %}{% if ctx.owner %}<p><a href="{% url 'billing' ctx.business.pk %}">Subscription and support</a> · {{ terms.state }}</p>{% endif %}{% if branch_read %}<section><h2>{{ "Branches"|ui }}</h2><form method="post" action="{% url 'switch' 'branch' %}">{% csrf_token %}
+<input type="hidden" name="business" value="{{ ctx.business.pk }}"><label for="branch">{{ "Active branch"|ui }}</label><select name="id" id="branch" required>
+<option value="">{{ "Choose branch"|ui }}</option>{% for b in branches %}<option value="{{ b.pk }}" {% if b.pk == ctx.branch.pk %}selected{% endif %}>{{ b.name }}</option>{% endfor %}</select><button>{{ "Open branch"|ui }}</button></form>
 {% if 'branch.create' in grants %}<p><a href="{% url 'manage' 'branch' %}">Add branch</a></p>{% endif %}
 {% if ctx.branch and 'branch.edit' in grants %}<a href="{% url 'edit' 'branch' ctx.branch.pk %}">Edit {{ ctx.branch.name }}</a>{% endif %}</section>{% endif %}
 {% if ctx.branch and branch_read %}<section><h2>{{ ctx.branch.name }} warehouses</h2>{% if 'warehouse.view' in grants %}<ul>{% for w in warehouses %}<li>{{ w.name }} {% if 'warehouse.edit' in grants %}<a href="{% url 'edit' 'warehouse' w.pk %}">Edit</a>{% endif %}</li>{% empty %}<li>No warehouses yet.</li>{% endfor %}</ul>{% endif %}

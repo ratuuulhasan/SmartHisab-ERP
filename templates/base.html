@@ -1,5 +1,10 @@
-{% load static %}<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}Workspace{% endblock %} · SmartHisab ERP</title><link rel="stylesheet" href="{% static 'app.css' %}"></head>
-<body style="--primary:{{ branding.color|default:'#B51030' }}"><header><a href="/">{{ branding.name|default:"SmartHisab ERP" }}</a>{% if user.is_superuser %}<a href="{% url 'platform' %}">Platform</a>{% endif %}{% if user.is_authenticated %}<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Sign out</button></form>{% endif %}</header>
-<main>{% if branding.maintenance %}<p role="status">Maintenance in progress. Workspace changes are paused.</p>{% endif %}{% block content %}{% endblock %}</main></body></html>
+{% load static i18n books_ui %}{% get_current_language as language %}<!doctype html>
+<html lang="{{ language }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ "Workspace"|ui }}{% endblock %} · SmartHisab ERP</title><link rel="stylesheet" href="{% static 'app.css' %}"><script defer src="{% static 'preferences.js' %}"></script></head>
+<body style="--primary:{{ branding.color|default:'#B51030' }}"><a class="skip" href="#main">{{ "Skip to content"|ui }}</a>
+<header><a href="/">{{ branding.name|default:"SmartHisab ERP" }}</a>{% if user.is_superuser %}<a href="{% url 'platform' %}">{{ "Platform"|ui }}</a>{% endif %}
+{% if user.is_authenticated %}<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>{{ "Sign out"|ui }}</button></form>{% endif %}
+<form method="post" action="{% url 'set_language' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+<label for="language">{{ "Language"|ui }}</label><select name="language" id="language"><option value="en" lang="en" {% if language == 'en' %}selected{% endif %}>English</option><option value="bn" lang="bn" {% if language == 'bn' %}selected{% endif %}>বাংলা</option></select><button>{{ "Apply"|ui }}</button></form>
+<button type="button" id="theme" hidden aria-pressed="false">{{ "Dark theme"|ui }}</button></header>
+<main id="main" tabindex="-1">{% if branding.maintenance %}<p role="status">Maintenance in progress. Workspace changes are paused.</p>{% endif %}{% block content %}{% endblock %}</main></body></html>

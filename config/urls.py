@@ -5,6 +5,7 @@ from apps.authentication.views import Login, Reset
 from apps.tenants import api, views
 
 urlpatterns = [
+    path("language/", include("django.conf.urls.i18n")),
     path("", include("apps.catalogue.urls")),
     path("", include("apps.trading.urls")),
     path("", include("apps.pos.urls")),

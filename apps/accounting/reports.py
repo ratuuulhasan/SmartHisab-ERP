@@ -1,14 +1,16 @@
 from collections import defaultdict
 from decimal import Decimal
 from django.core.exceptions import PermissionDenied, ValidationError
-from django.db.models import Q, Sum
+from django.db.models import Case, F, Q, Sum, Value, When, Window
+from django.db.models.functions import Coalesce
 
 from apps.trading.models import Document, JournalTransfer, Movement
 from .chart import TENDER, chart
 from .models import BankMatch, FiscalYear, Statement
+from .dashboard import activity, stock_items
 
 ZERO = Decimal("0.00")
-REPORTS = {"trial":"Trial balance","profit":"Profit and loss","balance":"Balance sheet","cash":"Cash flow",
+REPORTS = {"dashboard":"Business dashboard","inventory":"Stock by item","trial":"Trial balance","profit":"Profit and loss","balance":"Balance sheet","cash":"Cash flow",
            "ledger":"General ledger","parties":"Customer and supplier subledgers","tax":"Output tax",
            "bank":"Bank reconciliation","chart":"Chart of accounts","stock":"Inventory reconciliation"}
 
@@ -43,7 +45,7 @@ def open_items(docs):
     return balances
 
 
-def report(ctx,kind,start,end,*,all_branches=False,account="",contact=None):
+def report(ctx,kind,start,end,*,all_branches=False,account="",contact=None,lazy_rows=False):
     if all_branches and not ctx.owner:
         raise PermissionDenied
     if kind not in REPORTS or start>end:
@@ -54,6 +56,10 @@ def report(ctx,kind,start,end,*,all_branches=False,account="",contact=None):
     docs = Document.objects.filter(business=ctx.business,date__lte=end,postingevent__isnull=False)
     if not all_branches:
         docs = docs.filter(branch=ctx.branch)
+    if kind=="inventory":
+        items = stock_items(docs)
+        return [{"title":"Stock by item","headings":["Warehouse","SKU","Product","Quantity","Stock value"],
+                 "rows":items if lazy_rows else list(items)}]
     pairs = JournalTransfer.objects.filter(business=ctx.business,document__in=docs)
     if contact:
         docs = docs.filter(contact_id=contact)
@@ -76,6 +82,13 @@ def report(ctx,kind,start,end,*,all_branches=False,account="",contact=None):
         return row[0]-row[1]
     names = sorted(set(opening)|set(current),key=lambda n:chart_rows[n]["code"])
     balances = {n:net(opening[n])+net(current[n]) for n in names}
+    if kind=="dashboard":
+        days = activity(docs,start)
+        profit = -sum((net(current[n]) for n in names if chart_rows[n]["kind"] in ("income","expense")),ZERO)
+        return [table("Summary",["Metric","BDT"],[
+            ("Net sales",sum((r[1] for r in days),ZERO)),("Net purchases",sum((r[2] for r in days),ZERO)),
+            ("Net profit",profit),("Closing stock value",balances.get("Stock",ZERO))]),
+            table("Sales and purchases",["Date","Net sales","Net purchases"],days)]
     if kind=="trial":
         rows = [(n,net(opening[n]),*current[n],max(balances[n],ZERO),max(-balances[n],ZERO)) for n in names]
         totals = ["Total",*(sum(col,ZERO) for col in zip(*(r[1:] for r in rows)))] if rows else ["Total",*[ZERO]*5]
@@ -140,17 +153,19 @@ def report(ctx,kind,start,end,*,all_branches=False,account="",contact=None):
                       BankMatch.objects.filter(statement__in=statements).order_by("date","pk").values_list("statement_id","date","reference","pair_id","value"))]
     if kind=="tax":
         account = "Output tax"
-    logs = during.select_related("document__contact","document__memo","debit","credit")
+    order = ["document__date","document_id","pk"]
+    logs = during
     if account:
         logs = logs.filter(Q(debit__name=account)|Q(credit__name=account))
-    running = net(opening[account]) if account else None
-    rows = []
-    for p in logs.order_by("document__date","document_id","pk"):
-        if account:
-            running += p.amount if p.debit.name==account else -p.amount
-        memo = getattr(p.document,"memo",None)
-        rows.append((p.document.date,p.document_id,p.document.operation,memo.reason if memo else "",p.document.contact or "",p.debit.name,p.credit.name,p.amount,running if account else ""))
-    ledger = table(account or "All postings",["Date","Document","Operation","Reason","Contact","Debit","Credit","BDT","Balance (Dr − Cr)"],rows)
+        signed = Case(When(debit__name=account,then=F("amount")),default=-F("amount"))
+        running = Window(Sum(signed),order_by=order) + Value(net(opening[account]))
+    else:
+        running = Value("")
+    rows = logs.annotate(reason=Coalesce("document__memo__reason",Value("")),party=Coalesce("document__contact__name",Value("")),
+                         running=running).order_by(*order).values_list("document__date","document_id","document__operation",
+                         "reason","party","debit__name","credit__name","amount","running")
+    ledger = {"title":account or "All postings","headings":["Date","Document","Operation","Reason","Contact","Debit","Credit","BDT","Balance (Dr − Cr)"],
+              "rows":rows if lazy_rows else list(rows)}
     if kind=="tax":
         return [table("Output tax payable",["Opening","Debits","Credits","Closing"],
                       [(-net(opening[account]),*current[account],-balances.get(account,ZERO))]),ledger]

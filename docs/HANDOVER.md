@@ -1,4 +1,12 @@
-# Engineering handover · Phase 07
+# Engineering handover · Phase 08
+
+Recovery started at 3464be7. Seventeen tracked files had edits. Dashboard queries, PDF and spreadsheet rendering, font and chart assets, import batch migration, localized templates and regression tests were present outside the last commit. Project status and both backlog items still pointed to Phase 07 or pending work. Recovery retained the implementation, verified independent expired export/read policies and migration totals, serialized PDF font usage, preserved Excel precision and repaired an early click on a deferred return-form control. Apply catalogue/0003_productimport with normal migrations.
+
+Use the accounting entitlement and books.view for the branch dashboard. Add books.export for downloads and the print route. Reports share the verified branch and date selectors. From Product catalogue → Import templates, upload the CSV or Products workbook, review errors, then apply a ready batch from the same branch as the same user with product.edit and product.import. Replaying the batch returns its recorded state.
+
+Install the pinned requirements and preserve the vendored assets and notices. Run `.\.venv\Scripts\python.exe scripts/check_postgres.py` and, with CHROME_BIN set, `.\.venv\Scripts\python.exe scripts/check_browser.py`. Both use disposable PostgreSQL clusters. PROJECT_STATUS.md records the latest run. See K-014 for release-stage checks.
+
+## Phase 07 history
 
 Recovery started at 69d6c57 with nine modified tracked files and untracked accounting services, views, templates and two migrations. The backlog still showed both Phase 07 tasks pending. There were no accounting tests or Phase 07 handover. Recovery retained that work, checked posting guards, and added regression coverage for earlier business modules, migration upgrades, independent PostgreSQL sessions and Chrome.
 
@@ -72,6 +80,6 @@ npm.cmd ci --prefix scripts --ignore-scripts
 The browser check uses Node 24+ as a local Chrome test client. Production uses Python/WSGI. For the deployment configuration check, export .env.example variables in the process environment and run `python manage.py check --deploy --settings=config.settings.production`. For sandbox Git ownership errors, pass a per-command safe.directory for this specific trusted checkout (K-004).
 
 ## Next implementation step
-Await Phase 08 authorization. P08-001 starts with database-backed dashboard metrics and report filters.
+Await Phase 09 authorization. P09-001 starts with CRM and the membership, promotion, loyalty and gift-card models and ledger contracts.
 
 For local Phase 02 operator setup, run `python manage.py createsuperuser`, then open /platform/ and publish an offer. Select its trial in Platform settings. The owner billing page is available from the selected workspace. Run `python manage.py schedule_subscription_expiry --limit 200` and `python manage.py schedule_subscription_renewals --limit 200` with that environment's credentials. Live cron and provider-side payment verification were outside this local run.

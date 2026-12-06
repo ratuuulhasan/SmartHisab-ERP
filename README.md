@@ -1,5 +1,11 @@
 # SmartHisab ERP
 
+## Reports and product imports
+
+Open **Business dashboard** from an active branch to see posted net sales, net purchases, profit and closing inventory. Choose a date interval and branch, then use the stock and financial report links to inspect the figures. The table beneath the chart contains its exact values. CSV, Excel, PDF and print use the full filtered selection and require the separate report export grant. The language and theme controls are in the page header.
+
+From **Product catalogue → Import templates**, download the CSV or Excel template. Review each validation result before applying. Apply from the original branch using the same account. History shows the row count and final batch state.
+
 ## Financial books
 
 Enable **Financial books and statements** on the subscription edition and select a branch. Grant `books.view` to readers, `books.post` to posting staff and `books.bank` to statement reviewers. The business owner maintains the chart and fiscal calendar. Create an expense or income account before posting the first voucher. Every amount is in BDT.

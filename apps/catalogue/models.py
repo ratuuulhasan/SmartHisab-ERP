@@ -12,6 +12,17 @@ class Category(NamedRecord):
     pass
 
 
+class ProductImport(Owned):
+    actor = models.ForeignKey("authentication.User", on_delete=models.PROTECT)
+    branch = models.ForeignKey(Branch, on_delete=models.PROTECT, null=True)
+    created = models.DateTimeField(auto_now_add=True)
+    applied = models.DateTimeField(null=True)
+    state = models.CharField(max_length=10)
+    count = models.PositiveIntegerField()
+    rows = models.JSONField(default=list)
+    errors = models.JSONField(default=list)
+
+
 class Brand(NamedRecord):
     pass
 

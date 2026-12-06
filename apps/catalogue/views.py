@@ -166,12 +166,24 @@ def import_preview(request, business_id):
     ctx = services.context(request.user, request.session, business_id, "product.import", "write")
     form = UploadForm(request.POST if request.method == "POST" else None, request.FILES or None)
     results = None
-    if request.method == "POST" and form.is_valid():
+    batch = None
+    if request.method == "POST" and request.POST.get("batch"):
+        batch_id = forms.IntegerField(min_value=1,max_value=2**63-1)
         try:
-            results = imports.preview(ctx, form.cleaned_data["file"])
+            pk = batch_id.clean(request.POST["batch"])
+        except ValidationError as exc:
+            raise Http404 from exc
+        batch = imports.apply_batch(request.user, request.session, business_id, pk)
+        results = batch.errors
+        form = UploadForm()
+    elif request.method == "POST" and form.is_valid():
+        try:
+            batch, results = imports.stage(request.user, request.session, business_id, form.cleaned_data["file"])
         except ValidationError as exc:
             form.add_error("file"," ".join(exc.messages))
-    return render(request, "catalogue/import.html", {"ctx":ctx, "form":form, "results":results})
+    history = imports.ProductImport.objects.filter(business=ctx.business,branch=ctx.branch,actor=request.user).order_by("-pk")
+    return render(request, "catalogue/import.html", {"ctx":ctx, "form":form, "results":results,"batch":batch,
+        "history":Paginator(history,20).get_page(request.GET.get("page")), "can_apply":ctx.branch and ctx.allows("product.edit")})
 
 
 @login_required

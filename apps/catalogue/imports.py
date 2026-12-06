@@ -1,4 +1,4 @@
-"""Bounded, read-only product/first-variant previews. Apply jobs belong to Phase 08."""
+"""Bounded product imports with a reviewed dry run and atomic apply."""
 import csv
 import json
 from io import BytesIO, StringIO
@@ -7,13 +7,18 @@ from xml.etree.ElementTree import ParseError
 
 from defusedxml.common import DefusedXmlException
 from django.core.exceptions import ValidationError
+from django.core.exceptions import PermissionDenied
+from django.db import transaction
+from django.shortcuts import get_object_or_404
+from django.utils import timezone
+from apps.tenants.models import AccessEvent
 from openpyxl import Workbook, load_workbook
 from openpyxl.utils.exceptions import InvalidFileException
 from openpyxl.worksheet.datavalidation import DataValidation
 
 from .forms import NewProductForm
-from .models import Brand, Category, Kind, Option, Unit
-from .services import component_rows, validate_variant
+from .models import Brand, Category, Option, ProductImport, Unit
+from .services import component_rows, validate_variant, context, _apply
 
 HEADERS = ("name","kind","unit","category","brand","sku","barcode","retail","minimum","options","components")
 MAX_ROWS = 500
@@ -98,10 +103,12 @@ def named(model, ctx, name):
     return row.pk
 
 
-def preview(ctx, upload):
+def validate_rows(ctx, rows):
     results = []
+    cleaned = []
     skus, barcodes = set(), set()
-    for number, row in read_rows(upload):
+    for number, original in rows:
+        row = dict(original)
         messages = []
         try:
             for field, model in (("unit",Unit),("brand",Brand),("category",Category)):
@@ -127,6 +134,7 @@ def preview(ctx, upload):
                 raise ValidationError("Duplicate SKU or barcode in this file.")
             skus.add(data["sku"])
             barcodes.add(data["barcode"])
+            cleaned.append(data)
         except ValidationError as exc:
             messages = exc.messages
         except (ValueError, RecursionError):
@@ -134,4 +142,45 @@ def preview(ctx, upload):
         results.append((number, messages))
     if not results:
         raise ValidationError("Add at least one product row.")
-    return results
+    return results, cleaned
+
+
+def preview(ctx, upload):
+    return validate_rows(ctx, read_rows(upload))[0]
+
+
+@transaction.atomic
+def stage(user, session, business, upload):
+    ctx = context(user, session, business, "product.import", "write", lock=True)
+    rows = list(read_rows(upload))
+    results, _ = validate_rows(ctx, rows)
+    if not ctx.branch:
+        return None, results
+    errors = [r for r in results if r[1]]
+    batch = ProductImport.objects.create(business=ctx.business, branch=ctx.branch, actor=user,
+        rows=[] if errors else rows, errors=errors, state="invalid" if errors else "ready", count=len(rows))
+    return batch, results
+
+
+@transaction.atomic
+def apply_batch(user, session, business, pk):
+    ctx = context(user, session, business, "product.import", "write", lock=True)
+    if not ctx.allows("product.edit") or not ctx.branch:
+        raise PermissionDenied
+    batch = get_object_or_404(ProductImport.objects.select_for_update(), business=ctx.business,
+                              branch=ctx.branch, actor=user, pk=pk)
+    if batch.state != "ready":
+        return batch
+    results, cleaned = validate_rows(ctx, batch.rows)
+    batch.errors = [r for r in results if r[1]]
+    if batch.errors:
+        batch.state = "invalid"
+    else:
+        for data in cleaned:
+            _apply(ctx, "create", data, None)
+        batch.state = "applied"
+        batch.applied = timezone.now()
+        AccessEvent.objects.create(business=ctx.business,actor=user,action="product.import",target_id=batch.pk)
+    batch.rows = []
+    batch.save(update_fields=["state","errors","applied","rows"])
+    return batch

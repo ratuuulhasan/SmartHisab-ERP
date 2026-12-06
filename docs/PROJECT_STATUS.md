@@ -1,6 +1,14 @@
 # Project status · 2026-12-06
 
-## Phase 07 complete
+## Phase 08 complete
+
+P08-001 and P08-002 passed local acceptance on PostgreSQL 19.0. The final run passed **97 tests in 109.46 seconds**. Both the populated upgrade and the fresh test database applied catalogue/0003_productimport. Historical records produced net sales 25, net purchases 0, profit 21 and closing inventory 8 BDT. Django system checks, migration consistency, model drift and pip check passed.
+
+Chrome exercised local Chart.js, both interface languages, the data table and responsive layout alongside checkout, print, posted expense and credit-note workflows. A recovery run reproduced an early click before a deferred handler was ready. Enabling that button after initialization fixed the failure and the Chrome rerun passed. Report tests cover direct export authorization, expiry, branch scope, spreadsheet safety, full results across pages and staged import rollback/replay. No outstanding local test failures. Production volume, older screens with English text and hardware acceptance are recorded in K-014. No shared database was migrated. Next exact task is P09-001 after Phase 09 authorization.
+
+Recovered from commit 3464be7 with 17 tracked modifications and uncommitted report selectors, import migration, localization, assets and tests. The continuity files still described Phase 07. The first report suite exposed a test expecting leading whitespace that the existing accounting form strips from memo text. The test now checks the stored memo and separately checks leading-control formula handling.
+
+## Phase 07 history
 
 P07-001 and P07-002 passed local acceptance. The final PostgreSQL 19.0 suite passed **91 tests in 67.52 seconds**. Stock valuation and AR/AP matched independently calculated control balances. Trial balance and balance sheet balanced. Closed-period rejection, concurrent close versus post, cross-period reversal, bank matching, branch isolation and frozen account classifications passed. The historical upgrade fixture produced 21 BDT profit, 8 BDT stock and 25 BDT cash from earlier journals.
 

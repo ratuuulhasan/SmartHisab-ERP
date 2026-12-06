@@ -1,4 +1,18 @@
 # Dependency inventory
+
+## Phase 08 review · 2026-12-06
+
+The report runtime adds three pinned Python distributions. Their release metadata supported the project interpreter and reported no PyPI advisories at review. Keep distribution license files when packaging. ReportLab's packaged Bitstream Vera font supplies Latin text and carries its own Bitstream Vera notice. The Bengali font and chart bundle are distributed with this repository.
+
+|Release|Use|Redistribution notice|
+|---|---|---|
+|[ReportLab 5.1.3](https://pypi.org/project/reportlab/5.1.3/)|Server-generated PDFs|BSD, ReportLab Inc.; preserve license.txt and fonts/bitstream-vera-license.txt|
+|[charset-normalizer 3.5.3](https://pypi.org/project/charset-normalizer/3.5.3/)|ReportLab dependency|MIT; preserve wheel license|
+|[uharfbuzz 0.57.0](https://pypi.org/project/uharfbuzz/0.57.0/)|Bengali text shaping|Apache-2.0; preserve bundled HarfBuzz notices|
+|[Chart.js 4.5.1](https://github.com/chartjs/Chart.js/releases/tag/v4.5.1)|Local UMD chart asset|MIT; static/vendor/chartjs/LICENSE.md and color-LICENSE.md for bundled @kurkle/color|
+|[Noto Sans Bengali Regular](https://github.com/notofonts/noto-fonts/tree/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSansBengali)|Embedded Bengali typeface|SIL OFL 1.1; apps/accounting/fonts/OFL.txt|
+
+Chart UMD SHA-256 is 48444a82d4edcb5bec0f1965faacdde18d9c17db3063d042abada2f705c9f54a. Bengali TTF SHA-256 is 6300c5370cd688b0641343de4c786de6d412bb6c578d129dae75e93a0322dcab.
 Reviewed on 2026-12-05 using installed distribution metadata, package license files and PyPI version metadata. Compatibility was exercised together on Windows x64, Python 3.13.17, Django 5.2 and PostgreSQL 19.0. The PyPI vulnerability list was empty for each exact version below at review time. Repeat this check before release. Python 3.12 has a conditional typing dependency and has not been run here.
 
 |Package and upstream release metadata|Use|License|

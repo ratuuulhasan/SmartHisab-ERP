@@ -1,7 +1,10 @@
 from django import forms
+from dataclasses import replace
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.db import transaction
+from django.core.paginator import Paginator
+from django.views.decorators.cache import never_cache
 from django.http import Http404
 from django.shortcuts import redirect, render
 from django.utils import timezone
@@ -17,9 +20,14 @@ from .chart import chart
 from .forms import LABELS, date_field, form_for
 from .models import Period
 from .reports import REPORTS, report
+from . import exports
+from .templatetags.books_ui import ui
+from apps.subscriptions.policy import policy
+from apps.tenants.models import AccessEvent
 
 
 class Filters(forms.Form):
+    selected_branch = forms.TypedChoiceField(required=False,coerce=int,empty_value=None,label="Branch")
     start = date_field()
     end = date_field()
     account = forms.ChoiceField(required=False)
@@ -27,24 +35,41 @@ class Filters(forms.Form):
     all_branches = forms.BooleanField(required=False)
 
 
-def results(ctx,kind,query):
+def results(ctx,kind,query,*,lazy_rows=False):
     today = timezone.localdate()
     values = {"start":today.replace(month=1,day=1),"end":today,**{k:query[k] for k in query}}
     filters = Filters(values)
-    filters.fields["account"].choices = [("","All accounts"),*((n,n) for n in chart(ctx.business))]
-    filters.fields["contact"].choices = [("","All contacts"),*Contact.objects.filter(business=ctx.business).values_list("id","name")]
+    branches = ctx.branches() if policy(ctx.business).permits("branch") else ctx.branches().filter(pk=ctx.branch.pk)
+    filters.fields["selected_branch"].choices = [("",ui("Active branch")),*branches.values_list("pk","name")]
+    if kind=="ledger":
+        filters.fields["account"].choices = [("",ui("All accounts")),*((n,n) for n in chart(ctx.business))]
+    if kind in ("parties","ledger"):
+        filters.fields["contact"].choices = [("",ui("All contacts")),*Contact.objects.filter(business=ctx.business).values_list("id","name")]
     if not ctx.owner and not query.get("all_branches"):
         filters.fields.pop("all_branches")
     if kind!="ledger":
         filters.fields.pop("account")
     if kind not in ("parties","ledger"):
         filters.fields.pop("contact")
+    for name,field in filters.fields.items():
+        field.label = ui(field.label or name.replace("_"," ").capitalize())
     if not filters.is_valid():
         return filters,[]
     if filters.cleaned_data["start"]>filters.cleaned_data["end"]:
         filters.add_error("end","End date precedes start date.")
         return filters,[]
-    return filters,report(ctx,kind,**filters.cleaned_data)
+    args = filters.cleaned_data.copy()
+    selected = args.pop("selected_branch")
+    filters.branch_label = ctx.branch.name
+    if selected:
+        if args.get("all_branches"):
+            filters.add_error("selected_branch","Select one branch or all branches.")
+            return filters,[]
+        ctx = replace(ctx,branch=branches.get(pk=selected))
+        filters.branch_label = ctx.branch.name
+    if args.get("all_branches"):
+        filters.branch_label = ui("All branches")
+    return filters,report(ctx,kind,lazy_rows=lazy_rows,**args)
 
 
 @login_required
@@ -72,11 +97,42 @@ def books(request,business,branch,kind):
     if kind not in REPORTS:
         raise Http404
     ctx = services.scope(request.user,request.session,business,branch,lock=True)
-    filters,tables = results(ctx,kind,request.GET)
+    filters,tables = results(ctx,kind,request.GET,lazy_rows=True)
     actions = {k:v for k,v in LABELS.items() if ctx.owner or
                (k=="reconcile" and ctx.allows("books.bank")) or (k not in services.SETUP|{"reconcile"} and ctx.allows("books.post"))}
+    series = []
+    if kind=="dashboard" and tables:
+        series = [[d.isoformat(),str(s),str(p)] for d,s,p in tables[1]["rows"]]
+    for index,t in enumerate(tables):
+        key = f"page_{index}"
+        page = Paginator(t["rows"],25).get_page(request.GET.get(key))
+        t["page"] = page
+        query = request.GET.copy()
+        for direction,available in (("previous",page.has_previous()),("next",page.has_next())):
+            if available:
+                query[key] = page.number + (1 if direction=="next" else -1)
+                t[direction] = query.urlencode()
     return render(request,"accounting/books.html",{"ctx":ctx,"reports":REPORTS,"actions":actions,"title":REPORTS[kind],
+        "kind":kind,"series":series,"export_formats":("csv","xlsx","pdf","print"),"can_export":ctx.allows("books.export") and policy(ctx.business).permits("accounting","export"),
         "filters":filters,"tables":tables,"periods":Period.objects.filter(business=ctx.business).order_by("-start") if ctx.owner else []})
+
+
+@login_required
+@never_cache
+@require_http_methods(["GET"])
+def export_report(request,business,branch,kind,fmt):
+    if kind not in REPORTS or fmt not in {*exports.MIME,"print"}:
+        raise Http404
+    with transaction.atomic():
+        ctx = services.scope(request.user,request.session,business,branch,export=True,lock=True)
+        filters,tables = results(ctx,kind,request.GET)
+        if filters.errors:
+            return render(request,"accounting/export_error.html",{"filters":filters},status=400)
+        scope = [ctx.business.name,filters.branch_label,filters.cleaned_data["start"],filters.cleaned_data["end"],"BDT"]
+        AccessEvent.objects.create(business=ctx.business,actor=request.user,action=f"export.{kind}.{fmt}",target_id=branch)
+    if fmt=="print":
+        return render(request,"accounting/print.html",{"title":REPORTS[kind],"scope":scope,"tables":tables})
+    return exports.download(fmt,kind,ui(REPORTS[kind]),scope,tables)
 
 
 @api_view(["POST"])

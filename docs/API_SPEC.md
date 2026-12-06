@@ -1,5 +1,7 @@
 # API contract
 
+Phase 08 adds dashboard and inventory report kinds to the existing books API. selected_branch must identify a visible branch. Use all_branches only for owner consolidation. The HTML page uses independent page_0, page_1 and subsequent table page parameters. The session download route is `/books/{business}/{branch}/reports/{kind}/export/{fmt}/`, with csv, xlsx, pdf or print and the same date and branch filters. A download rechecks the export policy and includes the full selection.
+
 ### Financial books
 
 Session endpoints under `/api/v1/books/{business}/{branch}/` require the accounting entitlement and `books.view`. GET `reports/{kind}/` returns titled tables, column headings and row cells. Dates use ISO format and BDT amounts are serialized as strings. Supply start/end for the reporting interval, account or contact for the general ledger, and contact for subledgers. Owners can request all_branches. Balance sheet, bank and inventory use the end date. Profit and loss and cash flow use the full interval.

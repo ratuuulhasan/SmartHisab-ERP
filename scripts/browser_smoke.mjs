@@ -187,7 +187,7 @@ try {
     console.log('PASS Chrome barcode sale, hold/resume, split tender, change, 58mm/80mm/A4 PDF output and shift close');
     const corrections = pos.replace('/pos/','/corrections/');
     await command('Page.navigate',{url:corrections+'new/sale_return/'},sessionId);
-    await waitFor("Boolean(document.querySelector('[name=payout]'))");
+    await waitFor("Boolean(document.querySelector('#eligible:enabled'))");
     await evaluate("document.querySelector('#eligible').click()");
     await waitFor("Number(document.querySelector('[name=qty]')?.value) === 1");
     await evaluate("const reason=document.querySelector('[name=reason]');reason.value='Customer returned item';reason.form.elements.payout.value='bank';reason.form.requestSubmit()");
@@ -205,6 +205,16 @@ try {
     await command('Page.navigate',{url:books+'reports/profit/'},sessionId);
     await waitFor("document.querySelector('tbody')?.innerText.includes('-7.25')");
     console.log('PASS Chrome chart account, posted expense and profit and loss report');
+    await command('Page.navigate',{url:books+'reports/dashboard/'},sessionId);
+    await waitFor("window.Chart && Chart.getChart('activity')?.data.datasets.length===2");
+    assert.ok(await evaluate("document.querySelector('.metrics').innerText.includes('Net sales')"));
+    await evaluate("const lang=document.querySelector('#language');lang.value='bn';lang.form.requestSubmit()");
+    await waitFor("document.documentElement.lang==='bn' && document.querySelector('h1')?.innerText.includes('ড্যাশবোর্ড')");
+    assert.ok(await evaluate("document.querySelector('.scroll-table table') && document.documentElement.scrollWidth<=innerWidth"));
+    await evaluate("document.querySelector('#theme').click()");
+    await evaluate("const lang=document.querySelector('#language');lang.value='en';lang.form.requestSubmit()");
+    await waitFor("document.documentElement.lang==='en' && document.querySelector('h1')?.innerText==='Business dashboard'");
+    console.log('PASS Chrome bilingual dashboard, live Chart.js datasets, keyboard-accessible data table and responsive width');
     await evaluate("document.querySelector('header form').requestSubmit()");
     await command('Page.navigate',{url:BASE_URL+'/accounts/login/'},sessionId);
     await waitFor("Boolean(document.querySelector('#id_password'))");

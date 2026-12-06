@@ -1,9 +1,14 @@
-{% extends "base.html" %}{% block content %}
-<h1>{{ title }}</h1><p>{{ ctx.business.name }} · {{ ctx.branch.name }} · BDT</p>
-<nav aria-label="Financial statements">{% for key,label in reports.items %}<a href="{% url 'books' ctx.business.pk ctx.branch.pk key %}">{{ label }}</a> {% endfor %}</nav>
-<form method="get">{{ filters.as_p }}<button>Apply filters</button></form>
-{% for table in tables %}<section><h2>{{ table.title }}</h2><div style="overflow-x:auto"><table><thead><tr>{% for h in table.headings %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead><tbody>
-{% for row in table.rows %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% empty %}<tr><td colspan="9">No matching postings.</td></tr>{% endfor %}</tbody></table></div></section>{% endfor %}
-{% if actions %}<h2>Accounting actions</h2><nav>{% for key,label in actions.items %}<a href="{% url 'book-action' ctx.business.pk ctx.branch.pk key %}">{{ label }}</a> {% endfor %}</nav>{% endif %}
-{% if periods %}<h2>Fiscal periods</h2><ul>{% for p in periods %}<li>{{ p.start }} — {{ p.end }} · {% if p.locked %}Locked{% else %}Open{% endif %}{% if p.year.closed %} · Year closed{% endif %}</li>{% endfor %}</ul>{% endif %}
+{% extends "base.html" %}{% load books_ui static %}{% block title %}{{ title|ui }}{% endblock %}{% block content %}
+<h1>{{ title|ui }}</h1><p>{{ ctx.business.name }} · {{ filters.branch_label|default:ctx.branch.name }} · {{ "BDT"|ui }}</p>
+<nav aria-label="{{ 'Financial statements'|ui }}">{% for key,label in reports.items %}<a {% if key == kind %}aria-current="page"{% endif %} href="{% url 'books' ctx.business.pk ctx.branch.pk key %}{% querystring page_0=None page_1=None %}">{{ label|ui }}</a> {% endfor %}</nav>
+<form method="get" class="filters">{{ filters.as_p }}<button>{{ "Apply filters"|ui }}</button></form>
+{% if can_export and tables %}<nav aria-label="{{ 'Export'|ui }}"><strong>{{ "Export"|ui }}</strong>{% for fmt in export_formats %}<a href="{% url 'books-export' ctx.business.pk ctx.branch.pk kind fmt %}{% querystring %}">{% if fmt == "print" %}{{ "Print"|ui }}{% else %}{{ fmt|upper }}{% endif %}</a>{% endfor %}</nav>{% endif %}
+{% for table in tables %}<section><h2>{{ table.title|ui }}</h2>
+{% if kind == "dashboard" and forloop.first %}<dl class="metrics">{% for label,value in table.rows %}<div><dt>{{ label|ui }}</dt><dd>{{ value|floatformat:2 }}</dd></div>{% endfor %}</dl>
+{% else %}{% if kind == "dashboard" and series %}<div class="chart"><canvas id="activity" aria-hidden="true" data-sales="{{ 'Net sales'|ui }}" data-purchases="{{ 'Net purchases'|ui }}"></canvas></div>{{ series|json_script:"daily-series" }}<script defer src="{% static 'vendor/chartjs/chart.umd.min.js' %}"></script><script defer src="{% static 'activity.js' %}"></script>{% endif %}
+<div class="scroll-table" tabindex="0" role="region" aria-label="{{ table.title|ui }}"><table><thead><tr>{% for h in table.headings %}<th scope="col">{{ h|ui }}</th>{% endfor %}</tr></thead><tbody>
+{% for row in table.page %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% empty %}<tr><td colspan="{{ table.headings|length }}">{{ "No matching postings."|ui }}</td></tr>{% endfor %}</tbody></table></div>
+{% if table.page.paginator.num_pages > 1 %}<nav>{% if table.previous %}<a href="?{{ table.previous }}">{{ "Previous"|ui }}</a>{% endif %}{{ "Page"|ui }} {{ table.page.number }} / {{ table.page.paginator.num_pages }}{% if table.next %}<a href="?{{ table.next }}">{{ "Next"|ui }}</a>{% endif %}</nav>{% endif %}{% endif %}</section>{% endfor %}
+{% if actions %}<h2>{{ "Accounting actions"|ui }}</h2><nav>{% for key,label in actions.items %}<a href="{% url 'book-action' ctx.business.pk ctx.branch.pk key %}">{{ label|ui }}</a> {% endfor %}</nav>{% endif %}
+{% if periods %}<h2>{{ "Fiscal periods"|ui }}</h2><ul>{% for p in periods %}<li>{{ p.start }} — {{ p.end }} · {% if p.locked %}{{ "Locked"|ui }}{% else %}{{ "Open"|ui }}{% endif %}{% if p.year.closed %} · {{ "Year closed"|ui }}{% endif %}</li>{% endfor %}</ul>{% endif %}
 {% endblock %}

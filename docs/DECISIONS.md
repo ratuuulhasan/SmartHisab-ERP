@@ -1,5 +1,11 @@
 # Decision record
 
+## Phase 08
+
+- D-033. Report recognized sales from posted Sales journal legs. Net purchases use received goods including freight, less purchase returns and receipt reversals on their posting dates. Profit and closing inventory use the same tenant ledger and scope as the financial statements.
+- D-034. Paginate the interactive view. Use the entire filtered result for authorized downloads and print. Require books.view, books.export, a validated business/branch and subscription export access at request time. Keep signed numeric values numeric in Excel when Excel can represent their precision. Escape formula-like text independently of input validation.
+- D-035. Store the product dry run with its actor, business and active branch. Recheck grants, current catalogue references and uniqueness under the business posting lock on apply. Drop the staged payload after success or failed revalidation and retain counts, status and row errors.
+
 ## Phase 07
 
 - D-030. Retain the Phase 04 immutable debit/credit pairs and posting-event seal. Code existing control accounts without rewriting historical rows. Tenant-defined accounts have a unique code, fixed class and fixed cash flow classification. Archiving preserves historical reporting and reversal.

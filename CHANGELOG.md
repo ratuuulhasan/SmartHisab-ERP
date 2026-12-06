@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · Phase 08
+
+Added dated branch dashboards, sales and purchase charts, stock-by-item reports, pagination, authorized full-result CSV/XLSX/PDF downloads and print views. Product template validation now supports atomic apply, replay and import history. Added English/Bengali reporting controls, responsive tables, keyboard access and a persisted theme preference.
+
 ## Unreleased · Phase 07
 
 Added tenant chart maintenance, fiscal years and period locks, accounting vouchers, payment allocations, reversals and bank statement matching. Added dated ledgers, trial balance, income statement, balance sheet, cash flow, output tax, inventory and AR/AP reconciliation. Purchase, checkout and return services share the fiscal lock and open-item rules. Historical journals keep their original IDs.

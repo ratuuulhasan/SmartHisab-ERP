@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% load books_ui %}{% block content %}<h1>{{ title|ui }}</h1><p>{{ scope|join:" · " }}</p><button type="button" class="print-control" data-print>{{ "Print"|ui }}</button>
+{% for t in tables %}<h2>{{ t.title|ui }}</h2><table><thead><tr>{% for h in t.headings %}<th scope="col">{{ h|ui }}</th>{% endfor %}</tr></thead><tbody>{% for row in t.rows %}<tr>{% for c in row %}<td>{{ c }}</td>{% endfor %}</tr>{% empty %}<tr><td>{{ "No matching postings."|ui }}</td></tr>{% endfor %}</tbody></table>{% endfor %}{% endblock %}

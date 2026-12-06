@@ -14,6 +14,7 @@ for (const section of document.querySelectorAll("[data-lines]")) {
 }
 
 const fill = document.getElementById("eligible");
+if (fill) fill.disabled = false;
 fill?.addEventListener("click", async () => {
     const form = fill.form, status = document.getElementById("eligible-status");
     const source = form.elements.source.value;

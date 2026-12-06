@@ -129,7 +129,12 @@ def main():
                 "assert report(ctx,'profit',*args)[0]['rows'][-1][-1]==21\n"
                 "assert report(ctx,'stock',*args)[1]['rows']==[(8,8,0)]\n"
                 "assert report(ctx,'cash',*args)[0]['rows'][-1][-1]==25\n"
-                "print('PASS Financial reports read pre-accounting POS and stock entries without rewriting history')")
+                "print('PASS Financial reports read pre-accounting POS and stock entries without rewriting history')\n"
+                "from apps.catalogue.models import ProductImport\n"
+                "dashboard=dict(report(ctx,'dashboard',*args)[0]['rows'])\n"
+                "assert dashboard=={'Net sales':25,'Net purchases':0,'Net profit':21,'Closing stock value':8}\n"
+                "assert not ProductImport.objects.exists()\n"
+                "print('PASS Phase 08 migration preserves historical dashboard totals and starts with empty import history')")
             run(sys.executable, "manage.py", "migrate", "--check")
             run(sys.executable, "manage.py", "check")
             run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")

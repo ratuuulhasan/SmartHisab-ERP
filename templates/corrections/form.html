@@ -10,7 +10,7 @@
 {% if is_sale %}<label>Condition <select name="disposition"><option>resellable</option><option>damaged</option><option>scrap</option></select></label><label>Recoverable value of damaged goods (BDT) <input name="recoverable" type="number" min="0" step=".01"></label>{% endif %}
 {% if kind == 'count' or kind == 'adjust' %}<label>Unit cost if warehouse has no stock <input name="unit_cost" type="number" step=".000001" min="0"></label>{% endif %}
 </fieldset><button type="button" data-add>Add line</button></section>
-{% if is_return %}<button type="button" id="eligible" data-url="{% url 'return-eligible' ctx.business.pk ctx.branch.pk 0 %}">Use all remaining quantities</button><span id="eligible-status" role="status"></span>{% endif %}
+{% if is_return %}<button type="button" id="eligible" disabled data-url="{% url 'return-eligible' ctx.business.pk ctx.branch.pk 0 %}">Use all remaining quantities</button><span id="eligible-status" role="status"></span>{% endif %}
 {% if kind == 'count' %}<a href="{% url 'correction-new' ctx.business.pk ctx.branch.pk kind %}">Start a new count sheet</a>{% endif %}
 {% if kind == 'exchange' %}<section data-lines><fieldset><legend>Replacement sale line</legend><label>Replacement variant <select name="new_variant">{% for v in variants %}<option value="{{ v.pk }}">{{ v.sku }} · {{ v.product.name }}</option>{% endfor %}</select></label>
 <label>Quantity <input name="new_qty" type="number" step=".000001" min=".000001" required></label></fieldset><button type="button" data-add>Add replacement</button></section>

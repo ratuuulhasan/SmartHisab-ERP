@@ -1,5 +1,7 @@
 # Open issues
 
+- K-014. CSV/XLSX imports cover new products and first variants, up to 500 rows and 2 MiB per upload. Report exports are rendered synchronously. Size large historical exports on the target cPanel host before commercial rollout. Bengali/English coverage in this phase targets reporting, import and shared navigation; some earlier operational screens and validation text remain English. Physical print output, assistive-technology acceptance and production-volume limits require staging.
+
 - K-013. Phase 07 reconciles one BDT Bank control balance per branch against manually entered statements. The first statement starts from zero and includes the opening deposit. Subsequent statements continue the previous closing balance. Separate external bank accounts, automated feeds and statutory filing require additional scope or review. Finalized statements and period locks are permanent. Confirm branch mappings, opening balances, reporting volume and operating procedures in staging.
 
 - K-012. Bank refunds are manual records. Confirm provider settlement outside the ERP before recording a bank refund. Quarantined quantity and recoverable value are recorded on the return lines. A subsequent quarantine repair or disposal workflow is outside Phase 06. Cross-branch transfers are received from the destination branch. After receipt, initiate a separately approved transfer for stock that physically moves back.

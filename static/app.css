@@ -12,3 +12,23 @@ a, .errorlist { color: #930d27; }
 :focus-visible { outline: 3px solid #246cb6; outline-offset: 2px; }
 ul { padding-inline-start: 1.3rem; }
 nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+header { flex-wrap: wrap; gap: .65rem 1rem; }
+header form { display:flex; align-items:center; flex-wrap:wrap; gap:.4rem; }
+.skip { position:absolute; left:1rem; top:-8rem; padding:.6rem; background:white; z-index:5; }
+.skip:focus { top:.4rem; }
+.filters { display:flex; flex-wrap:wrap; align-items:end; gap:.65rem; margin:1rem 0; }
+.filters p { margin:0; }
+.metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap:1rem; }
+.metrics dd { margin:0; font-size:1.55rem; font-weight:650; font-variant-numeric:tabular-nums; }
+.chart { height:17rem; margin-bottom:1.5rem; }
+.scroll-table { overflow:auto; max-width:100%; }
+.scroll-table table { width:100%; border-collapse:collapse; }
+th, td { text-align:start; padding:.45rem; vertical-align:top; }
+.scroll-table tbody tr { border-top:1px solid #aaa; }
+[aria-current="page"] { font-weight:700; text-decoration-thickness:3px; }
+html[data-theme="dark"] { color-scheme:dark; background:#211d22; color:#faf6f7; }
+[data-theme="dark"] section,[data-theme="dark"] header { background:#302b31; border-color:#756a70; }
+[data-theme="dark"] a,[data-theme="dark"] .errorlist { color:#ffb7c4; }
+@media(max-width:38rem){header,main{padding:.8rem}section{padding:.8rem}.filters p{width:100%}}
+@media print { header,.skip,.print-control { display:none !important; } main { max-width:none; padding:0; }
+    html,body { background:white !important; color:black !important; } thead {display:table-header-group;} tr{break-inside:avoid;} }

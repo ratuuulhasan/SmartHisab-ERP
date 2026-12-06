@@ -3,6 +3,7 @@ from . import views
 
 base = "books/<int:business>/<int:branch>/"
 urlpatterns = [
+    path(base+"reports/<slug:kind>/export/<slug:fmt>/",views.export_report,name="books-export"),
     path(base+"actions/<slug:op>/",views.action,name="book-action"),
     path(base+"reports/<slug:kind>/",views.books,name="books"),
     path("api/v1/"+base+"actions/<slug:op>/",views.api_action),
