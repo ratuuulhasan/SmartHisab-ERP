@@ -5,5 +5,5 @@
 {% if row.snapshot.customer %}<p>{{ row.snapshot.customer }}</p>{% endif %}
 {% for l in row.snapshot.lines %}<section><strong>{{ l.name }}</strong> · {{ l.sku }}<br>{{ l.qty }} × {{ l.price }} <b>{{ l.total }}</b><br><small>Discount {{ l.discount }} + {{ l.invoice_discount }} · Tax {{ l.tax }}</small></section>{% endfor %}
 <p>Tax {{ row.snapshot.tax }}<br><strong>Total {{ doc.total }} {{ doc.currency }}</strong></p>
-<p>Cash received {{ row.snapshot.cash_received }}<br>Change {{ row.change }}<br>Bank {{ row.bank }}<br>Due at posting {{ row.due }}</p>{% if doc.operation == 'sale' %}<p>Current outstanding {{ outstanding|floatformat:2 }}</p>{% endif %}
+<p>Cash received {{ row.snapshot.cash_received }}<br>Change {{ row.change }}<br>Bank {{ row.bank }}{% if row.credit %}<br>Credit applied {{ row.credit }}{% endif %}<br>Due at posting {{ row.due }}</p>{% if doc.operation == 'sale' %}<p>Current outstanding {{ outstanding|floatformat:2 }}</p>{% endif %}
 {% if row.snapshot.notes %}<p>{{ row.snapshot.notes }}</p>{% endif %}</article></body></html>

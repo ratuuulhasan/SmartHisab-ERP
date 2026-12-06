@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<h1>Returns and stock control · {{ ctx.branch }}</h1>
+<nav>{% for key,label in kinds %}<a href="{% url 'correction-new' ctx.business.pk ctx.branch.pk key %}">{{ label }}</a> {% endfor %}</nav>
+<h2>In transit</h2>{% for a in transit %}<p><a href="{% url 'correction-detail' ctx.business.pk ctx.branch.pk a.request_id %}">Transfer #{{ a.request_id }}</a> · {{ a.request.warehouse }} → {{ a.request.destination }} · {{ a.document.total }} BDT</p>
+{% for m in a.document.movements.all %}<p>{{ m.variant }} · {{ m.qty|stringformat:"f"|cut:"-" }} in transit</p>{% endfor %}{% empty %}<p>No stock in transit.</p>{% endfor %}
+<h2>Requests</h2><ul>{% for r in rows %}<li><a href="{% url 'correction-detail' ctx.business.pk ctx.branch.pk r.pk %}">#{{ r.pk }} · {{ r.kind }}</a> · {{ r.reason }} · {{ r.state }}</li>{% empty %}<li>No requests.</li>{% endfor %}</ul>
+{% if rows.has_previous %}<a href="?page={{ rows.previous_page_number }}">Previous</a>{% endif %} {% if rows.has_next %}<a href="?page={{ rows.next_page_number }}">Next</a>{% endif %}{% endblock %}

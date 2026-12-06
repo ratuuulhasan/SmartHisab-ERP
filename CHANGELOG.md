@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · Phase 06
+
+Added linked returns and credit notes, drawer refunds, customer/supplier credit redemption, net-settled exchanges and purchase return variance posting. Added stock control requests with independent approval, transit balances, receipt and recall, signed physical count sheets and stock adjustments. Recovered the interrupted implementation and updated the PostgreSQL receipt guard for credit tender.
+
 ## Unreleased · Phase 05
 
 Added the branch POS, barcode and variant search, discounts, product tax, holds, quotations and sales orders. Atomic checkout posts weighted-average stock issues, revenue, output tax, tenders, customer due and cost of goods sold. Added cashier register shifts, credit collections, invoice history and 58 mm, 80 mm and A4 browser receipts. Added PostgreSQL race, rollback and upgrade checks and a Chrome scanner-to-receipt workflow.

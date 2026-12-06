@@ -1,5 +1,12 @@
 # Decision record
 
+## Phase 06
+
+- D-026. Require a reason and a second authorized user to approve a proposal. Its original content is immutable. Revalidate quantities, scope, credit and stock at posting under the existing business lock. Persist command UUIDs, action results and audit history.
+- D-027. Allocate each original line's net, tax, discounts and component cost by the difference between rounded cumulative entitlements. Reduce the original open item first. Settle excess through a manual refund, customer/supplier credit or exchange allowance. Replacement goods use current POS pricing and one atomic return/replacement transaction.
+- D-028. Resellable components return to available stock at their original issued cost. Damaged units stay in separately recorded custody with an approved recoverable value. Scrap and the unrecoverable portion debit Stock loss. Supplier returns use the original supplier amount, the warehouse's current carrying cost and a separate purchase variance account.
+- D-029. Dispatch moves warehouse carrying value into Stock in transit. Destination receipt or source recall consumes that same shipment once. A count sheet binds its movement cutoff to the user, business and warehouse for 24 hours. Changed lines require a recount. Gains use the current warehouse average or an explicitly approved cost for an empty balance.
+
 ## Phase 05
 
 - D-022. POS uses the Phase 04 business lock, stock projections, paired journal legs and posting event. Post gross receivables against net sales and output tax, then clear the paid portion to Cash and Bank. A stock issue debits cost of goods sold and credits Stock at its warehouse average. Service lines incur no stock movement.

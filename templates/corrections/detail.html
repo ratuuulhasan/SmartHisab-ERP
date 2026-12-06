@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}<a href="{% url 'corrections' ctx.business.pk ctx.branch.pk %}">Returns and stock control</a>
+<h1>{{ label }} #{{ row.pk }}</h1><p>{{ row.state }} · {{ row.reason }}</p><p>{{ row.warehouse }} {% if row.destination %}→ {{ row.destination }}{% endif %}{% if row.source %} · Original document #{{ row.source_id }}{% endif %}</p>
+<ul>{% for l in row.payload.lines %}<li>Variant #{{ l.variant }} · Quantity {{ l.qty }} {{ l.disposition }}{% if l.book %} · Book quantity {{ l.book }}{% endif %}</li>{% endfor %}</ul>
+{% if row.payload.payout %}<p>Requested settlement · {{ row.payload.payout }}</p>{% endif %}{% if row.payload.replacement %}<p>Replacement total · {{ row.payload.replacement.expected }} BDT</p>{% for l in row.payload.replacement.lines %}<p>Replacement variant #{{ l.variant }} · {{ l.qty }}</p>{% endfor %}{% endif %}
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+{% if preview %}<h2>Return settlement preview</h2>{% for l in preview.lines %}<p>{{ l.variant.sku }} × {{ l.qty }} · Net {{ l.net }} · Tax {{ l.tax }}</p>{% endfor %}
+<p>Total {{ preview.total }} BDT · Original due reduction {{ preview.applied }} · Replacement allowance {{ preview.exchange }} · Remaining {{ row.payload.payout }} {{ preview.payout }}</p>{% endif %}
+{% for step in steps %}<form method="post" action="{% url 'correction-step' ctx.business.pk ctx.branch.pk row.pk step %}">{% csrf_token %}<input type="hidden" name="key" value="{{ key }}">
+{% if step == 'post' and row.source %}<label>Drawer for cash refund or exchange <select name="shift"><option value="">No drawer</option>{% for s in shifts %}<option value="{{ s.pk }}">{{ s.register.name }} · #{{ s.pk }}</option>{% endfor %}</select></label>{% endif %}<button>{{ step|capfirst }}</button></form>{% endfor %}
+<h2>History</h2>{% for a in history %}<p>{{ a.created }} · {{ a.name }} · {{ a.actor }}{% if a.document %} · Document #{{ a.document_id }} · {{ a.document.total }} BDT{% endif %}</p>
+{% if a.document.settlement %}<section><h2>Credit note CN-{{ a.document_id }}</h2>
+{% for l in a.document.returned_lines.all %}<p>{{ l.variant }} × {{ l.qty }} · Net {{ l.net }} · Tax {{ l.tax }} · {{ l.disposition }}</p>{% endfor %}
+<p>Applied to due {{ a.document.settlement.applied_due }} · Cash {{ a.document.settlement.cash }} · Bank {{ a.document.settlement.bank }} · Credit balance issued {{ a.document.settlement.credit }} · Exchange allowance {{ a.document.settlement.exchanged }}</p>
+{% if a.document.settlement.replacement_id %}<p>Replacement invoice #{{ a.document.settlement.replacement_id }}</p>{% endif %}</section>{% endif %}
+{% for m in a.document.movements.all %}<p>{{ m.variant }} · Stock change {{ m.qty }} · Value {{ m.value }}</p>{% endfor %}{% endfor %}{% endblock %}

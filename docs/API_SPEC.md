@@ -1,5 +1,11 @@
 # API contract
 
+### Returns and stock control
+
+Use `/api/v1/corrections/{business}/{branch}/` with session authentication and CSRF. GET eligible/{id}/ returns the remaining quantities from a sale or purchase receipt. GET count-sheet/{id}/ takes a warehouse ID and issues the required physical count cutoff_token. POST requests/ takes key, kind, warehouse, reason and lines. Returns identify the original source and payout method. Exchanges include replacement cart lines and any extra cash/bank. Transfers identify a destination warehouse. Count lines contain observed quantities, and adjustment lines contain signed changes.
+
+POST requests/{id}/{action}/ with a UUID key to approve, reject, cancel, post, dispatch, receive or recall. Supply shift on post for a cash refund or exchange. An identical replay returns its original action, state and document. Conflicting reuse returns 409. The destination branch confirms receipt. POS checkout also accepts credit for a named customer's store credit; purchase payment accepts Supplier credit.
+
 ### Point of sale
 
 The session API under `/api/v1/pos/{business}/{branch}/` requires the selected branch, POS entitlement and action grants. Use GET items/ with q or barcode, POST preview/ for server pricing, then POST checkout/ with the reviewed expected total, current shift, tender amounts and UUID. Supply the UUID as key or Idempotency-Key. A sale or identical replay returns HTTP 200 with document id, number, total, original due and receipt URL. Key reuse for different content returns 409. The same rule applies to collect/. POST save/ stores held carts, quotations or orders and GET draft/{id}/ restores a cashier's own draft. Include its revision when updating or delivering it. Register, tax, open and close operations use CSRF-protected POST requests. See openapi.json for the operation schemas.

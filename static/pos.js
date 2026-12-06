@@ -37,7 +37,7 @@ function body() {
 function settlement() {
     if (!quote) { el("settlement").textContent = ""; return; }
     const cents = value => Math.round(Number(value || 0) * 100);
-    const residual = cents(quote.total) - cents(el("cash").value) - cents(el("bank").value);
+    const residual = cents(quote.total) - cents(el("cash").value) - cents(el("bank").value) - cents(el("credit").value);
     el("settlement").textContent = residual < 0 ? "Change · " + (-residual / 100).toFixed(2) : "Due · " + (residual / 100).toFixed(2);
 }
 async function preview() {
@@ -140,11 +140,11 @@ if (el("scan")) {
         });
     });
     for (const id of ["discount","customer"]) el(id)?.addEventListener("input",preview);
-    for (const id of ["cash","bank"]) el(id).addEventListener("input",settlement);
-    el("exact").onclick = () => { if (quote) {el("bank").value="0"; el("cash").value=quote.total; settlement();} };
+    for (const id of ["cash","bank","credit"]) el(id).addEventListener("input",settlement);
+    el("exact").onclick = () => { if (quote) {el("credit").value="0"; el("bank").value="0"; el("cash").value=quote.total; settlement();} };
     el("checkout").addEventListener("click",action(async () => {
         if (!quote) throw new Error("Review cart quantities and the calculated total.");
-        await payment("checkout/",{...body(),...saved,expected:quote.total,cash:el("cash").value || "0",bank:el("bank").value || "0"});
+        await payment("checkout/",{...body(),...saved,expected:quote.total,cash:el("cash").value || "0",bank:el("bank").value || "0",credit:el("credit").value || "0"});
     }));
     el("save").addEventListener("click",action(async () => {
         await request("save/",{cart:body(),...saved,label:el("label").value,kind:el("kind").value}); location.reload();

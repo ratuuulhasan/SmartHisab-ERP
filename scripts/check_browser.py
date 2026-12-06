@@ -23,7 +23,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="smarthisab-browser-") as work:
         django.setup()
         from apps.authentication.models import User
-        from apps.tenants.models import Branch, Warehouse
+        from apps.tenants.models import Branch, BranchAccess, Membership, Role, Warehouse
         from apps.catalogue.models import Unit
         from apps.tenants.services import open_business
 
@@ -39,6 +39,10 @@ def main():
         Unit.objects.create(business=first, name="Each", dimension="count")
         branch = Branch.objects.create(business=first, name="Main outlet")
         Warehouse.objects.create(business=first, branch=branch, name="Main warehouse")
+        reviewer = User.objects.create_user("reviewer@example.invalid", password)
+        role = Role.objects.create(business=first,name="Returns supervisor",grants=["correct.approve","correct.post"])
+        member = Membership.objects.create(business=first,user=reviewer,role=role)
+        BranchAccess.objects.create(business=first,membership=member,branch=branch)
         other = open_business(User.objects.create_user("other@example.invalid"), "Private shop")
         with make_server("127.0.0.1", 0, StaticFilesHandler(get_wsgi_application())) as server:
             worker = Thread(target=server.serve_forever, daemon=True)

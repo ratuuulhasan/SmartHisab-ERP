@@ -1,6 +1,14 @@
-# Project status · 2026-12-05
+# Project status · 2026-12-06
 
-## Phase 05 complete
+## Phase 06 complete
+
+P06-001 and P06-002 passed local acceptance on 2026-12-06. PostgreSQL 19.0 passed **84 tests in 59.13 seconds**. Independent connections exercised competing returns and transfer receipt versus recall. The suite reconciled original component costs after catalogue changes, stock movements, account balances and settlements. The distinct reviewer and tenant membership checks passed.
+
+The migration runner applied pos/0003_receipt_credit, corrections/0001_initial and corrections/0002_posting_guards on a disposable cluster. Historical Phase 01, 04 and 05 upgrade checks passed. Django found no pending migrations, system-check issues or model drift. Chrome passed the purchase, checkout, print and approved return workflows, including a posted 19.95 BDT credit note. There are no failing local checks or remaining Phase 06 blockers. Shared database migration and live settlement remain unverified. Next exact task is P07-001, starting with account maintenance and fiscal periods after authorization.
+
+Recovery began at b8d876e. Seven tracked implementation files were modified. The corrections models, services, initial migration and POS credit migration existed outside the last commit. There were no Phase 06 routes, templates or tests. No TODO marker identified the unfinished work. The historical POS settlement trigger excluded credit tender and the transfer receive operation shared the purchase receipt name. Recovery preserved the initial migrations, added an incremental guard migration and distinct transfer document types, then connected the browser and API workflows. The first disposable PostgreSQL run passed 79 tests. Final acceptance includes the Phase 05 receipt upgrade, count cutoffs, financial reconciliation and competing terminal actions.
+
+## Phase 05 history
 
 P05-001 and P05-002 passed local acceptance. Completed scope includes the register and shift workflows, held carts, quotations and orders, POS checkout, receipts and collections. There are no outstanding Phase 05 test failures or blockers. Next exact task is P06-001, pending Phase 06 authorization.
 

@@ -1,5 +1,7 @@
 {% extends "base.html" %}{% block content %}
 <h1>{{ party }} · {{ ctx.branch.name }}</h1>{% if party.supplier %}<p>Supplier due · {{ due|floatformat:2 }} BDT</p>{% endif %}
 {% if party.customer %}<p>Customer due in branch · {{ receivable|floatformat:2 }} BDT</p><p>Business credit limit · {{ party.credit_limit }} BDT</p>{% endif %}
+{% if 'store' in credit %}<p>Store credit available across branches · {{ credit.store|floatformat:2 }} BDT</p>{% endif %}
+{% if 'supplier' in credit %}<p>Supplier credit available across branches · {{ credit.supplier|floatformat:2 }} BDT</p>{% endif %}
 <table><thead><tr><th>Date</th><th>Document</th><th>Debit</th><th>Credit</th><th>BDT</th></tr></thead><tbody>
 {% for pair in entries %}<tr><td>{{ pair.document.date }}</td><td><a href="{% url 'trade-doc' ctx.business.pk ctx.branch.pk pair.document.pk %}">{{ pair.document }}</a></td><td>{{ pair.debit }}</td><td>{{ pair.credit }}</td><td>{{ pair.amount }}</td></tr>{% empty %}<tr><td colspan="5">No postings in this branch.</td></tr>{% endfor %}</tbody></table>{% endblock %}

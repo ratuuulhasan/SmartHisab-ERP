@@ -6,7 +6,7 @@ from decimal import Decimal, ROUND_HALF_UP, localcontext
 
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import OperationalError, transaction
-from django.db.models import Sum
+from django.db.models import Q, Sum
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import serializers
@@ -25,7 +25,10 @@ LABELS = {"order": "Purchase order", "receive": "Receive goods", "payment": "Sup
           "opening_ar": "Opening customer due", "reverse": "Reverse posting"}
 ACCOUNTS = {"Stock": "asset", "Cash": "asset", "Bank": "asset", "Receivables": "asset",
             "Payables": "liability", "Opening equity": "equity", "Sales": "income",
-            "Output tax": "liability", "Cost of goods sold": "expense"}
+            "Output tax": "liability", "Cost of goods sold": "expense",
+            "Return clearing": "asset", "Store credit": "liability", "Supplier credit": "asset",
+            "Stock in transit": "asset", "Quarantine": "asset", "Stock loss": "expense",
+            "Stock gain": "income", "Purchase variance": "expense"}
 CENT = Decimal(".01")
 MAX_AMOUNT = Decimal("999999999999999999.99")
 MAX_QTY = Decimal("999999999999.999999")
@@ -66,7 +69,7 @@ class Command(serializers.Serializer):
     source = serializers.IntegerField(min_value=1, required=False)
     amount = serializers.DecimalField(max_digits=20, decimal_places=2, min_value=CENT, required=False)
     landed = serializers.DecimalField(max_digits=20, decimal_places=2, min_value=0, required=False)
-    account = serializers.ChoiceField(choices=["Cash","Bank"], required=False)
+    account = serializers.ChoiceField(choices=["Cash","Bank","Supplier credit"], required=False)
     lines = LineInput(many=True, allow_empty=False, max_length=100, required=False)
 
 
@@ -100,15 +103,20 @@ def account_due(doc):
     if doc.followups.filter(operation="reverse").exists():
         return Decimal(0)
     settled = doc.followups.filter(operation="payment").exclude(followups__operation="reverse")
-    return doc.total - (settled.aggregate(value=Sum("total"))["value"] or 0)
+    returned = doc.followups.filter(operation="purchase_return").aggregate(v=Sum("settlement__applied_due"))["v"] or 0
+    return doc.total - (settled.aggregate(value=Sum("total"))["value"] or 0) - returned
+
+
+def contact_debit_balance(contact, account):
+    entries = JournalTransfer.objects.filter(business=contact.business, document__contact=contact)
+    totals = entries.aggregate(debits=Sum("amount",filter=Q(debit__name=account)),
+                               credits=Sum("amount",filter=Q(credit__name=account)))
+    return (totals["debits"] or Decimal(0)) - (totals["credits"] or Decimal(0))
 
 
 def credit_available(contact):
     # The shared contact limit covers every branch. Caller must hold tenant lock before granting credit.
-    entries = JournalTransfer.objects.filter(business=contact.business, document__contact=contact)
-    def total(side):
-        return entries.filter(**{side + "__name": "Receivables"}).aggregate(v=Sum("amount"))["v"] or 0
-    return contact.credit_limit - total("debit") + total("credit")
+    return contact.credit_limit - contact_debit_balance(contact,"Receivables")
 
 
 def check_credit(contact, value):
@@ -204,6 +212,10 @@ def _post(user, session, business, branch, operation, raw):
         total = money(subtotal + freight)
     if operation == "payment" and (source.operation not in {"receive","opening_ap"} or total > account_due(source)):
         raise ValidationError("Payment exceeds the eligible supplier due.")
+    if operation=="payment" and data["account"]=="Supplier credit":
+        require_access(ctx.business,"corrections","write")
+        if total > contact_debit_balance(contact,"Supplier credit"):
+            raise ValidationError("Insufficient supplier credit.")
     if operation == "opening_ar":
         check_credit(contact, total)
     if operation == "reverse":

@@ -87,7 +87,7 @@ def main():
                 "key=uuid4(), digest='a'*64, operation='opening', date=timezone.localdate(), total=12)\n"
                 "    move(d,v,3,Decimal('12.00'),4,0); entry(d,'Stock','Opening equity',12)\n"
                 "    PostingEvent.objects.create(business=b, document=d)")
-            run(sys.executable, "manage.py", "migrate", "--noinput")
+            run(sys.executable, "manage.py", "migrate", "pos", "0002", "--noinput")
             run(sys.executable, "manage.py", "shell", "-c",
                 "from apps.trading.models import Balance, Document, PostingEvent\n"
                 "from apps.pos.models import Receipt, Shift\n"
@@ -95,6 +95,33 @@ def main():
                 "assert balance.qty==d.movements.get().qty==3 and balance.value==d.journal.get().amount==12\n"
                 "assert PostingEvent.objects.filter(document=d).exists() and not Receipt.objects.exists() and not Shift.objects.exists()\n"
                 "print('PASS Phase 04 upgrade: opening stock, ledger, journal and event preserved')")
+            run(sys.executable, "manage.py", "shell", "-c",
+                "from uuid import uuid4\n"
+                "from decimal import Decimal\n"
+                "from django.db import connection, transaction\n"
+                "from django.db.migrations.executor import MigrationExecutor\n"
+                "from apps.pos.models import Register, Shift\n"
+                "from apps.trading.models import Document, PostingEvent\n"
+                "from apps.trading.services import entry, move\n"
+                "old=MigrationExecutor(connection).loader.project_state([('pos','0002_posting_integrity')]).apps\n"
+                "old_receipt=old.get_model('pos','Receipt')\n"
+                "d=Document.objects.get(operation='opening'); v=d.movements.get().variant\n"
+                "with transaction.atomic():\n"
+                "    register=Register.objects.create(business=d.business,warehouse=d.warehouse,name='Prior till')\n"
+                "    shift=Shift.objects.create(business=d.business,register=register,cashier=d.actor)\n"
+                "    sale=Document.objects.create(business=d.business,branch=d.branch,warehouse=d.warehouse,actor=d.actor,operation='sale',key=uuid4(),digest='b'*64,date=d.date,total=25)\n"
+                "    move(sale,v,-1,Decimal('-4'),4,0); entry(sale,'Cost of goods sold','Stock',4); entry(sale,'Receivables','Sales',25); entry(sale,'Cash','Receivables',25)\n"
+                "    old_receipt.objects.create(business_id=d.business_id,document_id=sale.pk,shift_id=shift.pk,number='PRIOR-1',cash=25,snapshot={'lines':[{'variant':v.pk,'qty':'1','net':'25.00','tax':'0.00','stock':[{'variant':v.pk,'qty':'1','cost':'4.00'}]}]})\n"
+                "    PostingEvent.objects.create(business=d.business,document=sale)")
+            run(sys.executable, "manage.py", "migrate", "--noinput")
+            run(sys.executable, "manage.py", "shell", "-c",
+                "from apps.pos.models import Receipt\n"
+                "from apps.trading.models import Balance\n"
+                "from apps.corrections.models import Request\n"
+                "r=Receipt.objects.get(number='PRIOR-1'); b=Balance.objects.get(variant__sku='UPGRADE')\n"
+                "assert r.cash==25 and r.credit==0 and r.snapshot['lines'][0]['stock'][0]['cost']=='4.00'\n"
+                "assert b.qty==2 and b.value==8 and r.document.journal.count()==3 and not Request.objects.exists()\n"
+                "print('PASS Phase 05 upgrade: prior receipt, original costs, drawer tender and stock preserved')")
             run(sys.executable, "manage.py", "migrate", "--check")
             run(sys.executable, "manage.py", "check")
             run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")

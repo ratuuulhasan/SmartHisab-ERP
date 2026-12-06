@@ -38,11 +38,13 @@ def own_shifts(ctx, user):
 
 def outstanding(receipt):
     collected = receipt.document.followups.filter(operation="collection").aggregate(total=Sum("total"))["total"] or 0
-    return receipt.due - collected
+    returned = receipt.document.followups.filter(operation="sale_return").aggregate(v=Sum("settlement__applied_due"))["v"] or 0
+    return receipt.due - collected - returned
 
 
 def shift_cash(shift):
-    return money(shift.opening + (Receipt.objects.filter(shift=shift).aggregate(total=Sum("cash"))["total"] or 0))
+    refunds = shift.settlement_set.aggregate(v=Sum("cash"))["v"] or 0
+    return money(shift.opening + (Receipt.objects.filter(shift=shift).aggregate(total=Sum("cash"))["total"] or 0) - refunds)
 
 
 def snapshot(data):
@@ -102,8 +104,10 @@ def post(user, session, business, branch, op, raw):
             time.sleep(.03 * (attempt + 1))
 
 
-def _post(ctx,user,op,raw):
+def _post(ctx,user,op,raw, *, exchange_credit=Decimal(0)):
     data = validated(Checkout if op == "sale" else Collection,raw)
+    if not data.get("credit"):
+        data.pop("credit",None)
     digest = hashlib.sha256(json.dumps([ctx.branch.pk,user.pk,op,data],default=str,sort_keys=True).encode()).hexdigest()
     prior = Document.objects.filter(business=ctx.business,key=data["key"]).first()
     if prior:
@@ -129,10 +133,16 @@ def _post(ctx,user,op,raw):
         total = money(data["cash"] + data["bank"])
         if total <= 0 or total > outstanding(original):
             raise ValidationError("Collection exceeds the open invoice balance or is zero.")
-    if data["bank"] > total:
-        raise ValidationError("Bank payment exceeds the total.")
-    cash = min(data["cash"], total - data["bank"])
-    due = total - cash - data["bank"]
+    credit = data.get("credit", Decimal(0))
+    if credit:
+        from apps.corrections.returns import store_balance
+        require_access(ctx.business,"corrections","write")
+        if not customer or credit > store_balance(customer):
+            raise ValidationError("Insufficient customer store credit.")
+    if data["bank"] + credit + exchange_credit > total:
+        raise ValidationError("Non-cash payment exceeds the total.")
+    cash = min(data["cash"], total - data["bank"] - credit - exchange_credit)
+    due = total - cash - data["bank"] - credit - exchange_credit
     if due:
         if not ctx.allows("pos.credit") or not customer:
             raise PermissionDenied("A credit grant and customer are required.")
@@ -146,8 +156,10 @@ def _post(ctx,user,op,raw):
         entry(doc,"Receivables","Output tax",sum(row["tax"] for row in rows))
     entry(doc,"Cash","Receivables",cash)
     entry(doc,"Bank","Receivables",data["bank"])
+    entry(doc,"Store credit","Receivables",credit)
+    entry(doc,"Return clearing","Receivables",exchange_credit)
     receipt = Receipt.objects.create(business=ctx.business,document=doc,shift=shift,
-        number=f"{shift.register.prefix}-{doc.pk}",cash=cash,bank=data["bank"],due=due,change=data["cash"]-cash,
+        number=f"{shift.register.prefix}-{doc.pk}",cash=cash,bank=data["bank"],credit=credit+exchange_credit,due=due,change=data["cash"]-cash,
         snapshot=snapshot({"business":ctx.business.name,"branch":ctx.branch.name,"customer":customer.name if customer else "",
                            "notes":data.get("notes",""),"lines":rows,"discount":data.get("discount",0),
                            "tax":sum(row["tax"] for row in rows),"cash_received":data["cash"]}))

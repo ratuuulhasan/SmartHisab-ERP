@@ -1,5 +1,11 @@
 # Posting and commercial rules
 
+### Posted returns and stock control
+
+Return Clearing bridges the reversing entries and their settlement. Each posted return clears to zero. An original invoice's collectible due excludes collections and applied return credit. Supplier payable uses the equivalent purchase allocation. Store credit is a named customer liability; supplier credit is a named supplier asset. Redeeming either checks the contact's available balance while holding the business lock. Cash refunds reduce the posting cashier's open drawer. Exchanges first reduce original due, then apply the remaining entitlement to the new POS sale. A difference uses the approved settlement method or the replacement sale's tender/credit rules.
+
+Damaged returns record component quantity, original cost and recoverable value without increasing available stock. A signed adjustment uses stock-unit quantity. Physical counts record an absolute quantity. Opening the count sheet captures a warehouse movement watermark. A movement affecting a counted variant before submission or between submission and posting invalidates the count. Drafts and approvals have no stock or journal effect. Dispatch and receipt post separate branch documents linked by the same request.
+
 ### POS and drawer
 
 The current sale uses the active branch, the cashier's open register warehouse and today's business date. Scan exact barcodes or select a variant from search. The server applies branch and quantity pricing. Authorized fixed BDT line discounts precede the proportional header discount, with half-up cent rounding in variant order. Reject lines below their minimum price. A configured product rate is either inclusive or exclusive. An unconfigured product has zero output tax.

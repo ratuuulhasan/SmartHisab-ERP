@@ -1,4 +1,13 @@
-# Engineering handover · Phase 05
+# Engineering handover · Phase 06
+
+Recovery began at b8d876e with the corrections models, proposal and posting services, and two uncommitted generated migrations present. The Phase 05 status and backlog still described P06-001 as pending. No correction routes, templates, receipt credit guard upgrade or Phase 06 tests existed. Preserve the original schema migrations and apply corrections/0002_posting_guards after corrections/0001_initial and pos/0003_receipt_credit.
+
+apps/corrections owns approval, source allocations, settlement, movement planning, inventory cutoffs and custody transitions. The POS service applies linked exchange allowance and customer credit, recomputes collectible due and subtracts cash refunds from the drawer. Purchasing applies supplier credits and reduces the original payable by posted returns. Separate transfer document types keep incoming transfers out of purchasing. The web entry points, templates and static/corrections.js support full or partial proposals, eligible quantity lookup, approval, posting and credit note review. docs/API_SPEC.md and openapi.json describe the equivalent session API.
+
+Use a subscription edition with corrections enabled, a branch warehouse and separate users for submission and approval. Assign correct.request, correct.approve and correct.post according to duties. An exchange also requires pos.sell and an open shift. Existing editions retain their published feature set. The PostgreSQL and Chrome commands in Reproduce exercise the complete local gate. scripts/check_postgres.py seeds a Phase 05 receipt before applying the recovered migrations; tests/test_corrections.py covers the financial and inventory invariants. PROJECT_STATUS.md records actual verification. No persistent PostgreSQL credentials were present for a shared-database migration.
+
+## Phase 05 history
+
 
 Started from clean commit 8fdc11d. The pos app owns register, shift, tax rule, saved cart and receipt models, the server pricing and posting services, and the POS web/API entry points. The trading ledger supplies stock movements, balances, control accounts, audit and outbox records. The catalogue supplies variations and applicable prices. Templates under templates/pos and static/pos.js and pos.css implement the cashier workflow. Financial input is recomputed on the server. Receipt numbers, component valuation and tender allocation are fixed at posting.
 
@@ -55,6 +64,6 @@ npm.cmd ci --prefix scripts --ignore-scripts
 The browser check uses Node 24+ as a local Chrome test client. Production uses Python/WSGI. For the deployment configuration check, export .env.example variables in the process environment and run `python manage.py check --deploy --settings=config.settings.production`. For sandbox Git ownership errors, pass a per-command safe.directory for this specific trusted checkout (K-004).
 
 ## Next implementation step
-Await Phase 06 authorization. P06-001 starts with original invoice eligibility and line/component cost snapshots for partial returns, refunds, store credit and linked exchange settlement.
+Await Phase 07 authorization. P07-001 starts with chart/account maintenance and fiscal periods, followed by period locking, closing, journal reversals, expenses, income and bank matching.
 
 For local Phase 02 operator setup, run `python manage.py createsuperuser`, then open /platform/ and publish an offer. Select its trial in Platform settings. The owner billing page is available from the selected workspace. Run `python manage.py schedule_subscription_expiry --limit 200` and `python manage.py schedule_subscription_renewals --limit 200` with that environment's credentials. Live cron and provider-side payment verification were outside this local run.

@@ -64,6 +64,7 @@ class Receipt(Owned):
     snapshot = models.JSONField()
     cash = amount()
     bank = amount()
+    credit = amount()
     due = amount()
     change = amount()
 

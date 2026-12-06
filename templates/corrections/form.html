@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load static %}{% block content %}<h1>{{ label }} · {{ ctx.branch }}</h1>{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<form method="post">{% csrf_token %}<input type="hidden" name="key" value="{{ key }}"><label>Reason <input name="reason" maxlength="300" required></label>
+{% if token %}<input type="hidden" name="cutoff_token" value="{{ token }}">{% endif %}
+<label>Warehouse <select name="warehouse" required>{% for w in locations %}<option value="{{ w.pk }}">{{ w }}</option>{% endfor %}</select></label>
+{% if kind == 'transfer' %}<label>Destination <select name="destination" required>{% for w in destinations %}<option value="{{ w.pk }}">{{ w.branch }} · {{ w }}</option>{% endfor %}</select></label>{% endif %}
+{% if is_return %}<label>Original invoice or goods receipt <select name="source" required>{% for d in sources %}<option value="{{ d.pk }}">#{{ d.pk }} · {{ d.contact|default:"Walk-in" }} · {{ d.total }} BDT · {{ d.warehouse }}</option>{% endfor %}</select></label>
+<label>Settlement after reducing original due <select name="payout">{% if is_sale %}<option value="cash">Cash refund</option>{% endif %}<option value="bank">Manual bank refund</option><option value="credit">Credit note balance</option></select></label>{% endif %}
+<section data-lines><fieldset><legend>Stock line</legend><label>Variant <select name="variant" required>{% for v in variants %}<option value="{{ v.pk }}">{{ v.sku }} · {{ v.product.name }}</option>{% endfor %}</select></label>
+<label>{% if kind == 'count' %}Physical quantity counted{% elif kind == 'adjust' %}Signed quantity change{% else %}Quantity{% endif %}<input name="qty" type="number" step=".000001" required></label>
+{% if is_sale %}<label>Condition <select name="disposition"><option>resellable</option><option>damaged</option><option>scrap</option></select></label><label>Recoverable value of damaged goods (BDT) <input name="recoverable" type="number" min="0" step=".01"></label>{% endif %}
+{% if kind == 'count' or kind == 'adjust' %}<label>Unit cost if warehouse has no stock <input name="unit_cost" type="number" step=".000001" min="0"></label>{% endif %}
+</fieldset><button type="button" data-add>Add line</button></section>
+{% if is_return %}<button type="button" id="eligible" data-url="{% url 'return-eligible' ctx.business.pk ctx.branch.pk 0 %}">Use all remaining quantities</button><span id="eligible-status" role="status"></span>{% endif %}
+{% if kind == 'count' %}<a href="{% url 'correction-new' ctx.business.pk ctx.branch.pk kind %}">Start a new count sheet</a>{% endif %}
+{% if kind == 'exchange' %}<section data-lines><fieldset><legend>Replacement sale line</legend><label>Replacement variant <select name="new_variant">{% for v in variants %}<option value="{{ v.pk }}">{{ v.sku }} · {{ v.product.name }}</option>{% endfor %}</select></label>
+<label>Quantity <input name="new_qty" type="number" step=".000001" min=".000001" required></label></fieldset><button type="button" data-add>Add replacement</button></section>
+<label>Extra cash tendered <input name="cash" type="number" step=".01" min="0" value="0"></label><label>Extra bank payment <input name="bank" type="number" step=".01" min="0" value="0"></label>{% endif %}
+<button>Submit for approval</button></form><script src="{% static 'corrections.js' %}" defer></script>{% endblock %}

@@ -77,6 +77,7 @@ def workspace(request, business, branch):
 
 @login_required
 def ledger(request, business, branch, pk):
+    from apps.subscriptions.policy import policy
     ctx = services.scope(request.user, request.session, business, branch)
     party = get_object_or_404(Contact, business=ctx.business, pk=pk)
     entries = JournalTransfer.objects.filter(document__in=branch_documents(ctx), document__contact=party)
@@ -85,8 +86,14 @@ def ledger(request, business, branch, pk):
                        for p in entries if "Payables" in (p.debit.name, p.credit.name))
     receivable = sum((p.amount if p.debit.name == "Receivables" else -p.amount)
                      for p in entries if "Receivables" in (p.debit.name, p.credit.name))
+    credit = {}
+    if ctx.owner and policy(ctx.business).permits("corrections"):
+        if party.customer:
+            credit["store"] = -services.contact_debit_balance(party,"Store credit")
+        if party.supplier:
+            credit["supplier"] = services.contact_debit_balance(party,"Supplier credit")
     return render(request, "trading/ledger.html", {"ctx":ctx,"party":party,"entries":entries,"due":supplier_due,
-                                                    "receivable":receivable})
+                                                    "receivable":receivable,"credit":credit})
 
 
 @login_required

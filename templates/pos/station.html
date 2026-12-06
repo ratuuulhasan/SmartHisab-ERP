@@ -15,6 +15,7 @@
 {% if discounts %}<label>Invoice discount (BDT) <input id="discount" type="number" step=".01" min="0" value="0"></label>{% endif %}
 <label>Sale notes <input id="notes" maxlength="500"></label><p id="total" aria-live="polite">Total · 0.00 BDT</p>
 <label>Cash received <input id="cash" type="number" min="0" step=".01" value="0"></label><label>Bank / card payment recorded <input id="bank" type="number" min="0" step=".01" value="0"></label>
+<label>Customer store credit <input id="credit" type="number" min="0" step=".01" value="0"></label>
 <p id="settlement" aria-live="polite"></p><button id="checkout">Complete sale</button><button id="exact">Exact cash</button>
 <details><summary>Hold, quote or confirm order</summary><label>Reference <input id="label" maxlength="100"></label><label>Save as <select id="kind"><option value="held">Held cart</option><option value="quote">Quotation</option><option value="order">Sales order</option></select></label><button id="save">Save cart</button></details></section></div>{% endif %}
 <h2>Saved sales</h2><ul>{% for d in drafts %}<li>{{ d.label }} · {{ d.kind }} · {{ d.payload.total }} BDT {% if d.invoice_id %}· Delivered · <a href="{% url 'pos-receipt' ctx.business.pk ctx.branch.pk d.invoice_id '80mm' %}">Invoice</a>{% elif shift %}<button data-draft="{{ d.pk }}">Resume</button>{% endif %}</li>{% empty %}<li>No saved sales.</li>{% endfor %}</ul>

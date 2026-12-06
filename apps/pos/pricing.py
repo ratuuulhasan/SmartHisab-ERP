@@ -33,6 +33,7 @@ class Cart(serializers.Serializer):
 
 
 class Checkout(Cart):
+    credit = currency(required=False)
     key = serializers.UUIDField()
     shift = serializers.IntegerField(min_value=1)
     cash = currency(default=Decimal("0.00"))

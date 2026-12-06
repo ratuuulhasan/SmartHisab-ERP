@@ -1,5 +1,11 @@
 # SmartHisab ERP
 
+## Returns and stock control
+
+Enable the corrections feature on the applicable subscription edition. In the branch workspace open **Returns and stock control**. Assign request, approval and posting grants to the appropriate users. Each proposal needs a reason and a different approver. For a return select the original invoice or goods receipt and use **Use all remaining quantities**, then reduce quantities for a partial return. Review the settlement before posting. Cash refunds and exchanges use an open cashier shift. Posted credit notes show the due reduction, refund, credit and replacement allocation.
+
+For a transfer, select two different warehouses, approve and dispatch at the source, then open the destination branch to receive. The in-transit list shows quantities still outside either warehouse's available stock. For a physical count, open a count sheet before counting. If an item moves, start a fresh sheet and recount. Stock adjustments use signed changes; counts use the observed total.
+
 ## Point of sale
 
 Enable POS in the business's subscription edition. Give cashiers the POS selling grant and grant credit or discounts where appropriate. Choose a branch, open **Point of sale** and configure a register for a stocked warehouse. A POS setup user can also set product-specific tax rates. Open a shift with the physical opening count. Scan a barcode and press Enter, or search by name/SKU and choose a variant. F2 focuses the scanner input.

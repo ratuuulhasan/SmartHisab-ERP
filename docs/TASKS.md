@@ -16,8 +16,8 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 |P04-002|completed|Verified openings, partial receipts, freight, concurrent posting, payments, branch ledgers and Chrome purchase workflow; see PROJECT_STATUS.md|
 |P05-001|completed|Verified registers, shifts, credit, quotations, orders, delivered invoices and customer collections on the Phase 04 ledger|
 |P05-002|completed|Verified scanner cart, hold/resume, discounts, taxes, split tender, atomic journal/stock posting, replay, last-stock races and all three receipt sizes on PostgreSQL and Chrome|
-|P06-001|pending|Implement partial returns, refunds, store credit and exchange settlement|
-|P06-002|pending|Implement transfer approval/transit/receipt, adjustments, stock counts and compensations|
+|P06-001|completed|Verified linked full/partial sales and purchase returns, rounding residuals, credit redemption, drawer refund and atomic exchange settlement on PostgreSQL|
+|P06-002|completed|Verified independent approval, transit custody, competing receipt and recall, adjustments and physical count cutoffs on PostgreSQL|
 |P07-001|pending|Implement account maintenance, fiscal periods, closing, reversal, expenses, income and bank matching|
 |P07-002|pending|Implement trial balance, P&L, balance sheet, cash flow, tax and AR/AP reconciliation|
 |P08-001|pending|Build real dashboards, report filters, pagination, localization and responsive themes|

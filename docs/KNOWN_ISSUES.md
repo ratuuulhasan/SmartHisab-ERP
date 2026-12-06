@@ -1,5 +1,7 @@
 # Open issues
 
+- K-012. Bank refunds are manual records. Confirm provider settlement outside the ERP before recording a bank refund. Quarantined quantity and recoverable value are recorded on the return lines. A subsequent quarantine repair or disposal workflow is outside Phase 06. Cross-branch transfers are received from the destination branch. After receipt, initiate a separately approved transfer for stock that physically moves back.
+
 - K-011. POS records cash and manually acknowledged bank/card payments in BDT. Browser printing and PDF output can be exercised locally. Each physical thermal printer, driver, roll length and scanner still needs a device test. Live acquiring, fiscal certification and returns have separate acceptance gates. Count discrepancies are retained for review.
 
 - K-009. Phase 04 supports BDT, stock-unit receipts, same-supplier freight and manually recorded Cash/Bank payments. External bank settlement, supplier returns, period locking and tax configuration have separate phase gates. Staging performance at peak purchase volume has not been measured.
