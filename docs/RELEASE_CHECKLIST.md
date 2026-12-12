@@ -1,22 +1,64 @@
-# SmartHisab ERP 1.0.0-rc.1 · 2026-12-12
+# SmartHisab ERP commercial release checklist · 2026-12-12
 
-Decision — local staging candidate prepared. Commercial launch and live deployment remain unapproved. Identify the exact revision using the Git commit embedded in the archive and record its SHA-256 in the delivery register.
+**RELEASE CANDIDATE · 1.0.0-rc.2** for isolated staging only. Supersedes rc.1. Pilot and commercial deployment remain blocked. No live deployment performed. Record the archive commit and SHA-256 before use.
 
-## Local evidence
+## Acceptance matrix
 
-- [x] Existing PostgreSQL migrations applied on fresh and populated fixtures. No model drift or new schema change.
-- [x] 121 pytest checks passed in 95.00 seconds, including isolation, concurrent checkout and financial reconciliation.
-- [x] Chrome completed 11 workflow checks on disposable demo businesses, including denied business switching, printed output, sales, reports, integrations and restaurant setup.
-- [x] Passenger module loaded with production settings. HTTPS redirect and invalid host, storage and environment rejection passed. Collected 37 static files. Deployment check emitted W005 and W021.
-- [x] Subscription expiry, renewal, engagement and integration commands ran on a restored fixture. PostgreSQL dump listing and restore succeeded. Previous revision 8277921 read the prior invoice and stock value. Current dashboard and ledger totals reconciled.
-- [x] Installed pins, pip consistency, bundled asset hashes and [license inventory](THIRD_PARTY.md) checked. No new dependency.
-- [x] [Installation](CPANEL_DEPLOYMENT.md), [onboarding and demo](ONBOARDING.md), [recovery](RECOVERY.md) and [release notes](../CHANGELOG.md) prepared.
+Reviewed against [SRS](SRS.md), [features](FEATURES.md), [architecture](ARCHITECTURE.md), [business rules](BUSINESS_RULES.md), [security](SECURITY.md) and [roadmap](ROADMAP.md). Pass covers the stated local scenario only. Partial includes unverified scope. Severity applies to the outstanding issue or the corrected defect. No confirmed Critical finding in this review. See [issues](KNOWN_ISSUES.md) for prior limitations.
 
-## Outstanding release gates
+|#|Area|Result and evidence|Remaining risk|
+|---|---|---|---|
+|1|Tenant boundaries|Pass · membership switching, scoped queries and denial tests in tenants and hardening suites|High K-025 corrected locally|
+|2|Branch and warehouse|Partial · branch access and integration publication checked. Warehouse access follows branch grants|Medium · confirm whether individual warehouse grants are required|
+|3|Authentication|Partial · login, throttling, CSRF and separation of platform privileges. Verify privileged MFA, idle logout and revocation on host|High K-022|
+|4|Plans and limits|Failed FR-005 · grants, resource limits and image storage tested. No production usage_units producer|High K-026|
+|5|Subscription payments|Pass · local manual verification and renewal tests. Live payments excluded|High if live processing enabled without acceptance|
+|6|Expiry|Pass · subscription restrictions, grace and expiry commands. Sign off retention and export choices for each plan|Medium · policy approval|
+|7|Products|Pass · catalogue variants, validation, SKU and barcode tests|Low · confirm label layout on device|
+|8|Inventory|Pass · trading and corrections suites exercise cost, balances and movement history|—|
+|9|Concurrent checkout|Pass · competing sales on PostgreSQL. Measure realistic peak load and lock waits|High K-021|
+|10|Duplicate checkout|Pass · POS idempotency regression tests|—|
+|11|Purchases and sales|Pass · trading and POS postings with stock and accounting effects|—|
+|12|Returns and exchanges|Pass · corrections tests cover linked returns, quantities and original costs|—|
+|13|Transfers and adjustments|Pass · dispatch, receipt, counts and adjustments in corrections suite|—|
+|14|Double entry and cash|Failed FR-014 · balanced journals, reversals and period checks covered. Closing records variance without independent approval|High K-026|
+|15|Receivables and payables|Pass · local allocations and subledger reconciliation. Require independent opening balance review|High · finance sign-off|
+|16|Reports|Pass · accounting, reporting and restored fixture totals. Validate actual closing statements|High · finance sign-off|
+|17|Tax and rounding|Partial · Decimal invoice and return calculations tested. Obtain jurisdiction-specific examples and sign-off|High · regulatory review|
+|18|Import and export|Pass · catalogue validation, report permissions and spreadsheet safety checks. Size test on host pending|Medium K-021|
+|19|Uploads|Partial · catalogue image checks and storage controls. Verify proxy limits and direct private file denial|High K-022|
+|20|API authorization|Partial · scoped API and denied operations exercised. Recheck deployed routes and client credentials before external access|High K-022|
+|21|Webhooks|Partial · signed fixture and replay tests. No provider certification|High K-017|
+|22|Recovery|Partial · local PostgreSQL restore. Encrypted off-site recovery with media unverified|High K-024|
+|23|PostgreSQL only|Pass · migrations, concurrent transactions and restore locally. Verify host version, CA and privileges|High K-023|
+|24|cPanel Passenger|Partial · production module import, configuration rejection and redirect locally. Hosted restart unverified|High K-023|
+|25|Cron|Partial · four commands run locally. Verify schedule, overlap handling, retries, alerts and mail delivery|High K-023|
+|26|Responsive interface|Partial · Chrome workflow and narrow viewport checks. Test mobile devices, keyboard, screen reader, Firefox and Edge|Medium K-027|
+|27|Bangla and English|Failed full coverage · bilingual reporting exists. Receipt text remains English in places|Medium K-027|
+|28|Invoices|Partial · browser print output checked. Verify 58 mm, 80 mm and A4 paper, margins, glyphs and scanner readability|Medium K-020|
+|29|Dependencies and licenses|Partial · local consistency, vulnerability data and inventory reviewed. Recheck advisories, redistribution and notices at release|High · distribution approval|
+|30|Onboarding and support|Partial · demo and platform workflows. Rehearse first tenant, support escalation, expiry, password recovery and consent with operators|Medium · operational acceptance|
 
-- [ ] Hosting operator records staging host, interpreter, dependency install, Passenger start/restart, TLS and proxy evidence, host allowlist, PostgreSQL CA, static exposure and private-media denial. Resolve or formally accept both HSTS warnings.
-- [ ] Operations confirms real cron scheduling, mail recovery, protected logs and alerts, encrypted off-site backup, media restore, recovery time, cutoff, prior-release restart and rollback rehearsal.
-- [ ] Security and QA approve production-volume load, supported devices, access revocation, privileged controls, accessibility and language coverage. Review K-014 and K-019 through K-024.
-- [ ] Product owner signs off plan limits, billing and expiry/export policy. Require real provider evidence before enabling offered integrations. Hardware tests remain open.
-- [ ] Release owner approves exact artifact digest, final dependency advisory check, applicable redistribution notices, commercial terms, tax and privacy review, support contact and release tag.
-- [ ] Record explicit authorization, release owner, date, destination and rollback operator before live deployment.
+## Other findings and required manual checks
+
+- [x] High K-025 · integration reconciliation now reloads grants under lock. Publication validates the enabled branch connection. Jobs reload the provider and reject mismatches. See apps/integrations/services.py, views.py and tests/test_hardening.py.
+- [ ] High AUD-002 · finance and product must define who approves a variance, how rejection is recorded and which operations consume billable units. Implement and test those decisions. Exclude those offers until accepted.
+- [ ] High · keep [integrations](INTEGRATIONS.md) disabled for real traffic pending credentials, provider approval, signed deliveries, retries, refunds and settlement reconciliation. WooCommerce, Stripe-style payments, courier and SMS simulations give no live assurance. Verify SMTP with a controlled mailbox.
+- [ ] High · independent security, accounting, tax, privacy, terms and operations reviews remain open. Legal placeholders require review. Verify supported currency, fiscal calendar and Dhaka timezone assumptions before onboarding.
+- [ ] Medium · FR-021 audit outcomes and correlation identifiers are incomplete. Confirm traceability and sensitive-data redaction. Review security.W005 and security.W021 with the domain owner before extending HSTS to subdomains or preload.
+- [ ] Medium · exclude unaccepted catalogue scope from sales claims, including stock aging, dead stock, recurring expense approvals, platform refunds, delivery fees, dual IMEI, payroll and manufacturing. Verify CRM consent, loyalty, commissions and each enabled industry workflow with representative users. Require documented scope acceptance.
+
+## Deployment, backup and rollback
+
+1. Obtain explicit destination approval and name the operator. Follow [installation](CPANEL_DEPLOYMENT.md) in a fresh private directory. Verify digest, release revision, production environment, HTTPS proxy, PostgreSQL TLS, secrets and separate static and private paths. Run `python -m pip install -r requirements.txt`, `python manage.py check --deploy` and `python manage.py migrate --plan`.
+2. Before changes pause writes and cron, drain requests and record cutoff and balances. Follow [recovery](RECOVERY.md) to create a custom pg_dump, check pg_restore --list, archive private media, encrypt, checksum and transfer off site. Verify independent key recovery. Restore only into a fresh isolated database and private path. Reconcile migration state, tenant counts, invoices, inventory, journals and files. Measure downtime and data loss against agreed targets.
+3. After backup acceptance run `python manage.py migrate` and `python manage.py collectstatic --noinput`. Select passenger_wsgi.py, restart Passenger and verify HTTPS, login, tenant denial, reports and private storage. Enable the documented cron commands once, observe logs and alerts and run [onboarding](ONBOARDING.md).
+4. On failed checks stop traffic and jobs. Preserve new data. Switch to a verified compatible prior build and matching assets only after schema and security review. Otherwise restore the isolated backup and reconcile post-cutoff writes before switching. Retest before reopening. Never roll back to a known unsafe build.
+5. Record staging evidence under P13-V01. AUD-003 requires independent reviews and signed pilot scope. Wider commercial release requires a successful controlled pilot and independent security, accounting and operational verification.
+
+## Local verification
+
+- [x] python scripts/check_postgres.py --audit --rollback · 123 passed in 96.69s. Fresh and historical migrations passed, no model drift. Four cron commands ran on an isolated restore. Phase 12 read the restored invoice and inventory. Current totals in BDT were 25 sales, 0 purchases, 21 profit and 8 inventory.
+- [x] Production configuration checks, Passenger import, HTTPS redirect and 37 static files passed with the two deployment warnings above.
+- [x] python scripts/check_browser.py · 11 Chrome checks including split sale, PDF receipts, decoded barcode and QR, return approval and 19.95 BDT credit note.
+- [x] python -m pip check passed. 22 applicable installed pins matched. PyPI metadata for 23 pins showed no active advisory or yanked release in this snapshot. npm audit --prefix scripts --package-lock-only --ignore-scripts reported zero vulnerabilities. Bundled chart and font hashes matched [inventory](THIRD_PARTY.md). These checks do not certify commercial licensing or future security.

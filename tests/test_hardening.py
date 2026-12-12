@@ -20,6 +20,38 @@ from tests.test_trading import shop
 
 pytestmark = pytest.mark.django_db
 
+
+def test_publication_rechecks_destination_and_disabled_job(shop):
+    from django.http import Http404
+    from apps.integrations.models import Connection, MockObject
+    from apps.integrations.services import enqueue, execute, publish
+    ctx, connection = setup(shop, "woo")
+    branch = Branch.objects.create(business=shop[1], name="Other outlet")
+    other = Connection.objects.create(branch=branch, operator=shop[0], provider="woo")
+    product = shop[5][0].product_id
+    with pytest.raises(Http404):
+        publish(ctx, other, product)
+    job = enqueue(connection, shop[0], "publication", "publish", {"id":product})
+    Connection.objects.filter(pk=connection.pk).update(enabled=False)
+    with pytest.raises(Http404):
+        execute(job)
+    assert not MockObject.objects.exists()
+
+
+def test_message_reconciliation_refreshes_grants(shop):
+    from django.core.exceptions import PermissionDenied
+    from apps.integrations.services import reconcile_message, scope
+    user = User.objects.create_user("operator@example.invalid")
+    role = Role.objects.create(business=shop[1], name="Operator", grants=["integrations.manage","messaging.send"])
+    member = Membership.objects.create(business=shop[1], user=user, role=role)
+    BranchAccess.objects.create(business=shop[1], membership=member, branch=shop[2])
+    session = {"business":shop[1].pk,"branch":shop[2].pk}
+    ctx = scope(user, session, shop[1].pk, shop[2].pk)
+    role.grants = ["integrations.manage"]
+    role.save()
+    with pytest.raises(PermissionDenied):
+        reconcile_message(ctx, 1, "ticket", True)
+
 def test_publication_excludes_expired_branch_stock(shop):
     from apps.integrations.services import publish
     from tests.test_industry import config, rule

@@ -1,6 +1,6 @@
 # SmartHisab ERP
 
-## 1.0.0-rc.1 · staging candidate
+## 1.0.0-rc.2 · staging candidate
 
 Start with the [installation guide](docs/CPANEL_DEPLOYMENT.md), [first business walkthrough](docs/ONBOARDING.md) and [recovery procedures](docs/RECOVERY.md). Review the [release decision](docs/RELEASE_CHECKLIST.md) and [dependency inventory](docs/THIRD_PARTY.md) before distribution. Live hosting, commercial sign-off and provider acceptance remain open.
 

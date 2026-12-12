@@ -32,9 +32,10 @@ def revision(payload):
 @require_http_methods(["GET", "POST"])
 def mapping_detail(request, business, branch, pk):
     write = request.method == "POST"
-    ctx = scope(request.user, request.session, business, branch, "write" if write else "read")
     with transaction.atomic():
-        row = get_object_or_404(Mapping.objects.select_for_update(), pk=pk, connection__branch=ctx.branch)
+        ctx = scope(request.user, request.session, business, branch, "write" if write else "read", lock=write)
+        rows = Mapping.objects.select_for_update() if write else Mapping.objects.all()
+        row = get_object_or_404(rows, pk=pk, connection__branch=ctx.branch)
         remote = MockObject.objects.select_for_update().filter(connection=row.connection, kind=row.kind,
                                                                reference=row.local).first()
         digest = revision([row.snapshot, remote.payload]) if remote else ""
@@ -60,6 +61,7 @@ def workspace(request, business, branch):
         op, provider = data["action"], data["provider"]
         try:
             with transaction.atomic():
+                ctx = scope(request.user, request.session, business, branch, lock=True)
                 if op == "connect":
                     connect(ctx, provider)
                 elif op in ("disable", "enable"):

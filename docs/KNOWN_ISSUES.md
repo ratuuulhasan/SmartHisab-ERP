@@ -1,5 +1,9 @@
 # Open issues
 
+- K-025 (High, corrected locally). A stale role could supply the messaging grant during reconciliation. A publication service could receive an unrelated connection and a queued operation could retain stale connection state. Regression coverage in tests/test_hardening.py exercises fresh permission and destination checks. Do not use the older rc.1 bundle for pilot evaluation.
+- K-026 (High, open). FR-014 records shift variance without a dedicated independent variance approval record. FR-005 meters image bytes and enforces explicit meter calls, but no production operation emits usage_units. Product and finance owners must define billable events and an approval workflow. Do not sell usage-based plans or rely on automatic shift variance approval.
+- K-027 (Medium, open). FR-023 has partial localization. FR-021 lacks uniform outcome and correlation identifiers. Warehouse scope is branch-based. The release matrix lists further feature and browser coverage gaps.
+
 - K-023. 1.0.0-rc.1 requires hosting acceptance. Django deployment checks report security.W005 and security.W021 with default settings. The domain owner must validate subdomain HTTPS coverage and separately decide on preload. The application tests use local HTTP fixtures and offline production checks. Passenger process management, proxy headers, trusted PostgreSQL CA, SMTP and real cron scheduling await staging.
 - K-024. The encrypted backup runbook requires host tools and independent recovery keys. Local PostgreSQL restoration covers synthetic database records. GnuPG encryption, off-host retention, private file recovery, point-in-time objectives and switching live traffic were not exercised. Customer legal text is placeholder material. See the release checklist for release owners and remaining decisions.
 

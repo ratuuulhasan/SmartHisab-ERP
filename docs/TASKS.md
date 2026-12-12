@@ -35,3 +35,6 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 |P13-001|completed|Prepare pinned requirements, Passenger entry point, production settings, static/media and cron runbook|
 |P13-002|completed|Local upgrade, isolated restore and previous-code rollback drill, license inventory, release notes, demo and acceptance evidence|
 |P13-V01|blocked|Authorized staging host required for Passenger, TLS, cron, encrypted backup and media restore, rollback and operational sign-off|
+|AUD-001|completed|Commercial readiness review, integration authorization corrections and candidate retest. Open gates in RELEASE_CHECKLIST.md|
+|AUD-002|pending|Finance and product owners define independent variance decisions and usage billing scope, then implement and verify the approved rules before offering those workflows|
+|AUD-003|pending|Record independent security, accounting and operations reviews and pilot scope with the staging evidence before wider release|

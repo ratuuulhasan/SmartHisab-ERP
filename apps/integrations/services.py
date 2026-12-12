@@ -22,8 +22,8 @@ OPERATIONS = {"publish": "woo", "customer": "woo", "payment": "payment", "shipme
 CONNECTION_TYPES = (*PROVIDERS, "messaging")
 
 
-def scope(user, session, business, branch, mode="write"):
-    ctx = resolve(user, session)
+def scope(user, session, business, branch, mode="write", *, lock=False):
+    ctx = resolve(user, session, lock=lock)
     if ctx.business.pk != business or not ctx.branch or ctx.branch.pk != branch or not ctx.allows("integrations.manage"):
         raise PermissionDenied
     require_access(ctx.business, "integrations", mode)
@@ -71,7 +71,8 @@ def submit(ctx, op, target, key, remote=""):
 
 @transaction.atomic
 def reconcile_message(ctx, target, reference, accepted):
-    scope(ctx.membership.user, {"business": ctx.business.pk, "branch": ctx.branch.pk}, ctx.business.pk, ctx.branch.pk)
+    ctx = scope(ctx.membership.user, {"business": ctx.business.pk, "branch": ctx.branch.pk},
+                ctx.business.pk, ctx.branch.pk, lock=True)
     require_access(ctx.business, "messaging", "write")
     if not ctx.allows("messaging.send"):
         raise PermissionDenied
@@ -93,6 +94,9 @@ def reconcile_message(ctx, target, reference, accepted):
 
 
 def publish(ctx, connection, target):
+    ctx = scope(ctx.membership.user, {"business": ctx.business.pk, "branch": ctx.branch.pk},
+                ctx.business.pk, ctx.branch.pk)
+    connection = get_object_or_404(Connection, pk=connection.pk, branch=ctx.branch, provider="woo", enabled=True)
     product = get_object_or_404(Product, business=ctx.business, pk=target)
     rows = list(variants(ctx).filter(product=product))
     if not rows or product.kind == "combo":
@@ -173,9 +177,10 @@ def import_order(connection, data):
 
 
 def execute(job):
-    c, p, op = job.connection, job.payload, job.operation
+    c = get_object_or_404(Connection.objects.select_related("branch"), pk=job.connection_id, enabled=True)
+    p, op = job.payload, job.operation
     ctx = scope(job.actor, {"business": c.branch.business_id, "branch": c.branch_id}, c.branch.business_id, c.branch_id)
-    if not c.enabled:
+    if op != "reconcile" and {"order": "woo", "settlement": "payment", **OPERATIONS}.get(op) != c.provider:
         raise PermissionDenied
     if op == "publish":
         publish(ctx, c, p["id"])

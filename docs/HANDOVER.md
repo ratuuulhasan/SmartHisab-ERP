@@ -1,5 +1,13 @@
 # Engineering handover · Phase 13
 
+## AUD-001 · 1.0.0-rc.2
+
+Use rc.2 for isolated staging. Starting revision 9537dd8. Changed apps/integrations/services.py and views.py to check current permissions and provider scope, tests/test_hardening.py for two regressions, README, changelog, decisions, issues, tasks, status, checklist and this handover. No schema or dependency change. PostgreSQL passed 123 tests, Chrome passed 11 checks. See [verification commands and open gates](RELEASE_CHECKLIST.md). Run browser tests with CHROME_BIN set. Build with `git archive --format=zip --prefix=SmartHisab-ERP-1.0.0-rc.2/ --output=SmartHisab-ERP-1.0.0-rc.2.zip HEAD` at the audited commit.
+
+Next AUD-002 · obtain finance and product decisions for independent shift variance approval and usage metering. Require tests for self-approval denial, duplicate events, quota enforcement and audit records. P13-V01 needs a separately authorized host. No live operations performed.
+
+## Historical rc.1 evidence
+
 The 1.0.0-rc.1 source candidate adds passenger_wsgi.py, production settings and .env.example changes, scripts/check_release.py and the extended PostgreSQL runner. Installation, onboarding, license inventory, recovery, release notes and gate status are linked from README.md. Use a new private release directory with a dedicated static root. Existing hosts must explicitly opt into HSTS subdomains after domain review.
 
 In the Git checkout run `python scripts/check_postgres.py --audit --rollback`, `python scripts/check_browser.py` with CHROME_BIN configured, and `python -m pip check`. Results are in PROJECT_STATUS.md. Rebuild with `git archive --format=zip --prefix=SmartHisab-ERP-1.0.0-rc.1/ --output=SmartHisab-ERP-1.0.0-rc.1.zip HEAD` at the candidate revision. Verify the archive comment against the expected commit and compare the supplied digest before extraction.

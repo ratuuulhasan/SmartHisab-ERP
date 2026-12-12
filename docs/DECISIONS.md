@@ -1,5 +1,10 @@
 # Decision record
 
+## Final commercial audit
+
+- D-052. Assess PostgreSQL only, including concurrent connections, migrations and restore. Recommend 1.0.0-rc.2 for staging because the authorization fixes postdate the rc.1 archive. Keep that archive as historical evidence.
+- D-053. Verify current grants under the business lock for connection changes and delivery decisions. Reload enabled provider destinations before execution and bind publication to the authorized WooCommerce branch. Approval for a controlled pilot requires operator evidence and reviewed scope.
+
 ## Phase 13
 
 - D-049. Identify the initial staging candidate as 1.0.0-rc.1. Package the committed source with Git archive. External dependencies remain pinned and separately installed. Keep secrets, collected assets, local mail, database archives and virtual environments outside the bundle.

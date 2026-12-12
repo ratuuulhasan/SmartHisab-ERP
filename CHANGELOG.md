@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-rc.2 · commercial audit revision · 2026-12-12
+
+Revalidate integration grants and connection status, enforce the destination branch on publication, reject provider/operation mismatches and serialize operator writes with business permission changes. Added authorization regression cases. No schema or dependency change. See docs/RELEASE_CHECKLIST.md for release conditions.
+
 ## 1.0.0-rc.1 · 2026-12-12
 
 First staging source candidate for the accumulated work below. Added Passenger startup, stricter production configuration, private and static storage separation, deployment and onboarding instructions, recovery procedures and a local rollback exercise. This candidate has no new database migration. Review docs/RELEASE_CHECKLIST.md before any release decision.

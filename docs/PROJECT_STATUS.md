@@ -1,6 +1,12 @@
 # Project status · 2026-12-12
 
-## Phase 13 · 1.0.0-rc.1
+## AUD-001 completed · 1.0.0-rc.2 · RELEASE CANDIDATE
+
+Staging only. Integration authorization corrected from 9537dd8. PostgreSQL audit and rollback suite passed 123 tests in 96.69s with zero failures. Chrome passed 11 workflows. No migration drift or new migration. Dependency checks passed. Deployment warnings W005 and W021 remain. See [30-area audit](RELEASE_CHECKLIST.md) for failed requirements and unverified gates. No deployment.
+
+Next AUD-002 requires explicit shift variance approval rules and billable event definitions. P13-V01 remains blocked on authorized hosting. AUD-003 and pilot acceptance remain open.
+
+## Historical Phase 13 · 1.0.0-rc.1
 
 P13-001 and the local scope of P13-002 passed. The candidate started from 8277921 with PostgreSQL 19 and Python 3.13. No new migration or package. The final isolated audit and rollback run passed 121 tests in 95.00 seconds with zero failures. Fresh and historical migrations, model consistency, four job commands, Passenger import, HTTPS redirect, 37 collected files and negative configuration checks passed. Chrome completed 11 checks. pip check passed and the inventory matched installed pins and asset hashes.
 
