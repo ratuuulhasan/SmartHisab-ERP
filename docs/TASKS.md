@@ -24,8 +24,9 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 |P08-002|completed|Verified product dry-run, atomic application, stale batches and replay; authorized full-result CSV/XLSX/PDF and print; verified independent expiry policies|
 |P09-001|completed|Verify CRM, membership consent, promotion pricing, return offsets, concurrent gift-card redemption and POS credit|
 |P09-002|completed|Verify immutable commissions, dispatch authorization, retries and opt-outs, public QR privacy and upgrade compatibility|
-|P10-001|pending|Implement verified payment, SMS, SMTP and courier adapters with reconciliation|
-|P10-002|pending|Implement WooCommerce variation, price, stock, order/customer mapping and conflict/retry flows|
+|P10-001|completed|Accept local payment and courier adapters, SMS/SMTP evidence reconciliation, worker authorization and replay checks|
+|P10-002|completed|Accept local WooCommerce variation, price, stock, order/customer mapping and conflict/retry flows|
+|P10-V01|blocked|Provider-hosted acceptance requires authorized WooCommerce, payment, courier and messaging test environments. Verify credential rotation, remote operations, signed delivery and reconciliation before live enablement (K-017).|
 |P11-001|pending|Implement enabled restaurant tables, modifiers, kitchen orders and retail warranty/repair workflows|
 |P11-002|pending|Scope and test additional optional manufacturing/payroll and specialized workflows per enabled template|
 |P12-001|pending|Exercise browser, tenant security, dependency, migration, locking and concurrency suites|

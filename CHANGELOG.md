@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · Phase 10
+
+Added a branch integration workspace, durable jobs, local WooCommerce product/variation/stock publication and signed order intake, customer and order mappings, simulated payment reconciliation and shipment tracking. Operators can compare provider edits, accept a reviewed baseline, retry jobs and disable connections. See docs/INTEGRATIONS.md for provider status.
+
 ## Unreleased · Phase 09
 
 Added branch-scoped CRM, customer groups, consent history, follow-ups and membership. Added promotion pricing, immutable points and gift-card entries, store credit conversion and employee commissions with linked return offsets. Added versioned consent checks for scheduled messages, opt-out links, local email/SMS adapters and a public QR catalogue with explicit field and item selection.

@@ -1,5 +1,8 @@
 # Open issues
 
+- K-017. Phase 10 uses credential-free provider doubles. WooCommerce installation and webhook activation, Stripe test-account capture, courier addresses/rates/labels/tracking, real SMS/SMTP delivery and cPanel scheduling await provider-hosted testing. There is no live HTTP transport for WooCommerce, Stripe or a carrier. Mock payment reconciliation supports BDT receipt balances. Automatic fulfilment, platform subscription settlement and bank posting are outside the simulation.
+- K-018. WooCommerce publication supports whole-unit stock and requires a supported fulfilment mapping for combos. The worker refreshes explicitly mapped products. Provider volume limits, backlog retention and end-to-end latency require staging measurements.
+
 - K-015. On December 12 the suite verified the local email transport, simulated SMS dispatch, opt-outs and ambiguous delivery handling. Live SMTP delivery, SMS provider acceptance, delivery receipts, cPanel cron timing and privacy/consent wording need staging review. A worker crash or ambiguous provider response requires operator reconciliation. Messages already accepted by a provider cannot be recalled by a later unsubscribe. Links contain unsubscribe credentials and must be redacted from proxy logs.
 - K-016. Gift cards are BDT, branch-issued and convertible to named customer store credit. Cash issuance uses back-office cash. Commissions are accruals; payroll and payout processing belong to separate work. Pre-upgrade custom accounts that conflict with reserved codes 2210, 2220, 5210 or 5220 require chart review. A secret rotation can only reproduce an issued card code while the original key is configured as a Django fallback. The recipient's original code remains redeemable.
 

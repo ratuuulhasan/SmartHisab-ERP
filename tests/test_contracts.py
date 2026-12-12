@@ -12,6 +12,11 @@ from apps.tenants.services import open_business
 def test_published_operations_resolve_to_their_session_views():
     spec = json.loads((Path(__file__).resolve().parents[1] / "docs" / "openapi.json").read_text())
     for suffix, operations in spec["paths"].items():
+        if suffix.startswith("/webhooks/"):
+            from apps.integrations.webhooks import receive
+            path = suffix.replace("{connection}", "a49ee621-0c63-447a-a6e0-e35c49a63fba")
+            assert resolve("/api/v1" + path).func is receive and set(operations) == {"post"}
+            continue
         route = suffix.replace("{id}", "1").replace("{business}", "1").replace("{branch}", "1")
         endpoint = resolve("/api/v1" + route.replace("{kind}", "trial").replace("{operation}", "lead")).func.cls
         for method in operations:

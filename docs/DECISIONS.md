@@ -1,5 +1,11 @@
 # Decision record
 
+## Phase 10
+
+- D-040. Branch-owned connections select credential references server-side. Workers reauthorize queued work. All outbound payment, shipping and WooCommerce operations use durable local doubles until provider acceptance is performed.
+- D-041. Product publication exports branch stock and effective unit price. Inbound orders preserve a versioned, privacy-filtered snapshot with customer and item mappings. Explicit operator comparison resolves conflicting outbound state.
+- D-042. A signed test payment creates a reconciliation record only when amount, currency, current receivable and provider reference match. The mock environment is financially isolated. Existing SMS and SMTP delivery continues through the consent-checked engagement outbox.
+
 ## Phase 09
 
 - D-036. Earn whole loyalty points on branch members' post-discount, pre-tax net sales. Recognize reward expense when points are converted to store credit. Commission accrues on the same net basis for the selling employee. Partial returns use cumulative original basis and awards. Spent points may leave a negative points balance after a return, blocking further redemption until recovered.

@@ -37,6 +37,7 @@ class Warehouse(NamedRecord):
 
 
 class Grant(models.TextChoices):
+    INTEGRATIONS = "integrations.manage", "Manage branch integrations and reconciliation"
     CRM_MANAGE = "crm.manage", "Manage customer profiles, consent and leads"
     REWARDS_MANAGE = "rewards.manage", "Configure rewards and promotions"
     REWARDS_POST = "rewards.post", "Issue gift cards and redeem rewards"

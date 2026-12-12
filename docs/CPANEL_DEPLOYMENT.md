@@ -10,3 +10,7 @@ This is a staging runbook design. Runtime files and management commands are futu
 5. Before upgrade, take a PostgreSQL custom-format pg_dump, matching media snapshot and configuration/version manifest at a consistent maintenance cutoff. Encrypt when supported, restrict/offsite-store copies and record retention, checksums and key custody. Validate archive listing with pg_restore --list.
 6. Rehearse pg_restore into a fresh isolated database with compatible roles, restore matching media, run pending migrations and reconcile row counts, invoice sequences, stock/GL and tenant access. Record measured recovery time and recoverable cutoff. Never exercise restoration against the live database.
 7. Roll back code only when schema remains compatible. For incompatible upgrades, quiesce traffic/jobs and coordinate a verified database/media recovery into a separate target, accounting for writes after cutoff before switching. Inspect Passenger/application/cron logs with sensitive values redacted. Live launch requires explicit authorization.
+
+## Phase 10 integration worker
+
+In the project environment, schedule `python manage.py run_integration_jobs --refresh --limit 100` every five minutes. Set a separate webhook secret for each enabled test connection and enforce HTTPS and a request body limit at the proxy. See [integration operations](INTEGRATIONS.md) for environment variable naming, signature formats and review procedures.

@@ -231,6 +231,11 @@ try {
     const publicPage = await evaluate("fetch(document.querySelector('a[href*=\"/shop/\"]').href,{credentials:'omit'}).then(r=>r.text())");
     assert.ok(publicPage.includes('Public shop item') && !publicPage.includes('Private engagement enquiry'));
     console.log('PASS Chrome branch lead, explicit catalogue listing, QR link and anonymous public projection');
+    await command('Page.navigate',{url:books.replace('/books/','/integrations/')},sessionId);
+    await waitFor("Boolean(document.querySelector('#id_provider'))");
+    await evaluate("const f=document.querySelector('#id_provider').form; f.elements.action.value='connect'; f.elements.provider.value='woo'; f.requestSubmit()");
+    await waitFor("Array.from(document.querySelectorAll('li')).some(x=>x.textContent.includes('woo ·'))");
+    console.log('PASS Chrome branch integration connection');
     await evaluate("document.querySelector('header form').requestSubmit()");
     await command('Page.navigate',{url:BASE_URL+'/accounts/login/'},sessionId);
     await waitFor("Boolean(document.querySelector('#id_password'))");

@@ -1,4 +1,10 @@
-# Engineering handover · Phase 09
+# Engineering handover · Phase 10
+
+Phase 10 began from clean main at af4fec1. Changes are in apps/integrations, subscription features and tenant grants, the branch workspace, URL configuration, templates, API contracts, regression and browser fixtures. Migration integrations/0001_initial creates the scoped connection, job, mapping and mock-provider tables. An upgrade leaves historical businesses disconnected until an authorized operator enables the feature and creates a connection.
+
+With the project PostgreSQL environment configured, run `python manage.py migrate`. Give the edition the integrations feature, grant integrations.manage, open a branch and use Integrations. The runbook documents per-connection secrets, fixture scope, acceptable outcomes and cron commands. Run `python scripts/check_postgres.py`, then `python scripts/check_browser.py` with CHROME_BIN set to Chrome. See [integration operations](INTEGRATIONS.md) and [verification results](PROJECT_STATUS.md).
+
+## Phase 09 history
 
 Recovery began at b2c94db with 16 tracked working-tree edits and the engagement app, two migrations, templates and seven regression tests outside the last commit. POS pricing/posting, corrections, the chart and the browser runner already contained Phase 09 changes. The task backlog and handover still described Phase 08. Recovery preserved those files, guarded stale consent edits and key rotation replays, added reverse SQL to the ledger-guard migration, checked the local email/SMS paths and updated the contracts.
 
@@ -90,6 +96,6 @@ npm.cmd ci --prefix scripts --ignore-scripts
 The browser check uses Node 24+ as a local Chrome test client. Production uses Python/WSGI. For the deployment configuration check, export .env.example variables in the process environment and run `python manage.py check --deploy --settings=config.settings.production`. For sandbox Git ownership errors, pass a per-command safe.directory for this specific trusted checkout (K-004).
 
 ## Next implementation step
-Await Phase 10 authorization. P10-001 starts with official provider specifications and sandbox verification for payment, SMS, SMTP and courier adapters with reconciliation.
+P10-V01 tracks provider-hosted evidence when authorized credentials and endpoints are available. The next roadmap implementation is P11-001 after Phase 11 authorization.
 
 For local Phase 02 operator setup, run `python manage.py createsuperuser`, then open /platform/ and publish an offer. Select its trial in Platform settings. The owner billing page is available from the selected workspace. Run `python manage.py schedule_subscription_expiry --limit 200` and `python manage.py schedule_subscription_renewals --limit 200` with that environment's credentials. Live cron and provider-side payment verification were outside this local run.

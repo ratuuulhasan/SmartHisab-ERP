@@ -2,9 +2,14 @@ from django.contrib.auth import views as auth
 from django.urls import include, path
 
 from apps.authentication.views import Login, Reset
+from apps.integrations.views import mapping_detail, workspace as integrations
+from apps.integrations.webhooks import receive
 from apps.tenants import api, views
 
 urlpatterns = [
+    path("integrations/<int:business>/<int:branch>/mapping/<int:pk>/", mapping_detail, name="integration-mapping"),
+    path("integrations/<int:business>/<int:branch>/", integrations, name="integrations"),
+    path("api/v1/webhooks/<str:provider>/<uuid:ident>/", receive, name="integration-webhook"),
     path("", include("apps.engagement.urls")),
     path("language/", include("django.conf.urls.i18n")),
     path("", include("apps.catalogue.urls")),

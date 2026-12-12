@@ -9,6 +9,7 @@ from apps.tenants.models import Business
 
 
 class Feature(models.TextChoices):
+    INTEGRATIONS = "integrations", "External provider integrations"
     CRM = "crm", "Contacts and sales leads"
     REWARDS = "rewards", "Loyalty, promotions and gift cards"
     COMMISSIONS = "commissions", "Employee commissions"

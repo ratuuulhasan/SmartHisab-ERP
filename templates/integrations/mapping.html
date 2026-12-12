@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% load books_ui %}{% block content %}
+<h1>{{ row.kind }} · {{ row.local }} → {{ row.remote }}</h1>
+<h2>{{ "Last synchronized values"|ui }}</h2><pre>{{ row.snapshot }}</pre>
+{% if remote %}<h2>{{ "Current simulated provider values"|ui }}</h2><pre>{{ remote.payload }}</pre>{% endif %}
+{% if can_accept %}<form method="post">{% csrf_token %}<input type="hidden" name="revision" value="{{ digest }}">
+<p>Accept these provider values as the comparison baseline. Retrying publication will send the current ERP values.</p>
+<button>{{ "Accept reviewed baseline"|ui }}</button></form>{% endif %}
+{% endblock %}

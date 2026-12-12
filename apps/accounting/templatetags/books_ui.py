@@ -4,6 +4,11 @@ from django.utils.translation import get_language
 register = template.Library()
 # Translate interface labels only. Product names, account names and customer data remain verbatim.
 BN = {
+    "Integrations":"ইন্টিগ্রেশন", "Provider integrations":"প্রোভাইডার ইন্টিগ্রেশন",
+    "Local simulation. Payments and shipments are recorded for reconciliation.":"স্থানীয় সিমুলেশন। পেমেন্ট ও চালানের তথ্য মিলিয়ে দেখার জন্য সংরক্ষিত হয়।",
+    "Connections":"সংযোগ", "Recent jobs":"সাম্প্রতিক কাজ", "Recent mappings":"সাম্প্রতিক সংযুক্ত রেকর্ড",
+    "Last synchronized values":"সর্বশেষ সিঙ্ক করা তথ্য", "Current simulated provider values":"সিমুলেটেড প্রোভাইডারের বর্তমান তথ্য",
+    "Accept reviewed baseline":"পর্যালোচিত তথ্য গ্রহণ করুন", "Submit":"জমা দিন",
     "Customer engagement":"গ্রাহক ব্যবস্থাপনা","Customer group":"গ্রাহক গোষ্ঠী","Customer profiles":"গ্রাহক প্রোফাইল",
     "Customer profile and consent":"গ্রাহক প্রোফাইল ও সম্মতি","Create or update lead":"সম্ভাব্য ক্রেতার তথ্য",
     "Plan follow-up":"ফলো-আপ নির্ধারণ","Complete follow-up":"ফলো-আপ সম্পন্ন করুন","Leads":"সম্ভাব্য ক্রেতা",

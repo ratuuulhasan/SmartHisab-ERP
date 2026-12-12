@@ -1,5 +1,11 @@
 # Project status · 2026-12-12
 
+## Phase 10
+
+Local acceptance completed on December 12. The disposable PostgreSQL upgrade and regression runner passed 110 tests in 94.19 seconds. Django system checks, migration consistency and model drift checks passed. Chrome passed ten workflow checks including creating a branch integration connection. The dependency check passed. The current test run has zero failures. No shared database was migrated. P10-V01 requires provider test accounts and endpoints. The next roadmap task is P11-001 after separate authorization.
+
+P10-001 and P10-002 cover local integration acceptance. Dependencies were the verified Phase 09 baseline, existing catalogue and branch price selectors, receipt balances, consent-aware SMS/SMTP delivery, PostgreSQL and the branch permission and entitlement services. The populated upgrade applied integrations/0001_initial and historical tenants retained empty connections and queues. Provider-hosted acceptance is tracked under P10-V01 and K-017.
+
 ## Phase 09 recovery
 
 P09-001 and P09-002 passed local acceptance. The PostgreSQL suite passed 105 tests in 132.91 seconds. The populated upgrade applied engagement/0001_initial and 0002_scoped_ledgers and preserved prior postings without creating retrospective rewards, publications or deliveries. Django system checks, migration consistency, model drift and pip check passed. Chrome passed the branch lead, public catalogue privacy and QR workflow alongside the earlier browser scenarios. No local test failures or recovery blockers remain. Live provider and hosting checks remain under K-015. Next task is P10-001 after Phase 10 authorization.

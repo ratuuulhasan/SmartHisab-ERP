@@ -11,6 +11,7 @@ INSTALLED_APPS = [
     "apps.corrections",
     "apps.accounting",
     "apps.engagement",
+    "apps.integrations",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware", "django.contrib.sessions.middleware.SessionMiddleware",

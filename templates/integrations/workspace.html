@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% load books_ui %}{% block content %}
+<h1>{{ "Provider integrations"|ui }}</h1>
+<p>{{ "Local simulation. Payments and shipments are recorded for reconciliation."|ui }}</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>{{ "Submit"|ui }}</button></form>
+<h2>{{ "Connections"|ui }}</h2><ul>{% for c in connections %}<li>{{ c.provider }} · {{ c.public_id }}</li>{% empty %}<li>—</li>{% endfor %}</ul>
+<h2>{{ "Recent jobs"|ui }}</h2><ul>{% for j in jobs %}<li>#{{ j.pk }} {{ j.connection.provider }} · {{ j.operation }} · {{ j.state }} {{ j.detail }}</li>{% empty %}<li>—</li>{% endfor %}</ul>
+<h2>{{ "Recent mappings"|ui }}</h2><ul>{% for m in mappings %}<li><a href="mapping/{{ m.pk }}/">{{ m.kind }} {{ m.local }} → {{ m.remote }}</a></li>{% empty %}<li>—</li>{% endfor %}</ul>
+{% endblock %}

@@ -61,7 +61,7 @@ Base /api/v1/. JSON uses decimal strings, ISO dates and offset-aware timestamps.
 |GET reports/profit-loss/, reports/balance-sheet/, reports/stock/|Explicit scope and cutoff returned with results.|
 |GET subscriptions/current/ · POST subscriptions/renew/|Effective terms or new renewal invoice. Payment confirmation is separate.|
 |POST imports/, imports/{id}/apply/, exports/ · GET jobs/{id}/|Validate uploads, asynchronous processing and authorized result download.|
-|POST webhooks/payments/{adapter}/, webhooks/woocommerce/{connection}/|Resolve configured connection, verify raw body/event and enqueue durable event.|
+|POST webhooks/payment/{connection}/, webhooks/woo/{connection}/|Connection UUID selects a branch-scoped secret. Verify the raw body and enqueue a durable job. See INTEGRATIONS.md and openapi.json.|
 |GET/POST platform/plans/, platform/businesses/, platform/support-grants/|Separate platform permissions, audited modifications.|
 
 ## Example checkout

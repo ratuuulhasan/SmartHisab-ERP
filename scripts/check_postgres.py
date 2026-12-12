@@ -137,7 +137,10 @@ def main():
                 "print('PASS Phase 08 migration preserves historical dashboard totals and starts with empty import history')\n"
                 "from apps.engagement.models import Benefit, Publication, Delivery\n"
                 "assert not Benefit.objects.exists() and not Publication.objects.exists() and not Delivery.objects.exists()\n"
-                "print('PASS Phase 09 upgrade preserves historical postings without retroactive awards, publication or deliveries')")
+                "print('PASS Phase 09 upgrade preserves historical postings without retroactive awards, publication or deliveries')\n"
+                "from apps.integrations.models import Connection, Job\n"
+                "assert not Connection.objects.exists() and not Job.objects.exists()\n"
+                "print('PASS Phase 10 upgrade requires explicit connection setup')")
             run(sys.executable, "manage.py", "migrate", "--check")
             run(sys.executable, "manage.py", "check")
             run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")
