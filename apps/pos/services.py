@@ -154,7 +154,10 @@ def _post(ctx,user,op,raw, *, exchange_credit=Decimal(0)):
                                   actor=user,contact=customer,source=source,operation=op,key=data["key"],
                                   digest=digest,date=timezone.localdate(),total=total)
     if op == "sale":
+        from apps.industry.tracking import prepare, finish
+        prepare(doc, data.get("tracking"))
         issue_stock(doc,rows)
+        finish(doc)
         from apps.engagement.benefits import earned
         earned(ctx,doc,rows)
         entry(doc,"Receivables","Sales",sum(row["net"] for row in rows))

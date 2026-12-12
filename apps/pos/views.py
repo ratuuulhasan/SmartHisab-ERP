@@ -102,5 +102,7 @@ def receipt(request,business,branch,pk,paper):
     if not ctx.owner:
         rows = rows.filter(document__actor=request.user)
     row = get_object_or_404(rows,document_id=pk)
+    from apps.industry.models import Trace
     return render(request,"pos/receipt.html",{"row":row,"doc":row.document,"paper":paper,"ctx":ctx,
+                                               "identifiers":Trace.objects.filter(document=row.document).select_related("identity__variant"),
                                                "outstanding":outstanding(row),"sizes":["58mm","80mm","a4"]})

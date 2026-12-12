@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "SmartHisab ERP session API",
-    "version": "0.10.0"
+    "version": "0.11.0"
   },
   "servers": [
     {
@@ -10,6 +10,7 @@
     }
   ],
   "paths": {
+    "/industry/{business}/{branch}/{operation}/": {"post":{"summary":"Run an enabled branch industry action","security":[{"session":[],"csrf":[]}],"parameters":[{"name":"business","in":"path","required":true,"schema":{"type":"integer"}},{"name":"branch","in":"path","required":true,"schema":{"type":"integer"}},{"name":"operation","in":"path","required":true,"schema":{"type":"string","enum":["setup","rule","case","progress","table","open","item","send","serve","cancel","bill"]}}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["key"],"properties":{"key":{"type":"string","format":"uuid"}}},"example":{"key":"b13c18d0-3010-452a-b0d8-13240e5ba1cb","name":"Window"}}}},"responses":{"200":{"description":"Audit event and target record IDs"},"400":{"description":"Input or state rejected"},"403":{"description":"Access denied"},"404":{"description":"Scoped object unavailable"},"409":{"description":"Conflicting replay"}}}},
     "/webhooks/woo/{connection}/": {"post":{"summary":"Receive a WooCommerce order in the local integration environment","security":[{"wooSignature":[]}],"parameters":[{"name":"connection","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["id","line_items","date_modified_gmt","total","status","currency"]}}}},"responses":{"202":{"description":"Job recorded or replayed"},"400":{"description":"Invalid order"},"403":{"description":"Signature or authorization rejected"},"413":{"description":"Body exceeds 256 KiB"},"503":{"description":"Missing connection secret"}}}},
     "/webhooks/payment/{connection}/": {"post":{"summary":"Receive a signed test payment_intent.succeeded event","security":[{"stripeSignature":[]}],"parameters":[{"name":"connection","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["id","type","livemode","data"]}}}},"responses":{"202":{"description":"Job recorded or replayed"},"400":{"description":"Invalid or unsupported event"},"403":{"description":"Signature, timestamp or authorization rejected"},"409":{"description":"Conflicting replay"},"413":{"description":"Body exceeds 256 KiB"},"503":{"description":"Missing connection secret"}}}},
     "/engagement/{business}/{branch}/{operation}/": {
@@ -1672,6 +1673,7 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "tracking":{"type":"string","maxLength":16000},
                   "key": {
                     "type": "string",
                     "format": "uuid"
@@ -1868,6 +1870,7 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "tracking":{"type":"string","maxLength":16000},
                   "key": {
                     "type": "string",
                     "format": "uuid"
@@ -3204,6 +3207,7 @@
       "CorrectionRequest": {
         "type": "object",
         "properties": {
+          "tracking":{"type":"string","maxLength":16000,"description":"One SKU | identifier | quantity | optional expiry per line"},
           "key": {
             "type": "string",
             "format": "uuid"
@@ -3345,6 +3349,7 @@
       "PosCart": {
         "type": "object",
         "properties": {
+          "tracking":{"type":"string","maxLength":16000,"description":"One SKU | identifier | quantity | optional expiry per line"},
           "lines": {
             "type": "array",
             "items": {
@@ -3391,6 +3396,7 @@
       "PosCheckout": {
         "type": "object",
         "properties": {
+          "tracking":{"type":"string","maxLength":16000,"description":"One SKU | identifier | quantity | optional expiry per line"},
           "lines": {
             "type": "array",
             "items": {

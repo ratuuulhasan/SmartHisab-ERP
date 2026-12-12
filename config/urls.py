@@ -2,11 +2,16 @@ from django.contrib.auth import views as auth
 from django.urls import include, path
 
 from apps.authentication.views import Login, Reset
+from apps.industry import views as industry
 from apps.integrations.views import mapping_detail, workspace as integrations
 from apps.integrations.webhooks import receive
 from apps.tenants import api, views
 
 urlpatterns = [
+    path("api/v1/industry/<int:business>/<int:branch>/<str:op>/", industry.api_action),
+    path("industry/<int:business>/<int:branch>/", industry.workspace, name="industry"),
+    path("industry/<int:business>/<int:branch>/kot/<int:pk>/", industry.kitchen, name="industry-kot"),
+    path("industry/<int:business>/<int:branch>/<str:op>/", industry.workspace, name="industry-action"),
     path("integrations/<int:business>/<int:branch>/mapping/<int:pk>/", mapping_detail, name="integration-mapping"),
     path("integrations/<int:business>/<int:branch>/", integrations, name="integrations"),
     path("api/v1/webhooks/<str:provider>/<uuid:ident>/", receive, name="integration-webhook"),

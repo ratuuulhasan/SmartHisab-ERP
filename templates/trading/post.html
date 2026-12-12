@@ -1,6 +1,7 @@
 {% extends "base.html" %}{% load static %}{% block content %}
 <h1>{{ label }} · {{ ctx.branch.name }}</h1>{% if error %}<p role="alert">{{ error }}</p>{% endif %}
 <form method="post">{% csrf_token %}<input type="hidden" name="key" value="{{ key }}">
+{% load industry_ui %}{% trace_fields ctx as traced %}{% if traced and op == 'opening' or traced and op == 'receive' %}{% include "industry/tracking.html" %}{% endif %}
 <label>Business date <input name="date" type="date" value="{{ today }}" required></label>
 {% if 'warehouse' in fields %}<label>Warehouse <select name="warehouse" required>{% for w in warehouses %}<option value="{{ w.pk }}">{{ w }}</option>{% endfor %}</select></label>{% endif %}
 {% if 'contact' in fields %}<label>Contact <select name="contact" required>{% for c in contacts %}<option value="{{ c.pk }}">{{ c }}</option>{% endfor %}</select></label>{% endif %}

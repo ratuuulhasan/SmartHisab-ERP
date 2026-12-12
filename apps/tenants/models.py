@@ -37,6 +37,10 @@ class Warehouse(NamedRecord):
 
 
 class Grant(models.TextChoices):
+    INDUSTRY_SETUP = "industry.setup", "Configure industry extensions"
+    INDUSTRY_TRACE = "industry.trace", "Read tracked stock histories"
+    INDUSTRY_SERVICE = "industry.service", "Handle warranty and repair cases"
+    INDUSTRY_DINING = "industry.dining", "Manage tables and kitchen orders"
     INTEGRATIONS = "integrations.manage", "Manage branch integrations and reconciliation"
     CRM_MANAGE = "crm.manage", "Manage customer profiles, consent and leads"
     REWARDS_MANAGE = "rewards.manage", "Configure rewards and promotions"

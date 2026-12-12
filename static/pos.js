@@ -32,6 +32,7 @@ function action(fn) {
 }
 function body() {
     return {lines:cart.map(({variant,qty,discount}) => ({variant,qty,discount})),
+            ...(el("tracking")?.value.trim() ? {tracking:el("tracking").value.trim()} : {}),
             ...(el("promotion")?.value.trim() ? {promotion:el("promotion").value.trim()} : {}),
             discount:el("discount")?.value || "0", customer:el("customer").value || null, notes:el("notes").value};
 }
@@ -156,6 +157,7 @@ if (el("scan")) {
         saved = {draft:d.id,revision:d.revision};
         cart = d.cart.lines.map(item => ({...d.lines.find(x=>x.variant===item.variant),...item}));
         el("customer").value = d.cart.customer || ""; el("notes").value = d.cart.notes;
+        if (el("tracking")) el("tracking").value = d.cart.tracking || "";
         if (el("discount")) el("discount").value = d.cart.discount;
         if (el("promotion")) el("promotion").value = d.cart.promotion || "";
         el("label").value = d.label; el("kind").value = d.kind;

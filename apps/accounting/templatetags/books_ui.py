@@ -4,6 +4,12 @@ from django.utils.translation import get_language
 register = template.Library()
 # Translate interface labels only. Product names, account names and customer data remain verbatim.
 BN = {
+    "Industry operations":"ব্যবসার ধরনভিত্তিক কাজ", "Business type and modules":"ব্যবসার ধরন ও মডিউল",
+    "Configure variant tracking":"ভ্যারিয়েন্ট ট্র্যাকিং সেটিংস", "Open warranty or repair case":"ওয়ারেন্টি বা মেরামতের আবেদন",
+    "Update service case":"সার্ভিসের অবস্থা হালনাগাদ", "Create table":"টেবিল তৈরি", "Open kitchen ticket":"কিচেন টিকিট খুলুন",
+    "Add menu item":"মেনুর পদ যোগ করুন", "Send to kitchen":"রান্নাঘরে পাঠান", "Mark served":"পরিবেশিত হিসেবে চিহ্নিত করুন",
+    "Cancel ticket":"টিকিট বাতিল", "Settle table at POS":"পিওএসে টেবিলের বিল নিন", "Tracked variants":"ট্র্যাকিং চালু ভ্যারিয়েন্ট",
+    "Expired or due within 30 days":"মেয়াদ শেষ হয়েছে অথবা ৩০ দিনের মধ্যে শেষ হবে",
     "Integrations":"ইন্টিগ্রেশন", "Provider integrations":"প্রোভাইডার ইন্টিগ্রেশন",
     "Local simulation. Payments and shipments are recorded for reconciliation.":"স্থানীয় সিমুলেশন। পেমেন্ট ও চালানের তথ্য মিলিয়ে দেখার জন্য সংরক্ষিত হয়।",
     "Connections":"সংযোগ", "Recent jobs":"সাম্প্রতিক কাজ", "Recent mappings":"সাম্প্রতিক সংযুক্ত রেকর্ড",

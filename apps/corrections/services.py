@@ -107,10 +107,15 @@ def effect(ctx,user,req,name,key,digest,shift):
     doc = Document.objects.create(business=ctx.business,branch=ctx.branch,warehouse=location,
                                   contact=req.source.contact if is_return else None,source=req.source,
                                   operation=operation,key=key,digest=digest,actor=user,date=timezone.localdate(),total=total)
+    from apps.industry.tracking import prepare, finish
+    if name in ("receive", "recall"):
+        doc.trace_origin = req.actions.get(name="dispatch").document
+    prepare(doc, None if name in ("receive", "recall") else req.payload.get("tracking"))
     if is_return:
         returns.settle(ctx,user,req,doc,lines,shift)
     else:
         stock.post_stock(doc,name,changes)
+    finish(doc)
     PostingEvent.objects.create(business=ctx.business,document=doc)
     return doc
 

@@ -30,6 +30,8 @@ def home(request):
             terms = policy(ctx.business)
             from apps.engagement.services import available
             data["engagement_read"] = ctx.branch and bool(available(ctx))
+            from apps.industry.policy import visible, can_setup
+            data["industry_read"] = ctx.branch and (can_setup(ctx) or bool(visible(ctx)))
             data["integration_read"] = ctx.branch and ctx.allows("integrations.manage") and terms.permits("integrations", "read")
             data["catalogue_read"] = terms.permits("catalogue") and ctx.allows("product.view")
             data["pos_read"] = ctx.branch and terms.permits("pos") and ctx.allows("pos.sell")

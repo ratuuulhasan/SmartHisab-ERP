@@ -1,5 +1,11 @@
 # Project status · 2026-12-12
 
+## Phase 11
+
+P11-001 and P11-003 passed local acceptance. Prerequisites verified at cf79bf9 included atomic stock and POS posting, scoped correction approvals, sale snapshots, current entitlement policy and PostgreSQL. The final PostgreSQL runner passed 116 tests in 109.11 seconds with zero failures. Django system checks, migration consistency, model drift and pip check passed. Both industry migrations applied on a disposable historical upgrade. The seeded balances and financial reports retained their original totals. Chrome passed 11 checks including business-type configuration and dining table setup. No shared database was migrated.
+
+There are no local acceptance blockers for the prioritized extensions. Historical tracked-stock onboarding and physical hardware acceptance remain under K-019 and K-020. P11-002 remains pending for optional manufacturing/payroll requirements. Next roadmap task is P12-001 after Phase 12 authorization.
+
 ## Phase 10
 
 Local acceptance completed on December 12. The disposable PostgreSQL upgrade and regression runner passed 110 tests in 94.19 seconds. Django system checks, migration consistency and model drift checks passed. Chrome passed ten workflow checks including creating a branch integration connection. The dependency check passed. The current test run has zero failures. No shared database was migrated. P10-V01 requires provider test accounts and endpoints. The next roadmap task is P11-001 after separate authorization.

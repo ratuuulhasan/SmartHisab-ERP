@@ -21,6 +21,7 @@ class Item(serializers.Serializer):
 
 
 class Cart(serializers.Serializer):
+    tracking = serializers.CharField(max_length=16000, required=False)
     promotion = serializers.RegexField(r"^[A-Za-z0-9-]+$",max_length=40,required=False)
     lines = Item(many=True, allow_empty=False, max_length=100)
     discount = currency(default=Decimal("0.00"))

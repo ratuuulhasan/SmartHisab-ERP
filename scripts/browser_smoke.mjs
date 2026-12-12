@@ -236,6 +236,16 @@ try {
     await evaluate("const f=document.querySelector('#id_provider').form; f.elements.action.value='connect'; f.elements.provider.value='woo'; f.requestSubmit()");
     await waitFor("Array.from(document.querySelectorAll('li')).some(x=>x.textContent.includes('woo ·'))");
     console.log('PASS Chrome branch integration connection');
+    const industry = books.replace('/books/', '/industry/');
+    await command('Page.navigate', {url: industry+'setup/'}, sessionId);
+    await waitFor("Boolean(document.querySelector('#id_sector'))");
+    await evaluate("const f=document.querySelector('#id_sector').form; f.elements.sector.value='restaurant'; f.elements.modules.value='restaurant'; f.requestSubmit()");
+    await waitFor("Boolean(document.querySelector('a[href$=\"/table/\"]'))");
+    await command('Page.navigate', {url: industry+'table/'}, sessionId);
+    await waitFor("Boolean(document.querySelector('#id_name'))");
+    await evaluate("const f=document.querySelector('#id_name').form; f.elements.name.value='Window seat'; f.requestSubmit()");
+    await waitFor("document.body.innerText.includes('Window seat')");
+    console.log('PASS Chrome restaurant profile and dining table setup');
     await evaluate("document.querySelector('header form').requestSubmit()");
     await command('Page.navigate',{url:BASE_URL+'/accounts/login/'},sessionId);
     await waitFor("Boolean(document.querySelector('#id_password'))");

@@ -72,3 +72,7 @@ POST pos/checkout/ requires Idempotency-Key and a body such as:
 First success: HTTP 201 with sale_id, invoice_number, currency, total, paid, due and receipt_url. Identical replay: HTTP 200 with the same receipt. A competing request with different content: 409 idempotency_conflict. A failed stock check returns 409 insufficient_stock without creating a receipt. Use idempotency for posting, payment and externally retried actions.
 
 Lists return count, next, previous and results, with stable ID tie-break sorting, bounded page size and allowlisted filters. Errors use {code, detail, fields, request_id}; use 400 for invalid fields, 401 for absent external credentials, 403 for forbidden actions/CSRF, 404 for inaccessible objects, 409 for state conflicts and 429 for throttled requests. Implement OpenAPI schemas, examples and contract tests alongside each endpoint.
+
+## Phase 11 industry commands
+
+The published industry action route, payload examples and trace input formats are described in [Industry operations](INDUSTRY.md). The same services enforce access, workflow transitions and idempotency for the HTML workspace and the session API.

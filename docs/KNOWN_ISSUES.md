@@ -1,5 +1,8 @@
 # Open issues
 
+- K-019. Historical SKU balances require a separately designed physical identification and migration process before enabling tracking. This release supports one tracking mode per variant, one identifier per serialized unit and whole identified units. Dual-IMEI devices and external registry validation are outside this acceptance.
+- K-020. Kitchen printing uses the browser. Physical printers, routing tickets to multiple stations and hardware acceptance are unverified. KOT billing supports full cash settlement. Paid repairs can be invoiced as existing POS service products. Manufacturer reimbursement, parts costing and automatic repair invoicing are outside the service case workflow.
+
 - K-017. Phase 10 uses credential-free provider doubles. WooCommerce installation and webhook activation, Stripe test-account capture, courier addresses/rates/labels/tracking, real SMS/SMTP delivery and cPanel scheduling await provider-hosted testing. There is no live HTTP transport for WooCommerce, Stripe or a carrier. Mock payment reconciliation supports BDT receipt balances. Automatic fulfilment, platform subscription settlement and bank posting are outside the simulation.
 - K-018. WooCommerce publication supports whole-unit stock and requires a supported fulfilment mapping for combos. The worker refreshes explicitly mapped products. Provider volume limits, backlog retention and end-to-end latency require staging measurements.
 

@@ -1,4 +1,12 @@
-# Engineering handover · Phase 10
+# Engineering handover · Phase 11
+
+Started at clean cf79bf9. New code is under apps/industry and templates/industry. Existing trading, corrections and POS posting call the tracking allocator in their original atomic transactions. The POS receipt shows sold identifiers. Table billing uses normal checkout. Changes also cover tenant grants, subscription features, workspace navigation, printable KOT, the API contract and PostgreSQL/Chrome fixtures.
+
+With a configured PostgreSQL environment run `python manage.py migrate` for industry/0001_initial and industry/0002_trace_guards. Existing businesses start with no profile, rules or synthetic historical serials. To opt in, grant the edition features and use the branch Industry operations page. [Industry setup and operator workflows](INDUSTRY.md)
+
+Run `python scripts/check_postgres.py` for migrations, historical-data checks and pytest. Set CHROME_BIN to the local Chrome executable and run `python scripts/check_browser.py`. Both use disposable PostgreSQL fixtures. Current results are in PROJECT_STATUS.md. Physical equipment, legacy-stock onboarding and optional manufacturing/payroll remain recorded separately.
+
+## Phase 10 history
 
 Phase 10 began from clean main at af4fec1. Changes are in apps/integrations, subscription features and tenant grants, the branch workspace, URL configuration, templates, API contracts, regression and browser fixtures. Migration integrations/0001_initial creates the scoped connection, job, mapping and mock-provider tables. An upgrade leaves historical businesses disconnected until an authorized operator enables the feature and creates a connection.
 
@@ -96,6 +104,6 @@ npm.cmd ci --prefix scripts --ignore-scripts
 The browser check uses Node 24+ as a local Chrome test client. Production uses Python/WSGI. For the deployment configuration check, export .env.example variables in the process environment and run `python manage.py check --deploy --settings=config.settings.production`. For sandbox Git ownership errors, pass a per-command safe.directory for this specific trusted checkout (K-004).
 
 ## Next implementation step
-P10-V01 tracks provider-hosted evidence when authorized credentials and endpoints are available. The next roadmap implementation is P11-001 after Phase 11 authorization.
+P12-001 starts the hardening suite after Phase 12 authorization. P10-V01 tracks provider-hosted evidence when credentials and endpoints are available. P11-002 remains optional pending product requirements.
 
 For local Phase 02 operator setup, run `python manage.py createsuperuser`, then open /platform/ and publish an offer. Select its trial in Platform settings. The owner billing page is available from the selected workspace. Run `python manage.py schedule_subscription_expiry --limit 200` and `python manage.py schedule_subscription_renewals --limit 200` with that environment's credentials. Live cron and provider-side payment verification were outside this local run.

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · Phase 11
+
+Added opt-in business profiles, per-variant batch/serial/IMEI traceability, expiry reporting, sale-linked warranty cases and repair history. Added restaurant tables, kitchen tickets and modifiers with atomic POS settlement. Integrated identifier validation with receiving, checkout, transfers, adjustments, counts, returns and reversals.
+
 ## Unreleased · Phase 10
 
 Added a branch integration workspace, durable jobs, local WooCommerce product/variation/stock publication and signed order intake, customer and order mappings, simulated payment reconciliation and shipment tracking. Operators can compare provider edits, accept a reviewed baseline, retry jobs and disable connections. See docs/INTEGRATIONS.md for provider status.

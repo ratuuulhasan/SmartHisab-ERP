@@ -79,13 +79,15 @@ def main():
                 "from apps.catalogue.models import Variant\n"
                 "from apps.tenants.models import Branch, Warehouse\n"
                 "from apps.trading.models import Document, PostingEvent\n"
-                "from apps.trading.services import move, entry\n"
+                "from apps.trading.services import entry\n"
+                "from apps.trading.models import Balance, Movement\n"
                 "v=Variant.objects.get(sku='UPGRADE'); b=v.business; branch=Branch.objects.get(business=b)\n"
                 "with transaction.atomic():\n"
                 "    w=Warehouse.objects.create(business=b, branch=branch, name='Prior stockroom')\n"
                 "    d=Document.objects.create(business=b, branch=branch, warehouse=w, actor=b.owner, "
                 "key=uuid4(), digest='a'*64, operation='opening', date=timezone.localdate(), total=12)\n"
-                "    move(d,v,3,Decimal('12.00'),4,0); entry(d,'Stock','Opening equity',12)\n"
+                "    Balance.objects.create(business=b,warehouse=w,variant=v,qty=3,value=12)\n"
+                "    Movement.objects.create(business=b,document=d,warehouse=w,variant=v,qty=3,value=12,unit_cost=4); entry(d,'Stock','Opening equity',12)\n"
                 "    PostingEvent.objects.create(business=b, document=d)")
             run(sys.executable, "manage.py", "migrate", "pos", "0002", "--noinput")
             run(sys.executable, "manage.py", "shell", "-c",
@@ -102,7 +104,8 @@ def main():
                 "from django.db.migrations.executor import MigrationExecutor\n"
                 "from apps.pos.models import Register, Shift\n"
                 "from apps.trading.models import Document, PostingEvent\n"
-                "from apps.trading.services import entry, move\n"
+                "from apps.trading.services import entry\n"
+                "from apps.trading.models import Balance, Movement\n"
                 "old=MigrationExecutor(connection).loader.project_state([('pos','0002_posting_integrity')]).apps\n"
                 "old_receipt=old.get_model('pos','Receipt')\n"
                 "d=Document.objects.get(operation='opening'); v=d.movements.get().variant\n"
@@ -110,7 +113,8 @@ def main():
                 "    register=Register.objects.create(business=d.business,warehouse=d.warehouse,name='Prior till')\n"
                 "    shift=Shift.objects.create(business=d.business,register=register,cashier=d.actor)\n"
                 "    sale=Document.objects.create(business=d.business,branch=d.branch,warehouse=d.warehouse,actor=d.actor,operation='sale',key=uuid4(),digest='b'*64,date=d.date,total=25)\n"
-                "    move(sale,v,-1,Decimal('-4'),4,0); entry(sale,'Cost of goods sold','Stock',4); entry(sale,'Receivables','Sales',25); entry(sale,'Cash','Receivables',25)\n"
+                "    Balance.objects.filter(warehouse=d.warehouse,variant=v).update(qty=2,value=8)\n"
+                "    Movement.objects.create(business=d.business,document=sale,warehouse=d.warehouse,variant=v,qty=-1,value=-4,unit_cost=4); entry(sale,'Cost of goods sold','Stock',4); entry(sale,'Receivables','Sales',25); entry(sale,'Cash','Receivables',25)\n"
                 "    old_receipt.objects.create(business_id=d.business_id,document_id=sale.pk,shift_id=shift.pk,number='PRIOR-1',cash=25,snapshot={'lines':[{'variant':v.pk,'qty':'1','net':'25.00','tax':'0.00','stock':[{'variant':v.pk,'qty':'1','cost':'4.00'}]}]})\n"
                 "    PostingEvent.objects.create(business=d.business,document=sale)")
             run(sys.executable, "manage.py", "migrate", "--noinput")
@@ -140,7 +144,10 @@ def main():
                 "print('PASS Phase 09 upgrade preserves historical postings without retroactive awards, publication or deliveries')\n"
                 "from apps.integrations.models import Connection, Job\n"
                 "assert not Connection.objects.exists() and not Job.objects.exists()\n"
-                "print('PASS Phase 10 upgrade requires explicit connection setup')")
+                "print('PASS Phase 10 upgrade requires explicit connection setup')\n"
+                "from apps.industry.models import Settings, Trace, Tracking\n"
+                "assert not Settings.objects.exists() and not Trace.objects.exists() and not Tracking.objects.exists()\n"
+                "print('PASS Phase 11 upgrade preserves stock without inventing identifiers or enabling modules')")
             run(sys.executable, "manage.py", "migrate", "--check")
             run(sys.executable, "manage.py", "check")
             run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")

@@ -1,5 +1,11 @@
 # Decision record
 
+## Phase 11
+
+- D-043. Industry settings belong to the business. Each operation requires its configured module, current entitlement, active branch and relevant grant. Rollout is opt-in. A variant's tracking mode becomes fixed once stock has moved.
+- D-044. Immutable identifier allocations reference the original stock movement. PostgreSQL verifies their sum before sealing a tracked posting. Batch selection for sales uses earliest unexpired stock while valuation retains the existing weighted average. Transfer receipt and reversal inherit the posted identifiers.
+- D-045. Warranty eligibility uses the identified unit's latest sale and coverage recorded at posting. Service transitions retain the operator and note. Kitchen modifiers are preparation instructions. Cash settlement delegates to the existing POS transaction and releases the table atomically.
+
 ## Phase 10
 
 - D-040. Branch-owned connections select credential references server-side. Workers reauthorize queued work. All outbound payment, shipping and WooCommerce operations use durable local doubles until provider acceptance is performed.

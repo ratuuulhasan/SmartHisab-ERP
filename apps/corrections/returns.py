@@ -79,6 +79,10 @@ def sale_stock(doc,lines):
                 bucket[1] += p["cost"]
             entry(doc,"Stock","Cost of goods sold",cost)
         else:
+            from apps.industry.tracking import allocate
+            for part in parts:
+                variant = get_object_or_404(Variant, business=doc.business, pk=part["variant"])
+                allocate(doc, variant, part["qty"], discarded=True)
             recoverable = line["snapshot"]["recoverable"]
             entry(doc,"Quarantine","Cost of goods sold",recoverable)
             entry(doc,"Stock loss","Cost of goods sold",cost-recoverable)

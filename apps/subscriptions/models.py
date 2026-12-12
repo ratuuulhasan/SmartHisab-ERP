@@ -9,6 +9,9 @@ from apps.tenants.models import Business
 
 
 class Feature(models.TextChoices):
+    TRACE = "trace_stock", "Batch and unit traceability"
+    SERVICE = "service_desk", "Warranty and repair service"
+    DINING = "restaurant", "Dining room and kitchen"
     INTEGRATIONS = "integrations", "External provider integrations"
     CRM = "crm", "Contacts and sales leads"
     REWARDS = "rewards", "Loyalty, promotions and gift cards"

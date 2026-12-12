@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% load books_ui %}{% block content %}
+<h1>{{ "Industry operations"|ui }} · {{ ctx.branch }}</h1>
+<nav>{% for op,label in actions %}<a href="{% url 'industry-action' ctx.business.pk ctx.branch.pk op %}">{{ label|ui }}</a> {% endfor %}</nav>
+{% if form %}<h2>{{ title|ui }}</h2><form method="post">{% csrf_token %}{{ form.as_p }}<button>{{ "Submit"|ui }}</button></form>{% endif %}
+{% if rules %}<h2>{{ "Tracked variants"|ui }}</h2><ul>{% for r in rules %}<li>#{{ r.variant_id }} {{ r.variant.sku }} · {{ r.mode }} · {{ r.warranty_days }} days</li>{% endfor %}</ul>{% endif %}
+{% if expiry %}<h2>{{ "Expired or due within 30 days"|ui }}</h2><ul>{% for lot in expiry %}<li>{{ lot.document__warehouse__name }} · {{ lot.identity__variant__sku }} · {{ lot.identity__code }} · {{ lot.identity__expiry }} · {{ lot.remaining }}</li>{% endfor %}</ul>{% endif %}
+{% if traces != None %}<form method="get"><label>Batch / serial / IMEI <input name="code" value="{{ request.GET.code }}"></label><button>Search</button></form>
+<table><caption>Stock identity history</caption><thead><tr><th>Document</th><th>Warehouse</th><th>SKU</th><th>Identifier</th><th>Expiry</th><th>Quantity</th></tr></thead><tbody>{% for t in traces %}<tr><td>#{{ t.document_id }}</td><td>{{ t.document.warehouse.name }}</td><td>{{ t.identity.variant.sku }}</td><td>{{ t.identity.code }}</td><td>{{ t.identity.expiry|default:"—" }}</td><td>{{ t.delta }}</td></tr>{% endfor %}</tbody></table>
+{% if traces.has_previous %}<a href="?page={{ traces.previous_page_number }}&amp;code={{ request.GET.code|urlencode }}">Previous</a>{% endif %}{% if traces.has_next %}<a href="?page={{ traces.next_page_number }}&amp;code={{ request.GET.code|urlencode }}">Next</a>{% endif %}{% endif %}
+{% for case in cases %}<details><summary>#{{ case.pk }} · {{ case.kind }} · {{ case.state }} · {{ case.problem }}</summary><ul>{% for event in case.caseevent_set.all %}<li>{{ event.created }} · {{ event.state }} · {{ event.note }}</li>{% endfor %}</ul></details>{% endfor %}
+{% for table in tables %}<p>Table #{{ table.pk }} · {{ table.name }}</p>{% endfor %}
+{% for t in tickets %}<p><a href="{% url 'industry-kot' ctx.business.pk ctx.branch.pk t.pk %}">KOT #{{ t.pk }} · {{ t.table.name }} · {{ t.state }}</a>{% if t.invoice_id %} · <a href="{% url 'pos-receipt' ctx.business.pk ctx.branch.pk t.invoice_id '80mm' %}">Invoice #{{ t.invoice_id }}</a>{% endif %}</p>{% endfor %}
+{% endblock %}

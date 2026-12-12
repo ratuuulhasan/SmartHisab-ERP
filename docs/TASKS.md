@@ -27,8 +27,9 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 |P10-001|completed|Accept local payment and courier adapters, SMS/SMTP evidence reconciliation, worker authorization and replay checks|
 |P10-002|completed|Accept local WooCommerce variation, price, stock, order/customer mapping and conflict/retry flows|
 |P10-V01|blocked|Provider-hosted acceptance requires authorized WooCommerce, payment, courier and messaging test environments. Verify credential rotation, remote operations, signed delivery and reconciliation before live enablement (K-017).|
-|P11-001|pending|Implement enabled restaurant tables, modifiers, kitchen orders and retail warranty/repair workflows|
-|P11-002|pending|Scope and test additional optional manufacturing/payroll and specialized workflows per enabled template|
+|P11-001|completed|Accept opt-in restaurant tables, modifiers, KOT to POS billing, and sale-linked warranty and repair workflows|
+|P11-002|pending|Optional manufacturing/payroll workflows await a prioritized template and acceptance requirements. No enabled template includes either module.|
+|P11-003|completed|Reconcile batch/expiry and serial/IMEI identifiers across posting, returns, transfer and reversal; verify competing sales on PostgreSQL|
 |P12-001|pending|Exercise browser, tenant security, dependency, migration, locking and concurrency suites|
 |P12-002|pending|Measure query plans and load, repair findings, drill backup recovery and reconcile|
 |P13-001|pending|Prepare pinned requirements, Passenger entry point, production settings, static/media and cron deployment|

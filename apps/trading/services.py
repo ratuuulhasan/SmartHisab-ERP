@@ -65,6 +65,7 @@ class LineInput(serializers.Serializer):
 
 
 class Command(serializers.Serializer):
+    tracking = serializers.CharField(max_length=16000, required=False)
     key = serializers.UUIDField()
     date = serializers.DateField()
     warehouse = serializers.IntegerField(min_value=1, required=False)
@@ -87,6 +88,8 @@ def validated(operation, raw):
     data = form.validated_data
     required = FIELDS[operation] | {"date","key"}
     allowed = required | ({"landed"} if operation == "receive" else set())
+    if operation in ("opening", "receive"):
+        allowed.add("tracking")
     if required - data.keys() or set(raw) - allowed:
         raise ValidationError("Missing or unexpected fields for this operation.")
     if data["date"] > timezone.localdate():
@@ -143,8 +146,10 @@ def move(doc, variant, qty, value, unit_cost, freight):
     if not 0 <= balance.qty <= MAX_QTY or balance.value < 0 or (not balance.qty and balance.value):
         raise ValidationError("Invalid resulting stock balance.")
     balance.save(update_fields=["qty","value"])
-    Movement.objects.create(business=doc.business, document=doc, warehouse=doc.warehouse, variant=variant,
+    movement = Movement.objects.create(business=doc.business, document=doc, warehouse=doc.warehouse, variant=variant,
                             qty=qty, value=value, unit_cost=unit_cost, freight=freight)
+    from apps.industry.tracking import allocate
+    allocate(doc, variant, qty, movement)
 
 
 def purchase_lines(ctx, operation, data, source):
@@ -232,6 +237,8 @@ def _post(user, session, business, branch, operation, raw):
                                   operation=operation, source=source, warehouse=warehouse, contact=contact,
                                   date=data["date"], total=total, landed=freight)
     allocated = cumulative = 0
+    from apps.industry.tracking import prepare, finish
+    prepare(doc, data.get("tracking"))
     for variant, qty, cost, value in lines:
         if operation == "order":
             OrderLine.objects.create(business=ctx.business, document=doc, variant=variant, qty=qty, unit_cost=cost)
@@ -266,4 +273,5 @@ def _post(user, session, business, branch, operation, raw):
             entry(doc, pair.credit.name, pair.debit.name, pair.amount)
     AccessEvent.objects.create(business=ctx.business, actor=user, action="trading." + operation, target_id=doc.pk)
     PostingEvent.objects.create(business=ctx.business, document=doc)
+    finish(doc)
     return doc

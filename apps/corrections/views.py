@@ -36,9 +36,13 @@ def form_payload(form,kind):
             raise ValidationError("Line fields must match.") from exc
     data = {k:form[k] for k in ("key","warehouse","destination","source","payout","reason","cutoff_token") if k in form}
     data.update(kind=kind,lines=lines("",["variant","qty","disposition","recoverable","unit_cost"]))
+    if form.get("tracking"):
+        data["tracking"] = form["tracking"]
     if kind=="exchange":
         data["replacement"] = {"lines":lines("new_",["variant","qty"]),
                                "cash":form.get("cash") or "0","bank":form.get("bank") or "0"}
+        if form.get("replacement_tracking"):
+            data["replacement"]["tracking"] = form["replacement_tracking"]
     return data
 
 

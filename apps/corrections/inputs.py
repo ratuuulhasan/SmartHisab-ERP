@@ -18,6 +18,7 @@ class Replacement(Cart):
 
 
 class Proposal(serializers.Serializer):
+    tracking = serializers.CharField(max_length=16000, required=False)
     kind = serializers.ChoiceField(choices=["sale_return","exchange","purchase_return","transfer","adjust","count"])
     warehouse = serializers.IntegerField(min_value=1)
     destination = serializers.IntegerField(min_value=1,required=False)

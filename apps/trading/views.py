@@ -143,6 +143,8 @@ def editor(request, business, branch, operation):
     key = request.POST.get("key") or uuid.uuid4()
     if request.method == "POST":
         data = {k: request.POST.get(k) for k in (fields | {"key","date"}) - {"lines"}}
+        if request.POST.get("tracking"):
+            data["tracking"] = request.POST["tracking"]
         if operation == "receive":
             data["landed"] = request.POST.get("landed") or "0"
         if "lines" in fields:
