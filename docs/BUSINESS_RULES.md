@@ -1,5 +1,9 @@
 # Posting and commercial rules
 
+### Public trial availability
+
+Both public trial promotion and the existing automatic trial at business creation require a configured, sellable edition published by the current time, positive trial duration and no maintenance. Account registration alone does not grant coverage. Without an eligible edition the new business remains pending. Maintenance blocks business creation. Withdrawing an offer does not shorten existing coverage.
+
 ### Financial statements and close
 
 Read only documents with a posting event. Trial balance carries the opening debit-minus-credit balance, period debits and credits, and ending debit or credit. Profit and loss includes posted revenue, returns, cost of goods sold and expenses. Balance sheet carries earlier earnings into equity and shows earnings since fiscal year start separately. The calendar year supplies that start when no fiscal year covers the report date. Cash flow classifies external cash movements by the counter-account and excludes internal cash/bank movements. Reconcile inventory movements and contact open items to their own control accounts at the report end date.

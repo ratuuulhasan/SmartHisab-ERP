@@ -1,4 +1,6 @@
 # Security boundaries
+
+Public informational guides ignore business identifiers and read no tenant data. A guide link has no effect on grants, session selection or subscription state. Test both anonymous and authenticated public navigation, including requests naming another business, and verify the private catalogue still denies that business.
 Threats include a cashier escalating branch privileges, leaked export URLs, replayed payment callbacks, stale support sessions and data exposure through shared projections. Deny by default. Establish tenant scope before all lookups, including form options, related object fields, report aggregations and async results. Cache keys carry business, branch and permission context. Platform staff use separate permissions; Django admin tenant models require scoped querysets, relation choices and actions or stay unregistered.
 
 |Boundary|Control and required proof|

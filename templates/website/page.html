@@ -20,14 +20,27 @@
 {% elif intro %}<p class="lead">{{ intro }}</p>{% endif %}
 {% if key == "trial" and days %}<p>{{ days }} {% if bn %}দিনের ট্রায়াল{% else %}days on trial{% endif %}</p>{% endif %}
 {% if key == "demo" %}{% include "website/preview.html" %}{% endif %}
-{% if key == "industry" %}<a href="{% url 'public:solutions' %}">← {% if bn %}সব ব্যবসা{% else %}All solutions{% endif %}</a>{% endif %}
+{% if steps or key == "industry" %}
+<p>{% if bn %}সুবিধা নির্ভর করে প্যাকেজ ও কর্মীর অনুমতির ওপর।{% else %}Available tools depend on your plan and staff permissions.{% endif %}</p>
+{% if steps %}
+<ol class="workflow">{% for step in steps %}<li>{{ step }}</li>{% endfor %}</ol>
+<a class="more" href="{% url 'public:features' %}">← {% if bn %}সব ফিচার{% else %}All features{% endif %}</a>
+{% else %}
+<nav class="related" aria-label="{% if bn %}প্রাসঙ্গিক ফিচার{% else %}Related features{% endif %}">
+{% for slug,name,description in features %}<a class="more" href="{% url 'public:feature' slug %}">{{ name }} →</a>{% endfor %}
+</nav>
+<a href="{% url 'public:solutions' %}">← {% if bn %}সব ব্যবসা{% else %}All solutions{% endif %}</a>
+{% endif %}
+{% endif %}
 </div>
 {% endif %}
 {% if key == "home" or key == "features" or key == "demo" %}
 <section class="wrap">
 <h2>{% if bn %}পণ্য কেনা থেকে দিনের হিসাব{% else %}From the stockroom to closing time{% endif %}</h2>
-<div class="row g-4">{% for number,name,description in features %}<article class="col-md-4">
-<span class="number">{{ number }}</span><h3>{{ name }}</h3><p>{{ description }}</p></article>{% endfor %}</div>
+<div class="row g-4">{% for slug,name,description in features %}<article class="col-md-4">
+<span class="number" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>
+<h3><a href="{% url 'public:feature' slug %}">{{ name }} <span aria-hidden="true">→</span></a></h3>
+<p>{{ description }}</p></article>{% endfor %}</div>
 </section>
 {% endif %}
 {% if key == "home" or key == "solutions" %}

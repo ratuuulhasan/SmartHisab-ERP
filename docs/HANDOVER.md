@@ -2,7 +2,9 @@
 
 Started from clean e6b70f9. P14-01 adds apps/website, templates/website, website CSS/JS, two local vendor assets with licenses, tests/test_website.py and browser coverage. Changed URL configuration, authentication landing destination, tenant redirects, subscription names, navigation templates, test paths and project contracts. PostgreSQL and Passenger remain unchanged. No migration.
 
-Run `python scripts/check_postgres.py --audit --rollback` and `python scripts/check_browser.py` with CHROME_BIN configured. Final results were 127 passing tests and 12 Chrome workflows. In a configured development environment run `python manage.py runserver 127.0.0.1:8000`. Confirm public /, authenticated /app/ and operator /platform/. The existing local demo launcher was restarted, preserving its data. Refresh old workspace bookmarks to /app/.
+Follow-up from aecddb2 adds three feature guides and related industry links in apps/website, templates/website/page.html and static/website.css. apps/subscriptions/policy.py shares initial trial eligibility with public presentation. Existing terms are preserved. Regression checks live in tests/test_website.py and scripts/browser_smoke.mjs. No new dependencies.
+
+Run `python scripts/check_postgres.py --audit --rollback` and `python scripts/check_browser.py` with CHROME_BIN configured. Final results were 132 passing tests and 13 Chrome workflows. In a configured development environment run `python manage.py runserver 127.0.0.1:8000`. Confirm public /, authenticated /app/ and operator /platform/. The existing local demo launcher was restarted, preserving its data. Refresh old workspace bookmarks to /app/.
 
 Stop at 14.1. Next P14-02 after instruction. Start with CMS revision storage and platform-only draft editing, publication audit and tests that unpublished data stays private. Migrate both languages from apps/website/content.py and template copy. Keep current legal copy in draft and exclude unauthorised endorsements. See K-028 and the open audit gates.
 

@@ -4,7 +4,7 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 
 |ID|State|Deliverable|
 |---|---|---|
-|P14-01|completed|Public architecture and responsive layout. PostgreSQL suite and Chrome checks passed. See K-028 for limits.|
+|P14-01|completed|Responsive public architecture, three feature guides, six solution pages and shared initial trial policy. 132 tests and 13 Chrome workflows passed. See K-028 and K-029.|
 |P14-02|pending|Website CMS|
 |P14-03|pending|Pricing, signup and provisioning|
 |P14-04|pending|Onboarding wizard|

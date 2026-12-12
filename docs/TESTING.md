@@ -1,5 +1,7 @@
 # Verification strategy
 
+The P14-01 follow-up checks 25 public routes in English and Bangla, all six industry link sets, HTMX and direct navigation, tenant selection preservation, denied cross-business catalogue access and trial availability. Chrome switches languages from a mobile feature guide. The initial run had 131 passes and one test failure from comparing an unescaped ampersand to HTML. The corrected assertion checks the escaped h1. Keep Django autoescaping enabled.
+
 P14-01 tests render all public routes in both languages, reject unsafe methods, check trial visibility, escaped brand content, sign-in redirects and operator separation. Chrome tests check 360 px navigation, Escape, HTMX industry detail and 1366 px desktop width. The first run restored the browser default viewport, which remained below the breakpoint. The explicit desktop width fixed the test and all 12 workflows passed. A localhost desktop screenshot was also reviewed.
 
 For 1.0.0-rc.1 use `python scripts/check_postgres.py --audit --rollback` in a Git checkout with Phase 12 commit 8277921 available. The runner extracts that revision into its temporary workspace, checks its migration graph and reads a restored invoice and stock balance. It also invokes four bounded job commands, imports Passenger, checks rejected configurations and HTTPS redirects, and collects static files under a temporary root. For a source ZIP without Git history omit --rollback. Chrome acceptance runs separately. Use a real staging environment to exercise host TLS and service processes.

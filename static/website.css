@@ -50,6 +50,10 @@ figure:before { content:""; position:absolute; inset:-6% -4% 6% 6%; background:r
 .barcode { width:28%; height:46px; background:repeating-linear-gradient(90deg,#372735 0 2px,white 2px 5px,#372735 5px 6px,white 6px 8px,#372735 8px 12px,white 12px 14px) }
 figcaption { font-size:.84rem; text-align:center; margin-top:1.6rem }
 article p { max-width:36ch }
+.related { margin:1.5rem 0 }
+.workflow { list-style:none; counter-reset:step; padding:0; max-width:48rem; margin:2rem 0 }
+.workflow li { display:flex; align-items:center; gap:1rem; padding:1rem 0; border-top:1px solid #ece7e9 }
+.workflow li::before { counter-increment:step; content:counter(step); color:var(--accent); background:#fff6f7; text-align:center; flex:0 0 2.5rem; line-height:2.5rem; border-radius:50%; font-weight:bold }
 .number { display:block; border-top:2px solid #f1e3e5; padding-top:1rem; font-variant-numeric:tabular-nums }
 .tint { background:#fff6f7 }
 .industries { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:14px }

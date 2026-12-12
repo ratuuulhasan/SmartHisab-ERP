@@ -2,6 +2,8 @@
 
 ## P14-01 · public presentation boundary
 
+The trial availability rule lives in subscriptions.policy so initial coverage and public trial messaging agree. Current entitlements continue to use existing coverage. Public feature slugs are editorial identifiers and never serve as grants or tenant selectors.
+
 PostgreSQL remains the only database per the project instructions and deployment target. Preserve module URLs and existing permission checks. Only the workspace landing page moves. Operator routes retain their paths under the platform namespace. Public responses are read-only and uncached. Explicitly labelled illustrations keep tenant metrics private. Industry links work without JavaScript and HTMX progressively loads the description. Use a contrast-safe fallback for brand colours.
 
 ## Final commercial audit

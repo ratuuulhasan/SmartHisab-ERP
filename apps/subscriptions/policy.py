@@ -68,13 +68,19 @@ def refresh(business, at=None):
     return current
 
 
+def trial_available(settings, at):
+    return bool(settings and not settings.maintenance and settings.trial_id
+                and settings.trial.sellable and settings.trial.published <= at
+                and settings.trial.trial_days > 0)
+
+
 def onboard(business):
     Account.objects.create(business=business)
     settings = PlatformSettings.objects.select_related("trial").filter(pk=1).first()
     if settings and settings.maintenance:
         raise PermissionDenied("Platform maintenance is in progress.")
-    if settings and settings.trial and settings.trial.trial_days:
-        start = timezone.now()
+    start = timezone.now()
+    if trial_available(settings, start):
         Coverage.objects.create(business=business, edition=settings.trial, kind="trial", starts=start,
                                 ends=start + timedelta(days=settings.trial.trial_days))
         refresh(business, start)

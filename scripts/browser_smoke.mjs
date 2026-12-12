@@ -61,6 +61,14 @@ try {
     assert.ok(await evaluate("document.querySelector('#links').hidden"));
     await evaluate("document.querySelector('.industries a').click()");
     await waitFor("document.querySelector('#solution')?.innerText.includes('Shoe stores')");
+    await evaluate("document.querySelector('#solution .related a').click()");
+    await waitFor("document.querySelectorAll('.workflow li').length === 3");
+    await evaluate("document.querySelector('#menu').click(); document.querySelector('#links button[name=language]').click()");
+    await waitFor("document.documentElement.lang === 'bn' && document.querySelector('.workflow')");
+    assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth && document.querySelector('h1').innerText.includes('বিক্রয়')"));
+    await evaluate("document.querySelector('#menu').click(); document.querySelector('#links button[name=language]').click()");
+    await waitFor("document.documentElement.lang === 'en' && document.querySelector('.workflow')");
+    console.log('PASS Chrome mobile industry to feature navigation and Bangla language round trip');
     await command('Emulation.setDeviceMetricsOverride', {width: 1366, height: 850, deviceScaleFactor: 1, mobile: false}, sessionId);
     await waitFor("document.querySelector('#links')?.hidden === false");
     assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"));

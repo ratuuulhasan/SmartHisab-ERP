@@ -2,7 +2,7 @@
 
 ## Phase 14.1 · P14-01 completed locally
 
-Public layout, 22 bilingual public routes including six industry guides, workspace entry and platform namespace verified. No schema changes or migrations required. Isolated PostgreSQL audit with rollback passed 127 tests in 85.35 seconds. Chrome passed 12 workflows after correcting a desktop viewport assumption in the test. No outstanding suite failures. Collected 43 static files. Deployment warnings W005 and W021 and prior staging gates remain.
+Verified 25 bilingual public routes including six industry and three feature guides, workspace entry, platform namespace and consistent eligibility for new trials. No schema changes or new migrations. PostgreSQL audit and rollback rerun passed 132 tests in 81.35 seconds. Chrome passed 13 workflows. The earlier escaped-title assertion failure was corrected. No outstanding suite failures. Collected 43 static files. Deployment warnings W005 and W021 and prior staging gates remain.
 
 P14-02 is next after authorization. Define platform-managed draft and published content with public selectors and permission tests. P14-02 through P14-10 are pending. The 14.1 source is unreleased. Local testing did not change the rc.2 archive or authorize a pilot.
 

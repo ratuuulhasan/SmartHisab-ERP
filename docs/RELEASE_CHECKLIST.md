@@ -2,7 +2,7 @@
 
 ## Unreleased changes after rc.2 · P14-01
 
-- [x] PostgreSQL audit and restore, 127 passing tests, 12 Chrome workflow checks, 43 collected files and separate public, workspace and operator entry points.
+- [x] PostgreSQL audit and restore, 132 passing tests, 13 Chrome workflows, 43 collected files, bilingual guides, tenant boundaries and shared initial trial eligibility.
 - [x] Local grid and HTMX assets reviewed. Preserve both notice files in distribution.
 - [ ] Complete remaining Phase 14 gates and K-028. Rehearse bookmarks, cache refresh and static collection on an authorized staging host. Require content and legal approval before launch.
 

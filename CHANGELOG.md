@@ -2,6 +2,8 @@
 
 ## Unreleased · Phase 14.1 · 2026-12-12
 
+Added individual bilingual guides for point of sale, inventory and accounting. Each industry page links to relevant guides. Fixed initial trial eligibility for future or withdrawn editions while preserving existing coverage. No schema or dependency change.
+
 Added a bilingual responsive public site and six industry guides. Update workspace bookmarks to /app/. Operator URLs remain under /platform/. Existing authentication and business module paths continue to work. Added Bootstrap grid and HTMX static assets with notices. No database migration. See K-028 for public launch limits.
 
 ## 1.0.0-rc.2 · commercial audit revision · 2026-12-12

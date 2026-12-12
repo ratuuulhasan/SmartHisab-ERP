@@ -1,5 +1,7 @@
 # Software requirements specification
 
+FR-026 acceptance includes bilingual standalone POS, inventory and accounting guides, links from all six industry pages and preservation of tenant context. Trial promotion and initial coverage must agree for future and withdrawn editions.
+
 FR-026 · Public visitors can browse product information in English and Bangla without an account. Signing in opens /app/ unless a safe destination was supplied. Only authorized operators enter /platform/. No tenant metrics, invented endorsements or unapproved prices may appear on the homepage.
 
 FR-027 through FR-035 are planned in order for 14.2 through 14.10. See ROADMAP.md for dependencies and acceptance requirements.

@@ -1,5 +1,7 @@
 # Open issues
 
+- K-029 (corrected in P14-01). Initial coverage previously checked only the trial duration, even for future or withdrawn editions. The existing creation service now checks the same eligibility as public pages. Existing terms are unchanged. If an operator previously assigned a future or retired trial, review historical grants separately.
+
 - K-028 (Medium, public launch gate). 14.1 supplies a product tour and pricing guidance only. Editable CMS, public offers, new signup and checkout, live demo and sales contact capture require later subphases. Existing registration still uses the email password link. No approved testimonials or public support address supplied. Policy text is an unreviewed draft. Browser coverage uses Chrome emulation, not physical devices. Recheck typography, translations, assisted navigation and mobile browsers before public launch.
 
 - K-025 (High, corrected locally). A stale role could supply the messaging grant during reconciliation. A publication service could receive an unrelated connection and a queued operation could retain stale connection state. Regression coverage in tests/test_hardening.py exercises fresh permission and destination checks. Do not use the older rc.1 bundle for pilot evaluation.

@@ -1,10 +1,38 @@
 """English and Bangla copy for the public presentation layer."""
 
 FEATURES = (
-    ("01", "Point of sale", "বিক্রয়", "Scan a barcode, split the payment and print a receipt from the same screen.", "বারকোড স্ক্যান করুন, একাধিক মাধ্যমে পেমেন্ট নিন ও রসিদ প্রিন্ট করুন।"),
-    ("02", "Stock & purchasing", "স্টক ও ক্রয়", "Receive a delivery, check supplier dues and follow stock between warehouses.", "পণ্য গ্রহণ করুন, সরবরাহকারীর পাওনা দেখুন ও গুদামের মধ্যে স্থানান্তর অনুসরণ করুন।"),
-    ("03", "Books & reports", "হিসাব ও রিপোর্ট", "Check daily sales against stock cost and expenses to see profit by branch.", "প্রতিদিনের বিক্রয়, পণ্যের খরচ ও ব্যয় মিলিয়ে শাখার লাভ দেখুন।"),
+    ("point-of-sale", "Point of sale", "বিক্রয়", "Scan a barcode, split the payment and print a receipt from the same screen.", "বারকোড স্ক্যান করুন, একাধিক মাধ্যমে পেমেন্ট নিন ও রসিদ প্রিন্ট করুন।"),
+    ("inventory", "Stock & purchasing", "স্টক ও ক্রয়", "Receive a delivery, check supplier dues and follow stock between warehouses.", "পণ্য গ্রহণ করুন, সরবরাহকারীর পাওনা দেখুন ও গুদামের মধ্যে স্থানান্তর অনুসরণ করুন।"),
+    ("accounting", "Books & reports", "হিসাব ও রিপোর্ট", "Check daily sales against stock cost and expenses to see profit by branch.", "প্রতিদিনের বিক্রয়, পণ্যের খরচ ও ব্যয় মিলিয়ে শাখার লাভ দেখুন।"),
 )
+WORKFLOWS = {
+    "point-of-sale": (
+        ("Open a register shift with the cash in the drawer.", "ড্রয়ারের নগদ টাকা গুনে শিফট খুলুন।"),
+        ("Scan each variant. Hold the cart if the customer needs more time.", "প্রতিটি ভ্যারিয়েন্ট স্ক্যান করুন। ক্রেতার সময় লাগলে কার্ট হোল্ড করুন।"),
+        ("Record cash and bank payments separately, then print the invoice.", "নগদ ও ব্যাংকের টাকা আলাদা লিখে চালান প্রিন্ট করুন।"),
+    ),
+    "inventory": (
+        ("Order stock from a supplier and select the receiving warehouse.", "সরবরাহকারীকে অর্ডার দিন ও পণ্য গ্রহণের গুদাম বাছুন।"),
+        ("Receive only the units delivered. Keep the remaining order open.", "যতটুকু পেয়েছেন ততটুকুই গ্রহণ করুন। বাকিটা অর্ডারে রাখুন।"),
+        ("Check the stock ledger and compare the supplier balance with the bill.", "স্টক খতিয়ান দেখুন ও বিলের সাথে সরবরাহকারীর পাওনা মিলিয়ে নিন।"),
+    ),
+    "accounting": (
+        ("Record expenses against the account used for payment.", "যে হিসাব থেকে পেমেন্ট করেছেন সেখানে ব্যয় লিখুন।"),
+        ("Match collections to open invoices and review outstanding dues.", "খোলা চালানের সাথে আদায় মিলিয়ে বাকি টাকা দেখুন।"),
+        ("Filter profit and loss by period and check individual ledger entries.", "সময় বেছে লাভ-ক্ষতি দেখুন ও খতিয়ানের এন্ট্রি যাচাই করুন।"),
+    ),
+}
+
+# Keep related links editorial. A guide never grants access to a module.
+RELATED = {
+    "shoe-store": ("point-of-sale", "inventory"),
+    "clothing-store": ("inventory", "point-of-sale"),
+    "super-shop": ("point-of-sale", "inventory"),
+    "cosmetics-store": ("inventory", "accounting"),
+    "electronics-store": ("inventory", "point-of-sale"),
+    "wholesale": ("accounting", "inventory"),
+}
+
 SOLUTIONS = (
     ("shoe-store", "Shoe stores", "জুতার দোকান", "Give each size and colour its own barcode. Check the matching pair before an exchange.", "প্রতি সাইজ ও রঙের জন্য আলাদা বারকোড দিন। বদলের আগে স্টক দেখুন।"),
     ("clothing-store", "Clothing stores", "পোশাকের দোকান", "Group sizes and colours under one design. Print labels for each variant.", "একই ডিজাইনে সাইজ ও রং রাখুন। প্রতিটির লেবেল প্রিন্ট করুন।"),
