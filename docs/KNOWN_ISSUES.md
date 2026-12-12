@@ -1,5 +1,7 @@
 # Open issues
 
+- K-030 (Medium, operational). The 14.2 editor previews saved fields and normalized images, not a full staged page. Platform controls are English with separate English and Bangla content libraries. Legal and testimonial attestations record the publisher's confirmation. Collect independent approvals outside the product. Archived revisions including images remain in PostgreSQL. Set retention and monitor capacity before onboarding editors. Test host upload caps, reverse proxy cache policy, long translations and actual mobile devices. CMS work supersedes the content-management limitation in K-028. No legal copy, testimonials or provider integrations were approved by this change.
+
 - K-029 (corrected in P14-01). Initial coverage previously checked only the trial duration, even for future or withdrawn editions. The existing creation service now checks the same eligibility as public pages. Existing terms are unchanged. If an operator previously assigned a future or retired trial, review historical grants separately.
 
 - K-028 (Medium, public launch gate). 14.1 supplies a product tour and pricing guidance only. Editable CMS, public offers, new signup and checkout, live demo and sales contact capture require later subphases. Existing registration still uses the email password link. No approved testimonials or public support address supplied. Policy text is an unreviewed draft. Browser coverage uses Chrome emulation, not physical devices. Recheck typography, translations, assisted navigation and mobile browsers before public launch.

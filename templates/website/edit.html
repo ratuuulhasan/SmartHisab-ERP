@@ -1,0 +1,36 @@
+{% extends "subscriptions/operator.html" %}
+{% block title %}Edit website{% endblock %}
+{% block content %}
+<a href="{% url 'platform:website' %}?language={{ locale }}">← Content library</a>
+<h1>{{ kind|capfirst }} · {{ slug }} · {{ locale|upper }}</h1>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+{% if approval %}<p>Unreviewed legal templates and quotations without permission must stay private.</p>{% endif %}
+<section>
+<h2>Edit plain text</h2>
+<form method="post" enctype="multipart/form-data" id="editor">
+{% csrf_token %}{{ form.as_p }}
+<button name="action" value="save">Save draft</button>
+</form></section>
+{% if draft %}
+<section id="draft" lang="{{ locale }}">
+<h2>Draft preview · #{{ draft.pk }}</h2>
+{% if draft.data.has_image %}<img width="180" src="{% url 'platform:website-image' draft.pk %}" alt="Draft image">{% endif %}
+<dl>{% for field,value in draft.data.items %}<dt>{{ field }}</dt><dd>{{ value|linebreaksbr }}</dd>{% endfor %}</dl>
+<form method="post">{% csrf_token %}<input type="hidden" name="version" value="{{ version }}">
+{% if approval %}<label><input type="checkbox" name="approved" value="yes" required> I confirm legal review or permission to publish this quotation.</label>{% endif %}
+<button name="action" value="publish">Publish saved draft</button>
+<button name="action" value="discard" formnovalidate>Discard draft</button></form>
+</section>
+{% endif %}
+{% if live %}
+<section id="published">
+<h2>Published · #{{ live.pk }}</h2>
+{% if live.data.has_image %}<img width="180" src="{% url 'public:image' live.pk %}" alt="Published image">{% endif %}
+<details><summary>Published content</summary>
+<dl>{% for field,value in live.data.items %}<dt>{{ field }}</dt><dd>{{ value|linebreaksbr }}</dd>{% endfor %}</dl></details>
+<form method="post">{% csrf_token %}<input type="hidden" name="version" value="{{ version }}">
+<button name="action" value="withdraw">Withdraw and restore default</button></form></section>
+{% endif %}
+<section><h2>Recent revisions</h2>
+{% for row in history %}<p>#{{ row.pk }} · {{ row.state }} · {{ row.author.email }} · {{ row.created }}</p>{% empty %}No saved versions.{% endfor %}</section>
+{% endblock %}

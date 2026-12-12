@@ -1,5 +1,7 @@
 # Install SmartHisab ERP on Python-enabled cPanel
 
+For Phase 14.2 back up PostgreSQL including website revisions, inspect the migration plan, apply website.0001_initial before switching code, collect static files and restart Passenger. Route /website/images/ through Django and keep draft previews behind platform authentication. Disable proxy caching of CMS responses. Verify host request caps allow a 1 MiB image plus form overhead. Check publication and withdrawal with a separate anonymous browser. The schema is additive. Preserve revision data on code rollback.
+
 ## Prerequisites
 
 Confirm the provider supports a selectable Python interpreter, Passenger WSGI, an application root outside public_html, HTTPS, environment injection, a static alias, cron and PostgreSQL with verified TLS. Use Python 3.13 for parity with local acceptance. The pinned psycopg package requires host libpq. Check that binary wheels or build support exist for Pillow and the reporting packages. Record provider-specific restart controls, log paths, request limits and backup tooling. No root access is assumed.

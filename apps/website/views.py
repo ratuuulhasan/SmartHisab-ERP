@@ -1,5 +1,4 @@
-import re
-
+from django.core.paginator import Paginator
 from django.http import Http404
 from django.shortcuts import render
 from django.utils import timezone
@@ -9,54 +8,72 @@ from django.views.decorators.http import require_safe
 from apps.subscriptions.models import PlatformSettings
 from apps.subscriptions.policy import trial_available
 from . import content
+from .catalog import LEGAL
+from .forms import accent
+from .management_views import image_response
+from .models import Revision
+from .services import published
 
 
 @never_cache
 @require_safe
-def page(request, key="home", industry=None, feature=None):
-    bn = request.LANGUAGE_CODE == "bn"
-    offset = int(bn)
+def image(request, pk):
+    return image_response(pk, "published")
 
-    def cards(rows):
-        return [(slug, row[offset], row[offset + 2]) for slug, *row in rows]
 
-    solutions = cards(content.SOLUTIONS)
-    features = cards(content.FEATURES)
-    steps = []
-    if industry or feature:
-        rows = solutions if industry else features
-        match = next((row for row in rows if row[0] == (industry or feature)), None)
-        if not match:
-            raise Http404
-        _, title, intro = match
-        if industry:
-            key = "industry"
-            by_slug = {row[0]: row for row in features}
-            features = [by_slug[slug] for slug in content.RELATED[industry]]
-        else:
-            key = "feature"
-            steps = [pair[offset] for pair in content.WORKFLOWS[feature]]
-    elif key == "home":
-        title, intro = ("খুচরা ব্যবসার সফটওয়্যার" if bn else "Retail POS and inventory"), ""
-    else:
-        row = content.PAGES[key]
-        title, intro = row[offset], row[offset + 2]
+@never_cache
+@require_safe
+def page(request, key="home", industry=None, feature=None, post=None):
+    language = request.LANGUAGE_CODE
+    rows = published(language, post)
 
+    def collection(kind):
+        items = [dict(row, slug=slug) for (group, slug), row in rows.items()
+                 if group == kind and row and not row.get("hidden")]
+        return sorted(items, key=lambda row: (row.get("position", 0), row["slug"]))
+
+    def cards(kind, slugs):
+        return [(slug, rows[kind, slug]["title"], rows[kind, slug]["body"]) for slug in slugs]
+
+    kind = "industry" if industry else "feature" if feature else "post" if post else "page"
+    slug = industry or feature or post or key
+    item = rows.get((kind, slug))
+    if not item:
+        raise Http404
+    if kind != "page":
+        key = kind
+    features = content.RELATED[industry] if industry else content.WORKFLOWS
+    steps = [item[f"step_{n}"] for n in range(1, 4)] if feature else []
     settings = PlatformSettings.objects.select_related("trial").only(
-        "color", "maintenance", "trial__trial_days", "trial__published", "trial__sellable"
+        "name", "color", "maintenance", "trial__trial_days", "trial__published", "trial__sellable"
     ).filter(pk=1).first()
     days = settings.trial.trial_days if trial_available(settings, timezone.now()) else 0
-    color = settings.color if settings else ""
-    if not re.fullmatch("#[0-9a-fA-F]{6}", color):
-        color = "#B51030"
-    channels = [int(color[i:i+2], 16) / 255 for i in (1, 3, 5)]
-    luminance = sum(weight * (v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4)
-                    for weight, v in zip((.2126, .7152, .0722), channels))
+    brand = rows["brand", "site"]
+    articles = None
+    if key == "blog":
+        posts = Revision.objects.filter(state="published", entry__language=language, entry__kind="post")
+        category = request.GET.get("category")
+        if category:
+            if ("category", category) not in rows:
+                raise Http404
+            posts = posts.filter(data__category=category)
+        listing = posts.order_by("data__position", "-pk").values(
+            "entry__slug", "data__title", "data__description", "data__category")
+        articles = Paginator(listing, 10).get_page(request.GET.get("page"))
     return render(request, "website/page.html", {
-        "accent": color if luminance <= .183 else "#B51030",
+        "site_name": brand.get("title") or (settings.name if settings else "SmartHisab ERP"),
+        "accent": accent(brand.get("color") or (settings.color if settings else "")),
         "fragment": industry and request.headers.get("HX-Request") == "true",
-        "key": key, "title": title, "intro": intro, "bn": bn, "days": days,
-        "legal": key in {"privacy", "terms", "refund", "retention"},
-        "solutions": solutions, "features": features, "steps": steps,
-        "questions": [(r[offset], r[offset + 2]) for r in content.FAQ],
+        "key": key, "title": item["title"], "intro": item.get("body"), "bn": language == "bn",
+        "days": days, "legal": key in LEGAL, "item": item, "articles": articles,
+        "solutions": cards("industry", [r[0] for r in content.SOLUTIONS]),
+        "features": cards("feature", features), "steps": steps,
+        "questions": [(q["title"], q["body"]) for q in collection("faq")],
+        "labels": {s: r["title"] for (k, s), r in rows.items() if k == "label"},
+        "headings": {s: r for (k, s), r in rows.items() if k == "heading"},
+        "hero": rows["hero", "home"], "logo": rows["logo", "site"], "favicon": rows["favicon", "site"],
+        "announcement": rows["notice", "announcement"], "maintenance": rows["notice", "maintenance"],
+        "category": rows.get(("category", item.get("category"))),
+        **{k: collection(k) for k in ("navigation", "footer", "social", "section", "testimonial")},
+        "categories": collection("category"),
     })

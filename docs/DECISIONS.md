@@ -1,5 +1,9 @@
 # Decision record
 
+## P14-02 · website publication
+
+Keep first-party bilingual copy as editable fallback content so migrations never insert demo material. Legal starter text is private to editors. Before publication those routes show a neutral unavailable notice. A saved field preview is separate from public rendering. Store re-encoded images in the same database transaction as their revisions. No public storage alias for drafts, external CMS or additional package is needed.
+
 ## P14-01 · public presentation boundary
 
 The trial availability rule lives in subscriptions.policy so initial coverage and public trial messaging agree. Current entitlements continue to use existing coverage. Public feature slugs are editorial identifiers and never serve as grants or tenant selectors.

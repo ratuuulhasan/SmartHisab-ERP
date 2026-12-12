@@ -1,5 +1,11 @@
 # Project status · 2026-12-12
 
+## Phase 14.2 · P14-02 completed locally
+
+Platform-controlled public content, private drafts, publication, branding, FAQ, blog, legal controls, images and audit are implemented. Applied website.0001_initial to the local PostgreSQL demo and isolated test databases. No model drift. Final audit and rollback run passed 144 tests in 92.28 seconds. Chrome passed 14 workflows. All 72 built-in editor routes per language opened. Initial result was 140 passes and three test helper errors from a URL argument name collision. Fixed the helper, added a consent and localization case and reran with zero failures. pip check passed.
+
+No local implementation blocker. HSTS warnings W005 and W021, K-030, previous staging and commercial gates remain. No live deployment or customer content publication. Stop here. P14-03 through P14-10 are pending. Next after instruction is P14-03, starting with a public offer selector and explicit eligible edition rules before signup changes.
+
 ## Phase 14.1 · P14-01 completed locally
 
 Verified 25 bilingual public routes including six industry and three feature guides, workspace entry, platform namespace and consistent eligibility for new trials. No schema changes or new migrations. PostgreSQL audit and rollback rerun passed 132 tests in 81.35 seconds. Chrome passed 13 workflows. The earlier escaped-title assertion failure was corrected. No outstanding suite failures. Collected 43 static files. Deployment warnings W005 and W021 and prior staging gates remain.

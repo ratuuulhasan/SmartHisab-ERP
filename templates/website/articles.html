@@ -1,0 +1,10 @@
+<nav aria-label="{{ labels.categories }}">
+<a href="{% url 'public:blog' %}">{{ labels.all }}</a>
+{% for group in categories %}<a class="more" href="?category={{ group.slug }}">{{ group.title }}</a>{% endfor %}
+</nav>
+{% for article in articles %}
+<article><h2><a href="{% url 'public:post' article.entry__slug %}">{{ article.data__title }} →</a></h2>
+<p>{{ article.data__description }}</p></article>
+{% endfor %}
+{% if articles.has_previous %}<a class="more" href="?category={{ request.GET.category|urlencode }}&amp;page={{ articles.previous_page_number }}">← {{ labels.previous }}</a>{% endif %}
+{% if articles.has_next %}<a class="more" href="?category={{ request.GET.category|urlencode }}&amp;page={{ articles.next_page_number }}">{{ labels.next }} →</a>{% endif %}

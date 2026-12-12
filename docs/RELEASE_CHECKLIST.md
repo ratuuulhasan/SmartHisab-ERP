@@ -1,5 +1,11 @@
 # SmartHisab ERP commercial release checklist · 2026-12-12
 
+## Unreleased changes after rc.2 · P14-02
+
+- [x] website.0001_initial applied locally. PostgreSQL upgrade and rollback checks, 144 passing tests, 14 Chrome workflows, 43 collected files and 72 editor pages per language verified.
+- [x] Publication and withdrawal, draft visibility, operator-only controls, consent gates, audit events, image normalization and unsafe input regression coverage.
+- [ ] Confirm publication owners, permissions for quotations, independent legal review, both languages, backup size, host request limits and proxy cache rules before staging acceptance. Review K-030. All earlier commercial release gates still apply.
+
 ## Unreleased changes after rc.2 · P14-01
 
 - [x] PostgreSQL audit and restore, 132 passing tests, 13 Chrome workflows, 43 collected files, bilingual guides, tenant boundaries and shared initial trial eligibility.

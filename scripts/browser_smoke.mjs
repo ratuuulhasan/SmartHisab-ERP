@@ -286,6 +286,23 @@ try {
     await waitFor("document.body?.innerText.includes('Credit note CN-')");
     assert.ok(await evaluate("document.body.innerText.includes('Bank 19.95')"));
     console.log('PASS Chrome sales return, separate reviewer approval and posted 19.95 BDT credit note');
+    await evaluate("document.querySelector('header form').requestSubmit()");
+    await waitFor("Boolean(document.querySelector('#id_password'))");
+    await evaluate(`document.querySelector('#id_username').value='publisher@example.invalid';document.querySelector('#id_password').value=${JSON.stringify(TEST_PASSWORD)};document.querySelector('#id_password').form.requestSubmit()`);
+    await waitFor("Boolean(document.querySelector('a[href=\"/platform/\"]'))");
+    await evaluate("document.querySelector('a[href=\"/platform/\"]').click()");
+    await waitFor("Boolean(document.querySelector('a[href=\"/platform/website/\"]'))");
+    await evaluate("document.querySelector('a[href=\"/platform/website/\"]').click()");
+    await waitFor("Boolean(document.querySelector('a[href$=\"/page/about/\"]'))");
+    await evaluate("document.querySelector('a[href$=\"/page/about/\"]').click()");
+    await waitFor("Boolean(document.querySelector('#editor'))");
+    await evaluate("document.querySelector('#id_title').value='Editorial smoke test'; document.querySelector('#editor button').click()");
+    await waitFor("Boolean(document.querySelector('#draft'))");
+    assert.equal(await evaluate("fetch('/about/',{credentials:'omit'}).then(r=>r.text()).then(t=>t.includes('Editorial smoke test'))"), false);
+    await evaluate("document.querySelector('#draft button[value=publish]').click()");
+    await waitFor("Boolean(document.querySelector('#published'))");
+    assert.ok(await evaluate("fetch('/about/',{credentials:'omit'}).then(r=>r.text()).then(t=>t.includes('Editorial smoke test'))"));
+    console.log('PASS Chrome operator website editor, private preview and publication');
 } finally {
     await command('Browser.close');
     await exited;

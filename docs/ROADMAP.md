@@ -7,7 +7,7 @@ One bounded delivery per instruction. Local development can proceed on the Phase
 |Phase|Scope|Depends on|Acceptance|
 |---|---|---|---|
 |14.1|Public architecture and responsive layout|Existing authentication, branding, PostgreSQL and operator guards|Bilingual feature and industry guides, separate entry points, consistent trial availability, tenant denial and mobile navigation pass.|
-|14.2|Website CMS|14.1 and platform grants|Publish approved revisions, sanitize assets, keep drafts private and audit changes.|
+|14.2|[Website CMS](WEBSITE_CMS.md)|14.1 and platform grants|Publish approved revisions, reject stale changes, sanitize assets, isolate drafts by language and audit changes.|
 |14.3|Pricing, signup and provisioning|14.2, billing editions and identity|Compare approved offers, verify required contacts and provision a tenant exactly once under concurrency.|
 |14.4|Onboarding wizard|14.3 tenant defaults|Persist twelve steps, validate access, skip optional work and resume safely.|
 |14.5|Subscription checkout and manual payment|14.3–4, billing snapshots and private evidence|Recompute fees and coupons, reject duplicate proofs and issue one receipt per verified payment.|

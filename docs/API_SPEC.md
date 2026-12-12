@@ -1,5 +1,7 @@
 # API contract
 
+14.2 uses session HTML routes. GET /platform/website/?language=en lists the library. GET /platform/website/{language}/{kind}/{slug}/ opens an editor. POST to the same path with CSRF, version and action save, publish, discard or withdraw. Upload images as multipart on save. Publish legal pages and testimonials with approved=yes only after review. Validation or stale edits return 400, successful changes redirect. The operator-only /platform/website/preview/{pk}/ serves draft PNGs. Public GET/HEAD /website/images/{pk}/ returns published PNGs only. /blog/?category={slug}&page={number} lists articles and /blog/{slug}/ shows a published post in the active language. No new REST write surface.
+
 Public GET/HEAD /features/{feature}/ accepts point-of-sale, inventory or accounting. Unknown features return 404. These informational routes have no tenant parameter and never change the active workspace. Each industry guide links to its associated guides in both full-page and HTMX responses.
 
 Phase 14.1 adds HTML GET and HEAD only. The public namespace serves /, /features/, /solutions/, /solutions/{industry}/, /pricing/, /demo/, /trial/, /about/, /contact/, /faq/, /help/, /blog/, /privacy/, /terms/, /refund/ and /retention/. Unknown industry slugs return 404. HTMX selects #description from the same industry route. Language selection uses existing CSRF-protected POST /language/. Existing /accounts/ endpoints and /api/v1/ are unchanged. Workspace selection moves from / to /app/. Platform URLs retain /platform/ and use the platform namespace.

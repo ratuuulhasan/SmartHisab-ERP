@@ -1,4 +1,7 @@
 # System architecture
+
+The website application reads platform-owned public defaults through catalog.py and overlays locale-specific published revisions in services.py. The editor uses the subscriptions platform guard and audit service. Entry locks serialize edits. Public rendering and marketing labels cannot modify tenant permissions, pricing, payment verification or trial policy. Static and application-served PNG paths remain separate.
+
 A single Django deployment serves public:home at /, workspace:home at /app/ and platform:dashboard at /platform/. Existing business module routes retain their paths and authorization checks. The public layout reads presentation settings only. DRF under /api/v1/ shares domain services with Django forms. Store data in PostgreSQL. An external scheduler invokes bounded database-backed jobs. Local Bootstrap grid, HTMX, vanilla JS and Chart.js require no server-side JS runtime.
 
 ## Request and posting boundaries

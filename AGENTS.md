@@ -1,5 +1,7 @@
 # Engineering instructions
 
+Phase 14.2 uses platform-owned website revisions. Route CMS writes through apps.website.services.change and the platform guard. Public readers may select published content and approved defaults only. Keep drafts, archived media and editorial history private. Preserve plain-text validation, template escaping, image normalization, version checks and transactional platform audit events. See docs/WEBSITE_CMS.md.
+
 Phase 14 uses PostgreSQL throughout. Keep public content, authenticated workspace and operator navigation separate. Resolve entry points through public:home, workspace:home and platform:dashboard. Preserve existing scoped module URLs. Never expose tenant rows, support data, internal prices or draft content through public views. Public pages need bilingual keyboard and narrow viewport checks. Stop at each authorized subphase boundary.
 Start each bounded task with git status, docs/PROJECT_STATUS.md, docs/TASKS.md, docs/HANDOVER.md and its governing contract. Preserve existing changes. Work within the authorized phase. Write down dependencies, acceptance checks and actual results. Update status, task list, decisions, issues, handover and changelog as applicable at each meaningful completion. Commit only with permission. Never reset history or deploy without authorization.
 

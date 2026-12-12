@@ -1,6 +1,6 @@
 # SmartHisab ERP
 
-The development branch includes Phase 14.1. Open [public site](http://127.0.0.1:8000/), [business workspace](http://127.0.0.1:8000/app/) or [operator portal](http://127.0.0.1:8000/platform/) after starting the local Django server. The rc.2 archive predates these routes.
+The development branch includes Phase 14.2. Apply migrations before starting the local Django server. Open the [public site](http://127.0.0.1:8000/), [business workspace](http://127.0.0.1:8000/app/) or [website editor](http://127.0.0.1:8000/platform/website/). See the [CMS guide](docs/WEBSITE_CMS.md). The rc.2 archive predates these routes.
 
 ## 1.0.0-rc.2 · staging candidate
 

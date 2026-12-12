@@ -1,0 +1,26 @@
+{% extends "subscriptions/operator.html" %}
+{% block title %}Website content{% endblock %}
+{% block content %}
+<h1>Website content</h1>
+<nav aria-label="Content language"><a href="?language=en">English</a><a href="?language=bn">বাংলা</a></nav>
+<p>Editing {{ locale|upper }}. Changes go live only after publication. Drafts never replace the public version automatically.</p>
+<section>
+<h2>Add an item</h2>
+<form method="get" action="{% url 'platform:website' %}">
+<input type="hidden" name="language" value="{{ locale }}">
+<label>Type <select name="kind">{% for kind in collections %}<option>{{ kind }}</option>{% endfor %}</select></label>
+<label>Unique slug <input required name="slug" maxlength="64" pattern="[a-z0-9_\-]+"></label>
+<button>Open editor</button>
+</form>
+<p>Use the same slug for translations. Publish a category before its blog posts. Social links also support WhatsApp. Lower positions appear first.</p>
+</section>
+<section>
+<h2>Content library</h2>
+<table><thead><tr><th>Type</th><th>Item</th><th>Status</th></tr></thead><tbody>
+{% for key,item in items %}
+<tr><td>{{ key.0|capfirst }}</td><td><a href="{% url 'platform:website-edit' locale key.0 key.1 %}">{{ key.1 }}{% if item.title %} · {{ item.title }}{% endif %}</a></td>
+<td>{% if item.published %}Published{% elif not item.draft %}Default{% endif %}{% if item.draft %} Draft{% endif %}</td></tr>
+{% endfor %}
+</tbody></table>
+</section>
+{% endblock %}

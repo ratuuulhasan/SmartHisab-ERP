@@ -1,4 +1,6 @@
 # Interface contract
+
+The website content library separates editorial language from the private workspace language. Keep saved draft and published versions distinguishable, include revision numbers, show validation errors and require a separate publish operation. Preserve system access controls and illustration disclosures across branding changes.
 Use configurable CSS variables for primary #B51030, dark red #930D27, surface white and background #F5F6FA. Use original icons/assets with recorded licenses. Platform pages emphasize businesses, billing and support; business pages group POS, purchases, stock, accounts and reports. Keep current business/branch visible and require explicit context selection when ambiguous.
 
 Use a collapsible sidebar, mobile navigation, profile and notification access. Dashboard cards show date range, branch, currency and actual computed values. Show zero only for a valid empty aggregate; distinguish loading, permission denial and failure. Charts need text/table equivalents. Responsive tables preserve identifiers, totals and main actions; expose filters, pagination and export scope.

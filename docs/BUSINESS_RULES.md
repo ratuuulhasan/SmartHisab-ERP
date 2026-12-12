@@ -1,5 +1,7 @@
 # Posting and commercial rules
 
+Website publication follows the [editor workflow](WEBSITE_CMS.md). Public labels have no effect on commercial terms. A language-specific post requires a published category. An active category cannot be withdrawn while it has live posts. Legal and testimonial publication requires operator confirmation of external review or consent.
+
 ### Public trial availability
 
 Both public trial promotion and the existing automatic trial at business creation require a configured, sellable edition published by the current time, positive trial duration and no maintenance. Account registration alone does not grant coverage. Without an eligible edition the new business remains pending. Maintenance blocks business creation. Withdrawing an offer does not shorten existing coverage.

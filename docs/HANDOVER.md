@@ -1,4 +1,12 @@
-# Engineering handover · Phase 14.1
+# Engineering handover · Phase 14.2
+
+P14-02 began on clean c0e97fc. Changed apps/website including migration, selectors, editors, public views and services, apps/subscriptions/urls.py, settings, platform navigation, website templates and CSS, tests/test_cms.py, browser scripts and project documentation. No new package. Follow [the editor guide](WEBSITE_CMS.md). The local demo at /platform/website/ was restarted after applying website.0001_initial. Existing accounts and tenant records were preserved. No demo posts were published to this database.
+
+Run `python manage.py migrate --plan`, `python manage.py migrate --noinput` and `python manage.py migrate --check` on a configured development database. Run `python scripts/check_postgres.py --audit --rollback` and `python scripts/check_browser.py` with CHROME_BIN set. Results were 144 tests and 14 Chrome checks passing. Review K-030 for field preview, review responsibilities and archive growth. The previous HSTS warnings remain.
+
+Stop at 14.2. After explicit instruction P14-03 starts with public eligibility for pricing editions. Preserve the existing signup and onboarding services and never derive payable amounts or entitlements from CMS copy.
+
+## Phase 14.1 history
 
 Started from clean e6b70f9. P14-01 adds apps/website, templates/website, website CSS/JS, two local vendor assets with licenses, tests/test_website.py and browser coverage. Changed URL configuration, authentication landing destination, tenant redirects, subscription names, navigation templates, test paths and project contracts. PostgreSQL and Passenger remain unchanged. No migration.
 

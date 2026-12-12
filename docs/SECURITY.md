@@ -1,5 +1,7 @@
 # Security boundaries
 
+The CMS uses active superuser checks at the route and write service, CSRF, row locks, version checks and platform-only audit events with revision identifiers. No draft-preview query parameter on a public route can grant access. Public image reads require a currently published revision. Validate plain text, HTTPS links, contrast and bounded decoded images, then use Django escaping and server-encoded PNG responses. Disable shared caching. Reject scriptable uploads. Require the host to enforce upload limits before request parsing.
+
 Public informational guides ignore business identifiers and read no tenant data. A guide link has no effect on grants, session selection or subscription state. Test both anonymous and authenticated public navigation, including requests naming another business, and verify the private catalogue still denies that business.
 Threats include a cashier escalating branch privileges, leaked export URLs, replayed payment callbacks, stale support sessions and data exposure through shared projections. Deny by default. Establish tenant scope before all lookups, including form options, related object fields, report aggregations and async results. Cache keys carry business, branch and permission context. Platform staff use separate permissions; Django admin tenant models require scoped querysets, relation choices and actions or stay unregistered.
 

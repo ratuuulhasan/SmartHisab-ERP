@@ -1,5 +1,7 @@
 # Software requirements specification
 
+FR-027 · Platform superusers manage public branding, images, bilingual copy, navigation, FAQs, testimonials, notices, articles, categories, policy and SEO fields. Separate draft and live versions must survive concurrent edits without silent overwrites. Only an explicit publication changes the live version. Reject unsafe input and keep draft media private.
+
 FR-026 acceptance includes bilingual standalone POS, inventory and accounting guides, links from all six industry pages and preservation of tenant context. Trial promotion and initial coverage must agree for future and withdrawn editions.
 
 FR-026 · Public visitors can browse product information in English and Bangla without an account. Signing in opens /app/ unless a safe destination was supplied. Only authorized operators enter /platform/. No tenant metrics, invented endorsements or unapproved prices may appear on the homepage.

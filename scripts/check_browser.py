@@ -35,6 +35,7 @@ def main():
         edition.price_set.create(months=1, amount="99.00", currency="BDT")
         password = secrets.token_urlsafe(30)
         actor = User.objects.create_user("browser@example.invalid", password)
+        User.objects.create_superuser("publisher@example.invalid", password)
         first = open_business(actor, "Browser test shop")
         Unit.objects.create(business=first, name="Each", dimension="count")
         branch = Branch.objects.create(business=first, name="Main outlet")

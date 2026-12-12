@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · Phase 14.2 · 2026-12-12
+
+Added a platform-only bilingual website editor with private drafts, publication and withdrawal, version protection, audit events, editable branding, PNG/JPEG normalization, product guides, ordered FAQ and navigation, contact and social links, categories, blog articles, metadata and legal review controls. Apply website.0001_initial. Built-in legal templates now stay private until approved and published. No new dependency.
+
 ## Unreleased · Phase 14.1 · 2026-12-12
 
 Added individual bilingual guides for point of sale, inventory and accounting. Each industry page links to relevant guides. Fixed initial trial eligibility for future or withdrawn editions while preserving existing coverage. No schema or dependency change.

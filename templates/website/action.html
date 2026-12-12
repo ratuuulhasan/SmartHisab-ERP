@@ -1,9 +1,9 @@
 {% if user.is_authenticated %}
-<a class="btn" href="{% url 'workspace:home' %}">{% if bn %}অ্যাপে যান{% else %}Open workspace{% endif %} →</a>
+<a class="btn" href="{% url 'workspace:home' %}">{{ labels.open_workspace }} →</a>
 {% elif days and key != "trial" %}
-<a class="btn" href="{% url 'public:trial' %}">{% if bn %}ফ্রি ট্রায়াল শুরু করুন{% else %}Start free trial{% endif %} →</a>
+<a class="btn" href="{% url 'public:trial' %}">{{ labels.start_free_trial }} →</a>
 {% elif key == "contact" %}
-<a class="btn" href="{% url 'login' %}">{% if bn %}লগইন{% else %}Sign in{% endif %} →</a>
+<a class="btn" href="{% url 'login' %}">{{ labels.sign_in }} →</a>
 {% else %}
-<a class="btn" href="{% url 'register' %}">{% if bn %}নিবন্ধন{% else %}Create account{% endif %} →</a>
+<a class="btn" href="{% url 'register' %}">{{ labels.create_account }} →</a>
 {% endif %}

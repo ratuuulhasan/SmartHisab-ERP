@@ -1,5 +1,7 @@
 # Feature catalogue
 
+14.2 adds the [public website editor](WEBSITE_CMS.md), including language-specific defaults, branding, sections, navigation, notices, contact links, testimonials, FAQ, industry and feature copy, SEO fields, legal copy, category filters, blog articles, draft review, withdrawal and platform audit. Billing and tenant settings remain independent.
+
 Public feature guides cover register shifts and payment, purchase receipts and supplier dues, and ledger review. The homepage, features index, tour and related business solution links use the same bilingual guide catalogue.
 
 14.1 adds a bilingual public site with six industry guides, a dashboard illustration, product tour, help, draft policies and links to existing authentication. Pricing guidance uses no invented offers. Public comparison, editable content, checkout and isolated interactive demos have separate roadmap gates.
