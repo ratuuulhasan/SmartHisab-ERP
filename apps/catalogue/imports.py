@@ -50,7 +50,10 @@ def xlsx_rows(raw):
         items = archive.infolist()
         if len(items) > 100 or sum(i.file_size for i in items) > 8*1024**2:
             raise ValidationError("Workbook exceeds the expanded size limit.")
-        if any("vbaProject" in i.filename or "externalLinks" in i.filename for i in items):
+        names = [item.filename.casefold() for item in items]
+        if len(set(names)) != len(names) or any(item.flag_bits & 1 for item in items):
+            raise ValidationError("Use a workbook with unique, unencrypted parts.")
+        if any("vbaproject" in name or "externallinks" in name for name in names):
             raise ValidationError("Use a workbook without macros or external links.")
     book = load_workbook(BytesIO(raw), read_only=True, data_only=False, keep_links=False)
     try:
@@ -73,7 +76,9 @@ def xlsx_rows(raw):
 def read_rows(upload):
     if upload.size > 2*1024**2:
         raise ValidationError("Upload at most 2 MiB.")
-    raw = upload.read()
+    raw = upload.read(2*1024**2 + 1)
+    if len(raw) > 2*1024**2:
+        raise ValidationError("Upload at most 2 MiB.")
     ext = upload.name.rsplit(".",1)[-1].lower()
     try:
         if ext == "xlsx":

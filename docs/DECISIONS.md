@@ -1,5 +1,11 @@
 # Decision record
 
+## Phase 12
+
+- D-046. Concurrency evidence uses independent PostgreSQL connections and the production backend's locking and ledger triggers. Earlier PostgreSQL-only requirements govern the database matrix.
+- D-047. Exclude expired lot balances from published saleable stock. Batch the branch balance and expiry queries by variant and retain the physical stock ledger for inventory valuation.
+- D-048. Run the database recovery drill against synthetic upgrade data in a separate disposable database. Check the restored ledger and dashboard before inserting profiling fixtures.
+
 ## Phase 11
 
 - D-043. Industry settings belong to the business. Each operation requires its configured module, current entitlement, active branch and relevant grant. Rollout is opt-in. A variant's tracking mode becomes fixed once stock has moved.

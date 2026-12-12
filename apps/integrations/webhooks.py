@@ -3,6 +3,7 @@ import hashlib
 import hmac
 import json
 import os
+import re
 import time
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
@@ -23,10 +24,12 @@ def verify(provider, headers, body, secret):
         return hmac.compare_digest(digest.encode(), headers.get("X-WC-Webhook-Signature", "").encode())
     parts = [item.partition("=") for item in headers.get("Stripe-Signature", "").split(",")]
     times = [value for name, _, value in parts if name == "t"]
-    if len(times) != 1 or abs(time.time() - int(times[0])) > 300:
+    if len(times) != 1 or not times[0].isascii() or not times[0].isdigit() or len(times[0]) > 12:
+        return False
+    if abs(time.time() - int(times[0])) > 300:
         return False
     digest = hmac.new(secret, times[0].encode()+b"."+body, hashlib.sha256).hexdigest()
-    return any(hmac.compare_digest(digest, value) for name, _, value in parts if name == "v1")
+    return any(hmac.compare_digest(digest.encode(), value.encode()) for name, _, value in parts if name == "v1")
 
 
 def integer(value, minimum=1):
@@ -40,7 +43,11 @@ def order(data):
     if modified.tzinfo is None:
         modified = modified.replace(tzinfo=timezone.utc)
     status, currency = data["status"], data["currency"]
-    if not isinstance(status, str) or not 1 <= len(status) <= 32 or not isinstance(currency, str) or len(currency) != 3:
+    if not isinstance(status, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,32}", status):
+        raise ValueError
+    if not isinstance(currency, str) or not re.fullmatch(r"[A-Z]{3}", currency):
+        raise ValueError
+    if not isinstance(data["total"], str) or len(data["total"]) > 32:
         raise ValueError
     total = Decimal(data["total"])
     if not total.is_finite() or total < 0 or total > Decimal("999999999999.99") or total.as_tuple().exponent < -2:
@@ -83,9 +90,9 @@ def receive(request, provider, ident):
             if obj["status"] != "succeeded" or obj["object"] != "payment_intent":
                 raise ValueError
             event, reference = data["id"], obj["id"]
-            if not all(isinstance(v, str) and 0 < len(v) < 100 for v in (event, reference)):
+            if not all(isinstance(v, str) and re.fullmatch(r"[A-Za-z0-9_-]{1,99}", v) for v in (event, reference)):
                 raise ValueError
-            if not isinstance(obj["currency"], str) or len(obj["currency"]) != 3:
+            if not isinstance(obj["currency"], str) or not re.fullmatch(r"[a-z]{3}", obj["currency"]):
                 raise ValueError
             payload = {"reference": reference, "amount": integer(obj["amount_received"]), "currency": obj["currency"]}
             op, key = "settlement", event

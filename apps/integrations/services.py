@@ -11,6 +11,7 @@ from apps.catalogue.selectors import variants, selling_price
 from apps.pos.models import Receipt
 from apps.pos.services import outstanding
 from apps.engagement.models import Delivery
+from apps.industry.models import Trace
 from apps.subscriptions.policy import require_access
 from apps.tenants.context import resolve
 from apps.trading.models import Balance, Contact
@@ -102,9 +103,14 @@ def publish(ctx, connection, target):
             "type": "variable" if product.kind == "variable" else "simple"}
     children = []
     attributes = {}
+    balances = Balance.objects.filter(business=ctx.business, warehouse__branch=ctx.branch, variant__product=product)
+    available = dict(balances.values_list("variant_id").annotate(total=Sum("qty")))
+    expired = Trace.objects.filter(document__branch=ctx.branch, identity__variant__product=product,
+                                   identity__expiry__lt=timezone.localdate())
+    for variant_id, amount in expired.values_list("identity__variant_id").annotate(total=Sum("delta")):
+        available[variant_id] = available.get(variant_id, 0) - amount
     for variant in rows:
-        qty = Balance.objects.filter(business=ctx.business, warehouse__branch=ctx.branch,
-                                     variant=variant).aggregate(q=Sum("qty"))["q"] or 0
+        qty = available.get(variant.pk, 0)
         if int(qty) != qty:
             raise Conflict("WooCommerce stock requires whole units")
         item = {"sku": variant.sku, "regular_price": str(selling_price(variant)),

@@ -49,7 +49,7 @@ def lookup(request,business,branch):
     ctx = scope(request.user,request.session,business,branch)
     rows = variants(ctx).filter(product__active=True)
     if code := request.query_params.get("barcode"):
-        rows = rows.filter(barcode=code.strip().upper())
+        rows = rows.filter(barcode__iexact=code.strip())
     elif query := request.query_params.get("q","").strip():
         rows = rows.filter(Q(product__name__icontains=query[:160])|Q(sku__icontains=query[:160])|Q(barcode=query[:160]))
     return Response([{"variant":v.pk,"sku":v.sku,"name":v.product.name,"price":str(selling_price(v)),

@@ -1,5 +1,8 @@
 # Open issues
 
+- K-021. Release operations must measure recovery time, backup encryption, private media recovery, production-sized exports and concurrent checkout latency on the target host. The local drill covers a synthetic PostgreSQL database and scoped read profile. It cannot establish production capacity or recovery objectives.
+- K-022. Security review covered repository controls and controlled regression fixtures. Release owners must confirm reverse-proxy request limits and TLS, deployed secrets and log redaction, privileged MFA policy, supported environments and provider-specific acceptance before sign-off. K-005 tracks HSTS preload.
+
 - K-019. Historical SKU balances require a separately designed physical identification and migration process before enabling tracking. This release supports one tracking mode per variant, one identifier per serialized unit and whole identified units. Dual-IMEI devices and external registry validation are outside this acceptance.
 - K-020. Kitchen printing uses the browser. Physical printers, routing tickets to multiple stations and hardware acceptance are unverified. KOT billing supports full cash settlement. Paid repairs can be invoiced as existing POS service products. Manufacturer reimbursement, parts costing and automatic repair invoicing are outside the service case workflow.
 

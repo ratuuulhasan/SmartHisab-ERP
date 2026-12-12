@@ -92,5 +92,5 @@ def workspace(request, business, branch):
         else:
             return redirect("integrations", business, branch)
     return render(request, "integrations/workspace.html", {"form": form, "connections": Connection.objects.filter(branch=ctx.branch),
-        "jobs": Job.objects.filter(connection__branch=ctx.branch).order_by("-pk")[:50],
+        "jobs": Job.objects.filter(connection__branch=ctx.branch).select_related("connection").order_by("-pk")[:50],
         "mappings": Mapping.objects.filter(connection__branch=ctx.branch).order_by("-pk")[:50]})

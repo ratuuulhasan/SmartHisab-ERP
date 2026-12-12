@@ -1,5 +1,9 @@
 # Dependency inventory
 
+## Phase 12 review · 2026-12-12
+
+Reviewed PyPI release JSON for all 23 exact production and development pins, including conditional dependencies. Each release reported an empty active vulnerability list and a false yanked flag. The installed environment passed pip check. The browser acceptance package lock returned zero vulnerabilities from npm audit. The locally computed SHA-256 values for Chart.js and Noto Sans Bengali matched the Phase 08 inventory. No package or asset was added. Recheck advisories and distribution notices for the release candidate.
+
 ## Phase 08 review · 2026-12-06
 
 The report runtime adds three pinned Python distributions. Their release metadata supported the project interpreter and reported no PyPI advisories at review. Keep distribution license files when packaging. ReportLab's packaged Bitstream Vera font supplies Latin text and carries its own Bitstream Vera notice. The Bengali font and chart bundle are distributed with this repository.

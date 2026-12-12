@@ -151,6 +151,19 @@ def main():
             run(sys.executable, "manage.py", "migrate", "--check")
             run(sys.executable, "manage.py", "check")
             run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")
+            if "--audit" in sys.argv:
+                archive = Path(temp) / "upgrade.dump"
+                run("pg_dump", "-Fc", "-f", archive, "phase_one")
+                run("createdb", "phase_restore")
+                run("pg_restore", "--exit-on-error", "--single-transaction", "-d", "phase_restore", archive)
+                env["PGDATABASE"] = "phase_restore"
+                run(sys.executable, "manage.py", "migrate", "--check")
+                run(sys.executable, "manage.py", "shell", "-c", "from scripts.audit_restore import verify; verify()")
+                env["PGDATABASE"] = "phase_one"
+                production = dict(env, DJANGO_SETTINGS_MODULE="config.settings.production",
+                                  DJANGO_SECRET_KEY=secrets.token_urlsafe(64), DJANGO_ALLOWED_HOSTS="audit.invalid",
+                                  EMAIL_HOST="smtp.invalid", DEFAULT_FROM_EMAIL="audit@example.invalid")
+                subprocess.run([sys.executable, "manage.py", "check", "--deploy"], env=production, cwd=ROOT, check=True)
             run(sys.executable, "-m", "pytest", "-q")
         finally:
             run("pg_ctl", "-D", data, "-m", "fast", "-w", "stop")

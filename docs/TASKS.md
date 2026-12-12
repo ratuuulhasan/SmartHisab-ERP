@@ -30,7 +30,7 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 |P11-001|completed|Accept opt-in restaurant tables, modifiers, KOT to POS billing, and sale-linked warranty and repair workflows|
 |P11-002|pending|Optional manufacturing/payroll workflows await a prioritized template and acceptance requirements. No enabled template includes either module.|
 |P11-003|completed|Reconcile batch/expiry and serial/IMEI identifiers across posting, returns, transfer and reversal; verify competing sales on PostgreSQL|
-|P12-001|pending|Exercise browser, tenant security, dependency, migration, locking and concurrency suites|
-|P12-002|pending|Measure query plans and load, repair findings, drill backup recovery and reconcile|
+|P12-001|completed|Local browser, tenant security, dependency, migration, PostgreSQL locking and concurrency suites|
+|P12-002|completed|Local barcode plan and load profile, fixes, isolated database restore and financial reconciliation. Hosting checks remain in K-021 and K-022.|
 |P13-001|pending|Prepare pinned requirements, Passenger entry point, production settings, static/media and cron deployment|
 |P13-002|pending|Rehearse upgrade, restore and rollback; assemble licenses, release notes, demo and acceptance evidence|

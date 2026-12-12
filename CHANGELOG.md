@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · Phase 12
+
+Excluded expired stock from simulated WooCommerce availability. Batched inventory queries and prefetched integration job connections. Aligned POS barcode search with the tenant's case-insensitive index. Tightened spreadsheet archive checks and signed webhook field validation. Added access regression tests and a repeatable PostgreSQL restore and query profiling drill.
+
 ## Unreleased · Phase 11
 
 Added opt-in business profiles, per-variant batch/serial/IMEI traceability, expiry reporting, sale-linked warranty cases and repair history. Added restaurant tables, kitchen tickets and modifiers with atomic POS settlement. Integrated identifier validation with receiving, checkout, transfers, adjustments, counts, returns and reversals.

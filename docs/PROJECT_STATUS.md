@@ -1,5 +1,15 @@
 # Project status · 2026-12-12
 
+## Phase 12
+
+Local acceptance passed for P12-001 and P12-002. The final PostgreSQL run passed 121 tests in 83.49 seconds with zero failures. Django system checks, migration consistency and model drift checks passed. No new migrations or persistent database changes. Deployment checks reported security.W021 (K-005). The next task is P13-001 after authorization.
+
+Restoring the populated upgrade dump into phase_restore reproduced net sales 25, purchases 0, profit 21 and closing stock value 8 BDT. Two units and their value matched the movement ledger. The dashboard issued five queries. After adding 5,000 fixture variants, EXPLAIN ANALYZE used catalogue_barcode_ci. Four connections completed 400 scoped barcode reads with 3.75 ms median and 5.71 ms p95. These are local ORM timings.
+
+P12-001 and P12-002 started with the Phase 11 baseline, PostgreSQL 19 tools, local Chrome, existing pinned packages and synthetic transactions. Review covered session and branch resolution, object access, private images, supported uploads, signed events, job authorization, posting and reconciliation, deployment settings and dependency evidence. Chrome passed 11 workflow checks. The initial branch regression fixture omitted the selected business field. The application rejected that switch with 403. The corrected test requires a successful switch before asserting cross-branch denial and immediate grant revocation.
+
+Expired inventory was included in simulated online availability. Publication now subtracts expired lot balances by branch and variant. Workbook archives reject ambiguous names, encrypted parts and mixed-case macro or external-link entries. Signed events validate timestamp format, text fields and decimal input. See THIRD_PARTY.md for package and asset review. Local acceptance excludes the hosting and provider checks listed in K-017 and K-021 through K-022.
+
 ## Phase 11
 
 P11-001 and P11-003 passed local acceptance. Prerequisites verified at cf79bf9 included atomic stock and POS posting, scoped correction approvals, sale snapshots, current entitlement policy and PostgreSQL. The final PostgreSQL runner passed 116 tests in 109.11 seconds with zero failures. Django system checks, migration consistency, model drift and pip check passed. Both industry migrations applied on a disposable historical upgrade. The seeded balances and financial reports retained their original totals. Chrome passed 11 checks including business-type configuration and dining table setup. No shared database was migrated.
