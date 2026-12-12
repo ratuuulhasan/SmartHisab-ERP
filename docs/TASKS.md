@@ -32,5 +32,6 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 |P11-003|completed|Reconcile batch/expiry and serial/IMEI identifiers across posting, returns, transfer and reversal; verify competing sales on PostgreSQL|
 |P12-001|completed|Local browser, tenant security, dependency, migration, PostgreSQL locking and concurrency suites|
 |P12-002|completed|Local barcode plan and load profile, fixes, isolated database restore and financial reconciliation. Hosting checks remain in K-021 and K-022.|
-|P13-001|pending|Prepare pinned requirements, Passenger entry point, production settings, static/media and cron deployment|
-|P13-002|pending|Rehearse upgrade, restore and rollback; assemble licenses, release notes, demo and acceptance evidence|
+|P13-001|completed|Prepare pinned requirements, Passenger entry point, production settings, static/media and cron runbook|
+|P13-002|completed|Local upgrade, isolated restore and previous-code rollback drill, license inventory, release notes, demo and acceptance evidence|
+|P13-V01|blocked|Authorized staging host required for Passenger, TLS, cron, encrypted backup and media restore, rollback and operational sign-off|

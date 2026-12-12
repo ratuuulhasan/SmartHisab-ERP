@@ -1,5 +1,11 @@
 # Dependency inventory
 
+## Commercial inventory · 1.0.0-rc.1 · 2026-12-12
+
+This source archive includes project code, exact dependency pins, browser test lockfile, Chart.js with its color dependency notices and Noto Sans Bengali with its OFL text. Verification matched all 23 Python pins to this inventory and the 22 applicable installed versions on Windows Python 3.13. The conditional typing_extensions pin applies to Python 3.12. Both vendored asset digests matched. The Phase 12 advisory review below covers the same pins and lockfile.
+
+For commercial packaging, preserve the notices at the paths below. A binary or bundled environment needs a separate inventory of shipped wheels, linked libraries and their notices, including Pillow codecs, libpq, psycopg and reporting fonts. Python, PostgreSQL, Passenger, GnuPG and the host toolchain are operator-provided. The product owner must approve proprietary distribution terms, customer agreements and license obligations for the actual delivery channel. No customer redistribution license is granted by this inventory.
+
 ## Phase 12 review · 2026-12-12
 
 Reviewed PyPI release JSON for all 23 exact production and development pins, including conditional dependencies. Each release reported an empty active vulnerability list and a false yanked flag. The installed environment passed pip check. The browser acceptance package lock returned zero vulnerabilities from npm audit. The locally computed SHA-256 values for Chart.js and Noto Sans Bengali matched the Phase 08 inventory. No package or asset was added. Recheck advisories and distribution notices for the release candidate.

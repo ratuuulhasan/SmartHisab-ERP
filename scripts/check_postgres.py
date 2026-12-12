@@ -154,16 +154,41 @@ def main():
             if "--audit" in sys.argv:
                 archive = Path(temp) / "upgrade.dump"
                 run("pg_dump", "-Fc", "-f", archive, "phase_one")
+                run("pg_restore", "--list", archive, stdout=subprocess.DEVNULL)
                 run("createdb", "phase_restore")
                 run("pg_restore", "--exit-on-error", "--single-transaction", "-d", "phase_restore", archive)
                 env["PGDATABASE"] = "phase_restore"
                 run(sys.executable, "manage.py", "migrate", "--check")
+                for job in ("schedule_subscription_expiry", "schedule_subscription_renewals",
+                            "run_engagement_jobs", "run_integration_jobs"):
+                    run(sys.executable, "manage.py", job, "--limit", "1")
+                print("PASS four cron commands on isolated restore", flush=True)
+                if "--rollback" in sys.argv:
+                    from zipfile import ZipFile
+                    prior = Path(temp) / "previous"
+                    bundle = Path(temp) / "previous.zip"
+                    run("git", "-c", f"safe.directory={ROOT.as_posix()}", "archive", "--format=zip",
+                        "-o", bundle, "82779211925495de8621644269b71f5addf3a7cb")
+                    with ZipFile(bundle) as source:
+                        source.extractall(prior)
+                    for args in (["migrate", "--check"], ["shell", "-c",
+                            "from apps.pos.models import Receipt; from apps.trading.models import Balance; "
+                            "assert Receipt.objects.get(number='PRIOR-1').document.total == 25; "
+                            "assert Balance.objects.get(variant__sku='UPGRADE').value == 8"]):
+                        subprocess.run([sys.executable, "manage.py", *args], cwd=prior, env=env, check=True)
+                    print("PASS prior Phase 12 code reads restored invoice and inventory", flush=True)
                 run(sys.executable, "manage.py", "shell", "-c", "from scripts.audit_restore import verify; verify()")
                 env["PGDATABASE"] = "phase_one"
                 production = dict(env, DJANGO_SETTINGS_MODULE="config.settings.production",
+                                  DJANGO_STATIC_ROOT=str(Path(temp) / "staticfiles"),
+                                  DJANGO_PRIVATE_MEDIA_ROOT=str(Path(temp) / "private"),
+                                  DJANGO_TRUST_PROXY_HTTPS="0", DJANGO_HSTS_SUBDOMAINS="0",
                                   DJANGO_SECRET_KEY=secrets.token_urlsafe(64), DJANGO_ALLOWED_HOSTS="audit.invalid",
                                   EMAIL_HOST="smtp.invalid", DEFAULT_FROM_EMAIL="audit@example.invalid")
                 subprocess.run([sys.executable, "manage.py", "check", "--deploy"], env=production, cwd=ROOT, check=True)
+                subprocess.run([sys.executable, "manage.py", "collectstatic", "--noinput"],
+                               env=production, cwd=ROOT, check=True)
+                subprocess.run([sys.executable, "-m", "scripts.check_release"], env=production, cwd=ROOT, check=True)
             run(sys.executable, "-m", "pytest", "-q")
         finally:
             run("pg_ctl", "-D", data, "-m", "fast", "-w", "stop")

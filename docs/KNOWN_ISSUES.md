@@ -1,5 +1,8 @@
 # Open issues
 
+- K-023. 1.0.0-rc.1 requires hosting acceptance. Django deployment checks report security.W005 and security.W021 with default settings. The domain owner must validate subdomain HTTPS coverage and separately decide on preload. The application tests use local HTTP fixtures and offline production checks. Passenger process management, proxy headers, trusted PostgreSQL CA, SMTP and real cron scheduling await staging.
+- K-024. The encrypted backup runbook requires host tools and independent recovery keys. Local PostgreSQL restoration covers synthetic database records. GnuPG encryption, off-host retention, private file recovery, point-in-time objectives and switching live traffic were not exercised. Customer legal text is placeholder material. See the release checklist for release owners and remaining decisions.
+
 - K-021. Release operations must measure recovery time, backup encryption, private media recovery, production-sized exports and concurrent checkout latency on the target host. The local drill covers a synthetic PostgreSQL database and scoped read profile. It cannot establish production capacity or recovery objectives.
 - K-022. Security review covered repository controls and controlled regression fixtures. Release owners must confirm reverse-proxy request limits and TLS, deployed secrets and log redaction, privileged MFA policy, supported environments and provider-specific acceptance before sign-off. K-005 tracks HSTS preload.
 

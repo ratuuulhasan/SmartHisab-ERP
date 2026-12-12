@@ -1,16 +1,53 @@
-# cPanel deployment design
+# Install SmartHisab ERP on Python-enabled cPanel
 
-Run `python manage.py run_engagement_jobs --limit 100` through the application environment from cron (for example every five minutes). Default email and SMS adapters mark jobs simulated. Configure a trusted HTTPS ENGAGEMENT_PUBLIC_ORIGIN before using SMTP or a deployment-supplied SMS callable. SMTP uses the Django host, sender, authentication and TLS settings. The SMS callable receives recipient, body, business_id and a tenant-qualified idempotency_key and must explicitly acknowledge acceptance. Use --retry-unconfigured after correcting configuration. Reconcile uncertain outcomes with provider records before recreating a message. Redact unsubscribe paths and private request bodies in hosting logs.
-This is a staging runbook design. Runtime files and management commands are future deliverables. Record the provider, Python patch, PostgreSQL version, TLS trust chain, Passenger startup conventions, cron limits and permitted backup mechanisms in the environment record. Confirm the host permits a local PostgreSQL database or a reachable managed PostgreSQL service. Use a supported server release accepted by the pinned Django version.
+## Prerequisites
 
-1. Create an app outside the public document root and a dedicated virtual environment. Use the provider's Python application manager and account paths. Keep credentials outside source. Provision a PostgreSQL database and role scoped to the application schema. Restrict runtime privileges and separate migration authority where hosting allows.
-2. Supply production settings, secret key, explicit hosts and trusted HTTPS origins, DB host/port/name/user/secret, verified TLS parameters for remote DB, timezone, static root and private media root. Document provider-specific proxy/HTTPS headers before enabling trust. Expose only collected static assets and intended public media.
-3. In staging install the reviewed pinned requirements. Set Passenger startup file passenger_wsgi.py and callable application. With the production settings selected, run python manage.py check --deploy, python manage.py migrate --plan, then python manage.py migrate and python manage.py collectstatic --noinput. Record outputs. Restart through the provider's supported mechanism and check login, tenant scope and static files.
-4. Schedule the Phase 02 commands `python manage.py schedule_subscription_expiry --limit 200` and `python manage.py schedule_subscription_renewals --limit 200` using the project's absolute manage.py path, venv interpreter and protected production environment. Run expiry every minute and renewal at least hourly, subject to host cron limits. Monitor due-row backlog and command exit status. A failed transaction leaves its account due for retry. These jobs perform internal database operations. General integration and notification jobs arrive with their respective modules.
-5. Before upgrade, take a PostgreSQL custom-format pg_dump, matching media snapshot and configuration/version manifest at a consistent maintenance cutoff. Encrypt when supported, restrict/offsite-store copies and record retention, checksums and key custody. Validate archive listing with pg_restore --list.
-6. Rehearse pg_restore into a fresh isolated database with compatible roles, restore matching media, run pending migrations and reconcile row counts, invoice sequences, stock/GL and tenant access. Record measured recovery time and recoverable cutoff. Never exercise restoration against the live database.
-7. Roll back code only when schema remains compatible. For incompatible upgrades, quiesce traffic/jobs and coordinate a verified database/media recovery into a separate target, accounting for writes after cutoff before switching. Inspect Passenger/application/cron logs with sensitive values redacted. Live launch requires explicit authorization.
+Confirm the provider supports a selectable Python interpreter, Passenger WSGI, an application root outside public_html, HTTPS, environment injection, a static alias, cron and PostgreSQL with verified TLS. Use Python 3.13 for parity with local acceptance. The pinned psycopg package requires host libpq. Check that binary wheels or build support exist for Pillow and the reporting packages. Record provider-specific restart controls, log paths, request limits and backup tooling. No root access is assumed.
 
-## Phase 10 integration worker
+## Install a candidate in staging
 
-In the project environment, schedule `python manage.py run_integration_jobs --refresh --limit 100` every five minutes. Set a separate webhook secret for each enabled test connection and enforce HTTPS and a request body limit at the proxy. See [integration operations](INTEGRATIONS.md) for environment variable naming, signature formats and review procedures.
+1. Verify the release checksum and extract the source into a fresh private release directory. Keep the prior code, environment and static files intact. Use the provider's Python app manager to create an isolated environment. When using a shell instead, run `python3.13 -m venv /home/ACCOUNT/venvs/rc1`. Activate the selected environment and change to the directory containing manage.py.
+2. Provision an empty PostgreSQL database. Use a migration role with schema creation rights. Restrict the runtime role to connection, schema usage, application table reads and writes and sequence access. Apply default privileges for future migrations and verify them. Keep database superuser privileges outside the application. Use a host name matching the database certificate and install the CA via PGSSLROOTCERT or libpq's trusted CA location.
+3. Use .env.example as the variable inventory. Configure the application manager and cron environment separately. Django reads exported variables. Set DJANGO_SETTINGS_MODULE=config.settings.production, a unique high-entropy DJANGO_SECRET_KEY, the comma-separated exact host list, PostgreSQL variables, TLS SMTP host and sender, and any required SMTP credentials. Generate the secret in a private terminal using `python -c "import secrets; print(secrets.token_urlsafe(64))"`. Store secrets outside the release and web roots. Use mock delivery for rehearsals and a controlled test SMTP sink for account mail.
+4. Set absolute DJANGO_STATIC_ROOT and DJANGO_PRIVATE_MEDIA_ROOT to separate directories, for example /home/ACCOUNT/assets/rc1 and /home/ACCOUNT/protected/media. Publish only the collected assets at /static/ with directory listings disabled. Serve public catalogue pages through Django. Product images use authenticated database-backed views. Keep uploads, application code, logs, environment files and backups inaccessible to the web server's static handler.
+5. Set Passenger startup file `passenger_wsgi.py` and callable `application`. Select the app's virtualenv interpreter. For hosts exposing only a WSGI module use `config.wsgi:application` with production settings explicitly exported. Configure the domain at the site root. Enable DJANGO_TRUST_PROXY_HTTPS=1 only when a trusted proxy overwrites X-Forwarded-Proto and direct backend access is blocked. Verify HTTP redirects once and HTTPS reaches Django. Enable DJANGO_HSTS_SUBDOMAINS=1 only after all subdomains support HTTPS. Preload requires a separate domain-owner decision.
+
+Run the following in staging. Take a [verified recovery point](RECOVERY.md) before upgrading an existing workspace. Review the migration plan and reserved accounts in K-016 before applying changes.
+
+```bash
+python -m pip install -r requirements.txt
+python -m pip check
+python manage.py check --deploy
+python manage.py migrate --plan
+python manage.py migrate --noinput
+python manage.py migrate --check
+python manage.py collectstatic --noinput
+python manage.py createsuperuser
+```
+
+Create the first platform administrator once. Restart via the host panel, or touch tmp/restart.txt only if the provider documents that mechanism. Verify HTTPS login, secure cookies, collected assets, private media denial, tenant switching and a reconciled test sale. Follow [onboarding](ONBOARDING.md). Record Passenger and application error log locations. Restrict access and redact cookies, reset and unsubscribe URLs, credentials, webhook bodies and customer details. Alert on 5xx rates, failed cron runs, overdue queues and backup age.
+
+## Cron schedule
+
+Use a private executable wrapper at /home/ACCOUNT/bin/erp-job. Replace ACCOUNT and all paths with the host's actual paths. Keep the shell environment file owner-readable only, with trusted shell-quoted assignments and production settings. Cron often starts with a minimal environment.
+
+```sh
+#!/bin/sh
+set -eu
+umask 077
+set -a
+. /home/ACCOUNT/protected/erp.env
+set +a
+cd /home/ACCOUNT/releases/rc1
+exec /home/ACCOUNT/venvs/rc1/bin/python manage.py "$@" --settings=config.settings.production
+```
+
+```cron
+* * * * * /home/ACCOUNT/bin/erp-job schedule_subscription_expiry --limit 200
+7 * * * * /home/ACCOUNT/bin/erp-job schedule_subscription_renewals --limit 200
+*/5 * * * * /home/ACCOUNT/bin/erp-job run_engagement_jobs --limit 100
+*/5 * * * * /home/ACCOUNT/bin/erp-job run_integration_jobs --refresh --limit 100
+23 2 * * * /home/ACCOUNT/bin/erp-job clearsessions
+```
+
+In the cPanel cron editor enter the schedule and command separately. Capture exit status and counts in protected monitoring, check queue ages and adjust limits to host capacity. Retry unconfigured engagement deliveries only after configuration review. Reconcile ambiguous outcomes first. See [provider operations](INTEGRATIONS.md) and [backup, restore and rollback](RECOVERY.md). A live deployment requires explicit authorization.

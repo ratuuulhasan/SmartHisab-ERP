@@ -1,4 +1,10 @@
-# Engineering handover · Phase 12
+# Engineering handover · Phase 13
+
+The 1.0.0-rc.1 source candidate adds passenger_wsgi.py, production settings and .env.example changes, scripts/check_release.py and the extended PostgreSQL runner. Installation, onboarding, license inventory, recovery, release notes and gate status are linked from README.md. Use a new private release directory with a dedicated static root. Existing hosts must explicitly opt into HSTS subdomains after domain review.
+
+In the Git checkout run `python scripts/check_postgres.py --audit --rollback`, `python scripts/check_browser.py` with CHROME_BIN configured, and `python -m pip check`. Results are in PROJECT_STATUS.md. Rebuild with `git archive --format=zip --prefix=SmartHisab-ERP-1.0.0-rc.1/ --output=SmartHisab-ERP-1.0.0-rc.1.zip HEAD` at the candidate revision. Verify the archive comment against the expected commit and compare the supplied digest before extraction.
+
+## Phase 12 history
 
 Started from clean da02b61. Changes cover catalogue import checks, POS barcode lookup, integration stock projection, job listing queries, webhook validation, tests/test_hardening.py, scripts/check_postgres.py and scripts/audit_restore.py. No application migration is required. Database settings and tests use PostgreSQL exclusively.
 
@@ -110,6 +116,6 @@ npm.cmd ci --prefix scripts --ignore-scripts
 The browser check uses Node 24+ as a local Chrome test client. Production uses Python/WSGI. For the deployment configuration check, export .env.example variables in the process environment and run `python manage.py check --deploy --settings=config.settings.production`. For sandbox Git ownership errors, pass a per-command safe.directory for this specific trusted checkout (K-004).
 
 ## Next implementation step
-P13-001 is the next roadmap task after Phase 13 authorization. Recheck K-002, K-005 and K-021 through K-022 against the target hosting environment. P10-V01 awaits provider access and P11-002 awaits optional module requirements.
+P13-V01 requires an authorized staging host. Follow RELEASE_CHECKLIST.md and record owner evidence before any live decision. P10-V01 awaits provider access and P11-002 awaits optional module requirements.
 
 For local Phase 02 operator setup, run `python manage.py createsuperuser`, then open /platform/ and publish an offer. Select its trial in Platform settings. The owner billing page is available from the selected workspace. Run `python manage.py schedule_subscription_expiry --limit 200` and `python manage.py schedule_subscription_renewals --limit 200` with that environment's credentials. Live cron and provider-side payment verification were outside this local run.

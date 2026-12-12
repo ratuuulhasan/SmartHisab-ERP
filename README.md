@@ -1,5 +1,9 @@
 # SmartHisab ERP
 
+## 1.0.0-rc.1 · staging candidate
+
+Start with the [installation guide](docs/CPANEL_DEPLOYMENT.md), [first business walkthrough](docs/ONBOARDING.md) and [recovery procedures](docs/RECOVERY.md). Review the [release decision](docs/RELEASE_CHECKLIST.md) and [dependency inventory](docs/THIRD_PARTY.md) before distribution. Live hosting, commercial sign-off and provider acceptance remain open.
+
 ## Customer engagement
 
 Enable the required subscription features for the business and assign branch grants for CRM, reward setup, wallet posting, commissions, messaging or catalogue publication. In **Customer engagement**, create a customer group and profile, record channel consent and enroll consenting members. Leads have sales stages and dated follow-ups. Edit existing consent from the profile link so an old form cannot overwrite a later withdrawal.

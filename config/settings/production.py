@@ -3,14 +3,49 @@ from .base import *
 
 SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 ALLOWED_HOSTS = [h.strip() for h in os.environ["DJANGO_ALLOWED_HOSTS"].split(",") if h.strip()]
-if len(SECRET_KEY) < 50 or not ALLOWED_HOSTS or "*" in ALLOWED_HOSTS:
+if (len(SECRET_KEY) < 50 or len(set(SECRET_KEY)) < 5 or SECRET_KEY.startswith("django-insecure-")
+        or not ALLOWED_HOSTS or any("*" in host or host.startswith(".") or "/" in host for host in ALLOWED_HOSTS)):
     raise ImproperlyConfigured("Configure a strong secret and explicit host names.")
 DATABASES = {"default": postgres("verify-full")}
+if not all(os.environ.get(key, "").strip() for key in ("PGDATABASE", "PGUSER", "PGPASSWORD", "PGHOST",
+                                                      "EMAIL_HOST", "DEFAULT_FROM_EMAIL")):
+    raise ImproperlyConfigured("Complete PostgreSQL and mail configuration.")
+if os.environ["PGHOST"].startswith("/"):
+    raise ImproperlyConfigured("Provide the certificate hostname for PostgreSQL TLS.")
+DATABASES["default"]["OPTIONS"]["connect_timeout"] = 10
+if os.environ.get("PGSSLROOTCERT"):
+    DATABASES["default"]["OPTIONS"]["sslrootcert"] = os.environ["PGSSLROOTCERT"]
+
+
+def storage_root(key, default):
+    path = Path(os.environ.get(key) or BASE_DIR / default)
+    if not path.is_absolute():
+        raise ImproperlyConfigured(f"{key} must be an absolute path.")
+    return path.resolve()
+
+
+STATIC_ROOT = storage_root("DJANGO_STATIC_ROOT", "staticfiles")
+MEDIA_ROOT = storage_root("DJANGO_PRIVATE_MEDIA_ROOT", "private_media")
+if STATIC_ROOT == MEDIA_ROOT or STATIC_ROOT in MEDIA_ROOT.parents or MEDIA_ROOT in STATIC_ROOT.parents:
+    raise ImproperlyConfigured("Static and private media directories must be separate.")
+for root in (STATIC_ROOT, MEDIA_ROOT):
+    if root == BASE_DIR or root in BASE_DIR.parents or any(
+            root == source or source in root.parents for source in STATICFILES_DIRS):
+        raise ImproperlyConfigured("Choose dedicated storage outside source static directories.")
+FILE_UPLOAD_PERMISSIONS = 0o600
+FILE_UPLOAD_DIRECTORY_PERMISSIONS = 0o700
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+                    "OPTIONS": {"file_permissions_mode": 0o644, "directory_permissions_mode": 0o755}},
+}
+if os.environ.get("DJANGO_TRUST_PROXY_HTTPS") == "1":
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 DEBUG = False
 SECURE_SSL_REDIRECT = True
 SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = True
 SECURE_HSTS_SECONDS = 31536000
-SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+SECURE_HSTS_INCLUDE_SUBDOMAINS = os.environ.get("DJANGO_HSTS_SUBDOMAINS") == "1"
 SECURE_HSTS_PRELOAD = False
 EMAIL_HOST = os.environ["EMAIL_HOST"]
 EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))

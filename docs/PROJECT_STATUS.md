@@ -1,5 +1,13 @@
 # Project status · 2026-12-12
 
+## Phase 13 · 1.0.0-rc.1
+
+P13-001 and the local scope of P13-002 passed. The candidate started from 8277921 with PostgreSQL 19 and Python 3.13. No new migration or package. The final isolated audit and rollback run passed 121 tests in 95.00 seconds with zero failures. Fresh and historical migrations, model consistency, four job commands, Passenger import, HTTPS redirect, 37 collected files and negative configuration checks passed. Chrome completed 11 checks. pip check passed and the inventory matched installed pins and asset hashes.
+
+The custom-format PostgreSQL dump restored into a new database. Previous code checked its migration state and read the 25 BDT invoice and 8 BDT inventory value. Current code reconciled two units, 25 BDT sales, zero purchases and 21 BDT profit. Deployment checks emitted security.W005 and security.W021. No shared database or hosted app was changed.
+
+Next task P13-V01 is staging verification with the authorized host and configuration. K-023 and K-024 remain open alongside the provider, hardware and commercial gates in RELEASE_CHECKLIST.md.
+
 ## Phase 12
 
 Local acceptance passed for P12-001 and P12-002. The final PostgreSQL run passed 121 tests in 83.49 seconds with zero failures. Django system checks, migration consistency and model drift checks passed. No new migrations or persistent database changes. Deployment checks reported security.W021 (K-005). The next task is P13-001 after authorization.

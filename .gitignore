@@ -12,6 +12,8 @@ private_media/
 staticfiles/
 backups/
 *.dump
+SmartHisab-ERP-*.zip
+SmartHisab-ERP-*.zip.sha256
 *.log
 .pytest_cache/
 .coverage

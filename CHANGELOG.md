@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-rc.1 · 2026-12-12
+
+First staging source candidate for the accumulated work below. Added Passenger startup, stricter production configuration, private and static storage separation, deployment and onboarding instructions, recovery procedures and a local rollback exercise. This candidate has no new database migration. Review docs/RELEASE_CHECKLIST.md before any release decision.
+
 ## Unreleased · Phase 12
 
 Excluded expired stock from simulated WooCommerce availability. Batched inventory queries and prefetched integration job connections. Aligned POS barcode search with the tenant's case-insensitive index. Tightened spreadsheet archive checks and signed webhook field validation. Added access regression tests and a repeatable PostgreSQL restore and query profiling drill.

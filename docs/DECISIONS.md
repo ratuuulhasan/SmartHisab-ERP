@@ -1,5 +1,11 @@
 # Decision record
 
+## Phase 13
+
+- D-049. Identify the initial staging candidate as 1.0.0-rc.1. Package the committed source with Git archive. External dependencies remain pinned and separately installed. Keep secrets, collected assets, local mail, database archives and virtual environments outside the bundle.
+- D-050. Passenger rejects development settings. Require PostgreSQL certificate verification. Default proxy trust and subdomain-wide HSTS to off until the operator verifies the proxy and domain boundary. Preserve HTTPS redirect, one-year host HSTS and secure cookies.
+- D-051. Use separate static and private storage and explicit static permissions. Restore to a new database. Rehearse the previous revision against a restored fixture before approving a schema-compatible rollback.
+
 ## Phase 12
 
 - D-046. Concurrency evidence uses independent PostgreSQL connections and the production backend's locking and ledger triggers. Earlier PostgreSQL-only requirements govern the database matrix.
