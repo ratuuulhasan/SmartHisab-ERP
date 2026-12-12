@@ -4,6 +4,21 @@ from django.utils.translation import get_language
 register = template.Library()
 # Translate interface labels only. Product names, account names and customer data remain verbatim.
 BN = {
+    "Customer engagement":"গ্রাহক ব্যবস্থাপনা","Customer group":"গ্রাহক গোষ্ঠী","Customer profiles":"গ্রাহক প্রোফাইল",
+    "Customer profile and consent":"গ্রাহক প্রোফাইল ও সম্মতি","Create or update lead":"সম্ভাব্য ক্রেতার তথ্য",
+    "Plan follow-up":"ফলো-আপ নির্ধারণ","Complete follow-up":"ফলো-আপ সম্পন্ন করুন","Leads":"সম্ভাব্য ক্রেতা",
+    "Follow-ups":"ফলো-আপ","Loyalty rule":"পয়েন্টের নিয়ম","Promotion":"প্রচারমূলক ছাড়","Promotions":"প্রচারমূলক ছাড়",
+    "Issue paid gift card":"মূল্য গ্রহণ করে গিফট কার্ড দিন","Convert gift card to store credit":"গিফট কার্ড থেকে স্টোর ক্রেডিট",
+    "Convert points to store credit":"পয়েন্ট থেকে স্টোর ক্রেডিট","Employee commission rule":"কর্মীর কমিশনের নিয়ম",
+    "Commission rules":"কমিশনের নিয়ম","Commission ledger":"কমিশন খতিয়ান","Customer reward ledger":"পুরস্কারের খতিয়ান",
+    "Create notification template":"বার্তার টেমপ্লেট তৈরি","Schedule notification or reminder":"বার্তা পাঠানোর সময় নির্ধারণ",
+    "Notification history":"বার্তার ইতিহাস","Public catalogue settings":"প্রকাশ্য ক্যাটালগের সেটিংস",
+    "Public catalogue item":"প্রকাশ্য ক্যাটালগের পণ্য","Public catalogue":"প্রকাশ্য ক্যাটালগ","Catalogue listings":"ক্যাটালগের তালিকা",
+    "Public catalogue QR code":"প্রকাশ্য ক্যাটালগের কিউআর কোড","Gift card issued":"গিফট কার্ড দেওয়া হয়েছে",
+    "Give this code privately to the recipient":"এই কোডটি ব্যক্তিগতভাবে প্রাপককে দিন","Customer wallet":"গ্রাহকের ওয়ালেট",
+    "View balance":"ব্যালেন্স দেখুন","Points":"পয়েন্ট","Store credit":"স্টোর ক্রেডিট","Points per 100 BDT":"প্রতি ১০০ টাকায় পয়েন্ট",
+    "BDT per point":"প্রতি পয়েন্টের মূল্য","No published items":"প্রকাশিত পণ্য নেই","Notification preference":"বার্তার পছন্দ",
+    "Unsubscribe":"সদস্যতা বাতিল করুন","Unsubscribed":"বার্তা গ্রহণের সম্মতি প্রত্যাহার করা হয়েছে",
     "Business dashboard":"ব্যবসার ড্যাশবোর্ড","Summary":"সারাংশ","Metric":"সূচক","BDT":"টাকা",
     "Net sales":"নিট বিক্রয়","Net purchases":"নিট ক্রয়","Net profit":"নিট মুনাফা","Closing stock value":"সমাপনী মজুত মূল্য",
     "Sales and purchases":"বিক্রয় ও ক্রয়","Stock by item":"পণ্যভিত্তিক মজুত","Date":"তারিখ","Warehouse":"গুদাম",

@@ -28,6 +28,8 @@ def home(request):
             request.session.pop("business", None)
         else:
             terms = policy(ctx.business)
+            from apps.engagement.services import available
+            data["engagement_read"] = ctx.branch and bool(available(ctx))
             data["catalogue_read"] = terms.permits("catalogue") and ctx.allows("product.view")
             data["pos_read"] = ctx.branch and terms.permits("pos") and ctx.allows("pos.sell")
             data["books_read"] = ctx.branch and terms.permits("accounting") and ctx.allows("books.view")

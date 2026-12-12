@@ -29,7 +29,9 @@ ACCOUNTS = {"Stock": "asset", "Cash": "asset", "Bank": "asset", "Receivables": "
             "Output tax": "liability", "Cost of goods sold": "expense",
             "Return clearing": "asset", "Store credit": "liability", "Supplier credit": "asset",
             "Stock in transit": "asset", "Quarantine": "asset", "Stock loss": "expense",
-            "Stock gain": "income", "Purchase variance": "expense"}
+            "Stock gain": "income", "Purchase variance": "expense",
+            "Gift card liability":"liability","Loyalty rewards":"expense",
+            "Commission expense":"expense","Commission payable":"liability"}
 CENT = Decimal(".01")
 MAX_AMOUNT = Decimal("999999999999999999.99")
 MAX_QTY = Decimal("999999999999.999999")

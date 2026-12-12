@@ -13,6 +13,7 @@
 {% if shift %}<div class="pos-grid"><section><h2>Products</h2><form id="scan"><label for="search">Scan barcode or search by name or SKU</label><input id="search" autocomplete="off" autofocus maxlength="160"><button>Add barcode</button></form><div id="products"></div></section>
 <section><h2>Cart</h2><div id="cart"></div><label>Customer <select id="customer"><option value="">Walk-in</option>{% for c in customers %}<option value="{{ c.pk }}">{{ c.name }}</option>{% endfor %}</select></label>
 {% if discounts %}<label>Invoice discount (BDT) <input id="discount" type="number" step=".01" min="0" value="0"></label>{% endif %}
+{% if rewards %}<label>Promotion code <input id="promotion" maxlength="40" autocomplete="off"></label>{% endif %}
 <label>Sale notes <input id="notes" maxlength="500"></label><p id="total" aria-live="polite">Total · 0.00 BDT</p>
 <label>Cash received <input id="cash" type="number" min="0" step=".01" value="0"></label><label>Bank / card payment recorded <input id="bank" type="number" min="0" step=".01" value="0"></label>
 <label>Customer store credit <input id="credit" type="number" min="0" step=".01" value="0"></label>

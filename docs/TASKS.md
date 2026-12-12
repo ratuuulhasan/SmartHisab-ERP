@@ -22,8 +22,8 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 |P07-002|completed|Verified dated financial statements, stock, tax, AR/AP reconciliation, branch scope and historical upgrade. Chrome posted and reported an expense.|
 |P08-001|completed|Verified posted dashboard totals, financial and stock reports, date and branch filters, pagination, English/Bengali reporting controls and responsive charts|
 |P08-002|completed|Verified product dry-run, atomic application, stale batches and replay; authorized full-result CSV/XLSX/PDF and print; verified independent expiry policies|
-|P09-001|pending|Build CRM, memberships, promotions, loyalty and gift-card ledgers|
-|P09-002|pending|Build employee commissions, notification templates, reminders and opt-in public QR catalogue|
+|P09-001|completed|Verify CRM, membership consent, promotion pricing, return offsets, concurrent gift-card redemption and POS credit|
+|P09-002|completed|Verify immutable commissions, dispatch authorization, retries and opt-outs, public QR privacy and upgrade compatibility|
 |P10-001|pending|Implement verified payment, SMS, SMTP and courier adapters with reconciliation|
 |P10-002|pending|Implement WooCommerce variation, price, stock, order/customer mapping and conflict/retry flows|
 |P11-001|pending|Implement enabled restaurant tables, modifiers, kitchen orders and retail warranty/repair workflows|

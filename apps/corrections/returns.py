@@ -97,6 +97,8 @@ def settle(ctx,user,req,doc,lines,shift_id):
     replacement = shift = None
     if sale:
         sale_stock(doc,lines)
+        from apps.engagement.benefits import returned
+        returned(req.source,doc,lines)
         entry(doc,"Sales","Return clearing",sum(row["net"] for row in lines))
         entry(doc,"Output tax","Return clearing",sum(row["tax"] for row in lines))
         entry(doc,"Return clearing","Receivables",applied)

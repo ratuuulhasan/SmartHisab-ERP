@@ -10,6 +10,7 @@ INSTALLED_APPS = [
     "apps.pos",
     "apps.corrections",
     "apps.accounting",
+    "apps.engagement",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware", "django.contrib.sessions.middleware.SessionMiddleware",
@@ -38,6 +39,9 @@ STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 LOGIN_URL = "/accounts/login/"
+ENGAGEMENT_EMAIL_ADAPTER = os.environ.get("ENGAGEMENT_EMAIL_ADAPTER","mock")
+ENGAGEMENT_SMS_ADAPTER = os.environ.get("ENGAGEMENT_SMS_ADAPTER","mock")
+ENGAGEMENT_PUBLIC_ORIGIN = os.environ.get("ENGAGEMENT_PUBLIC_ORIGIN","")
 LOGIN_REDIRECT_URL = "/"
 LOGOUT_REDIRECT_URL = LOGIN_URL
 PASSWORD_RESET_TIMEOUT = 3600

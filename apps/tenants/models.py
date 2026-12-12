@@ -37,6 +37,12 @@ class Warehouse(NamedRecord):
 
 
 class Grant(models.TextChoices):
+    CRM_MANAGE = "crm.manage", "Manage customer profiles, consent and leads"
+    REWARDS_MANAGE = "rewards.manage", "Configure rewards and promotions"
+    REWARDS_POST = "rewards.post", "Issue gift cards and redeem rewards"
+    COMMISSIONS_MANAGE = "commissions.manage", "Manage employee commissions"
+    MESSAGING_SEND = "messaging.send", "Manage templates and schedule messages"
+    PUBLIC_PUBLISH = "public_catalogue.publish", "Publish public catalogue fields"
     BOOK_VIEW = "books.view", "Read branch books and reports"
     BOOK_EXPORT = "books.export", "Download and print financial reports"
     BOOK_POST = "books.post", "Post and reverse accounting entries"

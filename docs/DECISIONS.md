@@ -1,5 +1,12 @@
 # Decision record
 
+## Phase 09
+
+- D-036. Earn whole loyalty points on branch members' post-discount, pre-tax net sales. Recognize reward expense when points are converted to store credit. Commission accrues on the same net basis for the selling employee. Partial returns use cumulative original basis and awards. Spent points may leave a negative points balance after a return, blocking further redemption until recovered.
+- D-037. A paid gift card is scoped to its issuing branch. Issuance credits gift card liability against verified back-office tender. A claim transfers liability into a named customer's existing store credit. Only a digest of the bearer code is stored. Existing store credit tender and shift controls handle POS checkout.
+- D-038. Consent is channel-specific. Persist an audit event on each profile change or unsubscribe. Use optimistic revision checks when editing consent and recheck the initiating actor, current entitlement and recipient revision before dispatch. Retry only outcomes certified as unaccepted. Mark ambiguous deliveries uncertain for operator reconciliation.
+- D-039. Publication requires an explicit branch publication and item whitelist. Anonymous responses use public titles, categories and optional retail prices, and check current subscription access on every request.
+
 ## Phase 08
 
 - D-033. Report recognized sales from posted Sales journal legs. Net purchases use received goods including freight, less purchase returns and receipt reversals on their posting dates. Profit and closing inventory use the same tenant ledger and scope as the financial statements.

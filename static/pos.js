@@ -32,6 +32,7 @@ function action(fn) {
 }
 function body() {
     return {lines:cart.map(({variant,qty,discount}) => ({variant,qty,discount})),
+            ...(el("promotion")?.value.trim() ? {promotion:el("promotion").value.trim()} : {}),
             discount:el("discount")?.value || "0", customer:el("customer").value || null, notes:el("notes").value};
 }
 function settlement() {
@@ -139,7 +140,7 @@ if (el("scan")) {
             if (!queuedScans && !el("search").value) search();
         });
     });
-    for (const id of ["discount","customer"]) el(id)?.addEventListener("input",preview);
+    for (const id of ["discount","customer","promotion"]) el(id)?.addEventListener("input",preview);
     for (const id of ["cash","bank","credit"]) el(id).addEventListener("input",settlement);
     el("exact").onclick = () => { if (quote) {el("credit").value="0"; el("bank").value="0"; el("cash").value=quote.total; settlement();} };
     el("checkout").addEventListener("click",action(async () => {
@@ -156,6 +157,7 @@ if (el("scan")) {
         cart = d.cart.lines.map(item => ({...d.lines.find(x=>x.variant===item.variant),...item}));
         el("customer").value = d.cart.customer || ""; el("notes").value = d.cart.notes;
         if (el("discount")) el("discount").value = d.cart.discount;
+        if (el("promotion")) el("promotion").value = d.cart.promotion || "";
         el("label").value = d.label; el("kind").value = d.kind;
         renderCart();
     }));

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "SmartHisab ERP session API",
-    "version": "0.8.0"
+    "version": "0.9.0"
   },
   "servers": [
     {
@@ -10,6 +10,19 @@
     }
   ],
   "paths": {
+    "/engagement/{business}/{branch}/{operation}/": {
+      "post": {
+        "summary": "Perform an authorized customer engagement action",
+        "security": [{"session": [], "csrf": []}],
+        "parameters": [
+          {"name":"business","in":"path","required":true,"schema":{"type":"integer"}},
+          {"name":"branch","in":"path","required":true,"schema":{"type":"integer"}},
+          {"name":"operation","in":"path","required":true,"schema":{"type":"string","enum":["group","profile","lead","follow","done","reward","promotion","commission","issue","claim","redeem","template","schedule","publish","listing"]}}
+        ],
+        "requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object"},"example":{"amount":"25.00","tender":"Bank","key":"6a5f75fa-b447-44b2-9f8f-1585a40f4ef4"}}}},
+        "responses":{"200":{"description":"Record ID; a successful issue also returns the private gift_code."},"400":{"description":"Invalid fields or ineligible operation"},"403":{"description":"Denied grant, subscription or active scope"},"409":{"description":"Conflicting idempotency key"}}
+      }
+    },
     "/books/{business}/{branch}/actions/account/": {"post":{"summary":"Accounting action account","security":[{"session":[],"csrf":[]}],"parameters":[{"name":"business","in":"path","required":true,"schema":{"type":"integer","minimum":1}},{"name":"branch","in":"path","required":true,"schema":{"type":"integer","minimum":1}}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"code":{"type":"string"},"name":{"type":"string"},"kind":{"type":"string"},"flow":{"type":"string"}},"required":["code","name","kind","flow"],"additionalProperties":false}}}},"responses":{"200":{"description":"Accepted object ID and action"},"400":{"description":"Validation failed"},"403":{"description":"Permission denied"},"409":{"description":"Conflicting key"}}}},
     "/books/{business}/{branch}/actions/archive/": {"post":{"summary":"Accounting action archive","security":[{"session":[],"csrf":[]}],"parameters":[{"name":"business","in":"path","required":true,"schema":{"type":"integer","minimum":1}},{"name":"branch","in":"path","required":true,"schema":{"type":"integer","minimum":1}}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"account":{"type":"string"}},"required":["account"],"additionalProperties":false}}}},"responses":{"200":{"description":"Accepted object ID and action"},"400":{"description":"Validation failed"},"403":{"description":"Permission denied"},"409":{"description":"Conflicting key"}}}},
     "/books/{business}/{branch}/actions/year/": {"post":{"summary":"Accounting action year","security":[{"session":[],"csrf":[]}],"parameters":[{"name":"business","in":"path","required":true,"schema":{"type":"integer","minimum":1}},{"name":"branch","in":"path","required":true,"schema":{"type":"integer","minimum":1}}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"start":{"type":"string","format":"date"},"end":{"type":"string","format":"date"}},"required":["start","end"],"additionalProperties":false}}}},"responses":{"200":{"description":"Accepted object ID and action"},"400":{"description":"Validation failed"},"403":{"description":"Permission denied"},"409":{"description":"Conflicting key"}}}},

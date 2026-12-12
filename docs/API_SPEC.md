@@ -1,5 +1,20 @@
 # API contract
 
+POST `/api/v1/engagement/{business}/{branch}/{operation}/` uses the browser session, CSRF and verified active membership. The HTML workflow uses the same service and field validation. Wallet and scheduling commands require a UUID key. Record IDs, codes and consent evidence belong in the request body.
+
+|Operation|Body fields|
+|---|---|
+|group, lead|group takes name; lead takes name, stage and optional existing lead ID and contact ID|
+|profile|contact, optional group, enrolled, email, phone, email_consent, sms_consent, evidence; include current revision on update|
+|follow, done|lead, due date, note; complete by followup ID|
+|reward, promotion|points_per_hundred and point_value; promotion takes code, optional group, starts, ends, percent, active|
+|commission|member and percent, with zero disabling future accrual|
+|issue, claim, redeem|issue takes key, amount, tender (Cash or Bank); claim takes key, profile, code, amount; redeem takes key, profile, points|
+|template, schedule|name, channel (sms or email), body; schedule takes key, template, profile, due datetime|
+|publish, listing|title, active, prices; listing takes variant, public title, category and visible|
+
+GET `/shop/{uuid}/` exposes explicitly published items with optional category and page parameters. A signed unsubscribe link requires a confirming POST. Public links and private action responses use cache restrictions.
+
 Phase 08 adds dashboard and inventory report kinds to the existing books API. selected_branch must identify a visible branch. Use all_branches only for owner consolidation. The HTML page uses independent page_0, page_1 and subsequent table page parameters. The session download route is `/books/{business}/{branch}/reports/{kind}/export/{fmt}/`, with csv, xlsx, pdf or print and the same date and branch filters. A download rechecks the export policy and includes the full selection.
 
 ### Financial books

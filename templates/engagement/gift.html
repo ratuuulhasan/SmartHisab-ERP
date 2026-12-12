@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% load books_ui %}{% block content %}<h1>{{ "Gift card issued"|ui }}</h1><p>{{ ctx.branch.name }} · {{ doc.total }} BDT · #{{ doc.pk }}</p><p>{{ "Give this code privately to the recipient"|ui }}</p><code>{{ code }}</code><p><a href="{% url 'crm' ctx.business.pk ctx.branch.pk %}">{{ "Customer engagement"|ui }}</a></p>{% endblock %}

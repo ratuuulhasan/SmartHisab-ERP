@@ -1,6 +1,10 @@
-# Project status · 2026-12-06
+# Project status · 2026-12-12
 
-## Phase 08 complete
+## Phase 09 recovery
+
+P09-001 and P09-002 passed local acceptance. The PostgreSQL suite passed 105 tests in 132.91 seconds. The populated upgrade applied engagement/0001_initial and 0002_scoped_ledgers and preserved prior postings without creating retrospective rewards, publications or deliveries. Django system checks, migration consistency, model drift and pip check passed. Chrome passed the branch lead, public catalogue privacy and QR workflow alongside the earlier browser scenarios. No local test failures or recovery blockers remain. Live provider and hosting checks remain under K-015. Next task is P10-001 after Phase 10 authorization.
+
+## Phase 08 history
 
 P08-001 and P08-002 passed local acceptance on PostgreSQL 19.0. The final run passed **97 tests in 109.46 seconds**. Both the populated upgrade and the fresh test database applied catalogue/0003_productimport. Historical records produced net sales 25, net purchases 0, profit 21 and closing inventory 8 BDT. Django system checks, migration consistency, model drift and pip check passed.
 

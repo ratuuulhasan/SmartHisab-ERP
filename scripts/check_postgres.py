@@ -134,7 +134,10 @@ def main():
                 "dashboard=dict(report(ctx,'dashboard',*args)[0]['rows'])\n"
                 "assert dashboard=={'Net sales':25,'Net purchases':0,'Net profit':21,'Closing stock value':8}\n"
                 "assert not ProductImport.objects.exists()\n"
-                "print('PASS Phase 08 migration preserves historical dashboard totals and starts with empty import history')")
+                "print('PASS Phase 08 migration preserves historical dashboard totals and starts with empty import history')\n"
+                "from apps.engagement.models import Benefit, Publication, Delivery\n"
+                "assert not Benefit.objects.exists() and not Publication.objects.exists() and not Delivery.objects.exists()\n"
+                "print('PASS Phase 09 upgrade preserves historical postings without retroactive awards, publication or deliveries')")
             run(sys.executable, "manage.py", "migrate", "--check")
             run(sys.executable, "manage.py", "check")
             run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")

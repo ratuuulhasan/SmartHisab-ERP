@@ -155,6 +155,8 @@ def _post(ctx,user,op,raw, *, exchange_credit=Decimal(0)):
                                   digest=digest,date=timezone.localdate(),total=total)
     if op == "sale":
         issue_stock(doc,rows)
+        from apps.engagement.benefits import earned
+        earned(ctx,doc,rows)
         entry(doc,"Receivables","Sales",sum(row["net"] for row in rows))
         entry(doc,"Receivables","Output tax",sum(row["tax"] for row in rows))
     entry(doc,"Cash","Receivables",cash)
@@ -164,7 +166,8 @@ def _post(ctx,user,op,raw, *, exchange_credit=Decimal(0)):
     receipt = Receipt.objects.create(business=ctx.business,document=doc,shift=shift,
         number=f"{shift.register.prefix}-{doc.pk}",cash=cash,bank=data["bank"],credit=credit+exchange_credit,due=due,change=data["cash"]-cash,
         snapshot=snapshot({"business":ctx.business.name,"branch":ctx.branch.name,"customer":customer.name if customer else "",
-                           "notes":data.get("notes",""),"lines":rows,"discount":data.get("discount",0),
+                           "notes":data.get("notes",""),"lines":rows,"discount":sum(r["invoice_discount"] for r in rows),
+                           "promotion":data.get("promotion",""),
                            "tax":sum(row["tax"] for row in rows),"cash_received":data["cash"]}))
     if draft:
         draft.invoice = doc

@@ -21,6 +21,7 @@ class Item(serializers.Serializer):
 
 
 class Cart(serializers.Serializer):
+    promotion = serializers.RegexField(r"^[A-Za-z0-9-]+$",max_length=40,required=False)
     lines = Item(many=True, allow_empty=False, max_length=100)
     discount = currency(default=Decimal("0.00"))
     customer = serializers.IntegerField(min_value=1, allow_null=True, default=None)
@@ -86,12 +87,16 @@ def price_cart(ctx, data):
                      "base":base, "minimum":money(v.minimum * item["qty"]),
                      "rate":tax.rate if tax else Decimal(0), "inclusive":bool(tax and tax.inclusive)})
         subtotal += base
-    if data["discount"] > subtotal:
+    invoice_discount = data["discount"]
+    if data.get("promotion"):
+        from apps.engagement.benefits import discount
+        invoice_discount += discount(ctx,data["promotion"],customer,subtotal)
+    if invoice_discount > subtotal:
         raise ValidationError("Invoice discount exceeds the subtotal.")
     cumulative = allocated = Decimal(0)
     for row in rows:
         cumulative += row["base"]
-        target = money(data["discount"] * cumulative / subtotal) if subtotal else Decimal(0)
+        target = money(invoice_discount * cumulative / subtotal) if subtotal else Decimal(0)
         row["invoice_discount"] = target - allocated
         allocated = target
         discounted = row.pop("base") - row["invoice_discount"]

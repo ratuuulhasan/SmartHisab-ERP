@@ -13,7 +13,7 @@ def test_published_operations_resolve_to_their_session_views():
     spec = json.loads((Path(__file__).resolve().parents[1] / "docs" / "openapi.json").read_text())
     for suffix, operations in spec["paths"].items():
         route = suffix.replace("{id}", "1").replace("{business}", "1").replace("{branch}", "1")
-        endpoint = resolve("/api/v1" + route.replace("{kind}", "trial")).func.cls
+        endpoint = resolve("/api/v1" + route.replace("{kind}", "trial").replace("{operation}", "lead")).func.cls
         for method in operations:
             assert method in endpoint.http_method_names
 

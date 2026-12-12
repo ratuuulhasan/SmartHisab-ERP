@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% load books_ui %}{% block content %}<h1>{{ "Notification preference"|ui }}</h1>{% if done %}<p>{{ "Unsubscribed"|ui }}</p>{% else %}<form method="post">{% csrf_token %}<button>{{ "Unsubscribe"|ui }}</button></form>{% endif %}{% endblock %}

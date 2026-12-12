@@ -1,4 +1,14 @@
-# Engineering handover · Phase 08
+# Engineering handover · Phase 09
+
+Recovery began at b2c94db with 16 tracked working-tree edits and the engagement app, two migrations, templates and seven regression tests outside the last commit. POS pricing/posting, corrections, the chart and the browser runner already contained Phase 09 changes. The task backlog and handover still described Phase 08. Recovery preserved those files, guarded stale consent edits and key rotation replays, added reverse SQL to the ledger-guard migration, checked the local email/SMS paths and updated the contracts.
+
+Install the repository requirements. Apply engagement/0001_initial and engagement/0002_scoped_ledgers through normal Django migrations. Check for reserved chart conflicts under K-016 before upgrading a persistent database. No new packages are needed. Existing subscriptions require explicit entitlement changes. apps/engagement owns branch CRM, consent, rewards, commissions, publication and the notification queue. The POS and return services call its benefit posting hooks inside the original transaction. Deployment settings, default simulated delivery and cron commands are in CPANEL_DEPLOYMENT.md.
+
+Run `.\.venv\Scripts\python.exe scripts/check_postgres.py`. For browser acceptance, set CHROME_BIN to the Chrome executable and run `.\.venv\Scripts\python.exe scripts/check_browser.py`. Both runners create isolated databases. See PROJECT_STATUS.md for actual results and KNOWN_ISSUES.md for live-provider and hosting checks.
+
+The December 12 recovery found 48 staged files plus two unstaged continuity updates on the Phase 08 commit. Verification passed on disposable PostgreSQL and in Chrome. Resume with P10-001 after Phase 10 authorization. See PROJECT_STATUS.md for the test result.
+
+## Phase 08 history
 
 Recovery started at 3464be7. Seventeen tracked files had edits. Dashboard queries, PDF and spreadsheet rendering, font and chart assets, import batch migration, localized templates and regression tests were present outside the last commit. Project status and both backlog items still pointed to Phase 07 or pending work. Recovery retained the implementation, verified independent expired export/read policies and migration totals, serialized PDF font usage, preserved Excel precision and repaired an early click on a deferred return-form control. Apply catalogue/0003_productimport with normal migrations.
 
@@ -80,6 +90,6 @@ npm.cmd ci --prefix scripts --ignore-scripts
 The browser check uses Node 24+ as a local Chrome test client. Production uses Python/WSGI. For the deployment configuration check, export .env.example variables in the process environment and run `python manage.py check --deploy --settings=config.settings.production`. For sandbox Git ownership errors, pass a per-command safe.directory for this specific trusted checkout (K-004).
 
 ## Next implementation step
-Await Phase 09 authorization. P09-001 starts with CRM and the membership, promotion, loyalty and gift-card models and ledger contracts.
+Await Phase 10 authorization. P10-001 starts with official provider specifications and sandbox verification for payment, SMS, SMTP and courier adapters with reconciliation.
 
 For local Phase 02 operator setup, run `python manage.py createsuperuser`, then open /platform/ and publish an offer. Select its trial in Platform settings. The owner billing page is available from the selected workspace. Run `python manage.py schedule_subscription_expiry --limit 200` and `python manage.py schedule_subscription_renewals --limit 200` with that environment's credentials. Live cron and provider-side payment verification were outside this local run.

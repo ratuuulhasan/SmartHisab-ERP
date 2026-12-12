@@ -14,6 +14,7 @@ from rest_framework.response import Response
 from apps.catalogue.models import Product
 from apps.catalogue.selectors import selling_price, variants
 from apps.tenants.models import Warehouse
+from apps.subscriptions.policy import policy
 from apps.trading.models import Contact
 from apps.trading.services import KeyConflict
 from config.api_errors import error_response
@@ -34,6 +35,7 @@ def station(request,business,branch):
         receipts = receipts.filter(document__actor=request.user)
     return render(request,"pos/station.html",{"ctx":ctx,"shift":active,"expected":shift_cash(active) if active else None,
         "last":shifts.exclude(closed=None).order_by("-closed").first(), "setup":ctx.allows("pos.setup"),
+        "rewards":policy(ctx.business).permits("rewards","write"),
         "discounts":ctx.allows("pos.discount"), "registers":Register.objects.filter(business=ctx.business,warehouse__branch=ctx.branch),
         "warehouses":Warehouse.objects.filter(business=ctx.business,branch=ctx.branch),
         "customers":Contact.objects.filter(business=ctx.business,customer=True).order_by("name"),

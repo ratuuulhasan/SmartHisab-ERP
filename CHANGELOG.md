@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · Phase 09
+
+Added branch-scoped CRM, customer groups, consent history, follow-ups and membership. Added promotion pricing, immutable points and gift-card entries, store credit conversion and employee commissions with linked return offsets. Added versioned consent checks for scheduled messages, opt-out links, local email/SMS adapters and a public QR catalogue with explicit field and item selection.
+
 ## Unreleased · Phase 08
 
 Added dated branch dashboards, sales and purchase charts, stock-by-item reports, pagination, authorized full-result CSV/XLSX/PDF downloads and print views. Product template validation now supports atomic apply, replay and import history. Added English/Bengali reporting controls, responsive tables, keyboard access and a persisted theme preference.

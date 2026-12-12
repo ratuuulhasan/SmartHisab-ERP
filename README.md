@@ -1,5 +1,11 @@
 # SmartHisab ERP
 
+## Customer engagement
+
+Enable the required subscription features for the business and assign branch grants for CRM, reward setup, wallet posting, commissions, messaging or catalogue publication. In **Customer engagement**, create a customer group and profile, record channel consent and enroll consenting members. Leads have sales stages and dated follow-ups. Edit existing consent from the profile link so an old form cannot overwrite a later withdrawal.
+
+Configure points per 100 BDT and the BDT conversion rate, dated promotion codes and employee commission percentages. Enter the promotion code at POS before reviewing the total. Issue gift cards only after accepting payment, hand the bearer code privately to its recipient and claim against it in the issuing branch. Apply customer store credit at checkout. Scheduled notifications default to simulation. A public catalogue appears only after explicit publication and listing of individual variants.
+
 ## Reports and product imports
 
 Open **Business dashboard** from an active branch to see posted net sales, net purchases, profit and closing inventory. Choose a date interval and branch, then use the stock and financial report links to inspect the figures. The table beneath the chart contains its exact values. CSV, Excel, PDF and print use the full filtered selection and require the separate report export grant. The language and theme controls are in the page header.

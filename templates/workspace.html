@@ -1,5 +1,6 @@
 {% extends "base.html" %}{% load books_ui %}{% block content %}
 {% if books_read %}<nav><a href="{% url 'books' ctx.business.pk ctx.branch.pk 'dashboard' %}">{{ "Business dashboard"|ui }}</a></nav>{% endif %}
+{% if engagement_read %}<nav><a href="{% url 'crm' ctx.business.pk ctx.branch.pk %}">{{ "Customer engagement"|ui }}</a></nav>{% endif %}
 <h1>{% if ctx %}{{ ctx.business.name }}{% else %}Choose a business{% endif %}</h1>
 {% if catalogue_read %}<nav><a href="{% url 'catalogue' ctx.business.pk %}">{{ "Product catalogue"|ui }}</a></nav>{% endif %}
 {% if trading_read %}<nav><a href="{% url 'trade' ctx.business.pk ctx.branch.pk %}">{{ "Stock and purchasing"|ui }}</a></nav>{% endif %}
