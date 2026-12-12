@@ -1,0 +1,53 @@
+{% extends "website/base.html" %}
+{% block content %}
+{% if key == "home" %}
+<div class="hero"><div class="wrap split">
+<div>
+<span class="eyebrow">{% if bn %}বাংলাদেশের খুচরা ব্যবসার জন্য{% else %}For retailers in Bangladesh{% endif %}</span>
+<h1>{% if bn %}দোকানের বিক্রি ও হিসাব <em>এক জায়গায়।</em>{% else %}Run your shop.<br><em>Know your profit.</em>{% endif %}</h1>
+<p class="lead">{% if bn %}কাউন্টারে বিক্রি থেকে গুদামের স্টক আর প্রতিদিনের লাভ পর্যন্ত, প্রতিটি শাখার হিসাব রাখুন।{% else %}Ring up sales, track stock across branches and see what you earn after costs. All in one workspace.{% endif %}</p>
+<div class="actions">{% include "website/action.html" %}
+<a class="btn outline" href="{% url 'public:demo' %}">▷ &nbsp;{% if bn %}কীভাবে চলে দেখুন{% else %}Take a tour{% endif %}</a></div>
+</div>
+{% include "website/preview.html" %}
+</div></div>
+{% else %}
+<div class="wrap intro" id="description">
+<a class="eyebrow" href="{% url 'public:home' %}">{{ branding.name|default:"SmartHisab ERP" }}</a>
+{% if fragment %}<h2>{{ title }}</h2>{% else %}<h1>{{ title }}</h1>{% endif %}
+{% if legal %}<strong>{% if bn %}খসড়া · আইনি পর্যালোচনা হয়নি{% else %}Draft for review · No legal sign-off{% endif %}</strong>{% endif %}
+{% if key == "trial" and not days %}<p>{% if bn %}বর্তমানে ট্রায়াল চালু নেই।{% else %}No trial is currently available.{% endif %}</p>
+{% elif intro %}<p class="lead">{{ intro }}</p>{% endif %}
+{% if key == "trial" and days %}<p>{{ days }} {% if bn %}দিনের ট্রায়াল{% else %}days on trial{% endif %}</p>{% endif %}
+{% if key == "demo" %}{% include "website/preview.html" %}{% endif %}
+{% if key == "industry" %}<a href="{% url 'public:solutions' %}">← {% if bn %}সব ব্যবসা{% else %}All solutions{% endif %}</a>{% endif %}
+</div>
+{% endif %}
+{% if key == "home" or key == "features" or key == "demo" %}
+<section class="wrap">
+<h2>{% if bn %}পণ্য কেনা থেকে দিনের হিসাব{% else %}From the stockroom to closing time{% endif %}</h2>
+<div class="row g-4">{% for number,name,description in features %}<article class="col-md-4">
+<span class="number">{{ number }}</span><h3>{{ name }}</h3><p>{{ description }}</p></article>{% endfor %}</div>
+</section>
+{% endif %}
+{% if key == "home" or key == "solutions" %}
+<section class="tint"><div class="wrap">
+<h2>{% if bn %}আপনার দোকানের ধরন বেছে নিন{% else %}What kind of shop do you run?{% endif %}</h2>
+<div class="industries">{% for slug,name,description in solutions %}
+<a href="{% url 'public:industry' slug %}" hx-get="{% url 'public:industry' slug %}" hx-select="#description" hx-target="#solution" hx-swap="innerHTML show:top" hx-indicator="#solution">{{ name }} <span aria-hidden="true">↗</span></a>
+{% endfor %}</div><div id="solution" aria-live="polite"></div></div></section>
+{% endif %}
+{% if key == "home" or key == "faq" or key == "help" %}
+<section class="wrap split">
+<div><h2>{% if bn %}সাধারণ প্রশ্ন{% else %}Common questions{% endif %}</h2>
+<a class="more" href="{% url 'public:contact' %}">{% if bn %}সহায়তা নিন{% else %}Contact support{% endif %} →</a></div>
+<div>{% for question,answer in questions %}<details><summary>{{ question }}</summary><p>{{ answer }}</p></details>{% endfor %}</div>
+</section>
+{% endif %}
+{% if not legal %}
+<section class="wrap closing">
+{% if key == "home" %}<a class="more" href="{% url 'public:pricing' %}">{% if bn %}প্যাকেজ ও মূল্য{% else %}Plans & pricing{% endif %} →</a>{% endif %}
+{% include "website/action.html" %}
+</section>
+{% endif %}
+{% endblock %}

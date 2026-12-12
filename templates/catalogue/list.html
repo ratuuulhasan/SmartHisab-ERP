@@ -1,5 +1,5 @@
 {% extends "base.html" %}{% block title %}Product catalogue{% endblock %}{% block content %}
-<a href="/">Workspace</a><h1>Product catalogue</h1><p>{{ ctx.business.name }}{% if ctx.branch %} · {{ ctx.branch.name }}{% endif %}</p>
+<a href="{% url 'workspace:home' %}">Workspace</a><h1>Product catalogue</h1><p>{{ ctx.business.name }}{% if ctx.branch %} · {{ ctx.branch.name }}{% endif %}</p>
 <nav>{% if can_edit %}<a href="{% url 'catalogue-new' ctx.business.pk 'create' %}">Create product</a>{% endif %}
 <a href="{% url 'catalogue-setup' ctx.business.pk %}">Catalogue settings</a>
 {% if can_labels %}<a href="{% url 'catalogue-labels' ctx.business.pk %}">Print labels</a>{% endif %}

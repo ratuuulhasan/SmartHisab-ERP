@@ -70,13 +70,13 @@ def configure(request, action):
     post = request.POST if request.method == "POST" else None
     if action == "plan":
         return edit_form(request, "Publish package revision", forms.PublishForm(post),
-                         lambda v: billing.publish(request.user, v), "platform", portal=True)
+                         lambda v: billing.publish(request.user, v), "platform:dashboard", portal=True)
     if action == "business":
         def create(values):
             user = get_object_or_404(User, email=values["owner_email"].lower(), is_active=True)
             business = open_business(user, values["name"])
             audit(request.user, business, "platform.onboard", user.pk)
-        return edit_form(request, "Register business", forms.OnboardForm(post), create, "platform", portal=True)
+        return edit_form(request, "Register business", forms.OnboardForm(post), create, "platform:dashboard", portal=True)
     if action == "settings":
         config = PlatformSettings.objects.filter(pk=1).first() or PlatformSettings(pk=1)
         form = forms.SettingsForm(post, instance=config)
@@ -89,7 +89,7 @@ def configure(request, action):
     def save(values):
         row = form.save()
         audit(request.user, None, "platform." + action, row.pk)
-    return edit_form(request, action.capitalize(), form, save, "platform", portal=True)
+    return edit_form(request, action.capitalize(), form, save, "platform:dashboard", portal=True)
 
 
 @platform
@@ -113,7 +113,7 @@ def business_action(request, pk, action):
     if action not in ("activate", "suspend", "cancel"):
         raise Http404
     billing.business_status(request.user, pk, action)
-    return redirect("platform-business", pk=pk)
+    return redirect("platform:business", pk=pk)
 
 
 @platform
@@ -121,7 +121,7 @@ def verify(request, pk):
     payment = get_object_or_404(Payment.objects.select_related("invoice__business"), pk=pk)
     title = f"Review {payment.reference} · {payment.amount} {payment.currency} · {payment.invoice.business.name}"
     return edit_form(request, title, forms.VerificationForm(request.POST or None),
-        lambda v: billing.review(request.user, pk, v["decision"] == "approve", v["reason"]), "platform", portal=True)
+        lambda v: billing.review(request.user, pk, v["decision"] == "approve", v["reason"]), "platform:dashboard", portal=True)
 
 
 @login_required

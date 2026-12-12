@@ -1,5 +1,14 @@
 # Dependency inventory
 
+## Public browser assets · 2026-12-12
+
+Reviewed exact npm releases and included licenses. npm audit reported zero known vulnerabilities for the temporary two-package install. Recheck advisories before distribution. No production Node runtime.
+
+|Module and upstream|Terms and included notice|SHA-256 of distributed asset|
+|---|---|---|
+|[Bootstrap 5.3.9](https://github.com/twbs/bootstrap/tree/v5.3.9) grid CSS only|MIT · static/vendor/bootstrap/LICENSE|21566F5E8BAE9539F7711D9708BFC0217F3E8493BDDEE57A80317E67506CD028|
+|[htmx.org 2.0.11](https://www.npmjs.com/package/htmx.org/v/2.0.11) minified JS|Zero-Clause BSD · static/vendor/htmx.org/LICENSE|D6FDC75F204E6BDEFA99B69BF1E6D4AC69B8A364F77929F45C13476B4000F717|
+
 ## Commercial inventory · 1.0.0-rc.1 · 2026-12-12
 
 This source archive includes project code, exact dependency pins, browser test lockfile, Chart.js with its color dependency notices and Noto Sans Bengali with its OFL text. Verification matched all 23 Python pins to this inventory and the 22 applicable installed versions on Windows Python 3.13. The conditional typing_extensions pin applies to Python 3.12. Both vendored asset digests matched. The Phase 12 advisory review below covers the same pins and lockfile.

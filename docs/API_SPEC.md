@@ -1,5 +1,7 @@
 # API contract
 
+Phase 14.1 adds HTML GET and HEAD only. The public namespace serves /, /features/, /solutions/, /solutions/{industry}/, /pricing/, /demo/, /trial/, /about/, /contact/, /faq/, /help/, /blog/, /privacy/, /terms/, /refund/ and /retention/. Unknown industry slugs return 404. HTMX selects #description from the same industry route. Language selection uses existing CSRF-protected POST /language/. Existing /accounts/ endpoints and /api/v1/ are unchanged. Workspace selection moves from / to /app/. Platform URLs retain /platform/ and use the platform namespace.
+
 POST `/api/v1/engagement/{business}/{branch}/{operation}/` uses the browser session, CSRF and verified active membership. The HTML workflow uses the same service and field validation. Wallet and scheduling commands require a UUID key. Record IDs, codes and consent evidence belong in the request body.
 
 |Operation|Body fields|

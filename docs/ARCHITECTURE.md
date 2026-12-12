@@ -1,5 +1,5 @@
 # System architecture
-A single Django deployment serves two URL spaces and layouts, platform operations and tenant business. DRF under /api/v1/ shares domain services with Django forms and HTMX fragments. Store data in one PostgreSQL database. An external scheduler invokes short database-backed job runs. Browser assets use Bootstrap 5, HTMX, vanilla JS and Chart.js without a server-side JS runtime.
+A single Django deployment serves public:home at /, workspace:home at /app/ and platform:dashboard at /platform/. Existing business module routes retain their paths and authorization checks. The public layout reads presentation settings only. DRF under /api/v1/ shares domain services with Django forms. Store data in PostgreSQL. An external scheduler invokes bounded database-backed jobs. Local Bootstrap grid, HTMX, vanilla JS and Chart.js require no server-side JS runtime.
 
 ## Request and posting boundaries
 Authentication yields an identity. Context resolution validates the active membership, business status and branch assignment. A selector starts from authorized rows before applying search, pagination or related joins. Forms and serializers scope related choices. A command service checks grants and entitlements again, checks related ownership and enforces invariants inside the transaction. Views translate domain outcomes into HTML or API responses.

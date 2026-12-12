@@ -4,6 +4,16 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 
 |ID|State|Deliverable|
 |---|---|---|
+|P14-01|completed|Public architecture and responsive layout. PostgreSQL suite and Chrome checks passed. See K-028 for limits.|
+|P14-02|pending|Website CMS|
+|P14-03|pending|Pricing, signup and provisioning|
+|P14-04|pending|Onboarding wizard|
+|P14-05|pending|Subscription checkout and manual payment|
+|P14-06|pending|Automatic gateway adapters|
+|P14-07|pending|Subscription portal and renewal|
+|P14-08|pending|Live demo and leads|
+|P14-09|pending|Support and sales analytics|
+|P14-10|pending|SEO, security and commercial verification|
 |P00-001|completed|Initialize Git and isolated interpreter|
 |P00-002|completed|Define requirements, architecture, verification and continuity|
 |P01-001|completed|Pin reviewed Django 5.2/DRF/driver/test tools, configure environments and create initial custom User migration|

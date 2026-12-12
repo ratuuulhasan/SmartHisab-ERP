@@ -51,6 +51,21 @@ try {
         }
         throw Error('Browser page did not reach the expected state');
     }
+    await command('Emulation.setDeviceMetricsOverride', {width: 360, height: 780, deviceScaleFactor: 1, mobile: true}, sessionId);
+    await command('Page.navigate', {url: BASE_URL + '/'}, sessionId);
+    await waitFor("document.querySelector('#menu')?.hidden === false && window.htmx");
+    assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"));
+    await evaluate("document.querySelector('#menu').click()");
+    assert.ok(await evaluate("!document.querySelector('#links').hidden"));
+    await evaluate("document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))");
+    assert.ok(await evaluate("document.querySelector('#links').hidden"));
+    await evaluate("document.querySelector('.industries a').click()");
+    await waitFor("document.querySelector('#solution')?.innerText.includes('Shoe stores')");
+    await command('Emulation.setDeviceMetricsOverride', {width: 1366, height: 850, deviceScaleFactor: 1, mobile: false}, sessionId);
+    await waitFor("document.querySelector('#links')?.hidden === false");
+    assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"));
+    await command('Emulation.clearDeviceMetricsOverride', {}, sessionId);
+    console.log('PASS Chrome public mobile navigation, layout and industry details');
     await command('Page.navigate', { url: BASE_URL + '/accounts/login/' }, sessionId);
     await waitFor("document.querySelector('#id_password') !== null");
     await waitFor("getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() === '#b51030'");
@@ -118,7 +133,7 @@ try {
         await command('Emulation.setEmulatedMedia', { media: 'screen' }, sessionId);
         console.log('PASS Chrome printed and decoded', style, 'for', layout);
     }
-    await command('Page.navigate', { url: BASE_URL + '/' }, sessionId);
+    await command('Page.navigate', { url: BASE_URL + '/app/' }, sessionId);
     await waitFor("Boolean(document.querySelector('#branch'))");
     await evaluate("const branchSelect=document.querySelector('#branch'); branchSelect.selectedIndex=1; branchSelect.form.requestSubmit()");
     await waitFor("Boolean(document.querySelector('a[href^=\"/trade/\"]'))");

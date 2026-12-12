@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% block content %}<a href="/">Workspace</a><h1>{{ business.name }} subscription</h1>
+{% extends "base.html" %}{% block content %}<a href="{% url 'workspace:home' %}">Workspace</a><h1>{{ business.name }} subscription</h1>
 <section><h2>{{ terms.state|capfirst }}</h2>{% if terms.term %}<p>{{ terms.term.edition }} · coverage ends {{ terms.term.ends|default:"without a scheduled cutoff" }}</p>{% endif %}
 {% if export_allowed %}<a href="{% url 'workspace-export' business.pk %}">Export workspace records</a>{% endif %}
 <form method="post" action="{% url 'billing-action' business.pk 'renew' %}">{% csrf_token %}{{ renew.as_p }}<button>Request subscription invoice</button></form></section>

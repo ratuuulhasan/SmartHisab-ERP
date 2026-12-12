@@ -1,0 +1,18 @@
+<figure>
+<div class="screen">
+<div class="bar"><i></i><i></i><i></i><b>{% if bn %}ড্যাশবোর্ডের নমুনা{% else %}Dashboard illustration{% endif %}</b></div>
+<div class="panel">
+<strong>{% if bn %}ব্যবসার সারসংক্ষেপ{% else %}Business overview{% endif %}</strong>
+<div class="graph" aria-hidden="true">
+<svg viewBox="0 0 400 164" preserveAspectRatio="none">
+<defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+<path d="M0 135L40 111 80 117 120 72 160 85 200 46 240 64 280 56 320 74 360 24 400 12V164H0Z" fill="url(#wash)"/>
+<path d="M0 135L40 111 80 117 120 72 160 85 200 46 240 64 280 56 320 74 360 24 400 12" stroke="currentColor" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<circle cx="360" cy="24" r="7" fill="white" stroke="currentColor" stroke-width="4"/>
+</svg>
+</div>
+<div class="widgets" aria-hidden="true"><div class="donut"></div><div class="bars"></div><div class="barcode"></div></div>
+</div>
+</div>
+<figcaption>{% if bn %}প্রতীকী চিত্র। বাস্তব বিক্রয় তথ্য নয়।{% else %}Illustration only. Your reports use posted transactions.{% endif %}</figcaption>
+</figure>

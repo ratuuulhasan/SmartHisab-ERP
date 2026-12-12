@@ -34,7 +34,7 @@ def test_scoped_lists_role_and_documents(client, setup):
     assert [w["branch_id"] for w in client.get("/api/v1/warehouses/").json()["results"]] == [a.pk]
     assert client.get("/manage/role/").status_code == 403
     assert client.get("/manage/member/").status_code == 403
-    assert client.get("/").status_code == 200
+    assert client.get("/app/").status_code == 200
     assert client.post("/manage/warehouse/", {"name": "New", "business": shop.pk, "branch": a.pk}).status_code == 302
     assert Warehouse.objects.filter(name="New", branch=a, business=shop).exists()
     member.role.grants = []
@@ -76,7 +76,7 @@ def test_existing_session_revoked_immediately(client, setup, revoke):
         obj.save()
     assert client.get("/api/v1/warehouses/").status_code == 404
     assert client.get("/manage/warehouse/").status_code == 404
-    assert client.get("/").status_code == 200
+    assert client.get("/app/").status_code == 200
     assert "business" not in client.session
 
 

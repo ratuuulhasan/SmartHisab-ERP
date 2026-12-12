@@ -39,7 +39,7 @@ def test_operator_and_owner_portal_journey(client):
     new_price = Edition.objects.get(revision=2).price_set.get()
     client.force_login(owner)
     client.post("/switch/business/", {"id": business.pk})
-    home = client.get("/")
+    home = client.get("/app/")
     assert b"December hours" in home.content and b"Hisab" in home.content
     base = f"/billing/{business.pk}/"
     assert client.post(base+"renew/", {"key": uuid4(), "price": new_price.pk, "coupon": "FIVE"}).status_code == 302

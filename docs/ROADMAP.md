@@ -1,5 +1,24 @@
 # Phase gates
 
+## Commercial website and portal
+
+One bounded delivery per instruction. Local development can proceed on the Phase 13 source while staging and pilot gates remain open.
+
+|Phase|Scope|Depends on|Acceptance|
+|---|---|---|---|
+|14.1|Public architecture and responsive layout|Existing authentication, branding, PostgreSQL and operator guards|Bilingual public pages, separate entry points, tenant denial and mobile navigation pass.|
+|14.2|Website CMS|14.1 and platform grants|Publish approved revisions, sanitize assets, keep drafts private and audit changes.|
+|14.3|Pricing, signup and provisioning|14.2, billing editions and identity|Compare approved offers, verify required contacts and provision a tenant exactly once under concurrency.|
+|14.4|Onboarding wizard|14.3 tenant defaults|Persist twelve steps, validate access, skip optional work and resume safely.|
+|14.5|Subscription checkout and manual payment|14.3–4, billing snapshots and private evidence|Recompute fees and coupons, reject duplicate proofs and issue one receipt per verified payment.|
+|14.6|Automatic gateway adapters|14.5 and provider documentation|Test amount, currency, signatures, retries and reconciliation in sandbox. Require provider acceptance before activation.|
+|14.7|Subscription portal and renewal|14.5–6 and entitlement policies|Verify owner scope, lifecycle, reminder deduplication, export, receipts, plan changes and cancellation.|
+|14.8|Live demo and leads|14.2–7 and consent policy|Isolate expiring demos, prevent external effects and verify reset, referral attribution and lead access.|
+|14.9|Support and sales analytics|14.7–8, subscription events|Verify tenant tickets and private attachments. Reconcile documented SaaS metrics independently from merchant ledgers.|
+|14.10|SEO, security and commercial verification|14.1–9, staging authorization and audit gates|Validate indexing boundaries, accessibility, providers, cron, recovery and release checklist before sign-off.|
+
+## Core ERP
+
 Each gate depends on its listed inputs and the preceding phase. Later roles and workflows extend the posting kernel introduced before purchase posting. A release candidate requires the full release checklist.
 
 |Phase|Scope|Dependencies|Acceptance evidence|

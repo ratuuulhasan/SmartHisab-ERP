@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block navigation %}
+<nav aria-label="Platform">
+<a href="{% url 'platform:dashboard' %}">Platform administration</a>
+<a href="{% url 'workspace:home' %}">Workspace</a>
+<a href="{% url 'public:home' %}">Public website</a>
+</nav>
+{% endblock %}

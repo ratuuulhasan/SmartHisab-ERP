@@ -1,5 +1,11 @@
 # Project status · 2026-12-12
 
+## Phase 14.1 · P14-01 completed locally
+
+Public layout, 22 bilingual public routes including six industry guides, workspace entry and platform namespace verified. No schema changes or migrations required. Isolated PostgreSQL audit with rollback passed 127 tests in 85.35 seconds. Chrome passed 12 workflows after correcting a desktop viewport assumption in the test. No outstanding suite failures. Collected 43 static files. Deployment warnings W005 and W021 and prior staging gates remain.
+
+P14-02 is next after authorization. Define platform-managed draft and published content with public selectors and permission tests. P14-02 through P14-10 are pending. The 14.1 source is unreleased. Local testing did not change the rc.2 archive or authorize a pilot.
+
 ## AUD-001 completed · 1.0.0-rc.2 · RELEASE CANDIDATE
 
 Staging only. Integration authorization corrected from 9537dd8. PostgreSQL audit and rollback suite passed 123 tests in 96.69s with zero failures. Chrome passed 11 workflows. No migration drift or new migration. Dependency checks passed. Deployment warnings W005 and W021 remain. See [30-area audit](RELEASE_CHECKLIST.md) for failed requirements and unverified gates. No deployment.

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · Phase 14.1 · 2026-12-12
+
+Added a bilingual responsive public site and six industry guides. Update workspace bookmarks to /app/. Operator URLs remain under /platform/. Existing authentication and business module paths continue to work. Added Bootstrap grid and HTMX static assets with notices. No database migration. See K-028 for public launch limits.
+
 ## 1.0.0-rc.2 · commercial audit revision · 2026-12-12
 
 Revalidate integration grants and connection status, enforce the destination branch on publication, reject provider/operation mismatches and serialize operator writes with business permission changes. Added authorization regression cases. No schema or dependency change. See docs/RELEASE_CHECKLIST.md for release conditions.

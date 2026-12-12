@@ -1,5 +1,7 @@
 # Relational design
 
+14.1 introduces no tables. Public rendering uses singleton PlatformSettings branding and the configured trial edition's sale status, publication time and day count. No business, lead, billing payment or report query is required. CMS persistence belongs to 14.2.
+
 Phase 11 adds industry settings per business and a tracking policy per variant. An identity identifies a batch or an individual unit. Trace links identities to immutable stock movements and documents, including zero-stock entries for damaged returns. PostgreSQL checks document/variant ownership and validates the quantity total at seal time. Service cases link sold identities to the original branch sale and audited case events. Dining tables own kitchen tickets and immutable menu lines. A conditional unique constraint limits occupancy to one active ticket per table. Branch command keys support replay.
 
 Phase 07 adds an AccountDetail per custom trading ControlAccount, unique tenant code and fixed classification. FiscalYear owns contiguous calendar-month Period rows. Memo links the reason to its immutable trading Document. Statement owns signed BankMatch rows; each journal pair can clear once. Composite PostgreSQL foreign keys enforce business ownership. Triggers protect calendar locks, branch and amount matching, statement totals and posted records. Existing ledger pairs and outbox records retain their IDs.

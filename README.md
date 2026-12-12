@@ -1,5 +1,7 @@
 # SmartHisab ERP
 
+The development branch includes Phase 14.1. Open [public site](http://127.0.0.1:8000/), [business workspace](http://127.0.0.1:8000/app/) or [operator portal](http://127.0.0.1:8000/platform/) after starting the local Django server. The rc.2 archive predates these routes.
+
 ## 1.0.0-rc.2 · staging candidate
 
 Start with the [installation guide](docs/CPANEL_DEPLOYMENT.md), [first business walkthrough](docs/ONBOARDING.md) and [recovery procedures](docs/RECOVERY.md). Review the [release decision](docs/RELEASE_CHECKLIST.md) and [dependency inventory](docs/THIRD_PARTY.md) before distribution. Live hosting, commercial sign-off and provider acceptance remain open.

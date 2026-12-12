@@ -1,5 +1,13 @@
 # SmartHisab ERP commercial release checklist · 2026-12-12
 
+## Unreleased changes after rc.2 · P14-01
+
+- [x] PostgreSQL audit and restore, 127 passing tests, 12 Chrome workflow checks, 43 collected files and separate public, workspace and operator entry points.
+- [x] Local grid and HTMX assets reviewed. Preserve both notice files in distribution.
+- [ ] Complete remaining Phase 14 gates and K-028. Rehearse bookmarks, cache refresh and static collection on an authorized staging host. Require content and legal approval before launch.
+
+## Historical rc.2 decision
+
 **RELEASE CANDIDATE · 1.0.0-rc.2** for isolated staging only. Supersedes rc.1. Pilot and commercial deployment remain blocked. No live deployment performed. Record the archive commit and SHA-256 before use.
 
 ## Acceptance matrix

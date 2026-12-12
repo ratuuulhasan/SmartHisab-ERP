@@ -1,4 +1,6 @@
 # Engineering instructions
+
+Phase 14 uses PostgreSQL throughout. Keep public content, authenticated workspace and operator navigation separate. Resolve entry points through public:home, workspace:home and platform:dashboard. Preserve existing scoped module URLs. Never expose tenant rows, support data, internal prices or draft content through public views. Public pages need bilingual keyboard and narrow viewport checks. Stop at each authorized subphase boundary.
 Start each bounded task with git status, docs/PROJECT_STATUS.md, docs/TASKS.md, docs/HANDOVER.md and its governing contract. Preserve existing changes. Work within the authorized phase. Write down dependencies, acceptance checks and actual results. Update status, task list, decisions, issues, handover and changelog as applicable at each meaningful completion. Commit only with permission. Never reset history or deploy without authorization.
 
 Use Python 3.12+ compatible with Django 5.2 LTS, DRF, Django templates and PostgreSQL. Use PostgreSQL for local development, tests and browser acceptance. Verify exact versions, security support and redistribution terms before introducing Python packages or browser assets. Keep a third-party inventory with release, license, upstream URL, notices and review date. Secrets belong outside version control.

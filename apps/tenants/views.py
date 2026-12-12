@@ -67,7 +67,7 @@ def switch(request, kind):
         switch_branch(request, pk)
     else:
         raise Http404
-    return redirect("home")
+    return redirect("workspace:home")
 
 
 @login_required
@@ -76,7 +76,7 @@ def business_create(request):
     if request.method == "POST" and form.is_valid():
         business = services.open_business(request.user, form.cleaned_data["name"])
         switch_business(request, business.pk)
-        return redirect("home")
+        return redirect("workspace:home")
     return render(request, "form.html", {"form": form, "title": "Create business"})
 
 
@@ -128,5 +128,5 @@ def manage(request, action, target=None):
         except ValidationError as exc:
             form.add_error(None, " ".join(exc.messages))
         else:
-            return redirect("home")
+            return redirect("workspace:home")
     return render(request, "form.html", {"form": form, "ctx": ctx, "title": f"Manage {action}"})

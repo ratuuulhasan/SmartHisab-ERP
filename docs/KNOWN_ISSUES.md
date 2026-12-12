@@ -1,5 +1,7 @@
 # Open issues
 
+- K-028 (Medium, public launch gate). 14.1 supplies a product tour and pricing guidance only. Editable CMS, public offers, new signup and checkout, live demo and sales contact capture require later subphases. Existing registration still uses the email password link. No approved testimonials or public support address supplied. Policy text is an unreviewed draft. Browser coverage uses Chrome emulation, not physical devices. Recheck typography, translations, assisted navigation and mobile browsers before public launch.
+
 - K-025 (High, corrected locally). A stale role could supply the messaging grant during reconciliation. A publication service could receive an unrelated connection and a queued operation could retain stale connection state. Regression coverage in tests/test_hardening.py exercises fresh permission and destination checks. Do not use the older rc.1 bundle for pilot evaluation.
 - K-026 (High, open). FR-014 records shift variance without a dedicated independent variance approval record. FR-005 meters image bytes and enforces explicit meter calls, but no production operation emits usage_units. Product and finance owners must define billable events and an approval workflow. Do not sell usage-based plans or rely on automatic shift variance approval.
 - K-027 (Medium, open). FR-023 has partial localization. FR-021 lacks uniform outcome and correlation identifiers. Warehouse scope is branch-based. The release matrix lists further feature and browser coverage gaps.

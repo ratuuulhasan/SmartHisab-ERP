@@ -1,4 +1,9 @@
 # Software requirements specification
+
+FR-026 · Public visitors can browse product information in English and Bangla without an account. Signing in opens /app/ unless a safe destination was supplied. Only authorized operators enter /platform/. No tenant metrics, invented endorsements or unapproved prices may appear on the homepage.
+
+FR-027 through FR-035 are planned in order for 14.2 through 14.10. See ROADMAP.md for dependencies and acceptance requirements.
+
 SmartHisab sells access to the platform. The platform operator manages subscriptions, while business owners manage their own trading records. A single user may work for multiple businesses with a different role at each. Default language options are Bangla and English, default currency BDT and default reporting timezone Asia/Dhaka. Store timestamps in UTC and interpret business dates in the tenant timezone.
 
 |ID|Requirement and observable acceptance|

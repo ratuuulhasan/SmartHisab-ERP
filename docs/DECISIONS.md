@@ -1,5 +1,9 @@
 # Decision record
 
+## P14-01 · public presentation boundary
+
+PostgreSQL remains the only database per the project instructions and deployment target. Preserve module URLs and existing permission checks. Only the workspace landing page moves. Operator routes retain their paths under the platform namespace. Public responses are read-only and uncached. Explicitly labelled illustrations keep tenant metrics private. Industry links work without JavaScript and HTMX progressively loads the description. Use a contrast-safe fallback for brand colours.
+
 ## Final commercial audit
 
 - D-052. Assess PostgreSQL only, including concurrent connections, migrations and restore. Recommend 1.0.0-rc.2 for staging because the authorization fixes postdate the rc.1 archive. Keep that archive as historical evidence.

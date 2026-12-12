@@ -1,13 +1,17 @@
-from django.urls import path
+from django.urls import include, path
 from . import api, views
 
+operator_routes = [
+    path("", views.dashboard, name="dashboard"),
+    path("configure/<slug:action>/", views.configure, name="configure"),
+    path("business/<int:pk>/", views.business_detail, name="business"),
+    path("business/<int:pk>/<slug:action>/", views.business_action, name="business-action"),
+    path("verify/<int:pk>/", views.verify, name="verify"),
+    path("ticket/<int:target>/", views.tickets, name="ticket"),
+]
+
 urlpatterns = [
-    path("platform/", views.dashboard, name="platform"),
-    path("platform/configure/<slug:action>/", views.configure, name="platform-configure"),
-    path("platform/business/<int:pk>/", views.business_detail, name="platform-business"),
-    path("platform/business/<int:pk>/<slug:action>/", views.business_action, name="platform-business-action"),
-    path("platform/verify/<int:pk>/", views.verify, name="platform-verify"),
-    path("platform/ticket/<int:target>/", views.tickets, name="platform-ticket"),
+    path("platform/", include((operator_routes, "platform"))),
     path("support/summary/<int:target>/", views.inspect, name="support-summary"),
     path("billing/<int:pk>/", views.account, name="billing"),
     path("billing/<int:pk>/export/", views.export, name="workspace-export"),

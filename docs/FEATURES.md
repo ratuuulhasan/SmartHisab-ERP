@@ -1,4 +1,6 @@
 # Feature catalogue
+
+14.1 adds a bilingual public site with six industry guides, a dashboard illustration, product tour, help, draft policies and links to existing authentication. Pricing guidance uses no invented offers. Public comparison, editable content, checkout and isolated interactive demos have separate roadmap gates.
 All entries are planned. Module numbers follow the business blueprint. Each workflow requires its model, server-side rules, permission boundary, working screens and automated acceptance coverage.
 
 |Module|Workflow and scope|Phase|

@@ -1,0 +1,50 @@
+{% load static %}<!doctype html>
+<html lang="{{ request.LANGUAGE_CODE }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} · {{ branding.name|default:"SmartHisab ERP" }}</title>
+<meta name="htmx-config" content='{"allowEval":false,"allowScriptTags":false,"historyCacheSize":0}'>
+<link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap-grid.min.css' %}">
+<link rel="stylesheet" href="{% static 'website.css' %}">
+<script defer src="{% static 'vendor/htmx.org/htmx.min.js' %}"></script>
+<script defer src="{% static 'website.js' %}"></script>
+</head>
+<body style="--accent:{{ accent }}" hx-history="false">
+<a class="skip" href="#main">{% if bn %}মূল বিষয়{% else %}Skip to content{% endif %}</a>
+<header>
+<div class="wrap top">
+<a class="brand" href="{% url 'public:home' %}"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="currentColor"/><path d="M10 10h15v6H11v9h15M16 7v21m5-21v21" stroke="white" stroke-width="2.5" fill="none" stroke-linejoin="round"/></svg><span>{{ branding.name|default:"SmartHisab ERP" }}</span></a>
+<button id="menu" aria-expanded="false" aria-controls="links" hidden>{% if bn %}মেনু{% else %}Menu{% endif %} ☰</button>
+<nav id="links" aria-label="{% if bn %}প্রধান{% else %}Main{% endif %}">
+<a href="{% url 'public:features' %}">{% if bn %}ফিচার{% else %}Features{% endif %}</a>
+<a href="{% url 'public:solutions' %}">{% if bn %}ব্যবসার ধরন{% else %}Solutions{% endif %}</a>
+<a href="{% url 'public:pricing' %}">{% if bn %}মূল্য{% else %}Pricing{% endif %}</a>
+<a href="{% url 'public:help' %}">{% if bn %}সহায়তা{% else %}Help center{% endif %}</a>
+<form action="{% url 'set_language' %}" method="post">{% csrf_token %}
+<input type="hidden" name="next" value="{{ request.path }}">
+<button name="language" value="{% if bn %}en{% else %}bn{% endif %}">{% if bn %}English{% else %}বাংলা{% endif %}</button>
+</form>
+{% if user.is_authenticated %}<a class="btn" href="{% url 'workspace:home' %}">{% if bn %}অ্যাপে যান{% else %}Open app{% endif %} ↗</a>
+{% else %}<a class="btn" href="{% url 'login' %}">{% if bn %}লগইন{% else %}Sign in{% endif %} ↗</a>{% endif %}
+</nav>
+</div>
+</header>
+{% if branding.maintenance %}<p class="wrap" role="status">{% if bn %}রক্ষণাবেক্ষণ চলছে। পরিবর্তন সাময়িক বন্ধ।{% else %}Maintenance in progress. Changes are paused.{% endif %}</p>{% endif %}
+<main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
+<footer><div class="wrap">
+<strong>{{ branding.name|default:"SmartHisab ERP" }}</strong>
+<nav aria-label="{% if bn %}তথ্য{% else %}Information{% endif %}">
+<a href="{% url 'public:about' %}">{% if bn %}পরিচিতি{% else %}About us{% endif %}</a>
+<a href="{% url 'public:contact' %}">{% if bn %}যোগাযোগ{% else %}Contact & support{% endif %}</a>
+<a href="{% url 'public:blog' %}">{% if bn %}ব্লগ{% else %}Blog{% endif %}</a>
+<a href="{% url 'public:faq' %}">{% if bn %}প্রশ্ন{% else %}FAQ{% endif %}</a>
+<a href="{% url 'public:demo' %}">{% if bn %}পণ্য পরিচিতি{% else %}Product tour{% endif %}</a>
+</nav>
+<nav aria-label="{% if bn %}নীতিমালা{% else %}Policies{% endif %}">
+<a href="{% url 'public:privacy' %}">{% if bn %}গোপনীয়তা{% else %}Privacy{% endif %}</a>
+<a href="{% url 'public:terms' %}">{% if bn %}শর্তাবলি{% else %}Terms{% endif %}</a>
+<a href="{% url 'public:refund' %}">{% if bn %}ফেরত{% else %}Refunds{% endif %}</a>
+<a href="{% url 'public:retention' %}">{% if bn %}তথ্য সংরক্ষণ{% else %}Data retention{% endif %}</a>
+</nav></div></footer>
+</body></html>
