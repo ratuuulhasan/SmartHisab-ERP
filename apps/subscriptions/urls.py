@@ -2,8 +2,12 @@ from django.urls import include, path
 from . import api, sandbox_views, views
 from apps.website import management_views as cms
 from apps.signup.views import listings
+from apps.signup import sales_views
 
 operator_routes = [
+    path("sales/", sales_views.dashboard, name="sales"),
+    path("sales/leads/<uuid:pk>/", sales_views.detail, name="lead"),
+    path("sales/codes/<int:pk>/disable/", sales_views.disable, name="disable-code"),
     path("sandbox/", sandbox_views.queue, name="sandbox"),
     path("sandbox/retry/<int:target>/", sandbox_views.retry, name="sandbox-retry"),
     path("offers/", listings, name="offers"),

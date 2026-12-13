@@ -1,0 +1,10 @@
+{% extends "subscriptions/operator.html" %}{% block content %}
+<a href="{% url 'platform:sales' %}">All inquiries</a>
+<h1>{{ lead.business_name }}</h1><section><h2>{{ lead.get_kind_display }} · {{ lead.get_status_display }}</h2>
+<p>{{ lead.name }} · {{ lead.email }}</p><p>Contact consent {{ lead.consent_at }} · Source {{ lead.source }}</p>
+{% if lead.tracking_consent %}<p>Referral {{ lead.referral.code|default:"—" }} · Campaign {{ lead.campaign|default:"—" }}
+{% if trial %} · {% if trial.converted %}Converted to paid{% else %}Trial started{% endif %}{% endif %}</p>{% endif %}
+{{ lead.message|linebreaks }}</section>
+<section><h2>Follow-up</h2><form method="post">{% csrf_token %}{{ form.as_p }}<button>Save follow-up</button></form>
+{% for note in notes %}<article><strong>{{ note.author }} · {{ note.created }}</strong>{{ note.note|linebreaks }}</article>{% endfor %}</section>
+{% endblock %}

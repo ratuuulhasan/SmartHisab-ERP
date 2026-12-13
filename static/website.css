@@ -14,6 +14,11 @@ body { margin:0; color:#201c26; font:1rem/1.6 "Segoe UI",Arial,sans-serif; overf
 .signup h1 { font-size:clamp(2rem,4vw,3rem) }
 .signup input:not([type=checkbox]), .signup select { display:block; width:100%; font:inherit; margin-top:.25rem; padding:.65rem; border:1px solid #988991; border-radius:.5rem; background:white; color:inherit }
 .signup label { font-weight:600 }
+.signup textarea { width:100%; max-width:100%; font:inherit; padding:.6rem; border-radius:.5rem }
+.demo-shop { border:1px solid #e3d9dc; border-radius:1rem; padding:clamp(.8rem,3vw,2rem); margin:2rem auto; text-align:left }
+.demo-shop form { display:flex; flex-wrap:wrap; align-items:center; gap:.8rem; border-top:1px solid #e3d9dc; padding:1rem 0 }
+.demo-shop form div { flex:1 1 12rem }
+.demo-shop input,.demo-shop select { max-width:100%; border:1px solid #988991; border-radius:.5rem; font:inherit; padding:.5rem }
 .signup .errorlist { color:#981433 }
 .signup .helptext { font-size:.9rem }
 .hero-image { display:block; width:100%; border-radius:18px }

@@ -17,7 +17,63 @@ class Offer(models.Model):
     prefix = models.SlugField(max_length=16, default="INV")
 
 
-class Application(models.Model):
+class DemoBusiness(models.Model):
+    """Synthetic store only. Never allocate a tenant identity or real business grants."""
+    token_hash = models.CharField(max_length=64, unique=True)
+    sector = models.SlugField()
+    expires = models.DateTimeField(db_index=True)
+    version = models.PositiveIntegerField(default=0)
+
+
+class DemoSale(models.Model):
+    store = models.ForeignKey(DemoBusiness, on_delete=models.CASCADE)
+    item = models.PositiveSmallIntegerField()
+    quantity = models.PositiveSmallIntegerField()
+    amount = models.DecimalField(max_digits=12, decimal_places=2)
+
+
+class Referral(models.Model):
+    code = models.SlugField(max_length=32, unique=True)
+    label = models.CharField(max_length=100)
+    active = models.BooleanField(default=True)
+
+
+class Attribution(models.Model):
+    referral = models.ForeignKey(Referral, null=True, on_delete=models.PROTECT)
+    campaign = models.SlugField(max_length=50, blank=True)
+    tracking_consent = models.BooleanField(default=False)
+
+    class Meta:
+        abstract = True
+        constraints = [models.CheckConstraint(
+            condition=Q(tracking_consent=True) | Q(referral__isnull=True, campaign=""),
+            name="%(class)s_consent_required")]
+
+
+class SalesLead(Attribution):
+    TYPES = [("contact", "Contact sales"), ("demo", "Request a demo"), ("quote", "Enterprise quote")]
+    STATES = [("new", "New"), ("contacted", "Contacted"), ("qualified", "Qualified"), ("closed", "Closed")]
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    name = models.CharField(max_length=100)
+    email = models.EmailField()
+    business_name = models.CharField(max_length=120)
+    message = models.CharField(max_length=1000)
+    kind = models.CharField(max_length=10, choices=TYPES)
+    source = models.CharField(max_length=16)
+    consent_at = models.DateTimeField(auto_now_add=True)
+    status = models.CharField(max_length=12, choices=STATES, default="new", db_index=True)
+    version = models.PositiveIntegerField(default=0)
+
+
+class SalesNote(models.Model):
+    lead = models.ForeignKey(SalesLead, on_delete=models.PROTECT)
+    author = models.ForeignKey("authentication.User", on_delete=models.PROTECT)
+    note = models.CharField(max_length=1000)
+    created = models.DateTimeField(auto_now_add=True)
+
+
+class Application(Attribution):
+    lead = models.ForeignKey(SalesLead, null=True, on_delete=models.PROTECT)
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     offer = models.ForeignKey(Offer, on_delete=models.PROTECT)
     terms = models.ForeignKey(Revision, on_delete=models.PROTECT)
@@ -35,8 +91,11 @@ class Application(models.Model):
     phone_verified = models.BooleanField(default=False)
     business = models.OneToOneField(Business, on_delete=models.PROTECT, null=True)
 
-    class Meta:
+    class Meta(Attribution.Meta):
         constraints = [
+            *Attribution.Meta.constraints,
+            models.CheckConstraint(condition=Q(lead__isnull=True) | Q(tracking_consent=True),
+                                   name="signup_lead_requires_consent"),
             models.UniqueConstraint(fields=["email"], condition=Q(verified__isnull=False),
                                     name="one_signup_per_verified_email"),
             models.UniqueConstraint(fields=["phone"], condition=Q(phone_verified=True),

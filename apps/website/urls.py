@@ -1,10 +1,14 @@
 from django.urls import path
 from apps.signup import views as signup
+from apps.signup import demo, sales_views
 
 from . import content, views
 
 app_name = "public"
 urlpatterns = [
+    path("demo/session/", demo.change, name="demo-session"),
+    path("demo/request/", sales_views.inquiry, {"source": "demo"}, name="demo-request"),
+    path("contact/sales/", sales_views.inquiry, {"source": "contact"}, name="inquiry"),
     path("signup/", signup.start, name="signup"),
     path("signup/verify/", signup.verify, name="verify"),
     path("signup/complete/", signup.registered, name="registered"),

@@ -1,0 +1,27 @@
+<section class="demo-shop" id="demo-shop">
+<h2>{% if bn %}লাইভ ডেমো · নমুনা তথ্য{% else %}Live demo · Sample data{% endif %}</h2>
+{% if user.is_authenticated %}
+<p>{% if bn %}ডেমোর জন্য একটি ব্যক্তিগত ব্রাউজার উইন্ডো খুলুন।{% else %}Open this page in a private window to try a demo while signed in.{% endif %}</p>
+{% elif store %}
+{% for slug,name,description in solutions %}{% if slug == store.sector %}<h3>{{ name }}</h3>{% endif %}{% endfor %}
+<p>{% if bn %}শেষ হবে{% else %}Expires{% endif %} {{ store.expires|date:"H:i:s T" }} · {% if bn %}নমুনা বিক্রি{% else %}Simulated sales{% endif %} <strong>BDT {{ total }}</strong></p>
+{% for product in products %}
+<form method="post" action="{% url 'public:demo-session' %}">{% csrf_token %}
+<input type="hidden" name="store" value="{{ store.pk }}"><input type="hidden" name="version" value="{{ store.version }}">
+<input type="hidden" name="item" value="{{ forloop.counter0 }}">
+<div><strong>{{ product.name }}</strong><br>BDT {{ product.price }} · {% if bn %}মজুত{% else %}In stock{% endif %} {{ product.left }}</div>
+{% if product.left %}<label>{% if bn %}পরিমাণ{% else %}Qty{% endif %} <input name="quantity" required type="number" min="1" max="{{ product.left }}" value="1"></label>
+<button class="btn" name="action" value="sell">{% if bn %}ডেমো বিক্রি{% else %}Simulate sale{% endif %}</button>{% endif %}
+</form>{% endfor %}
+<form method="post" action="{% url 'public:demo-session' %}">{% csrf_token %}
+<input type="hidden" name="store" value="{{ store.pk }}"><input type="hidden" name="version" value="{{ store.version }}">
+<button name="action" value="reset">{% if bn %}আবার শুরু করুন{% else %}Reset demo{% endif %}</button>
+<button name="action" value="end">{% if bn %}শেষ করুন{% else %}End demo{% endif %}</button></form>
+{% else %}
+<p>{% if bn %}১৫ মিনিটের জন্য একটি দোকান বেছে নিন। এখানে কোনো টাকা নেওয়া হয় না।{% else %}Choose a shop for a private 15-minute session. No money changes hands.{% endif %}</p>
+<form method="post" action="{% url 'public:demo-session' %}">{% csrf_token %}
+<label>{% if bn %}দোকানের ধরন{% else %}Shop type{% endif %}
+<select name="sector">{% for slug,name,description in solutions %}<option value="{{ slug }}">{{ name }}</option>{% endfor %}</select></label>
+<button class="btn" name="action" value="start">{% if bn %}ডেমো শুরু করুন{% else %}Start demo{% endif %}</button></form>
+{% endif %}
+<a class="more" href="{% url 'public:demo-request' %}">{% if bn %}সরাসরি ডেমো চাই{% else %}Request a guided demo{% endif %} →</a></section>

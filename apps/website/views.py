@@ -26,7 +26,11 @@ def image(request, pk):
 @never_cache
 @require_safe
 def page(request, key="home", industry=None, feature=None, post=None):
-    return render(request, "website/page.html", page_context(request, key, industry, feature, post))
+    context = page_context(request, key, industry, feature, post)
+    if key == "demo":
+        from apps.signup.demo import summary
+        context.update(summary(request))
+    return render(request, "website/page.html", context)
 
 
 def page_context(request, key="home", industry=None, feature=None, post=None):

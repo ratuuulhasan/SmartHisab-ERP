@@ -40,12 +40,14 @@ class DeliveryError(Exception):
 
 @sensitive_variables()
 def begin(data, language):
+    from .acquisition import attribution
     offer = data["offer"]
     current = terms(language)
     if (not available() or not current or current.pk != data["terms_id"] or not data["accepted"]
             or not offer.visible or not can_start(offer.edition)):
         raise ValidationError("The offer or terms changed. Reload and review your selection.")
     pending = Application(
+        **attribution(data, signup=True),
         offer=offer, terms=current, expires=timezone.now() + timedelta(minutes=15),
         **{key: data[key] for key in ("email", "phone", "owner", "shop", "sector")},
     )

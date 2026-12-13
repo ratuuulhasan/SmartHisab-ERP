@@ -1,0 +1,12 @@
+{% extends 'website/base.html' %}{% block content %}
+<section class="signup"><h1>{% if bn %}বিক্রয় দলের সাথে যোগাযোগ{% else %}Contact our sales team{% endif %}</h1>
+{% if sent %}
+<p role="status">{% if bn %}অনুরোধটি পেয়েছি।{% else %}We received your inquiry.{% endif %}</p>
+{% if can_register and not user.is_authenticated %}<a class="btn" href="{% url 'public:signup' %}">{{ labels.start_free_trial }}</a>
+{% else %}<a class="btn" href="{% url 'public:pricing' %}">{{ labels.plans_pricing }}</a>{% endif %}
+{% else %}
+<p>{% if bn %}পাসওয়ার্ড বা পেমেন্টের তথ্য দেবেন না।{% else %}Do not include passwords or payment details.{% endif %}</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}
+<a href="{% url 'public:privacy' %}">{% if bn %}গোপনীয়তা নীতি{% else %}Privacy policy{% endif %}</a>
+<button class="btn">{% if bn %}পাঠান{% else %}Send request{% endif %}</button></form>
+{% endif %}</section>{% endblock %}

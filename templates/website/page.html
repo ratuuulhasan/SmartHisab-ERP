@@ -24,7 +24,11 @@
 {% if key == "blog" %}{% include "website/articles.html" %}{% endif %}
 {% if key == "post" %}<a class="more" href="{% url 'public:blog' %}?category={{ item.category }}">← {{ category.title }}</a>{% endif %}
 {% if key == "trial" and days %}<p>{{ days }} {% if bn %}দিনের ট্রায়াল{% else %}days on trial{% endif %}</p>{% endif %}
-{% if key == "demo" %}{% include "website/preview.html" %}{% endif %}
+{% if key == "demo" %}{% include "signup/demo.html" %}{% include "website/preview.html" %}{% endif %}
+{% if key == "contact" %}
+<div class="actions"><a class="btn" href="{% url 'public:inquiry' %}">{% if bn %}যোগাযোগ করুন{% else %}Contact sales{% endif %}</a>
+<a class="btn outline" href="{% url 'public:inquiry' %}?quote=1">{% if bn %}দরপত্র চাই{% else %}Enterprise quote{% endif %}</a></div>
+{% endif %}
 {% if steps or key == "industry" %}
 <p>{% if bn %}সুবিধা নির্ভর করে প্যাকেজ ও কর্মীর অনুমতির ওপর।{% else %}Available tools depend on your plan and staff permissions.{% endif %}</p>
 {% if steps %}

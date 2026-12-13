@@ -8,7 +8,7 @@ from django.utils.translation import get_language
 from apps.authentication.models import User
 from apps.industry.templates import TYPES
 from apps.website.forms import plain
-from .models import Offer
+from .models import Offer, Referral, SalesLead
 from .offers import can_start, public_offers
 
 SECTOR_CHOICES = [(s, s.replace("_", " ").title()) for s in TYPES]
@@ -33,7 +33,67 @@ class OfferChoice(forms.ModelChoiceField):
         return super().to_python(value)
 
 
-class Registration(forms.Form):
+class Tracking(forms.Form):
+    referral = forms.SlugField(required=False, max_length=32, label="Referral code (optional)")
+    campaign = forms.SlugField(required=False, max_length=50, widget=forms.HiddenInput)
+    tracking_consent = forms.BooleanField(required=False,
+        label="Allow referral, campaign and inquiry tracking through trial and paid signup (optional)")
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if get_language() == "bn":
+            self.fields["referral"].label = "রেফারেল কোড (ঐচ্ছিক)"
+            self.fields["tracking_consent"].label = "ট্রায়াল ও পেইড নিবন্ধনে রেফারেল, প্রচার ও অনুসন্ধান ট্র্যাক করার অনুমতি দিচ্ছি (ঐচ্ছিক)"
+
+    def clean(self):
+        values = super().clean()
+        code = values.get("referral", "").upper()
+        values["referral"] = None
+        if not values.get("tracking_consent"):
+            values["campaign"] = ""
+        elif code:
+            values["referral"] = Referral.objects.filter(code=code, active=True).first()
+            if not values["referral"]:
+                self.add_error("referral", "Invalid or inactive referral code.")
+        return values
+
+
+class Inquiry(Tracking):
+    kind = forms.ChoiceField(choices=SalesLead.TYPES)
+    name = forms.CharField(max_length=100, validators=[plain])
+    business_name = forms.CharField(max_length=120, validators=[plain])
+    email = forms.EmailField(max_length=254)
+    message = forms.CharField(widget=forms.Textarea, max_length=1000, validators=[plain])
+    consent = forms.BooleanField(label="I agree to be contacted about this request.")
+    field_order = ["kind", "name", "business_name", "email", "message", "consent"]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if get_language() == "bn":
+            self.fields["kind"].choices = [("contact", "যোগাযোগ"), ("demo", "ডেমো চাই"), ("quote", "দরপত্র চাই")]
+            for key, title in {"kind": "অনুরোধ", "name": "নাম", "business_name": "ব্যবসার নাম",
+                    "email": "ইমেইল", "message": "বার্তা", "consent": "এই অনুরোধ নিয়ে যোগাযোগে সম্মতি দিচ্ছি"}.items():
+                self.fields[key].label = title
+
+
+class CodeForm(forms.ModelForm):
+    label = forms.CharField(max_length=100, validators=[plain])
+
+    class Meta:
+        model = Referral
+        fields = ("code", "label")
+
+    def clean_code(self):
+        return self.cleaned_data["code"].upper()
+
+
+class FollowForm(forms.Form):
+    status = forms.ChoiceField(choices=SalesLead.STATES)
+    note = forms.CharField(widget=forms.Textarea, max_length=1000, validators=[plain])
+    version = forms.IntegerField(min_value=0, widget=forms.HiddenInput)
+
+
+class Registration(Tracking):
     owner = forms.CharField(max_length=150, validators=[plain], label="Owner name")
     shop = forms.CharField(max_length=120, validators=[plain], label="Business name")
     sector = forms.ChoiceField(choices=SECTOR_CHOICES, label="Business type")

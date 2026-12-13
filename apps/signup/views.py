@@ -13,6 +13,7 @@ from apps.website.views import page_context
 from . import offers, services
 from .forms import Confirmation, OfferForm, Registration
 from .models import Application, Offer
+from .acquisition import initial
 
 
 @platform
@@ -59,14 +60,15 @@ def start(request):
     if not legal or not services.available():
         return signup_page(request, "closed")
     form = Registration(request.POST if request.method == "POST" else None,
-                        initial={"offer": request.GET.get("plan"), "terms_id": legal.pk})
+                        initial={**initial(request), "offer": request.GET.get("plan"), "terms_id": legal.pk})
     if not form.fields["offer"].queryset.exists():
         return signup_page(request, "closed")
     if request.method == "POST" and form.is_valid():
         if limited(request, "registration-phone:" + form.cleaned_data["phone"]):
             return HttpResponse("Too many attempts. Try again later.", status=429)
         try:
-            pk = services.begin(form.cleaned_data, request.LANGUAGE_CODE)
+            pk = services.begin(dict(form.cleaned_data, lead_session=request.session.get("sales_inquiry")),
+                                request.LANGUAGE_CODE)
         except ValidationError as exc:
             form.add_error(None, exc)
         except services.DeliveryError:
@@ -104,6 +106,7 @@ def verify(request):
         else:
             if success:
                 request.session.pop("signup", None)
+                request.session.pop("sales_inquiry", None)
                 request.session["signup_done"] = True
                 return redirect("public:registered")
             form.add_error(None, "Invalid or expired code. Restart registration after five incorrect attempts.")

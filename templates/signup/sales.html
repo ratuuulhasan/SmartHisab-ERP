@@ -1,0 +1,20 @@
+{% extends "subscriptions/operator.html" %}{% block content %}
+<h1>Sales leads &amp; referrals</h1>
+<section><h2>Verified website trials</h2>
+<p>{{ totals.trials }} started · {{ totals.paid }} converted · {% if totals.rate != None %}{{ totals.rate }}%{% else %}No cohort yet{% endif %}</p>
+<p>A verified payment for paid subscription coverage counts once per trial. Only opted-in trials appear in the breakdown.</p>
+{% for group in groups %}<p>{{ group.referral__code|default:"No referral" }} · {{ group.campaign|default:"No campaign" }} · {{ group.paid }} of {{ group.trials }} converted</p>{% endfor %}
+{% if groups.has_previous %}<a href="?group={{ groups.previous_page_number }}">Previous groups</a>{% endif %}
+{% if groups.has_next %}<a href="?group={{ groups.next_page_number }}">More groups</a>{% endif %}</section>
+<section><h2>Inquiries</h2><nav><a href="?">All</a>{% for key,label in states %}<a href="?status={{ key }}">{{ label }}</a>{% endfor %}</nav>
+{% for lead in leads %}<p><a href="{% url 'platform:lead' lead.pk %}">{{ lead.business_name }} · {{ lead.get_kind_display }}</a> · {{ lead.get_status_display }} · {{ lead.consent_at }}</p>{% empty %}<p>No inquiries.</p>{% endfor %}
+{% if leads.has_previous %}<a href="?status={{ status }}&amp;page={{ leads.previous_page_number }}">Previous inquiries</a>{% endif %}
+{% if leads.has_next %}<a href="?status={{ status }}&amp;page={{ leads.next_page_number }}">More inquiries</a>{% endif %}</section>
+<section><h2>Referral codes</h2><form method="post">{% csrf_token %}{{ form.as_p }}<button>Create referral code</button></form>
+{% for code in codes %}<p>{{ code.code }} · {{ code.label }}</p>
+{% if code.active %}<a href="{% url 'public:signup' %}?ref={{ code.code }}">Trial link</a> · <a href="{% url 'public:inquiry' %}?ref={{ code.code }}">Sales link</a>
+<form method="post" action="{% url 'platform:disable-code' code.pk %}">{% csrf_token %}<button>Disable {{ code.code }}</button></form>
+{% else %}<p>Disabled</p>{% endif %}{% endfor %}
+{% if codes.has_previous %}<a href="?codes={{ codes.previous_page_number }}">Previous codes</a>{% endif %}
+{% if codes.has_next %}<a href="?codes={{ codes.next_page_number }}">More codes</a>{% endif %}</section>
+{% endblock %}
