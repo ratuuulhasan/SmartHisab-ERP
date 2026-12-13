@@ -1,5 +1,7 @@
 # Changelog
 
+P16-07 · Label estimated churn and explain missing suspension history.
+
 P16-06 · Separate POS receipt permission and distinguish invoicing from delivery.
 
 P16-05 · Owner-approved customer group pricing through POS and returns.

@@ -1,6 +1,14 @@
 # Phase 15 remediation register
 
-P16-06 · Separate POS receipt permission and distinguish invoicing from delivery. Applied tenants.0004 locally. 218 PostgreSQL tests and 23 Chrome workflows passed. Existing seller rights preserved. Three paper formats enforce revocation. No new shipment workflow. Hosted controls and real printers remain unverified. Parent P15-F05 and P15-F08 remains open for outstanding acceptance.
+## Phase 16 · NOT READY · 2026-12-13
+
+F04 and F06 passed local acceptance. 13 of 15 audit items remain open, including seven P0 gates. F05, F07, F08, F10 and F11 have partial fixes. Earlier status and next-step entries below are historical.
+
+Next P16-08 under F05. Agree the warehouse access matrix, including unassigned staff, existing grants, transfers and owner access. Verify revocation across branch views, APIs, exports and queued jobs. Do not deploy or enroll customers.
+
+P16-07 · Label estimated churn and explain missing suspension history. 218 PostgreSQL tests passed in 206.13s and 23 Chrome workflows passed. No migration. Correlation, job alerts and platform load tests remain open. Parent P15-F10 remains open for outstanding acceptance.
+
+P16-06 · Separate POS receipt permission and distinguish invoicing from delivery. Applied tenants.0004 locally. 218 PostgreSQL tests and 23 Chrome workflows passed. Existing seller rights preserved. Three paper formats enforce revocation. No new shipment workflow. Hosted controls and real printers remain unverified. Parents P15-F05 and P15-F08 remain open for outstanding acceptance.
 
 P16-05 · Owner-approved customer group pricing through POS and returns. Applied trading.0004 locally. 46 PostgreSQL tests passed including cross-business rejection, staff denial, minimum, branch, quantity, promotion, stale total and original refund after reassignment. First run had one stale fixture write, corrected without relaxing validation. Parent P15-F06 locally verified for the specified scope.
 
@@ -12,7 +20,7 @@ P16-02 · Independent immutable approval for closed shift variances. Local pos.0
 
 P16-01 · Private responses use no-store by default. PostgreSQL passed 26 release, ledger, tenant and hardening checks. No migration. Proxy verification is open. Parent P15-F05 remains open for outstanding acceptance.
 
-2026-12-13 · Baseline 6269e92 · All items open. [Audit evidence](FINAL_AUDIT_REPORT.md)
+2026-12-13 · Baseline 6269e92 · All items were open at baseline. [Audit evidence](FINAL_AUDIT_REPORT.md)
 
 F01 means P15-F01 throughout the audit. Numeric dependencies use the same prefix. P0 blocks customer exposure. P1 precedes acceptance of the affected workflow. P2 is conditional on advertised scope. Priorities are recommendations for planning. No remediation or deployment is authorized by this document.
 

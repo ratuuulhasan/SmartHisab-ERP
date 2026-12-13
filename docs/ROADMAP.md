@@ -1,5 +1,9 @@
 # Phase gates
 
+## Phase 16 · NOT READY · 2026-12-13
+
+Track Phase 16 fixes against [the remediation register](FINAL_FIX_TASKS.md). Parent acceptance depends on all listed tests and external evidence. Next P16-08 under F05. Agree the warehouse access matrix, including unassigned staff, existing grants, transfers and owner access. Verify revocation across branch views, APIs, exports and queued jobs. Do not deploy or enroll customers.
+
 P14-09 acceptance details and metric definitions are in [Support and analytics](SUPPORT_ANALYTICS.md). P14-10 has separate local and hosted acceptance gates. See [release checklist](RELEASE_CHECKLIST.md) before requesting staging approval.
 
 ## Commercial website and portal

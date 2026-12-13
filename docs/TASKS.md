@@ -4,13 +4,15 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 
 |ID|State|Deliverable|
 |---|---|---|
-|P16-06|completed|Separate POS receipt permission and distinguish invoicing from delivery. P15-F05 and P15-F08 remains open.|
+|P16-08|pending|F05 warehouse access matrix and revocation regression. Confirm existing grant mapping and transfer authority.|
+|P16-07|completed|Label estimated churn and explain missing suspension history. P15-F10 remains open.|
+|P16-06|completed|Separate POS receipt permission and distinguish invoicing from delivery. P15-F05 and P15-F08 remain open.|
 |P16-05|completed|Owner-approved customer group pricing through POS and returns. P15-F06 locally verified.|
 |P16-04|completed|Meter one unit per successful new POS sale across branches per coverage term. P15-F04 locally verified.|
 |P16-03|completed|Bound ledger API pages and recheck access after nonblocking report reads. P15-F11 remains open.|
 |P16-02|completed|Independent immutable approval for closed shift variances. P15-F07 remains open.|
 |P16-01|completed|Private responses use no-store by default. P15-F05 remains open.|
-|P15-A01|completed|Independent repository and application audit. See FINAL_AUDIT_REPORT.md and FINAL_FIX_TASKS.md for the 15 open remediation items. No release approval.|
+|P15-A01|completed|Independent repository and application audit. See FINAL_AUDIT_REPORT.md and FINAL_FIX_TASKS.md for the 15 original remediation items. No release approval.|
 |P14-01|completed|Responsive public architecture, three feature guides, six solution pages and shared initial trial policy. 132 tests and 13 Chrome workflows passed. See K-028 and K-029.|
 |P14-02|completed|Website CMS. Verified operator scope, drafts, publication, media, sanitization and audit. 144 tests and 14 Chrome workflows passed. See K-030.|
 |P14-03|completed|Recovered and verified opt-in public editions, contact verification, concurrent trial activation and atomic defaults. See SIGNUP.md and K-031.|

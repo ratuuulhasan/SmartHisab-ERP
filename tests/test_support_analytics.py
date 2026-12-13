@@ -103,7 +103,9 @@ def test_revenue_net_recurring_and_refund_limits(client):
     cash = dict(data["totals"])["BDT"]
     assert cash["mrr"] == 75 and cash["arr"] == 900 and cash["net"] == 910
     assert dict(data["segments"])["Plan", "Merchants", "BDT"]["net"] == 910
-    assert b"910.00" in client.get("/platform/analytics/").content
+    summary = client.get("/platform/analytics/").content
+    assert b"910.00" in summary
+    assert b"Estimated customer churn" in summary and b"Historical suspensions are unavailable" in summary
     invoice = billing.issue(user, shop.pk, price.pk, uuid4())
     billing.review(admin, submit("renewed").pk, True, "Matched")
     data = analytics.report(admin)

@@ -1,5 +1,15 @@
 # SmartHisab ERP · Phase 15 independent repository audit
 
+## Phase 16 · NOT READY · 2026-12-13
+
+F04 and F06 passed local acceptance. 13 of 15 audit items remain open, including seven P0 gates. F05, F07, F08, F10 and F11 have partial fixes. Earlier status and next-step entries below are historical.
+
+218 PostgreSQL tests and 23 Chrome workflows passed after P16-07. No migration drift. The isolated restore ran eight cron commands and prior Phase 12 code read restored invoice and stock. Passenger import, redirect and static checks passed locally. W005 and W021 remain pending domain review. Django check, migrate --check and pip check passed on the local demo environment.
+
+P0 dependencies remain for F01 authorized staging, offers, localized policies and delivery, F02 verified provider settlement and sync, F03 complete tenant portability and encrypted media recovery, F05 warehouse controls, privileged sessions and proxy tests, F07 finance-approved VAT, landed costs, tenders and expense approval, F11 load budgets and external API access, F15 independent sign-off. F08–F10 and F12–F14 retain the sales, reporting, observability, industry, device and control coverage listed in the register.
+
+**Phase 16 follow-up** · P16-07 · Label estimated churn and explain missing suspension history. 218 PostgreSQL tests passed in 206.13s and 23 Chrome workflows passed. No migration. Correlation, job alerts and platform load tests remain open. Counts below describe the original baseline.
+
 **Phase 16 follow-up** · P16-06 · Separate POS receipt permission and distinguish invoicing from delivery. Applied tenants.0004 locally. 218 PostgreSQL tests and 23 Chrome workflows passed. Existing seller rights preserved. Three paper formats enforce revocation. No new shipment workflow. Hosted controls and real printers remain unverified. Counts below describe the original baseline.
 
 **Phase 16 follow-up** · P16-05 · Owner-approved customer group pricing through POS and returns. Applied trading.0004 locally. 46 PostgreSQL tests passed including cross-business rejection, staff denial, minimum, branch, quantity, promotion, stale total and original refund after reassignment. First run had one stale fixture write, corrected without relaxing validation. Counts below describe the original baseline.

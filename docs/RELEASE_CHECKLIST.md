@@ -1,5 +1,13 @@
 # SmartHisab ERP commercial release checklist · 2026-12-13
 
+## Phase 16 · NOT READY · 2026-12-13
+
+218 PostgreSQL tests and 23 Chrome workflows passed after P16-07. No migration drift. The isolated restore ran eight cron commands and prior Phase 12 code read restored invoice and stock. Passenger import, redirect and static checks passed locally. W005 and W021 remain pending domain review. Django check, migrate --check and pip check passed on the local demo environment.
+
+P0 dependencies remain for F01 authorized staging, offers, localized policies and delivery, F02 verified provider settlement and sync, F03 complete tenant portability and encrypted media recovery, F05 warehouse controls, privileged sessions and proxy tests, F07 finance-approved VAT, landed costs, tenders and expense approval, F11 load budgets and external API access, F15 independent sign-off. F08–F10 and F12–F14 retain the sales, reporting, observability, industry, device and control coverage listed in the register.
+
+No release tag or pilot approval. Rehearse on authorized staging with matched database and private files before scheduling production changes.
+
 P16-04 supersedes the historical K-026 metering finding. One new POS sale counts once under the approved definition. P16-02 adds independent variance review. Finance sign-off remains pending.
 
 ## Phase 15 · NOT READY

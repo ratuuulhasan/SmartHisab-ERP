@@ -1,5 +1,7 @@
 # Support and subscription analytics · P14-09
 
+P16-07 displays the churn estimate caveat beside the result. Historical suspensions cannot be reconstructed from current status.
+
 Requires P14-07 owner billing and P14-08 conversion tracking. Apply subscriptions.0010_support_center before serving requests. No additional packages, jobs or provider credentials.
 
 ## Support

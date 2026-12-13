@@ -8,8 +8,10 @@
 {% if conversion.rate != None %}({{ conversion.rate }}%){% endif %}</p></section>
 <section><h2>Last 30 days</h2><p>{{ start }} – {{ now }}</p>
 <p>{{ new }} new paid subscriptions · {{ renewals }} renewals including plan changes · {{ failed }} failed payments (rejected submissions)</p>
-<p>Customer churn · {{ lost }} of {{ opening }} businesses with paid coverage at the start are no longer active paid
-{% if churn != None %}({{ churn|floatformat:2 }}%){% endif %}</p></section>
+<p>Estimated customer churn · {{ lost }} of {{ opening }} businesses with paid coverage 30 days ago
+have no active paid subscription today{% if churn != None %} ({{ churn|floatformat:2 }}%){% endif %}.</p>
+<p>Historical suspensions are unavailable. The starting count uses coverage dates alone.
+Businesses currently in grace, suspended or cancelled count as lost.</p></section>
 {% for currency,row in totals %}<section><h2>{{ currency }}</h2>
 <p>Monthly recurring revenue (MRR) {{ row.mrr|floatformat:2 }} · Annual recurring revenue (ARR) {{ row.arr|floatformat:2 }}</p>
 <p>Outstanding invoices {{ row.invoices }} · {{ row.outstanding|floatformat:2 }}</p>

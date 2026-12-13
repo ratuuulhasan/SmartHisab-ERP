@@ -1,5 +1,19 @@
 # Engineering handover · Phase 16 · 2026-12-13
 
+## Phase 16 · NOT READY · 2026-12-13
+
+F04 and F06 passed local acceptance. 13 of 15 audit items remain open, including seven P0 gates. F05, F07, F08, F10 and F11 have partial fixes. Earlier status and next-step entries below are historical.
+
+218 PostgreSQL tests and 23 Chrome workflows passed after P16-07. No migration drift. The isolated restore ran eight cron commands and prior Phase 12 code read restored invoice and stock. Passenger import, redirect and static checks passed locally. W005 and W021 remain pending domain review. Django check, migrate --check and pip check passed on the local demo environment.
+
+Local demo migrations pos.0004, trading.0004 and tenants.0004 are applied. Existing seller roles retain receipt access. Review pos.print and assign independent pos.review before operational use. Log into /app/ for business operations or /platform/ as an authorized operator. No deployment.
+
+From the activated environment run python manage.py check, python manage.py migrate --check, python -m pip check and python scripts/check_postgres.py --audit --rollback. Set CHROME_BIN to the Chrome executable and run python scripts/check_browser.py. Use disposable fixtures. No live provider or physical printer was exercised.
+
+Next P16-08 under F05. Agree the warehouse access matrix, including unassigned staff, existing grants, transfers and owner access. Verify revocation across branch views, APIs, exports and queued jobs. Do not deploy or enroll customers.
+
+P16-07 · Label estimated churn and explain missing suspension history. 218 PostgreSQL tests passed in 206.13s and 23 Chrome workflows passed. No migration. Correlation, job alerts and platform load tests remain open. Next P16-08 warehouse access matrix. Commercial release remains blocked.
+
 P16-06 · Separate POS receipt permission and distinguish invoicing from delivery. Applied tenants.0004 locally. 218 PostgreSQL tests and 23 Chrome workflows passed. Existing seller rights preserved. Three paper formats enforce revocation. No new shipment workflow. Hosted controls and real printers remain unverified. Next P16-07 disclose churn limitations. Commercial release remains blocked.
 
 P16-05 · Owner-approved customer group pricing through POS and returns. Applied trading.0004 locally. 46 PostgreSQL tests passed including cross-business rejection, staff denial, minimum, branch, quantity, promotion, stale total and original refund after reassignment. First run had one stale fixture write, corrected without relaxing validation. Next P16-06 receipt access. Commercial release remains blocked.
@@ -11,6 +25,8 @@ P16-03 · Bound ledger API pages and recheck access after nonblocking report rea
 P16-02 · Independent immutable approval for closed shift variances. Local pos.0004 applied. PostgreSQL passed 31 variance, POS, accounting and correction tests including concurrent replay. Only the variance review portion is complete. No automatic financial adjustment. Next P16-03 ledger API and read contention. Commercial release remains blocked.
 
 P16-01 · Private responses use no-store by default. PostgreSQL passed 26 release, ledger, tenant and hardening checks. No migration. Proxy verification is open. Next P16-02 independent shift review. Commercial release remains blocked.
+
+## Historical Phase 15 handover
 
 Started clean at 6269e92. Added [final audit](FINAL_AUDIT_REPORT.md), [remediation register](FINAL_FIX_TASKS.md) and tests/test_phase15_audit.py. Updated status, task tracking, release checklist, known issues and changelog. No settings, application, schema, live data or dependency changes.
 
