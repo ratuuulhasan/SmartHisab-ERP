@@ -1,5 +1,7 @@
 # SmartHisab ERP commercial release checklist · 2026-12-13
 
+Phase 17 passed [six isolated local simulations](BUSINESS_SIMULATION_REPORT.md), 219 PostgreSQL tests including that simulation and 23 Chrome workflows. No change to release approval.
+
 ## Phase 16 · NOT READY · 2026-12-13
 
 218 PostgreSQL tests and 23 Chrome workflows passed after P16-07. No migration drift. The isolated restore ran eight cron commands and prior Phase 12 code read restored invoice and stock. Passenger import, redirect and static checks passed locally. W005 and W021 remain pending domain review. Django check, migrate --check and pip check passed on the local demo environment.

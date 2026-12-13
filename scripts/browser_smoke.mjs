@@ -1,6 +1,6 @@
 // Optional local QA client for Chrome's debugging pipe. No network debugging port.
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
@@ -293,6 +293,12 @@ try {
     await evaluate("document.querySelector('#bank').value='5'; document.querySelector('#cash').value='20'; document.querySelector('#checkout').click()");
     await waitFor("document.querySelector('.receipt')?.textContent.includes('Change 5.05')");
     const receiptUrl = await evaluate("location.href");
+    async function evidence(name) {
+        if (process.env.SIMULATION_SCREENSHOTS !== '1') return;
+        const image = await command('Page.captureScreenshot', {format: 'png', captureBeyondViewport: true}, sessionId);
+        writeFileSync(join('docs', 'simulation-' + name + '.png'), Buffer.from(image.data, 'base64'));
+    }
+    await evidence('receipt');
     for (const paper of ['58mm','80mm','a4']) {
         await command('Page.navigate', {url:receiptUrl.replace('/80mm/', '/' + paper + '/')},sessionId);
         await waitFor("document.querySelector('.receipt')?.textContent.includes('19.95')");
@@ -340,6 +346,7 @@ try {
     await evaluate("document.querySelector('#theme').click()");
     await evaluate("const lang=document.querySelector('#language');lang.value='en';lang.form.requestSubmit()");
     await waitFor("document.documentElement.lang==='en' && document.querySelector('h1')?.innerText==='Business dashboard'");
+    await evidence('dashboard');
     console.log('PASS Chrome bilingual dashboard, live Chart.js datasets, keyboard-accessible data table and responsive width');
     const engagement = books.replace('/books/','/engagement/');
     await command('Page.navigate',{url:engagement+'lead/'},sessionId);

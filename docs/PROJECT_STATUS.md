@@ -1,5 +1,9 @@
 # Project status · 2026-12-13
 
+## Phase 17 · Local business acceptance
+
+P17-01 completed on isolated PostgreSQL. [Six-business simulation](BUSINESS_SIMULATION_REPORT.md) matched 110 journals, 236 pairs, stock, subledgers, profit and balance sheets. All 30 foreign invoice substitutions returned 404. Full regression passed 219 tests in 183.98 seconds. Chrome passed 23 workflows. No runtime changes or migrations. Commercial release remains NOT READY with 13 open audit items including seven P0 gates. Next pending work is P16-08 warehouse access rules and revocation tests.
+
 ## Phase 16 · NOT READY · 2026-12-13
 
 F04 and F06 passed local acceptance. 13 of 15 audit items remain open, including seven P0 gates. F05, F07, F08, F10 and F11 have partial fixes. Earlier status and next-step entries below are historical.

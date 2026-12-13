@@ -1,5 +1,7 @@
 # Open issues
 
+P17-01 found no new discrepancy in the tested cycles. Same-branch warehouse grants, finance approval, staging and the other [open audit items](FINAL_FIX_TASKS.md) still require acceptance. W005 and W021 persist.
+
 P16-07 · Label estimated churn and explain missing suspension history. P15-F10 still requires broader acceptance.
 
 P16-06 · Separate POS receipt permission and distinguish invoicing from delivery. P15-F05 and P15-F08 still requires broader acceptance.

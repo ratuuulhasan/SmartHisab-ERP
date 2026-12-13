@@ -1,5 +1,7 @@
 # Decision record
 
+P17-01 uses six tenants together in a disposable PostgreSQL test database to check foreign IDs. Independent control totals derive from input amounts. Browser evidence uses a separate isolated shop.
+
 P16-07 · Label estimated churn and explain missing suspension history.
 
 P16-06 · Separate POS receipt permission and distinguish invoicing from delivery.

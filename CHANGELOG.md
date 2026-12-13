@@ -1,5 +1,7 @@
 # Changelog
 
+2026-12-13 · P17-01 added repeatable six-business financial and access tests, optional browser screenshots and a simulation report. No production schema changes.
+
 P16-07 · Label estimated churn and explain missing suspension history.
 
 P16-06 · Separate POS receipt permission and distinguish invoicing from delivery.

@@ -1,5 +1,7 @@
 # Verification strategy
 
+P17-01 runs one integrated six-tenant test with python scripts/check_postgres.py --simulation. The normal full suite includes it. See [acceptance evidence](BUSINESS_SIMULATION_REPORT.md) for scenario inputs, browser screenshots and independent ledger assertions.
+
 P14-10 · Run python scripts/check_postgres.py --audit --rollback and python scripts/check_browser.py with CHROME_BIN set. tests/test_phase14_release.py checks every default sitemap URL, Bengali CMS post publication and withdrawal, indexing exclusions, CSRF, operator restrictions and production member trial denial. tests/test_signup.py exercises verified provisioning and tests/test_engagement.py forces a changed signing clock on retry. The restored PostgreSQL drill runs eight commands including sandbox reconciliation without live credentials. Repeat scheduling and mail delivery on an authorized host.
 
 P14-09 · tests/test_support_analytics.py checks normalized and rejected uploads, scoped downloads, closed replies, queue access, published-only search, current terms, prepayment, setup fees, refund idempotency, concurrent limits and churn. scripts/browser_smoke.mjs verifies bilingual 360 px help, keyboard submission, ticket replies and platform cash.
