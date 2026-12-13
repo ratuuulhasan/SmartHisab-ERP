@@ -1,5 +1,9 @@
 # Open issues
 
+## Phase 15 · High · P15-F05 and P15-F11
+
+The ledger API returned identical 31-row results for page 1 and 2. The ledger HTML request locked a business row. Neither ledger response supplied Cache-Control on the local client. No shared-cache disclosure or duplicate financial posting was observed. See [findings](FINAL_AUDIT_REPORT.md) and [acceptance tasks](FINAL_FIX_TASKS.md).
+
 ## K-039 · High · Hosted acceptance pending
 
 Public registration needs approved visible offers, independently approved legal pages and actual verification delivery. This local demo has zero visible offers, no published policy pages and a file mailbox. K-034 and K-022 through K-024 still require hosted evidence. K-026 still blocks usage-based pricing and independent shift variance acceptance. Do not enable customer traffic until these gates and independent reviews are resolved.

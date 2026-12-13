@@ -1,4 +1,12 @@
-# Engineering handover · Phase 14.10 · 2026-12-13
+# Engineering handover · Phase 15 · 2026-12-13
+
+Started clean at 6269e92. Added [final audit](FINAL_AUDIT_REPORT.md), [remediation register](FINAL_FIX_TASKS.md) and tests/test_phase15_audit.py. Updated status, task tracking, release checklist, known issues and changelog. No settings, application, schema, live data or dependency changes.
+
+Reproduce with python manage.py check, python manage.py migrate --check, python -m pip check, python scripts/check_postgres.py --audit --rollback and python scripts/check_browser.py with CHROME_BIN configured. At baseline the PostgreSQL audit passed 205 in 166.39 seconds and Chrome passed 23 workflows. After adding the probes, set PYTEST_ADDOPTS to "-s tests/test_phase15_audit.py" and run python scripts/check_postgres.py on disposable PostgreSQL. Three passed in 25.58 seconds. Clear the variable before a full run. The initial query observation read the log after the next client request had cleared it. The final probe snapshots the queries immediately and measured 23. Read the printed observations even on a green run.
+
+The four crawls saw 439 successful GET responses. They do not exercise every POST or role combination. The ledger API returned the same 31 rows for pages one and two. Treat P15-F05 and P15-F11 as release blockers alongside P14-10B. No commercial sign-off. Await separate authorization before staging or Phase 16.
+
+## Historical handover · Phase 14.10 · 2026-12-13
 
 Clean main 39cb18b through code a18438d. Changed website metadata, discovery endpoints, templates, production settings, signup routing and subscription policy, engagement signing, release scripts and regression tests. Updated project contracts, operator guidance and checklist. No dependencies or migrations added. The local PostgreSQL demo remains migrated through subscriptions.0010. No CMS publications, customer changes or live deployment.
 

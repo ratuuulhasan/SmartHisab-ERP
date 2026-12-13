@@ -1,5 +1,9 @@
 # SmartHisab ERP commercial release checklist · 2026-12-13
 
+## Phase 15 · NOT READY
+
+Independent baseline audit and separate probes are recorded in [FINAL_AUDIT_REPORT.md](FINAL_AUDIT_REPORT.md). Track [P15-F01 through F15](FINAL_FIX_TASKS.md) and P14-10B before pilot consideration. No candidate was promoted.
+
 ## Phase 14.10 decision · NOT READY for commercial release
 
 Use a18438d for isolated review only. No new release tag or production deployment. The older rc.2 evidence below is historical. Keep pilot access closed.

@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 15 · Independent audit · 2026-12-13
+
+Added catalogue and SRS findings, remediation acceptance criteria, bilingual navigation checks, a purchase-to-sale reconciliation and ledger response measurements. No production changes.
+
 ## Unreleased · Phase 14.10 · 2026-12-13
 
 Added bilingual website discovery and default noindex responses, required production public trial verification, stabilized signed opt-out links across retries and expanded isolated release checks. No migration. Hosted and commercial acceptance remain blocked.

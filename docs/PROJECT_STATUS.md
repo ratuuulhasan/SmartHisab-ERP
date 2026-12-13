@@ -1,6 +1,12 @@
 # Project status · 2026-12-13
 
-## Current · P14-10A locally verified · P14-10B blocked
+## Current · P15-A01 complete · Commercial pilot blocked
+
+Independent Phase 15 repository audit of 6269e92. [Report](FINAL_AUDIT_REPORT.md) covers 40 catalogue modules and 10 website areas. Of 150 grouped checks, 101 worked within the tested scope, 25 were partial, 15 missing, one broken and eight untested. See [15 open tasks](FINAL_FIX_TASKS.md). The observed ledger API repeats the same rows on consecutive pages. Additional evidence is required for conditional controls, providers, physical devices and staging.
+
+Fresh PostgreSQL regression 205 passed, separate audit probes 3 passed, Chrome 23 workflows passed. No test failures or migration changes. W005 and W021 remain. No production implementation or deployment. P14-10B remains blocked. Stop before Phase 16. Next pending decision is P15-F01 staging authorization and acceptance scope.
+
+## Historical · P14-10A locally verified · P14-10B blocked
 
 Phase 14.10 code a18438d adds public discovery, private indexing restrictions, a verified production trial gate and stable retry links. PostgreSQL audit passed 205 tests. The focused run passed 33 overlapping tests and Chrome passed 23 workflows. No failed tests. Eight restored cron commands, previous-code reads and offline Passenger checks passed. No migration changes. Deployment warnings W005 and W021 remain.
 
