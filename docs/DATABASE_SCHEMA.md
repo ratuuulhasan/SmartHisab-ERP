@@ -1,5 +1,7 @@
 # Relational design
 
+Trading 0004 adds an optional protected price group on customer contacts with a composite business foreign key and a customer-role check. Existing contacts keep general pricing.
+
 pos.0004_variance_approval adds one immutable approval per closed shift with a nonzero difference. PostgreSQL enforces the composite business and shift reference, independent reviewer, reason and immutability. No historical approvals are inferred.
 
 P14-10 · No schema changes. The sitemap selects live CMS keys and default public routes. No search tables, customer exports or new token storage.

@@ -1,5 +1,7 @@
 # Project status · 2026-12-13
 
+P16-05 · Owner-approved customer group pricing through POS and returns. Applied trading.0004 locally. 46 PostgreSQL tests passed including cross-business rejection, staff denial, minimum, branch, quantity, promotion, stale total and original refund after reassignment. First run had one stale fixture write, corrected without relaxing validation. Next P16-06 receipt access. Commercial release remains blocked.
+
 P16-04 · Meter one unit per successful new POS sale across branches per coverage term. 54 PostgreSQL tests passed including contention, failed posting rollback, replay, collections, expiry and changed limits. No migration or historical backfill. Two provisional tests for a discarded sales freeze had fixture errors before the owner defined the billable event. Original billing tests restored. Next P16-05 owner-assigned customer pricing. Commercial release remains blocked.
 
 P16-03 · Bound ledger API pages and recheck access after nonblocking report reads. 19 PostgreSQL ledger, reporting, accounting and contract tests passed. 31 rows split 25 and 6 with stable balances, full authorized export, 28 HTML queries and zero business row locks. Concurrent posting and revocation passed. No migration. Production load evidence remains open. Next P16-04 prevent sale of unsupported usage caps. Commercial release remains blocked.

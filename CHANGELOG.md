@@ -1,5 +1,7 @@
 # Changelog
 
+P16-05 · Owner-approved customer group pricing through POS and returns.
+
 P16-04 · Meter one unit per successful new POS sale across branches per coverage term.
 
 P16-03 · Bound ledger API pages and recheck access after nonblocking report reads.

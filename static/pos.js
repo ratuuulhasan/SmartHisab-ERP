@@ -45,6 +45,7 @@ function settlement() {
 async function preview() {
     const version = ++previewVersion;
     quote = null;
+    for (const price of el("cart").querySelectorAll("output")) price.textContent = "";
     settlement();
     el("total").textContent = cart.length ? "Calculating…" : "Total · 0.00 BDT";
     if (!cart.length) return;
@@ -52,6 +53,10 @@ async function preview() {
         const result = await request("preview/",body());
         if (version !== previewVersion) return;
         quote = result;
+        for (const line of quote.lines) {
+            const price = el("cart").querySelector('output[data-variant="'+line.variant+'"]');
+            if (price) price.textContent = "Unit price · " + line.price + " BDT";
+        }
         el("total").textContent = "Total · " + quote.total + " BDT · Tax " + quote.tax;
         settlement();
     } catch (error) { if (version === previewVersion) show(error.message); }
@@ -76,6 +81,9 @@ function renderCart() {
         }
         field("Quantity","qty",".000001",".000001");
         if (station.dataset.discounts === "1") field("Line discount (BDT)","discount",".01","0");
+        const price = document.createElement("output");
+        price.dataset.variant = item.variant;
+        row.append(price);
         el("cart").append(row);
     }
     preview();
@@ -89,7 +97,7 @@ function add(item) {
 async function search() {
     const version = ++searchVersion;
     try {
-        const rows = await request("items/?q="+encodeURIComponent(el("search").value));
+        const rows = await request("items/?customer="+encodeURIComponent(el("customer").value)+"&q="+encodeURIComponent(el("search").value));
         if (version !== searchVersion) return;
         el("products").replaceChildren(...rows.map(item => button(
             item.name+" · "+item.sku+" "+item.options+" · "+item.price,() => add(item))));
@@ -126,6 +134,7 @@ for (const form of station.querySelectorAll("[data-action]")) {
 }
 if (el("scan")) {
     el("search").addEventListener("input",search);
+    el("customer").addEventListener("change",search);
     el("scan").addEventListener("submit",event => {
         event.preventDefault();
         const code = el("search").value.trim();
@@ -133,7 +142,7 @@ if (el("scan")) {
         el("search").value = "";
         queuedScans++;
         scanQueue = scanQueue.then(async () => {
-            const rows = await request("items/?barcode="+encodeURIComponent(code));
+            const rows = await request("items/?customer="+encodeURIComponent(el("customer").value)+"&barcode="+encodeURIComponent(code));
             if (!rows.length) throw new Error("Unknown barcode: " + code);
             add(rows[0]);
         }).catch(error => show(error.message)).finally(() => {
@@ -156,7 +165,7 @@ if (el("scan")) {
         const d = await request("draft/"+b.dataset.draft+"/");
         saved = {draft:d.id,revision:d.revision};
         cart = d.cart.lines.map(item => ({...d.lines.find(x=>x.variant===item.variant),...item}));
-        el("customer").value = d.cart.customer || ""; el("notes").value = d.cart.notes;
+        el("customer").value = d.cart.customer || ""; search(); el("notes").value = d.cart.notes;
         if (el("tracking")) el("tracking").value = d.cart.tracking || "";
         if (el("discount")) el("discount").value = d.cart.discount;
         if (el("promotion")) el("promotion").value = d.cart.promotion || "";

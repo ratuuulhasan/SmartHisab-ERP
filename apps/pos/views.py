@@ -47,7 +47,12 @@ def station(request,business,branch):
 @api_view(["GET"])
 def lookup(request,business,branch):
     ctx = scope(request.user,request.session,business,branch)
-    rows = variants(ctx).filter(product__active=True)
+    group = None
+    if value := request.query_params.get("customer"):
+        pk = serializers.IntegerField(min_value=1, max_value=2**63-1).run_validation(value)
+        group = get_object_or_404(Contact.objects.select_related("price_group"),
+                                  business=ctx.business, customer=True, pk=pk).price_group
+    rows = variants(ctx, group=group).filter(product__active=True)
     if code := request.query_params.get("barcode"):
         rows = rows.filter(barcode__iexact=code.strip())
     elif query := request.query_params.get("q","").strip():

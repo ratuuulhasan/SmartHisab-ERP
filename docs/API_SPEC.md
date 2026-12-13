@@ -1,5 +1,7 @@
 # API contract
 
+P16-05 · GET /api/v1/pos/<business>/<branch>/items/ accepts an optional in-business customer ID for quantity-one prices. Preview and checkout accept customer at cart level. Only variant, qty and discount belong on each line. Use the preview price for actual quantity.
+
 P16-03 · GET /api/v1/books/{business}/{branch}/reports/ledger/ returns a one-based page of 25 rows sorted by business date, document and journal pair. Use page=2 with unchanged filters. Top-level count, page, page_size, next and previous accompany tables. Links are page numbers or null. Invalid page numbers return 400 and out-of-range pages return 404. Running balances include earlier pages. Each request sees its own snapshot. For an entire statement use the separate authorized export. Other financial table shapes are unchanged.
 
 P14-10 · GET or HEAD /robots.txt and /sitemap.xml are anonymous. Regular public CMS routes accept lang=en or lang=bn for a single response. Do not put identifiers or tracking values into canonical URLs. All responses without an explicit public page designation receive X-Robots-Tag noindex, nofollow, noarchive.

@@ -25,9 +25,12 @@ class Contact(NamedRecord):
     customer = models.BooleanField(default=False)
     supplier = models.BooleanField(default=False)
     credit_limit = amount()
+    price_group = link("catalogue.PriceGroup", null=True, blank=True)
 
     class Meta(NamedRecord.Meta):
         constraints = [*NamedRecord.Meta.constraints,
+                       models.CheckConstraint(condition=Q(customer=True) | Q(price_group__isnull=True),
+                                              name="customer_pricing_only"),
                        models.CheckConstraint(condition=Q(customer=True) | Q(supplier=True), name="contact_has_role"),
                        models.CheckConstraint(condition=Q(credit_limit__gte=0), name="credit_limit_positive")]
 

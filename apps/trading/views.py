@@ -12,7 +12,9 @@ from rest_framework import serializers
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
-from apps.catalogue.models import Variant
+from apps.catalogue.models import PriceGroup, Variant
+from apps.subscriptions.policy import policy
+from django.core.exceptions import PermissionDenied
 from config.api_errors import error_response
 from apps.tenants.models import AccessEvent, Warehouse
 from . import services
@@ -22,7 +24,23 @@ from .models import Balance, Contact, Document, JournalTransfer, Movement
 class ContactForm(forms.ModelForm):
     class Meta:
         model = Contact
-        fields = ["name","customer","supplier","credit_limit"]
+        fields = ["name","customer","supplier","credit_limit","price_group"]
+
+    def __init__(self, ctx, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        allowed = ctx.owner and policy(ctx.business).permits("catalogue", "write")
+        if self.is_bound and "price_group" in self.data and not allowed:
+            raise PermissionDenied
+        if not allowed or (self.is_bound and "price_group" not in self.data):
+            self.fields.pop("price_group")
+        else:
+            self.fields["price_group"].queryset = PriceGroup.objects.filter(business=ctx.business).order_by("name")
+
+    def clean(self):
+        data = super().clean()
+        if data.get("price_group") and not data.get("customer"):
+            self.add_error("price_group", "Only customers can receive group pricing.")
+        return data
 
 
 @transaction.atomic
@@ -30,7 +48,8 @@ def save_contact(request, business, branch, pk):
     ctx = services.scope(request.user, request.session, business, branch, "contact.edit", write=True)
     row = get_object_or_404(Contact, business=ctx.business, pk=pk) if pk else Contact(business=ctx.business)
     old_roles = row.customer, row.supplier
-    form = ContactForm(request.POST, instance=row)
+    previous_group = row.price_group_id
+    form = ContactForm(ctx, request.POST, instance=row)
     if form.is_valid():
         if pk and ((old_roles[0] and not row.customer) or (old_roles[1] and not row.supplier)):
             form.add_error(None, "Existing contact roles must be retained.")
@@ -42,6 +61,9 @@ def save_contact(request, business, branch, pk):
             form.add_error("name", "This contact already exists.")
         else:
             form.save()
+            if previous_group != row.price_group_id:
+                AccessEvent.objects.create(business=ctx.business, actor=request.user,
+                                           action="contact.pricing", target_id=row.pk)
             AccessEvent.objects.create(business=ctx.business, actor=request.user, action="contact.save", target_id=row.pk)
             return form, True
     return form, False
@@ -56,7 +78,7 @@ def contact(request, business, branch, pk=None):
         if saved:
             return redirect("trade", business, branch)
     else:
-        form = ContactForm(instance=get_object_or_404(Contact, business=ctx.business, pk=pk) if pk else None)
+        form = ContactForm(ctx, instance=get_object_or_404(Contact, business=ctx.business, pk=pk) if pk else None)
     return render(request, "trading/contact.html", {"form": form,"ctx":ctx})
 
 

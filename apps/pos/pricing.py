@@ -16,6 +16,12 @@ def currency(**kwargs):
 
 
 class Item(serializers.Serializer):
+    def to_internal_value(self, data):
+        attrs = super().to_internal_value(data)
+        if set(data) - set(self.fields):
+            raise serializers.ValidationError("Unexpected sale line fields.")
+        return attrs
+
     variant = serializers.IntegerField(min_value=1)
     qty = serializers.DecimalField(max_digits=18, decimal_places=6, min_value=Decimal(".000001"))
     discount = currency(default=Decimal("0.00"))
@@ -70,14 +76,14 @@ def validated(serializer, raw):
 def price_cart(ctx, data):
     customer = None
     if data["customer"]:
-        customer = get_object_or_404(Contact, business=ctx.business, customer=True, pk=data["customer"])
+        customer = get_object_or_404(Contact.objects.select_related('price_group'), business=ctx.business, customer=True, pk=data["customer"])
     if (data["discount"] or any(item["discount"] for item in data["lines"])) and not ctx.allows("pos.discount"):
         raise PermissionDenied("Discount permission is required.")
     rows = []
     subtotal = Decimal(0)
     default_tax = Progress.objects.filter(business=ctx.business).only("rate", "inclusive").first()
     for item in data["lines"]:
-        v = get_object_or_404(variants(ctx, quantity=item["qty"]), product__active=True, pk=item["variant"])
+        v = get_object_or_404(variants(ctx, group=customer.price_group if customer else None, quantity=item["qty"]), product__active=True, pk=item["variant"])
         price = selling_price(v)
         gross = money(price * item["qty"])
         base = gross - item["discount"]
