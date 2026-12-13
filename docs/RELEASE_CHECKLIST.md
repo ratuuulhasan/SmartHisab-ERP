@@ -1,5 +1,9 @@
 # SmartHisab ERP commercial release checklist · 2026-12-12
 
+## Local addendum · 2026-12-13 · P14-05
+
+Passed 164 PostgreSQL tests, 17 Chrome workflows, migration checks, isolated restore, four cron jobs, prior-code read, Passenger and 43 static assets. HSTS W005 and W021 remain. Before accepting money configure verified receiving accounts, check statement matching, review evidence retention and perform hosted acceptance. No live transfer or provider validation. See [operations and rollback](MANUAL_CHECKOUT.md).
+
 ## Local addendum · 2026-12-13 · P14-04
 
 161 PostgreSQL tests and 16 Chrome workflows passed including onboarding. Restore, prior-code read, cron smoke, Passenger and static checks passed locally. Apply onboarding.0001_initial before serving POS. Verify owner resume, branch selection and product tax overrides on the target host. Review W005 and W021 with domain operators. No commercial clearance or hosted deployment.

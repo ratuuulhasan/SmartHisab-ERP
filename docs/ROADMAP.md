@@ -10,7 +10,7 @@ One bounded delivery per instruction. Local development can proceed on the Phase
 |14.2|[Website CMS](WEBSITE_CMS.md)|14.1 and platform grants|Publish approved revisions, reject stale changes, sanitize assets, isolate drafts by language and audit changes.|
 |14.3|Pricing, signup and provisioning|14.2, billing editions and identity|Compare approved offers, verify required contacts and provision a tenant exactly once under concurrency.|
 |14.4|Onboarding wizard|14.3 tenant defaults|Persist twelve steps, validate access, skip and revisit optional work, reuse locations and resume safely. Verified locally in P14-04.|
-|14.5|Subscription checkout and manual payment|14.3–4, billing snapshots and private evidence|Recompute fees and coupons, reject duplicate proofs and issue one receipt per verified payment.|
+|14.5|[Subscription checkout and manual payment](MANUAL_CHECKOUT.md)|14.3–4, billing snapshots and private evidence|Recompute fees and coupons, reject duplicate proofs and issue one receipt per verified payment.|
 |14.6|Automatic gateway adapters|14.5 and provider documentation|Test amount, currency, signatures, retries and reconciliation in sandbox. Require provider acceptance before activation.|
 |14.7|Subscription portal and renewal|14.5–6 and entitlement policies|Verify owner scope, lifecycle, reminder deduplication, export, receipts, plan changes and cancellation.|
 |14.8|Live demo and leads|14.2–7 and consent policy|Isolate expiring demos, prevent external effects and verify reset, referral attribution and lead access.|

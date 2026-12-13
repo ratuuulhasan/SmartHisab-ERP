@@ -8,7 +8,7 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 |P14-02|completed|Website CMS. Verified operator scope, drafts, publication, media, sanitization and audit. 144 tests and 14 Chrome workflows passed. See K-030.|
 |P14-03|completed|Recovered and verified opt-in public editions, contact verification, concurrent trial activation and atomic defaults. See SIGNUP.md and K-031.|
 |P14-04|completed|Twelve setup steps, scoped defaults, industry templates, resume, skip and revisit. 161 PostgreSQL tests and 16 Chrome workflows passed locally. See K-032.|
-|P14-05|in-progress|After P14-03/04 verify fees, coupons, proof privacy, approval replay and one receipt per settlement|
+|P14-05|completed|After P14-03/04 verified fees, coupons, proof privacy, approval replay and one receipt per settlement. 164 PostgreSQL tests and 17 Chrome workflows passed. See K-033.|
 |P14-06|pending|Automatic gateway adapters|
 |P14-07|pending|Subscription portal and renewal|
 |P14-08|pending|Live demo and leads|

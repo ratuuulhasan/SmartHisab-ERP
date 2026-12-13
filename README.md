@@ -1,5 +1,7 @@
 # SmartHisab ERP
 
+For subscription invoices, transfer instructions and independent approval see [manual checkout](docs/MANUAL_CHECKOUT.md). Configure authorized destinations before accepting payments.
+
 Business owners can open a business at /app/ and choose Start setup or Resume setup. See the [twelve-step guide](docs/ONBOARDING.md). Apply all migrations before starting the application.
 
 Phase 14.3 adds [public pricing and verified trial signup](docs/SIGNUP.md). Operators can manage [public offers](http://127.0.0.1:8000/platform/offers/) separately from subscription billing. No offer is enabled by migration.

@@ -1,5 +1,7 @@
 # API contract
 
+P14-05 · POST /api/v1/subscriptions/renew/ also returns subtotal, setup_fee and discount as decimal strings. Owner HTML routes under /billing/<business>/ include receipt/<invoice>/ for multipart submission and documents/<invoice>/invoice/ or documents/<invoice>/receipt/ for private downloads. Platform operators review at /platform/verify/<payment>/ and inspect normalized PNGs at /platform/proof/<payment>/. CSRF applies to browser writes.
+
 P14-04 · Session route workspace:setup at /app/setup/<business>/ serves private HTML. GET reads progress. CSRF-protected POST accepts action (save, skip, resume or revisit), version, step, branch and step fields or revisit target. Success redirects. Invalid or stale input returns 400, access denial 403, mismatched business 404.
 
 14.3 session HTML endpoints use CSRF for writes. GET /pricing/ projects explicitly listed editions. Platform-only /platform/offers/ lists editions and /platform/offers/{edition_id}/ supports GET and POST. GET /signup/?plan={offer_id} selects an offer. POST /signup/ accepts owner, shop, sector, email, phone, offer, terms_id and accepted. POST /signup/verify/ accepts email_code, conditional phone_code, password and confirm with the initiating session. Success redirects to /signup/complete/ then requires sign-in. Rate limits return 429. No client-controlled business, trial length, payment status or price is accepted.

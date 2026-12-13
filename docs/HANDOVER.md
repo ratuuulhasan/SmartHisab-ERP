@@ -1,4 +1,14 @@
-# Engineering handover · Phase 14.4 · 2026-12-13
+# Engineering handover · Phase 14.5 · 2026-12-13
+
+GitHub main includes a1869bb for signup and onboarding and c37b072 for manual checkout. Previous delivery blockers below are historical. No production deployment. Changed subscriptions models, billing, forms, views, API, routes, templates, shared website image validation, browser fixtures, subscription tests and operating documentation. See [manual checkout](MANUAL_CHECKOUT.md).
+
+Run `python manage.py migrate --noinput`, `python manage.py migrate --check`, `python manage.py makemigrations --check --dry-run`, `python manage.py check` and `python -m pip check`. Local subscriptions.0007_manual_checkout applied. No drift or dependency issues. The local demo returned 200 for owner checkout, redirected anonymous requests to login and has one sellable price. Both payment methods remain disabled until authorized instructions are saved.
+
+Verification used `python scripts/check_postgres.py --audit --rollback` and `python scripts/check_browser.py` with CHROME_BIN set. After a startup timeout Chrome exposed missing GET defaults. Fixed the unbound form and verified all 17 workflows. First full run had 161 passes and three failures involving JPEG handling and the previous unconfigured browser form fixture. Updated the validator and portal test. Focused subscription tests passed 17 cases. Final full run passed 164 in 134.43 seconds. W005 and W021 remain.
+
+Stop here. Next only after approval is P14-06. Begin by reviewing official provider sandbox requirements and existing integration contracts before wiring automatic payment verification.
+
+## Historical · Phase 14.4
 
 P14-04 completed locally. Preserve both unstaged phases including apps/signup and apps/onboarding. Git delivery remains pending following the earlier review described below. No deployment. Added onboarding model, migration, services, forms, workspace route, templates and CSS, shared industry defaults, signup reuse, POS default tax, tests/test_onboarding.py and scripts/browser_smoke.mjs coverage. See [owner instructions](ONBOARDING.md).
 

@@ -1,5 +1,7 @@
 # Security boundaries
 
+P14-05 · Active selected owners submit only through configured methods. The independent superuser compares to an external statement. Serve normalized proof only through the audited platform guard with no-store. PostgreSQL limits verified references, invoice settlements and evidence hashes. Never log evidence or enter credentials in review notes.
+
 P14-04 · Resolve current membership, owner, active tenant, saved locations and subscription writes on the server. Require the corresponding feature to save or revisit optional tasks. Compare the submitted branch and version under lock. Persist setup audit events atomically.
 
 The registration challenge belongs to the initiating Django session. Rate-limit by source and hashed contact keys. Use eight-digit random channel-specific codes with keyed digests, a 15-minute validity window and five failed code comparisons. Require a second code when SMS verification is enabled. Never accept an application ID or tenant ID from the verification form. Validation and provisioning failures must not create an active identity. Completion does not establish an authenticated session. Keep development mail private, exclude codes and phone numbers from operational logs and expire pending applications via cron.

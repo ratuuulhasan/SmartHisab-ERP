@@ -1,5 +1,7 @@
 # Install SmartHisab ERP on Python-enabled cPanel
 
+For P14-05 apply subscriptions.0007_manual_checkout before serving the new code. Configure and verify manual payment destinations under Platform settings. Include PostgreSQL evidence in restricted backups. See [operating procedure](MANUAL_CHECKOUT.md).
+
 For Phase 14.2 back up PostgreSQL including website revisions, inspect the migration plan, apply website.0001_initial before switching code, collect static files and restart Passenger. Route /website/images/ through Django and keep draft previews behind platform authentication. Disable proxy caching of CMS responses. Verify host request caps allow a 1 MiB image plus form overhead. Check publication and withdrawal with a separate anonymous browser. The schema is additive. Preserve revision data on code rollback.
 
 ## Prerequisites

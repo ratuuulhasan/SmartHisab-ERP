@@ -1,10 +1,14 @@
 # Project status · 2026-12-13
 
-## Current · P14-04 completed locally
+## Current · P14-05 completed locally and pushed
+
+Manual checkout, private proof review, idempotent paid coverage and receipt downloads are in c37b072. Migration subscriptions.0007_manual_checkout applied locally. Final verification passed 164 PostgreSQL tests and 17 Chrome workflows. No outstanding test failures. HSTS warnings W005 and W021 and operational limits K-033 remain. No real transfer or deployment. Stop here. Next only on instruction is P14-06 automatic payment adapters.
+
+## Historical · P14-04 completed locally
 
 Twelve-step owner setup, resume, optional revisits, industry templates and configuration passed 161 PostgreSQL tests and 16 Chrome workflows. No outstanding test failures. Local signup and onboarding initial migrations are applied. No model drift. Demo owner setup returned 200. K-032 records scope. HSTS warnings W005 and W021 remain.
 
-Delivery pending for 14.3 and 14.4 at local HEAD 69df272 after earlier automatic review rejected direct main delivery. No deployment. Stop here. Next only on instruction is P14-05 subscription checkout and manual payment. Entries below describe earlier boundaries.
+Delivery of 14.3 and 14.4 completed in a1869bb following renewed user authorization. No deployment. Entries below describe earlier boundaries.
 
 ## Phase 14.3 · P14-03 recovered and completed locally
 

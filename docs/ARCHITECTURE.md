@@ -1,5 +1,7 @@
 # System architecture
 
+P14-05 · Existing subscriptions.billing owns invoice issue and locked settlement. Customer and operator views share immutable records. Evidence normalization precedes the business lock. No external provider event or new worker is required.
+
 P14-04 · apps.onboarding coordinates tenant, industry and POS services in an atomic step. Signup and setup share industry templates. Operational data remains in the owning modules. See [setup flow](ONBOARDING.md).
 
 Phase 14.3 adds apps.signup to the modular monolith. Public offer selectors use explicit approvals and the existing subscription editions and prices. A session holds a random application identifier. Verification rechecks published terms and subscription availability under PostgreSQL locks before calling the tenant and subscription services. Provider calls run outside financial and provisioning transactions. No payment is posted during trial activation.

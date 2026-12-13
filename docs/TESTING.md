@@ -1,5 +1,7 @@
 # Verification strategy
 
+P14-05 · tests/test_manual_checkout.py exercises first fees, coupon rounding, invalid evidence, method controls, active tenant scope, private operator access, repeated approvals and duplicate-image rollback. Existing subscription race tests exercise concurrent verification. Chrome submits a bank reference and switches to a separate operator for approval.
+
 P14-04 · tests/test_onboarding.py covers new and existing businesses, stale and concurrent saves, scope, cancellation, location limits, tax precedence and skipped tasks. The Chrome suite exercises mobile onboarding from signup, pause and resume, reuse, optional skips and Bangla review. See HANDOVER.md for commands.
 
 P14-03 includes tests/test_signup.py for operator and public boundaries, confirmed email, optional SMS, activation retries, stale consent, revoked offers, expiry cleanup, throttling, CSRF, rollback and concurrent completion via independent PostgreSQL connections. Chrome uses synthetic terms, a trial offer and a temporary mailbox in the disposable fixture. Never approve a customer-facing package or legal terms to run these tests.

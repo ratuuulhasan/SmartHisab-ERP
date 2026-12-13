@@ -1,5 +1,7 @@
 # Feature catalogue
 
+P14-05 · [Manual checkout](MANUAL_CHECKOUT.md) includes optional first-time fees, coupon discounts, bank transfer and mobile banking instructions, private proof review and printable HTML documents.
+
 P14-04 · English and Bangla workspace setup for existing and new businesses, industry presets, location reuse, POS defaults, linked catalogue, inventory and team tasks, plus a resumable checklist.
 
 14.3 adds [approved public pricing and verified trials](SIGNUP.md). Operators control visibility separately from private plan sales. Registration verifies email and optionally phone, validates the accepted terms revision and creates initial operating records in one transaction.

@@ -1,5 +1,7 @@
 # Posting and commercial rules
 
+P14-05 · While no paid coverage exists, add the cycle price’s setup fee. Deduct the coupon percentage from the cycle amount only, rounded half up to cents. Reject nonpositive totals and overflow. Approval under the business lock verifies amount, currency and proof integrity. Extend from the latest dated term end or now, whichever is later.
+
 P14-04 · POS uses an explicit product tax rule first, then the saved business default, otherwise zero. Setup creates no balances. The summary distinguishes skipped steps from completed ones.
 
 Website publication follows the [editor workflow](WEBSITE_CMS.md). Public labels have no effect on commercial terms. A language-specific post requires a published category. An active category cannot be withdrawn while it has live posts. Legal and testimonial publication requires operator confirmation of external review or consent.

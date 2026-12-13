@@ -1,5 +1,9 @@
 # Open issues
 
+## K-033 · Manual checkout operations
+
+Local demo has no authorized transfer instructions. Configure them in Platform settings before accepting submissions. Independent statement matching, proof retention policy and target-host acceptance remain operational gates. Image hashing cannot detect modified copies. Legacy invoice names fall back to current labels. See [manual checkout](MANUAL_CHECKOUT.md).
+
 ## K-032 · Setup scope
 
 Only BDT and Asia/Dhaka are supported. Progress confirms conditions when saved and does not monitor later deletions or stock depletion. Existing receipts can satisfy the stock step. A zero location allowance blocks required location creation. Hosted browser acceptance remains outstanding.

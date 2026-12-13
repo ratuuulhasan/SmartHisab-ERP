@@ -1,5 +1,9 @@
 # Decision record
 
+## P14-05 · Manual settlement
+
+Reuse the immutable invoice and verified payment as receipt data. Store bounded normalized proof inside PostgreSQL for transactional visibility and backup. Use the existing active-owner billing policy so expired accounts can pay without acquiring module access. Preserve the legacy internal manual submission signature. Web submissions require configured channels.
+
 ## P14-04 · Shared owner checklist
 
 Serialize progress through the existing business lock and a form version. One checklist per tenant lets owners resume across devices. Share industry defaults with signup and preserve the option to keep existing settings. Delegate operational transactions to their existing services.

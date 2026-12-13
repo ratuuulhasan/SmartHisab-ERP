@@ -1,5 +1,7 @@
 # Software requirements specification
 
+FR-030 · Owners can obtain a priced subscription invoice, submit a manual payment and download a verified receipt. An independent platform operator checks settlement. Replays cannot extend coverage twice.
+
 FR-029 · Owners can resume twelve setup steps per business after logout, skip optional tasks and return to them. Reuse provisioned resources, validate branch and edition on writes and reject conflicting submissions. See [onboarding](ONBOARDING.md).
 
 FR-028 · Public pricing must match available approved editions. Require published terms, verified contact and validated password before granting a trial. Concurrent completion creates exactly one tenant, owner membership and trial. A failed initialization leaves no partial tenant. Preserve existing operator and member access.

@@ -1,5 +1,7 @@
 # Relational design
 
+subscriptions.0007_manual_checkout adds setup_fee to Price and Invoice, billed_to and plan_label snapshots, PlatformSettings instructions and Payment method, evidence bytes and hash. A partial unique index covers verified nonempty hashes. Verified Payment and its paid Invoice supply the permanent receipt identity and coverage.
+
 onboarding.0001_initial · Progress uses business as its primary key. Scoped branch and warehouse foreign keys, template, completed and skipped JSON lists, version, update time and inclusive tax flag with decimal rate 0–100. Warehouse requires a branch. The service checks the selected pair. No initial progress backfill.
 
 14.3 · signup.0001_initial. Offer references one immutable subscription edition and stores listing visibility, branch and warehouse names and register prefix. Application has a UUID, owner and contact details, requested sector, offer, protected terms revision, consent timestamp, code digests, expiration, failed attempts and verified business link. PostgreSQL enforces uniqueness of completed email and verified phone, one application per linked business and agreement between verification and business presence. No data migration or automatic publication.

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · Phase 14.5 · 2026-12-13
+
+Added configurable first-paid setup fees, invoice snapshots, bank and mobile instructions, protected payment evidence, operator statement review and downloadable HTML invoices and receipts. Fixed JPEG handling in the shared image validator. Apply subscriptions.0007_manual_checkout and configure the payment channels.
+
 ## Unreleased · Phase 14.4 · 2026-12-13
 
 Added bilingual owner setup with saved progress, optional revisits, industry presets shared with signup, scoped location reuse and configurable default POS tax. Requires onboarding.0001_initial before serving requests.
