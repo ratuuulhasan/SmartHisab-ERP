@@ -1,5 +1,7 @@
 # Public pricing and trial signup
 
+P14-10 · Production requires verified trial signup. With no approved offers the signup path stays closed. Member-only accounts may create pending workspaces, with no trial entitlements. Operator provisioning is separate.
+
 ## Enable a listing
 
 1. Sign in as an active superuser. Open **Platform → Publish package**. Set actual prices for one or more billing cycles, the currency, product features, trial and grace periods and limits. Include branch and warehouse access with capacity for at least one owner, branch and warehouse for trial signup.

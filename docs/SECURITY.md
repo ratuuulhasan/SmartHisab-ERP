@@ -1,5 +1,7 @@
 # Security boundaries
 
+P14-10 · Apply ownership, branch permissions and entitlement checks regardless of search headers. Indexing is opt-in. Crawlers can read the noindex response on login and restricted routes. Production self-service creation stays pending outside verified enrollment. Check source IP handling, private file routing and TLS on the actual host. Keep unsubscribe paths out of logs.
+
 P14-09 · Attachments require selected active ownership or the active platform superuser route. Bind ticket and reply together, normalize to PNG, prevent caching, audit downloads and conceal author addresses. A summary grant confers no ticket privileges. Owner billing support remains available on expiry. Keep guides public and ticket content private.
 
 P14-08 · A session-held capability, server expiry and row locks isolate simulated sales. Demo reset never grants an ERP identity or extends expiry. Superuser authorization protects platform sales notes and contacts. Separate contact and tracking consent. Never match an inquiry by email alone or accept client-provided lead ownership.

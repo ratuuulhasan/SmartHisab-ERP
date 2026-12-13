@@ -1,4 +1,26 @@
-# SmartHisab ERP commercial release checklist · 2026-12-12
+# SmartHisab ERP commercial release checklist · 2026-12-13
+
+## Phase 14.10 decision · NOT READY for commercial release
+
+Use a18438d for isolated review only. No new release tag or production deployment. The older rc.2 evidence below is historical. Keep pilot access closed.
+
+### Passed locally
+
+- [x] 205 PostgreSQL tests covering tenant and branch permissions, owner recovery, checkout, payments, expiry, trial verification, onboarding and CMS publication. A separate focused run passed 33 overlapping tests including final trial changes. No test failures.
+- [x] 23 Chrome workflows including mobile bilingual navigation, trial signup, resumable setup, operator payment review and subscription reports.
+- [x] Verified sitemap visibility, withdrawal, canonical and Open Graph metadata, private noindex responses, CSRF denial, production member trial denial and clock-independent SMS retry links.
+- [x] PostgreSQL upgrade, synthetic dump and restore, eight command invocations and previous-code reads. Offline Passenger import, HTTPS redirect, verified TLS database configuration, secure cookie flags, 43 static files and invalid configuration rejection. See [handover](HANDOVER.md) for exact commands.
+- [x] pip check and advisory snapshot for 23 PyPI pins plus the npm test lock. See [inventory](THIRD_PARTY.md).
+
+### Failed or incomplete gates
+
+- [ ] High · K-039. Demo has zero visible offers, no published legal policies and a file mailbox. Obtain approved pricing, terms, refund, retention and privacy content. Test delivery and verification with consent before opening registrations.
+- [ ] High · K-026. No defined production usage-unit emitter or independent shift variance approval. Exclude the affected promises until resolved and accepted.
+- [ ] High · K-034. Manual approval is locally tested. SSLCommerz and aamarPay need authorized hosted sandbox testing. bKash and Nagad remain test doubles. Verify signed events, duplicate processing and reconciliation with each approved provider. Never infer paid coverage from sandbox success.
+- [ ] High · K-022 through K-024. With staging approval rehearse PostgreSQL TLS, Passenger, CSRF, privileged access, private file protection, SMTP, real cron timing, encrypted off-host restore, private media and rollback. Obtain independent security, accounting, privacy and operations sign-offs.
+- [ ] Medium · K-040. Review HSTS W005 and W021 with the domain owner. Verify search console, proxy caching, language selection, mobile devices and assistive navigation. Review K-038 reporting assumptions.
+
+Use [installation](CPANEL_DEPLOYMENT.md) and [backup and rollback](RECOVERY.md). Record evidence and approve a controlled pilot separately. Wider commercial release requires a successful monitored pilot.
 
 ## Local addendum · 2026-12-13 · P14-09
 

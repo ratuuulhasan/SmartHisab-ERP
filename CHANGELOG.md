@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · Phase 14.10 · 2026-12-13
+
+Added bilingual website discovery and default noindex responses, required production public trial verification, stabilized signed opt-out links across retries and expanded isolated release checks. No migration. Hosted and commercial acceptance remain blocked.
+
 ## Unreleased · Phase 14.9 · 2026-12-13
 
 Added private ticket screenshots, category and priority filters, localized CMS help search and platform subscription analytics. Operators can record externally confirmed refunds. Apply subscriptions.0010_support_center before serving traffic. See docs/SUPPORT_ANALYTICS.md.

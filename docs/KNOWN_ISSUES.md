@@ -1,12 +1,20 @@
 # Open issues
 
+## K-039 · High · Hosted acceptance pending
+
+Public registration needs approved visible offers, independently approved legal pages and actual verification delivery. This local demo has zero visible offers, no published policy pages and a file mailbox. K-034 and K-022 through K-024 still require hosted evidence. K-026 still blocks usage-based pricing and independent shift variance acceptance. Do not enable customer traffic until these gates and independent reviews are resolved.
+
+## K-040 · Medium · Discovery and delivery verification
+
+Check the primary hostname, proxy response headers, sitemap retrieval and search console results after authorized staging. Language overrides apply to individual pages. Reassess sitemap splitting before reaching crawler size limits. Rehearse consent revocation and retry behavior with the real messaging adapter.
+
 ## K-038 · SaaS reporting scope and support operations
 
 Reconcile recorded refunds against external statements manually. Churn uses historical coverage dates without historical suspension flags. Sector grouping reflects current classification. Review screenshot retention, backup access and storage growth, and load-test the in-memory current-term summary at target business count before rollout.
 
-## K-037 · Existing CRM retry payload changes across seconds
+## K-037 · Corrected locally in P14-10 · SMS opt-out payload
 
-During the Phase 14.8 regression run, test_adapter_retry_idempotency_and_ambiguous_delivery failed with different signed unsubscribe links on the same SMS idempotency key. An isolated clock check reproduced identical tokens within one second and different tokens one second apart with identical decoded payloads. apps/engagement/notifications.py regenerates the signed token on dispatch. This affects the separate tenant CRM. No outbound messaging is used by Phase 14.8. Before enabling live CRM SMS, address stable rendering across retry delays while preserving consent checks and existing opt-out links. Add a regression crossing a second boundary.
+The same delivery key formerly produced different SMS opt-out links when the second changed. Delivery-specific signing now keeps the link stable across a changed clock. The regression checks a second attempt and unsubscribe. Legacy timestamped links remain accepted. External messaging is unverified.
 
 ## K-036 · Demo and acquisition operations
 

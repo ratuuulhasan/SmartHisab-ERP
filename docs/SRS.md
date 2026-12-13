@@ -1,5 +1,7 @@
 # Software requirements specification
 
+FR-035 · Publish discoverable English and Bangla website URLs with CMS metadata. Keep private, unapproved and interactive pages outside search indexing. Require verified public trial enrollment in production. Rehearse PostgreSQL recovery, scheduled jobs and Passenger startup before seeking hosted acceptance.
+
 FR-034 · Selected owners and active platform superusers can exchange private support messages and images. Visitors search published localized guides and FAQs. Operators can reconcile subscription collections, externally confirmed refunds and recurring estimates by currency.
 
 FR-033 · Visitors can practice synthetic sales in expiring session-scoped shops. Platform staff with superuser authorization can review consented inquiries, manage codes and track verified trial conversion. Marketing consent is optional.

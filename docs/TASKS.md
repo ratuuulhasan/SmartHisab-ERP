@@ -17,7 +17,9 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 |P14-07B|completed|Concurrent notice deduplication, opt-in email tests, suppression, renewal and entitlement boundaries|
 |P14-08|completed|Session-isolated demo stores, consented sales inquiries, referral management and verified conversion counts. Local checks passed. See K-036 and unrelated CRM finding K-037.|
 |P14-09|completed|Private support, searchable published help, subscription analytics and confirmed refund tracking. PostgreSQL and Chrome passed locally. See SUPPORT_ANALYTICS.md and K-038.|
-|P14-10|pending|SEO, security and commercial verification|
+|P14-10|blocked|Local checks complete. Hosted acceptance pending under K-039 and K-040.|
+|P14-10A|completed|Verify public discovery, private indexing, enrollment, owner access, checkout, onboarding, entitlement boundaries, recovery, cron and Passenger locally.|
+|P14-10B|blocked|After explicit host approval, verify production-like cPanel HTTPS, access, mail, cron, restore, approved provider sandbox and independent release sign-offs. See K-039 and K-040.|
 |P00-001|completed|Initialize Git and isolated interpreter|
 |P00-002|completed|Define requirements, architecture, verification and continuity|
 |P01-001|completed|Pin reviewed Django 5.2/DRF/driver/test tools, configure environments and create initial custom User migration|

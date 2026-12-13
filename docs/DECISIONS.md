@@ -1,5 +1,9 @@
 # Decision record
 
+## P14-10 · Trial verification and indexing
+
+In production the verified signup path controls public trials even before an offer exists. Preserve explicit operator provisioning and local legacy fixtures. Use page-level discovery approval and a single production origin. Exclude query filters, drafts and unpublished policies. SMS retries now use a deterministic delivery-specific signed opt-out link. Accept previous timestamped links for existing recipients.
+
 ## P14-09 · Private support and platform reporting
 
 Keep the existing open and closed ticket workflow, owner recovery path, announcement slots and CMS revision controls. Separate aggregate subscription cash from merchant revenue. Share term evaluation with authorization to avoid relying on stale scheduler state. [Support operations](SUPPORT_ANALYTICS.md) defines the 30-day observation window and confirmed external refund procedure.

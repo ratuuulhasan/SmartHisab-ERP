@@ -1,5 +1,7 @@
 # Install SmartHisab ERP on Python-enabled cPanel
 
+P14-10 · Put the canonical exact hostname first in DJANGO_ALLOWED_HOSTS. Replace the example release path everywhere, including the cron environment. Apply migrations through subscriptions.0010_support_center. Validate /robots.txt and /sitemap.xml over HTTPS and confirm noindex headers reach login, /app/ and /platform/ without proxy caching. Keep sandbox reconciliation confined to isolated acceptance installations. Use the [release checklist](RELEASE_CHECKLIST.md) before switching traffic.
+
 P14-08 · Apply signup.0002_demo_and_acquisition and schedule expire_demos every five minutes. See [cleanup, privacy and proxy checks](DEMO_AND_SALES.md).
 
 P14-07 · Apply subscriptions.0009_owner_portal and schedule send_subscription_reminders alongside expiry and renewal processing. See [cron commands and delivery recovery](SUBSCRIPTION_PORTAL.md). Verify TLS SMTP on the authorized host before enabling owner emails.
@@ -58,6 +60,8 @@ exec /home/ACCOUNT/venvs/rc1/bin/python manage.py "$@" --settings=config.setting
 */5 * * * * /home/ACCOUNT/bin/erp-job run_engagement_jobs --limit 100
 */5 * * * * /home/ACCOUNT/bin/erp-job run_integration_jobs --refresh --limit 100
 */5 * * * * /home/ACCOUNT/bin/erp-job expire_signups
+*/5 * * * * /home/ACCOUNT/bin/erp-job expire_demos
+*/15 * * * * /home/ACCOUNT/bin/erp-job send_subscription_reminders --limit 50
 23 2 * * * /home/ACCOUNT/bin/erp-job clearsessions
 ```
 

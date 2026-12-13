@@ -1,5 +1,7 @@
 # API contract
 
+P14-10 · GET or HEAD /robots.txt and /sitemap.xml are anonymous. Regular public CMS routes accept lang=en or lang=bn for a single response. Do not put identifiers or tracking values into canonical URLs. All responses without an explicit public page designation receive X-Robots-Tag noindex, nofollow, noarchive.
+
 P14-09 HTML · GET /help/?q= and /faq/?q= search public content. POST /billing/<business>/ticket/ creates a ticket. GET or POST /billing/<business>/tickets/<ticket>/ and /platform/ticket/<ticket>/ read, reply or close. Append file/<reply>/ to either detail URL for a scoped download. Platform superusers use /platform/support/ with category, priority and status filters, /platform/analytics/ and the CSRF-protected /platform/analytics/refund/ form. No public finance API.
 
 P14-08 · Public HTML GET /demo/ and CSRF POST /demo/session/ accept start, sell, reset and end. Subsequent actions require store and version, with stale 409, unavailable 410 and throttled 429 responses. /demo/request/ and /contact/sales/ handle inquiries. /platform/sales/ manages codes and inquiries, leads/<uuid>/ appends a follow-up and codes/<id>/disable/ requires POST.

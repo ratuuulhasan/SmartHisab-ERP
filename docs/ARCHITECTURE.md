@@ -1,5 +1,7 @@
 # System architecture
 
+P14-10 · Website discovery lives in apps.website.seo. Middleware applies the default indexing restriction around Django responses. The public page renderer explicitly opts eligible content into discovery. The first production allowed host determines the canonical HTTPS origin. Existing service guards remain authoritative.
+
 P14-08 · signup.demo owns the ephemeral simulation. signup.acquisition and sales_views operate on platform inquiries. The existing public CMS supplies the outer page layout and branding. Only the operator dashboard queries the verified trial cohort. No payment or tenant permissions are added to demo sessions.
 
 P14-07 · subscriptions.portal coordinates owner preferences, plan comparison and cancellation through existing services. The coverage policy resolves effective access at request time. subscriptions.reminders uses PostgreSQL for notice deduplication and email claims and Django mail for delivery outside transactions.

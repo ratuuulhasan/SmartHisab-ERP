@@ -1,5 +1,7 @@
 # Feature catalogue
 
+P14-10 · Canonical URLs, Open Graph metadata, homepage WebSite microdata, robots.txt, bilingual sitemap and default noindex policy. Production member registration cannot start an unverified workspace trial. See [release gates](RELEASE_CHECKLIST.md).
+
 P14-09 · [Support and analytics](SUPPORT_ANALYTICS.md) covers ticket queues, categories, priority, replies, closing, protected images, guide publication, help search, SaaS subscription status and cash measures.
 
 P14-08 · [Demos and sales](DEMO_AND_SALES.md) includes six private demo store types, reset and expiry, guided demo requests, enterprise quotes, contact inquiries, sales notes and opt-in campaign and referral reporting.

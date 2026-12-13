@@ -1,6 +1,12 @@
 # Project status · 2026-12-13
 
-## Current · P14-09 verified locally
+## Current · P14-10A locally verified · P14-10B blocked
+
+Phase 14.10 code a18438d adds public discovery, private indexing restrictions, a verified production trial gate and stable retry links. PostgreSQL audit passed 205 tests. The focused run passed 33 overlapping tests and Chrome passed 23 workflows. No failed tests. Eight restored cron commands, previous-code reads and offline Passenger checks passed. No migration changes. Deployment warnings W005 and W021 remain.
+
+Commercial release verdict is NOT READY. See K-039, K-040 and the release checklist. No deployment or live provider verification. Stop at 14.10. Next P14-10B requires explicit staging authorization and external acceptance evidence.
+
+## Historical · P14-09 verified locally
 
 Code cd07a73 adds private ticket images, priority and category filters, searchable localized guides, subscription metrics and operator-confirmed external refunds. Local PostgreSQL subscriptions.0010_support_center applied. No drift or dependency errors. Full audit passed 200 tests. A later focused run including the added refund race passed 23 tests. Final Chrome run passed 23 workflows. No failed checks in these runs. K-038 records operating limits. K-037, live provider verification and HSTS W005 and W021 remain open. No production deployment.
 

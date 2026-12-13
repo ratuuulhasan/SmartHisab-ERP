@@ -1,5 +1,7 @@
 # Public website editing · Phase 14.2
 
+P14-10 · SEO title and description feed HTML and Open Graph. Check /sitemap.xml after publishing and withdrawing blog posts and reviewed policies. Test ?lang=bn for Bangla. The homepage uses WebSite microdata and a published hero image or logo when available. Preview, form and search-result pages stay outside the sitemap.
+
 P14-09 · Create a guide in each supported language to populate /help/. Supply title, plain body and position. Only published guides enter help search. Existing FAQ visibility and announcement and maintenance slots continue to apply.
 
 ## Operator workflow

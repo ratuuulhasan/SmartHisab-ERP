@@ -1,5 +1,7 @@
 # Engineering instructions
 
+Phase 14.10 uses explicit public page discovery. Keep indexing disabled by default, production canonical links pinned to the first configured host and trial verification enforced even before plans are published. Run the PostgreSQL audit with rollback and Chrome checks. Local evidence cannot certify a provider, live host, legal policy or commercial release.
+
 Phase 14.9 keeps ticket images private to selected active owners and platform superusers. Preserve ticket and reply scoping, image normalization and download auditing. Publish help guides through the existing CMS. Keep platform collection and confirmed refund metrics independent of merchant ledgers. See docs/SUPPORT_ANALYTICS.md.
 
 Phase 14.2 uses platform-owned website revisions. Route CMS writes through apps.website.services.change and the platform guard. Public readers may select published content and approved defaults only. Keep drafts, archived media and editorial history private. Preserve plain-text validation, template escaping, image normalization, version checks and transactional platform audit events. See docs/WEBSITE_CMS.md.

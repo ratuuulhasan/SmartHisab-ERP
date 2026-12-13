@@ -1,4 +1,14 @@
-# Engineering handover · Phase 14.9 · 2026-12-13
+# Engineering handover · Phase 14.10 · 2026-12-13
+
+Clean main 39cb18b through code a18438d. Changed website metadata, discovery endpoints, templates, production settings, signup routing and subscription policy, engagement signing, release scripts and regression tests. Updated project contracts, operator guidance and checklist. No dependencies or migrations added. The local PostgreSQL demo remains migrated through subscriptions.0010. No CMS publications, customer changes or live deployment.
+
+Run python manage.py check, python manage.py migrate --check, python manage.py makemigrations --check --dry-run and python -m pip check. All passed. Run python scripts/check_postgres.py --audit --rollback on disposable PostgreSQL. 205 passed in 194.29s. The audit also exercised eight commands on restore, historical upgrades, prior Phase 12 reads, 43 static files and Passenger startup. HSTS W005 and W021 remain. Run python scripts/check_browser.py with CHROME_BIN set. 23 Chrome workflows passed.
+
+Following the trial copy adjustment and production-mode signup test, set PYTEST_ADDOPTS to "tests/test_phase14_release.py tests/test_signup.py tests/test_website.py tests/test_engagement.py" for python scripts/check_postgres.py. 33 passed in 53.78s. Clear this variable for full runs. Reloaded only localhost. Anonymous /, /robots.txt, /sitemap.xml, /signup/ and /help/?lang=bn returned 200. /app/ and /platform/ returned 302 with noindex.
+
+Stop. Next P14-10B requires explicit approval for an isolated cPanel staging destination. Follow RELEASE_CHECKLIST.md. Do not enable public trials or live payments from these results. Historical K-037 corrected locally. K-039 and K-040 remain.
+
+## Historical handover · Phase 14.9 · 2026-12-13
 
 Started from clean 451bdc2 after verifying Phase 14.8 and applied PostgreSQL migrations through subscriptions.0009. Code cd07a73 modifies apps/subscriptions and apps/website, templates, static/website.css, scripts/browser_smoke.mjs and tests/test_support_analytics.py. See [operating guide](SUPPORT_ANALYTICS.md). Existing owner and platform guards, CMS publication and announcements remain in place.
 
