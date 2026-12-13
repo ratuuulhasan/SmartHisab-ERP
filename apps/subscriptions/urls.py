@@ -1,8 +1,11 @@
 from django.urls import include, path
 from . import api, views
 from apps.website import management_views as cms
+from apps.signup.views import listings
 
 operator_routes = [
+    path("offers/", listings, name="offers"),
+    path("offers/<int:pk>/", listings, name="offer"),
     path("website/", cms.dashboard, name="website"),
     path("website/preview/<int:pk>/", cms.preview_image, name="website-image"),
     path("website/<slug:language>/<slug:kind>/<slug:slug>/", cms.edit, name="website-edit"),

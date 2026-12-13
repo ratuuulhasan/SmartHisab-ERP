@@ -14,6 +14,8 @@ INSTALLED_APPS = [
     "apps.integrations",
     "apps.industry",
     "apps.website",
+    "apps.signup",
+    "apps.onboarding",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware", "django.contrib.sessions.middleware.SessionMiddleware",
@@ -44,6 +46,9 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 LOGIN_URL = "/accounts/login/"
 ENGAGEMENT_EMAIL_ADAPTER = os.environ.get("ENGAGEMENT_EMAIL_ADAPTER","mock")
 ENGAGEMENT_SMS_ADAPTER = os.environ.get("ENGAGEMENT_SMS_ADAPTER","mock")
+SIGNUP_VERIFY_PHONE = os.environ.get("SIGNUP_VERIFY_PHONE", "0") == "1"
+SIGNUP_SMS_ADAPTER = os.environ.get("SIGNUP_SMS_ADAPTER", "")
+EMAIL_TIMEOUT = 15
 ENGAGEMENT_PUBLIC_ORIGIN = os.environ.get("ENGAGEMENT_PUBLIC_ORIGIN","")
 LOGIN_REDIRECT_URL = "workspace:home"
 LOGOUT_REDIRECT_URL = LOGIN_URL

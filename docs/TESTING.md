@@ -1,5 +1,9 @@
 # Verification strategy
 
+P14-04 · tests/test_onboarding.py covers new and existing businesses, stale and concurrent saves, scope, cancellation, location limits, tax precedence and skipped tasks. The Chrome suite exercises mobile onboarding from signup, pause and resume, reuse, optional skips and Bangla review. See HANDOVER.md for commands.
+
+P14-03 includes tests/test_signup.py for operator and public boundaries, confirmed email, optional SMS, activation retries, stale consent, revoked offers, expiry cleanup, throttling, CSRF, rollback and concurrent completion via independent PostgreSQL connections. Chrome uses synthetic terms, a trial offer and a temporary mailbox in the disposable fixture. Never approve a customer-facing package or legal terms to run these tests.
+
 P14-02 adds tests/test_cms.py for operator revocation, CSRF, stale versions, blog dependencies, unpublished articles, escaping, restricted links, branding, consent, localization and image privacy. scripts/check_browser.py creates a disposable platform operator so browser_smoke.mjs can compare anonymous visibility before and after publication. Run the PostgreSQL audit and browser commands below. For manual checks use the [operator guide](WEBSITE_CMS.md). Do not publish test data to customer-facing sites.
 
 The P14-01 follow-up checks 25 public routes in English and Bangla, all six industry link sets, HTMX and direct navigation, tenant selection preservation, denied cross-business catalogue access and trial availability. Chrome switches languages from a mobile feature guide. The initial run had 131 passes and one test failure from comparing an unescaped ampersand to HTML. The corrected assertion checks the escaped h1. Keep Django autoescaping enabled.

@@ -27,6 +27,22 @@ def scope(user, session, business, branch, write=False):
 def configure(ctx, data):
     if not can_setup(ctx):
         raise PermissionDenied
+    return _apply_settings(ctx, data)
+
+
+def apply_template(ctx, kind):
+    from .templates import defaults, starter_units
+
+    if not ctx.owner:
+        raise PermissionDenied
+    terms = require_access(ctx.business, "business", "write")
+    profile = _apply_settings(ctx, defaults(kind, terms.term.edition.features))
+    if terms.permits("catalogue", "write"):
+        starter_units(ctx.business, kind)
+    return profile
+
+
+def _apply_settings(ctx, data):
     require_access(ctx.business, "business", "write")
     modules = set(data["modules"])
     if not modules.issubset(SECTORS[data["sector"]]) or (SERVICE in modules and TRACE not in modules):

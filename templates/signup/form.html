@@ -1,0 +1,29 @@
+{% extends "website/base.html" %}
+{% block content %}
+<section class="signup">
+{% if step == "closed" %}
+<h1>{% if bn %}নিবন্ধন আপাতত বন্ধ{% else %}Registration is currently closed{% endif %}</h1>
+<a href="{% url 'public:pricing' %}">{{ labels.plans_pricing }}</a>
+{% elif step == "done" %}
+<h1>{% if bn %}আপনার ব্যবসা তৈরি হয়েছে{% else %}Your workspace is ready{% endif %}</h1>
+<p>{% if bn %}লগইন করে ব্যবসা ও শাখা বেছে নিন।{% else %}Sign in, open your business and select your first branch.{% endif %}</p>
+<a class="btn" href="{% url 'login' %}">{{ labels.sign_in }} →</a>
+{% else %}
+{% if step == "start" %}
+<span class="eyebrow">01 / 02</span>
+<h1>{{ labels.start_free_trial }}</h1>
+<p>{% if bn %}ইমেইলে কোড পাঠানো হবে। পরের ধাপে পাসওয়ার্ড দিন।{% else %}We’ll send a verification code. Set your password in the next step.{% endif %}</p>
+<a class="more" href="{% url 'public:terms' %}" target="_blank" rel="noopener">{% if bn %}শর্তাবলি পড়ুন{% else %}Read the terms and conditions{% endif %} ↗</a>
+{% else %}
+<span class="eyebrow">02 / 02</span>
+<h1>{% if bn %}কোড যাচাই করুন{% else %}Verify your details{% endif %}</h1>
+<p>{% if bn %}এই ব্রাউজারে ১৫ মিনিটের মধ্যে কোড লিখুন।{% else %}Enter your code in this browser within 15 minutes.{% endif %}</p>
+<a class="more" href="{% url 'public:signup' %}">{% if bn %}আবার শুরু করুন{% else %}Restart registration{% endif %}</a>
+{% endif %}
+<form method="post">{% csrf_token %}{{ form.as_p }}
+<button class="btn">{% if step == "start" %}{% if bn %}কোড পাঠান{% else %}Send code{% endif %}{% else %}{% if bn %}যাচাই করে ব্যবসা খুলুন{% else %}Verify and create workspace{% endif %}{% endif %} →</button>
+</form>
+<p><a class="more" href="{% url 'login' %}">{{ labels.sign_in }}</a></p>
+{% endif %}
+</section>
+{% endblock %}

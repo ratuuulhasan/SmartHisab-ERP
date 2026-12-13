@@ -1,5 +1,9 @@
 # Security boundaries
 
+P14-04 · Resolve current membership, owner, active tenant, saved locations and subscription writes on the server. Require the corresponding feature to save or revisit optional tasks. Compare the submitted branch and version under lock. Persist setup audit events atomically.
+
+The registration challenge belongs to the initiating Django session. Rate-limit by source and hashed contact keys. Use eight-digit random channel-specific codes with keyed digests, a 15-minute validity window and five failed code comparisons. Require a second code when SMS verification is enabled. Never accept an application ID or tenant ID from the verification form. Validation and provisioning failures must not create an active identity. Completion does not establish an authenticated session. Keep development mail private, exclude codes and phone numbers from operational logs and expire pending applications via cron.
+
 The CMS uses active superuser checks at the route and write service, CSRF, row locks, version checks and platform-only audit events with revision identifiers. No draft-preview query parameter on a public route can grant access. Public image reads require a currently published revision. Validate plain text, HTTPS links, contrast and bounded decoded images, then use Django escaping and server-encoded PNG responses. Disable shared caching. Reject scriptable uploads. Require the host to enforce upload limits before request parsing.
 
 Public informational guides ignore business identifiers and read no tenant data. A guide link has no effect on grants, session selection or subscription state. Test both anonymous and authenticated public navigation, including requests naming another business, and verify the private catalogue still denies that business.

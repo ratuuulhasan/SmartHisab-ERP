@@ -1,5 +1,11 @@
 # Open issues
 
+## K-032 · Setup scope
+
+Only BDT and Asia/Dhaka are supported. Progress confirms conditions when saved and does not monitor later deletions or stock depletion. Existing receipts can satisfy the stock step. A zero location allowance blocks required location creation. Hosted browser acceptance remains outstanding.
+
+- K-031 (High, public activation gate). Public pricing and signup are implemented locally. No offer or terms were published in the recovered demo. An authorized operator must approve the exact price edition and publish independently reviewed terms per language. Verify SMTP, optional SMS delivery and cleanup cron on staging. The development mailbox and test SMS adapter cannot certify live delivery. Without SMS enforcement the phone is self-reported. Trial controls do not prove one human per account. Remaining limits include BDT and Asia/Dhaka shop defaults, incomplete translation of feature names and validation errors, and later checkout work. This supersedes the public pricing and signup portions of K-028.
+
 - K-030 (Medium, operational). The 14.2 editor previews saved fields and normalized images, not a full staged page. Platform controls are English with separate English and Bangla content libraries. Legal and testimonial attestations record the publisher's confirmation. Collect independent approvals outside the product. Archived revisions including images remain in PostgreSQL. Set retention and monitor capacity before onboarding editors. Test host upload caps, reverse proxy cache policy, long translations and actual mobile devices. CMS work supersedes the content-management limitation in K-028. No legal copy, testimonials or provider integrations were approved by this change.
 
 - K-029 (corrected in P14-01). Initial coverage previously checked only the trial duration, even for future or withdrawn editions. The existing creation service now checks the same eligibility as public pages. Existing terms are unchanged. If an operator previously assigned a future or retired trial, review historical grants separately.

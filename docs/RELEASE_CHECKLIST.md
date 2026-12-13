@@ -1,5 +1,14 @@
 # SmartHisab ERP commercial release checklist · 2026-12-12
 
+## Local addendum · 2026-12-13 · P14-04
+
+161 PostgreSQL tests and 16 Chrome workflows passed including onboarding. Restore, prior-code read, cron smoke, Passenger and static checks passed locally. Apply onboarding.0001_initial before serving POS. Verify owner resume, branch selection and product tax overrides on the target host. Review W005 and W021 with domain operators. No commercial clearance or hosted deployment.
+
+## Unreleased changes after rc.2 · P14-03 recovery · 2026-12-13
+
+- [x] Confirmed applied signup migration, clean model check, 156 passing PostgreSQL tests and 15 Chrome workflows. Price visibility, terms revocation, email codes, simulated phone delivery, duplicate completion and rollback exercised.
+- [ ] Confirm approved prices, per-language legal text, mailbox and provider access, retention schedule and cleanup monitoring before enabling public signup. Verify W005 and W021 with the domain owner. No change to the commercial release verdict.
+
 ## Unreleased changes after rc.2 · P14-02
 
 - [x] website.0001_initial applied locally. PostgreSQL upgrade and rollback checks, 144 passing tests, 14 Chrome workflows, 43 collected files and 72 editor pages per language verified.

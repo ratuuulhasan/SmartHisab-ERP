@@ -1,4 +1,24 @@
-# Engineering handover · Phase 14.2
+# Engineering handover · Phase 14.4 · 2026-12-13
+
+P14-04 completed locally. Preserve both unstaged phases including apps/signup and apps/onboarding. Git delivery remains pending following the earlier review described below. No deployment. Added onboarding model, migration, services, forms, workspace route, templates and CSS, shared industry defaults, signup reuse, POS default tax, tests/test_onboarding.py and scripts/browser_smoke.mjs coverage. See [owner instructions](ONBOARDING.md).
+
+With PostgreSQL configured, run `python manage.py migrate --noinput`, `python manage.py migrate --check`, `python manage.py makemigrations --check --dry-run` and `python manage.py check`. Local onboarding.0001_initial applied. No pending changes. Run `python scripts/check_postgres.py --audit --rollback` and with CHROME_BIN set run `python scripts/check_browser.py`. Results were 161 passed in 143.49s and 16 Chrome workflows passed after correcting the browser harness to navigate home after logout. Local demo restarted without reseeding. Anonymous setup redirects to login and demo owner access returned 200 in a rolled-back check.
+
+Stop at 14.4. On approval start P14-05 by reviewing existing subscription invoice and manual verification services for idempotent checkout. See K-032 and deployment warnings before release.
+
+## Historical · Phase 14.3 recovery
+
+Git delivery remains pending. Automatic approval review rejected the combined commit and direct push to main before execution because of the scope and default-branch impact. Local HEAD remains 69df272 with the Phase 14.3 files unstaged, including untracked signup files. Preserve those files and verify Git status before continuing. No remote update was made.
+
+Last pre-recovery commit 69df272. Sixteen tracked changes and fifteen untracked files were present, including apps/signup, signup.0001_initial, registration templates and tests/test_signup.py. The prior PostgreSQL run had no recoverable final output. Reviewed the services, routes, identity and subscription changes, browser fixtures, test cases and migration. No outstanding TODO markers or migration mismatch found in the inspected Python code. Preserved the implementation and completed missing operator, deployment, security, schema, status and release documentation.
+
+The local PostgreSQL cluster and Django demo had stopped. Restarted the existing seeded instance on loopback without reinitialization. Public /pricing/ and /signup/ returned 200. Unauthenticated /platform/offers/ and /app/ redirected to login. No existing internal package or legal draft was published. See [SIGNUP.md](SIGNUP.md) for the setup prerequisites.
+
+Use the project virtual environment. Run `python manage.py showmigrations signup subscriptions website`, `python manage.py migrate --plan` and `python -m pip check`. On a new configured database apply `python manage.py migrate --noinput`. Recheck with `python scripts/check_postgres.py --audit --rollback` and `python scripts/check_browser.py` with CHROME_BIN set. The recovery run passed 156 PostgreSQL tests and 15 Chrome workflows. No new dependency. Schedule `python manage.py expire_signups` in the intended hosting environment. Live messaging and host controls remain unverified.
+
+Stop here. Next after explicit approval is P14-04. Start with membership-protected progress storage and resume rules. Reuse the existing provisioned branch, warehouse, units and register. Do not create duplicate defaults.
+
+## Phase 14.2 history
 
 P14-02 began on clean c0e97fc. Changed apps/website including migration, selectors, editors, public views and services, apps/subscriptions/urls.py, settings, platform navigation, website templates and CSS, tests/test_cms.py, browser scripts and project documentation. No new package. Follow [the editor guide](WEBSITE_CMS.md). The local demo at /platform/website/ was restarted after applying website.0001_initial. Existing accounts and tenant records were preserved. No demo posts were published to this database.
 

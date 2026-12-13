@@ -13,6 +13,16 @@ a, .errorlist { color: #930d27; }
 ul { padding-inline-start: 1.3rem; }
 nav { display: flex; flex-wrap: wrap; gap: 1rem; }
 header { flex-wrap: wrap; gap: .65rem 1rem; }
+.setup-card { display:flex; align-items:center; flex-wrap:wrap; gap:1rem; justify-content:space-between; border-left:4px solid var(--primary); overflow-wrap:anywhere }
+.wizard { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:1.2rem; align-items:start }
+.wizard section { min-width:0; overflow-wrap:anywhere }
+.wizard li { padding:.3rem 0 }
+.wizard [aria-current=step] { font-weight:700; text-decoration:underline; text-decoration-thickness:2px }
+.wizard button { margin:.4rem 0 }
+.wizard .later { background:transparent; color:inherit; border:1px solid currentColor }
+.wizard .helptext { display:block }
+#reviewed { accent-color:var(--primary); width:100% }
+@media(max-width:720px) { .wizard { grid-template-columns:minmax(0,1fr); gap:0 } }
 header form { display:flex; align-items:center; flex-wrap:wrap; gap:.4rem; }
 .skip { position:absolute; left:1rem; top:-8rem; padding:.6rem; background:white; z-index:5; }
 .skip:focus { top:.4rem; }

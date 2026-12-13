@@ -35,7 +35,7 @@ def main():
         edition.price_set.create(months=1, amount="99.00", currency="BDT")
         password = secrets.token_urlsafe(30)
         actor = User.objects.create_user("browser@example.invalid", password)
-        User.objects.create_superuser("publisher@example.invalid", password)
+        publisher = User.objects.create_superuser("publisher@example.invalid", password)
         first = open_business(actor, "Browser test shop")
         Unit.objects.create(business=first, name="Each", dimension="count")
         branch = Branch.objects.create(business=first, name="Main outlet")
@@ -45,6 +45,14 @@ def main():
         member = Membership.objects.create(business=first,user=reviewer,role=role)
         BranchAccess.objects.create(business=first,membership=member,branch=branch)
         other = open_business(User.objects.create_user("other@example.invalid"), "Private shop")
+        from django.conf import settings
+        from apps.signup.models import Offer
+        from apps.website.services import change
+        settings.EMAIL_FILE_PATH = Path(work) / "mail"
+        Offer.objects.create(edition=edition, visible=True)
+        change(publisher, "en", "page", "terms", "save",
+               {"version": "0", "title": "Browser terms", "body": "Disposable browser fixture"}, {})
+        change(publisher, "en", "page", "terms", "publish", {"version": "1", "approved": "yes"}, {})
         with make_server("127.0.0.1", 0, StaticFilesHandler(get_wsgi_application())) as server:
             worker = Thread(target=server.serve_forever, daemon=True)
             worker.start()
@@ -52,6 +60,7 @@ def main():
                 subprocess.run(["node", ROOT / "scripts/browser_smoke.mjs"], check=True, timeout=90,
                                env=dict(os.environ, BASE_URL=f"http://127.0.0.1:{server.server_port}",
                                         PROFILE=str(Path(work) / "chrome"), TEST_PASSWORD=password,
+                                        TEST_MAIL=str(settings.EMAIL_FILE_PATH),
                                         OWN_BUSINESS=str(first.pk), FOREIGN_BUSINESS=str(other.pk)))
             finally:
                 server.shutdown()

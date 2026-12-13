@@ -1,8 +1,10 @@
 {% if user.is_authenticated %}
 <a class="btn" href="{% url 'workspace:home' %}">{{ labels.open_workspace }} →</a>
+{% elif can_register %}
+<a class="btn" href="{% url 'public:signup' %}">{{ labels.start_free_trial }} →</a>
 {% elif days and key != "trial" %}
 <a class="btn" href="{% url 'public:trial' %}">{{ labels.start_free_trial }} →</a>
-{% elif key == "contact" %}
+{% elif key == "contact" or program %}
 <a class="btn" href="{% url 'login' %}">{{ labels.sign_in }} →</a>
 {% else %}
 <a class="btn" href="{% url 'register' %}">{{ labels.create_account }} →</a>

@@ -1,4 +1,20 @@
-# Project status · 2026-12-12
+# Project status · 2026-12-13
+
+## Current · P14-04 completed locally
+
+Twelve-step owner setup, resume, optional revisits, industry templates and configuration passed 161 PostgreSQL tests and 16 Chrome workflows. No outstanding test failures. Local signup and onboarding initial migrations are applied. No model drift. Demo owner setup returned 200. K-032 records scope. HSTS warnings W005 and W021 remain.
+
+Delivery pending for 14.3 and 14.4 at local HEAD 69df272 after earlier automatic review rejected direct main delivery. No deployment. Stop here. Next only on instruction is P14-05 subscription checkout and manual payment. Entries below describe earlier boundaries.
+
+## Phase 14.3 · P14-03 recovered and completed locally
+
+Delivery status · GitHub main has not been updated. The automatic review blocked the combined commit and push. The verified changes are still in the working tree.
+
+Recovered the uncommitted signup work after 69df272. The existing local PostgreSQL demo already had signup.0001_initial applied. No pending migration or model drift. Restored the stopped demo processes without resetting data. Verified opt-in public edition pricing, session-bound verification, trial-only activation, defaults, cleanup and independent-connection duplicate submission. See [operator instructions](SIGNUP.md).
+
+New recovery run passed 156 tests in 130.72 seconds and 15 Chrome workflows. No failed tests. Fresh and populated upgrades, prior-code restore, four existing cron commands, Passenger and 43 static files passed. pip check passed. HSTS warnings W005 and W021 remain. No hosted deployment or public listing was authorized. The local demo has zero offers and zero published terms revisions. K-031 records activation conditions and provider limits.
+
+Stop at 14.3. P14-04 through P14-10 remain pending. Next after instruction is P14-04, beginning with resumable tenant-scoped onboarding progress for existing and provisioned businesses.
 
 ## Phase 14.2 · P14-02 completed locally
 

@@ -1,5 +1,9 @@
 # System architecture
 
+P14-04 · apps.onboarding coordinates tenant, industry and POS services in an atomic step. Signup and setup share industry templates. Operational data remains in the owning modules. See [setup flow](ONBOARDING.md).
+
+Phase 14.3 adds apps.signup to the modular monolith. Public offer selectors use explicit approvals and the existing subscription editions and prices. A session holds a random application identifier. Verification rechecks published terms and subscription availability under PostgreSQL locks before calling the tenant and subscription services. Provider calls run outside financial and provisioning transactions. No payment is posted during trial activation.
+
 The website application reads platform-owned public defaults through catalog.py and overlays locale-specific published revisions in services.py. The editor uses the subscriptions platform guard and audit service. Entry locks serialize edits. Public rendering and marketing labels cannot modify tenant permissions, pricing, payment verification or trial policy. Static and application-served PNG paths remain separate.
 
 A single Django deployment serves public:home at /, workspace:home at /app/ and platform:dashboard at /platform/. Existing business module routes retain their paths and authorization checks. The public layout reads presentation settings only. DRF under /api/v1/ shares domain services with Django forms. Store data in PostgreSQL. An external scheduler invokes bounded database-backed jobs. Local Bootstrap grid, HTMX, vanilla JS and Chart.js require no server-side JS runtime.

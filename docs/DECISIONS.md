@@ -1,5 +1,13 @@
 # Decision record
 
+## P14-04 · Shared owner checklist
+
+Serialize progress through the existing business lock and a form version. One checklist per tenant lets owners resume across devices. Share industry defaults with signup and preserve the option to keep existing settings. Delegate operational transactions to their existing services.
+
+## P14-03 · opt-in public offers and verified signup
+
+An internal sellable edition is not authorization to publish its prices. Each public edition requires separate operator approval and a current terms revision in the chosen language. Identity-only registration remains available for staff. Password selection happens with code verification to avoid storing pending credentials. Owner permissions follow the existing ownership check. Starting stock, paid coverage and financial balances are never inferred from signup.
+
 ## P14-02 · website publication
 
 Keep first-party bilingual copy as editable fallback content so migrations never insert demo material. Legal starter text is private to editors. Before publication those routes show a neutral unavailable notice. A saved field preview is separate from public rendering. Store re-encoded images in the same database transaction as their revisions. No public storage alias for drafts, external CMS or additional package is needed.

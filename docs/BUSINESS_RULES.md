@@ -1,10 +1,14 @@
 # Posting and commercial rules
 
+P14-04 · POS uses an explicit product tax rule first, then the saved business default, otherwise zero. Setup creates no balances. The summary distinguishes skipped steps from completed ones.
+
 Website publication follows the [editor workflow](WEBSITE_CMS.md). Public labels have no effect on commercial terms. A language-specific post requires a published category. An active category cannot be withdrawn while it has live posts. Legal and testimonial publication requires operator confirmation of external review or consent.
 
 ### Public trial availability
 
-Both public trial promotion and the existing automatic trial at business creation require a configured, sellable edition published by the current time, positive trial duration and no maintenance. Account registration alone does not grant coverage. Without an eligible edition the new business remains pending. Maintenance blocks business creation. Withdrawing an offer does not shorten existing coverage.
+When an offer has been configured, new self-service coverage comes from the verified public flow. A trial requires positive trial days, publication, active pricing, branch and warehouse entitlements and room for the owner and initial locations. Offers cannot override plan restrictions. Revalidate the accepted terms revision at completion. A public listing can be withdrawn without shortening existing coverage. Separate business creation under an existing identity does not repeat a public trial.
+
+Legacy installations without configured public offers retain the platform default trial when phone verification is disabled. Operator-created businesses still use the existing platform settings. A configured default must be sellable and published by the current time with positive trial duration. Without an eligible edition the business remains pending. Maintenance blocks business creation.
 
 ### Financial statements and close
 

@@ -15,12 +15,12 @@ def save_record(record):
 
 
 @transaction.atomic
-def open_business(user, name):
-    if not User.objects.filter(pk=user.pk, is_active=True).exists():
+def open_business(user, name, *, trial_edition=None, self_service=False):
+    if not User.objects.select_for_update().filter(pk=user.pk, is_active=True).exists():
         raise PermissionDenied
     business = save_record(Business(owner=user, name=name))
     Membership.objects.create(business=business, user=user)
-    onboard(business)
+    onboard(business, trial_edition=trial_edition, self_service=self_service)
     AccessEvent.objects.create(business=business, actor=user, action="business.create", target_id=business.pk)
     return business
 

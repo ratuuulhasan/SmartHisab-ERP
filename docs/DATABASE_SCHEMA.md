@@ -1,5 +1,9 @@
 # Relational design
 
+onboarding.0001_initial · Progress uses business as its primary key. Scoped branch and warehouse foreign keys, template, completed and skipped JSON lists, version, update time and inclusive tax flag with decimal rate 0–100. Warehouse requires a branch. The service checks the selected pair. No initial progress backfill.
+
+14.3 · signup.0001_initial. Offer references one immutable subscription edition and stores listing visibility, branch and warehouse names and register prefix. Application has a UUID, owner and contact details, requested sector, offer, protected terms revision, consent timestamp, code digests, expiration, failed attempts and verified business link. PostgreSQL enforces uniqueness of completed email and verified phone, one application per linked business and agreement between verification and business presence. No data migration or automatic publication.
+
 14.2 · website.0001_initial creates Entry unique by language, kind and slug, with an optimistic version counter. Revision stores protected references to Entry and author, creation time, state, validated JSON payload and optional PNG bytes. A check restricts state to draft, published or archived. A conditional unique constraint permits only one draft and one published version per entry. Content changes append revisions. State transitions and platform audit events share a transaction. No tenant tables or initial production records are modified.
 
 14.1 introduces no tables. Public rendering uses singleton PlatformSettings branding and the configured trial edition's sale status, publication time and day count. No business, lead, billing payment or report query is required. CMS persistence belongs to 14.2.

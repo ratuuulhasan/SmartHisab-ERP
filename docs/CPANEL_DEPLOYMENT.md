@@ -49,6 +49,7 @@ exec /home/ACCOUNT/venvs/rc1/bin/python manage.py "$@" --settings=config.setting
 7 * * * * /home/ACCOUNT/bin/erp-job schedule_subscription_renewals --limit 200
 */5 * * * * /home/ACCOUNT/bin/erp-job run_engagement_jobs --limit 100
 */5 * * * * /home/ACCOUNT/bin/erp-job run_integration_jobs --refresh --limit 100
+*/5 * * * * /home/ACCOUNT/bin/erp-job expire_signups
 23 2 * * * /home/ACCOUNT/bin/erp-job clearsessions
 ```
 

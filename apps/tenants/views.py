@@ -28,6 +28,11 @@ def home(request):
             request.session.pop("business", None)
         else:
             terms = policy(ctx.business)
+            from apps.onboarding.models import Progress
+            from apps.onboarding.services import eligible
+            if eligible(ctx, terms):
+                progress = Progress.objects.filter(business=ctx.business).first()
+                data["setup_step"] = progress.step if progress else 1
             from apps.engagement.services import available
             data["engagement_read"] = ctx.branch and bool(available(ctx))
             from apps.industry.policy import visible, can_setup
@@ -74,7 +79,7 @@ def switch(request, kind):
 def business_create(request):
     form = NameForm(request.POST if request.method == "POST" else None)
     if request.method == "POST" and form.is_valid():
-        business = services.open_business(request.user, form.cleaned_data["name"])
+        business = services.open_business(request.user, form.cleaned_data["name"], self_service=True)
         switch_business(request, business.pk)
         return redirect("workspace:home")
     return render(request, "form.html", {"form": form, "title": "Create business"})

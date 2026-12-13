@@ -1,5 +1,9 @@
 # API contract
 
+P14-04 · Session route workspace:setup at /app/setup/<business>/ serves private HTML. GET reads progress. CSRF-protected POST accepts action (save, skip, resume or revisit), version, step, branch and step fields or revisit target. Success redirects. Invalid or stale input returns 400, access denial 403, mismatched business 404.
+
+14.3 session HTML endpoints use CSRF for writes. GET /pricing/ projects explicitly listed editions. Platform-only /platform/offers/ lists editions and /platform/offers/{edition_id}/ supports GET and POST. GET /signup/?plan={offer_id} selects an offer. POST /signup/ accepts owner, shop, sector, email, phone, offer, terms_id and accepted. POST /signup/verify/ accepts email_code, conditional phone_code, password and confirm with the initiating session. Success redirects to /signup/complete/ then requires sign-in. Rate limits return 429. No client-controlled business, trial length, payment status or price is accepted.
+
 14.2 uses session HTML routes. GET /platform/website/?language=en lists the library. GET /platform/website/{language}/{kind}/{slug}/ opens an editor. POST to the same path with CSRF, version and action save, publish, discard or withdraw. Upload images as multipart on save. Publish legal pages and testimonials with approved=yes only after review. Validation or stale edits return 400, successful changes redirect. The operator-only /platform/website/preview/{pk}/ serves draft PNGs. Public GET/HEAD /website/images/{pk}/ returns published PNGs only. /blog/?category={slug}&page={number} lists articles and /blog/{slug}/ shows a published post in the active language. No new REST write surface.
 
 Public GET/HEAD /features/{feature}/ accepts point-of-sale, inventory or accounting. Unknown features return 404. These informational routes have no tenant parameter and never change the active workspace. Each industry guide links to its associated guides in both full-page and HTMX responses.

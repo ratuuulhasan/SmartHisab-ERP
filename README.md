@@ -1,5 +1,9 @@
 # SmartHisab ERP
 
+Business owners can open a business at /app/ and choose Start setup or Resume setup. See the [twelve-step guide](docs/ONBOARDING.md). Apply all migrations before starting the application.
+
+Phase 14.3 adds [public pricing and verified trial signup](docs/SIGNUP.md). Operators can manage [public offers](http://127.0.0.1:8000/platform/offers/) separately from subscription billing. No offer is enabled by migration.
+
 The development branch includes Phase 14.2. Apply migrations before starting the local Django server. Open the [public site](http://127.0.0.1:8000/), [business workspace](http://127.0.0.1:8000/app/) or [website editor](http://127.0.0.1:8000/platform/website/). See the [CMS guide](docs/WEBSITE_CMS.md). The rc.2 archive predates these routes.
 
 ## 1.0.0-rc.2 · staging candidate

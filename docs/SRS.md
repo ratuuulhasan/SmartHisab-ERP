@@ -1,5 +1,9 @@
 # Software requirements specification
 
+FR-029 · Owners can resume twelve setup steps per business after logout, skip optional tasks and return to them. Reuse provisioned resources, validate branch and edition on writes and reject conflicting submissions. See [onboarding](ONBOARDING.md).
+
+FR-028 · Public pricing must match available approved editions. Require published terms, verified contact and validated password before granting a trial. Concurrent completion creates exactly one tenant, owner membership and trial. A failed initialization leaves no partial tenant. Preserve existing operator and member access.
+
 FR-027 · Platform superusers manage public branding, images, bilingual copy, navigation, FAQs, testimonials, notices, articles, categories, policy and SEO fields. Separate draft and live versions must survive concurrent edits without silent overwrites. Only an explicit publication changes the live version. Reject unsafe input and keep draft media private.
 
 FR-026 acceptance includes bilingual standalone POS, inventory and accounting guides, links from all six industry pages and preservation of tenant context. Trial promotion and initial coverage must agree for future and withdrawn editions.

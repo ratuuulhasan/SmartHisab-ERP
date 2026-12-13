@@ -3,6 +3,19 @@
 body { margin:0; color:#201c26; font:1rem/1.6 "Segoe UI",Arial,sans-serif; overflow-wrap:anywhere }
 .wrap { width:min(1160px,90%); margin:auto }
 .logo { max-width:84px; max-height:48px }
+.offers { display:grid; gap:1.25rem; grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr)) }
+.plan,.signup { border:1px solid #e6dce1; border-radius:18px; padding:clamp(1rem,3vw,2rem); background:white; box-shadow:0 14px 34px #4f092609 }
+.plan h3 { margin:0 0 1rem }
+.plan dl { display:grid; grid-template-columns:auto auto; gap:.6rem }
+.plan dd { margin:0; text-align:right; font-weight:650 }
+.plan ul { padding-inline-start:1.2rem }
+.plan details { margin-bottom:1.25rem }
+.signup { width:min(90%,620px); margin:3rem auto }
+.signup h1 { font-size:clamp(2rem,4vw,3rem) }
+.signup input:not([type=checkbox]), .signup select { display:block; width:100%; font:inherit; margin-top:.25rem; padding:.65rem; border:1px solid #988991; border-radius:.5rem; background:white; color:inherit }
+.signup label { font-weight:600 }
+.signup .errorlist { color:#981433 }
+.signup .helptext { font-size:.9rem }
 .hero-image { display:block; width:100%; border-radius:18px }
 .banner { padding:12px 5%; background:var(--accent); color:white; text-align:center }
 .intro article { margin-top:2rem; border-top:1px solid #ece7e9; padding-top:1rem }

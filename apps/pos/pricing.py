@@ -8,6 +8,7 @@ from apps.catalogue.selectors import selling_price, variants
 from apps.trading.models import Contact
 from apps.trading.services import money
 from .models import ProductTax
+from apps.onboarding.models import Progress
 
 
 def currency(**kwargs):
@@ -74,6 +75,7 @@ def price_cart(ctx, data):
         raise PermissionDenied("Discount permission is required.")
     rows = []
     subtotal = Decimal(0)
+    default_tax = Progress.objects.filter(business=ctx.business).only("rate", "inclusive").first()
     for item in data["lines"]:
         v = get_object_or_404(variants(ctx, quantity=item["qty"]), product__active=True, pk=item["variant"])
         price = selling_price(v)
@@ -81,7 +83,7 @@ def price_cart(ctx, data):
         base = gross - item["discount"]
         if base < 0:
             raise ValidationError("Line discount exceeds the extended price.")
-        tax = ProductTax.objects.filter(business=ctx.business, product=v.product).first()
+        tax = ProductTax.objects.filter(business=ctx.business, product=v.product).first() or default_tax
         rows.append({"variant":v.pk, "sku":v.sku, "name":v.product.name, "kind":v.product.kind,
                      "options": {s.option.attribute.name:s.option.name for s in v.attributes},
                      "qty":item["qty"], "price":price, "gross":gross, "discount":item["discount"],

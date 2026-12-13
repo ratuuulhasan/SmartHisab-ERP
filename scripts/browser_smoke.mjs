@@ -1,5 +1,7 @@
 // Optional local QA client for Chrome's debugging pipe. No network debugging port.
 import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { createRequire } from 'node:module';
@@ -69,6 +71,56 @@ try {
     await evaluate("document.querySelector('#menu').click(); document.querySelector('#links button[name=language]').click()");
     await waitFor("document.documentElement.lang === 'en' && document.querySelector('.workflow')");
     console.log('PASS Chrome mobile industry to feature navigation and Bangla language round trip');
+    await command('Page.navigate', {url: BASE_URL + '/pricing/'}, sessionId);
+    await waitFor("Boolean(document.querySelector('.plan a[href^=\"/signup/\"]'))");
+    assert.ok(await evaluate("document.querySelector('.plan').innerText.includes('BDT 99.00') && document.documentElement.scrollWidth <= innerWidth"));
+    await evaluate("document.querySelector('.plan a').click()");
+    await waitFor("Boolean(document.querySelector('#id_shop'))");
+    await evaluate(`const signup=document.querySelector('#id_shop').form;
+        signup.elements.owner.value='Trial user'; signup.elements.shop.value='Fresh shop';
+        signup.elements.email.value='trial@example.invalid'; signup.elements.phone.value='01712345678';
+        signup.elements.accepted.checked=true; signup.requestSubmit()`);
+    await waitFor("Boolean(document.querySelector('#id_email_code'))");
+    const mailbox = process.env.TEST_MAIL;
+    const code = readdirSync(mailbox).map(f => readFileSync(join(mailbox, f), 'utf8'))
+        .join('\n').match(/Email code: (\d{8})/)[1];
+    await evaluate(`const verification=document.querySelector('#id_email_code').form;
+        verification.elements.email_code.value=${JSON.stringify(code)};
+        verification.elements.password.value=verification.elements.confirm.value=${JSON.stringify(TEST_PASSWORD)};
+        verification.requestSubmit()`);
+    await waitFor("location.pathname === '/signup/complete/' && document.querySelector('h1')?.innerText.includes('ready')");
+    console.log('PASS Chrome mobile pricing, email verification and trial provisioning');
+    await evaluate("document.querySelector('.signup .btn').click()");
+    await waitFor("Boolean(document.querySelector('#id_username'))");
+    await evaluate(`document.querySelector('#id_username').value='trial@example.invalid';
+        document.querySelector('#id_password').value=${JSON.stringify(TEST_PASSWORD)};
+        document.querySelector('#id_password').form.requestSubmit()`);
+    await waitFor("Boolean(document.querySelector('#business'))");
+    await evaluate("document.querySelector('#business').selectedIndex=1;document.querySelector('#business').form.requestSubmit()");
+    await waitFor("Boolean(document.querySelector('.setup-card a'))");
+    await evaluate("document.querySelector('.setup-card a').click()");
+    await waitFor("document.querySelector('#setup-step [name=step]')?.value === '1'");
+    await evaluate("document.querySelector('#setup-step button[value=save]').click()");
+    await waitFor("Boolean(document.querySelector('#id_industry'))");
+    await evaluate("document.querySelector('.setup-card a').click()");
+    await waitFor("Boolean(document.querySelector('#business'))");
+    await evaluate("document.querySelector('.setup-card a').click()");
+    await waitFor("document.querySelector('#setup-step [name=step]')?.value === '2'");
+    for (let step = 2; step <= 12; step++) {
+        const action = step >= 6 && step < 12 ? 'skip' : 'save';
+        await evaluate(`document.querySelector('#setup-step button[value=${action}]').click()`);
+        await waitFor(`document.querySelector('#reviewed')?.value === ${step}`);
+    }
+    await evaluate("document.querySelector('#language').value='bn';document.querySelector('#language').form.requestSubmit()");
+    await waitFor("document.documentElement.lang === 'bn' && document.querySelector('#reviewed')?.value === 12");
+    assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"));
+    await evaluate("document.querySelector('#language').value='en';document.querySelector('#language').form.requestSubmit()");
+    await waitFor("document.documentElement.lang === 'en' && document.querySelector('#reviewed')?.value === 12");
+    await evaluate("document.querySelector('header form').requestSubmit()");
+    await waitFor("Boolean(document.querySelector('#id_password'))");
+    console.log('PASS Chrome mobile onboarding, pause, resume, branch reuse, optional skips and Bangla summary');
+    await command('Page.navigate', {url: BASE_URL + '/'}, sessionId);
+    await waitFor("document.querySelector('#menu')?.hidden === false");
     await command('Emulation.setDeviceMetricsOverride', {width: 1366, height: 850, deviceScaleFactor: 1, mobile: false}, sessionId);
     await waitFor("document.querySelector('#links')?.hidden === false");
     assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"));

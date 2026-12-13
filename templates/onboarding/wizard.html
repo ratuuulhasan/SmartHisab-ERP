@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="setup-card">
+<strong>{{ ctx.business.name }}{% if ctx.branch %} · {{ ctx.branch.name }}{% endif %}</strong>
+<a href="{% url 'workspace:home' %}">{% if bn %}বিরতি নিন ও ফিরে যান{% else %}Pause and return to workspace{% endif %}</a>
+</div>
+<h1>{{ title }}</h1>
+{% if error %}<p role="alert" class="errorlist">{{ error }}</p>{% endif %}
+<label for="reviewed">{{ reviewed }}/12 {% if bn %}ধাপ পর্যালোচিত{% else %}steps reviewed{% endif %}</label>
+<progress id="reviewed" value="{{ reviewed }}" max="12"></progress>
+<div class="wizard">
+<section>
+{% if switch %}
+<p>{% if bn %}চালিয়ে যেতে আগের শাখায় ফিরুন{% else %}Continue in the saved branch{% endif %} · {{ progress.branch.name }}</p>
+<form method="post">{% include "onboarding/token.html" %}
+<button name="action" value="resume">{% if bn %}শাখা খুলুন{% else %}Switch to saved branch{% endif %}</button></form>
+{% elif step == 13 %}
+<h2>{% if bn %}পর্যালোচনা শেষ{% else %}Setup reviewed{% endif %}</h2>
+<p>{{ progress.completed|length }} {% if bn %}সম্পন্ন{% else %}completed{% endif %} · {{ progress.skipped|length }} {% if bn %}বাদ দেওয়া হয়েছে{% else %}skipped{% endif %}</p>
+<p>{{ progress.branch.name }} · {{ progress.warehouse.name }} · BDT · Asia/Dhaka</p>
+<a href="{% url 'workspace:home' %}">{% if bn %}ব্যবসায় ফিরুন{% else %}Open workspace{% endif %} →</a>
+{% else %}
+{% if allowed %}
+{% include "onboarding/help.html" %}
+{% else %}
+<p>{% if bn %}এই সুবিধা আপনার প্যাকেজে নেই। ধাপটি এড়িয়ে যান।{% else %}This feature is outside your plan. Skip this step to continue.{% endif %}</p>
+{% endif %}
+<form method="post" id="setup-step">{% include "onboarding/token.html" %}
+{% if allowed %}{{ form.as_p }}
+{% if ready %}<button name="action" value="save">
+{% if step == 12 %}{% if bn %}শেষ করুন{% else %}Finish review{% endif %}
+{% else %}{% if bn %}সংরক্ষণ করে এগিয়ে যান{% else %}Save and continue{% endif %}{% endif %}
+</button>{% elif step >= 9 %}<p>{% if bn %}কাজ শেষে এখানে ফিরে যাচাই করুন।{% else %}Return after completing the task to check again.{% endif %} <a href="{{ request.path }}">{% if bn %}যাচাই{% else %}Refresh{% endif %}</a></p>{% endif %}
+{% endif %}
+{% if optional %}<button class="later" name="action" value="skip" formnovalidate>{% if bn %}পরে করব{% else %}Skip for now{% endif %}</button>{% endif %}
+</form>
+<p><small>{% if bn %}শুধু সংরক্ষিত ধাপগুলো পরের বার থাকবে।{% else %}Only saved steps carry over when you leave.{% endif %}</small></p>
+{% endif %}
+</section>
+<section>
+<h2>{% if bn %}সব ধাপ{% else %}Your checklist{% endif %}</h2>
+<ol>
+{% for number,name,done,skipped,revisit in checklist %}
+<li {% if number == step %}aria-current="step"{% endif %}>{{ name }}
+{% if done %} · {% if bn %}সম্পন্ন{% else %}Done{% endif %}{% elif skipped %} · {% if bn %}পরে{% else %}Skipped{% endif %}{% endif %}
+{% if revisit and not switch %}
+<form method="post">{% include "onboarding/token.html" %}<input type="hidden" name="target" value="{{ number }}">
+<button name="action" value="revisit">{% if bn %}আবার খুলুন{% else %}Revisit{% endif %}</button></form>
+{% endif %}</li>
+{% endfor %}
+</ol>
+</section>
+</div>
+{% endblock %}

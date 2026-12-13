@@ -2,6 +2,8 @@ from django.contrib.auth import views as auth
 from django.urls import include, path
 
 from apps.authentication.views import Login, Reset
+from apps.signup.views import register
+from apps.onboarding.views import wizard
 from apps.industry import views as industry
 from apps.integrations.views import mapping_detail, workspace as integrations
 from apps.integrations.webhooks import receive
@@ -24,10 +26,14 @@ urlpatterns = [
     path("", include("apps.accounting.urls")),
     path("", include("apps.subscriptions.urls")),
     path("", include("apps.website.urls")),
-    path("app/", include(([path("", views.home, name="home")], "workspace"))),
+    path("app/", include(([
+        path("", views.home, name="home"),
+        path("setup/<int:business>/", wizard, name="setup"),
+    ], "workspace"))),
     path("accounts/login/", Login.as_view(), name="login"),
     path("accounts/logout/", auth.LogoutView.as_view(), name="logout"),
-    path("accounts/register/", Reset.as_view(register=True, template_name="registration/register.html"), name="register"),
+    path("accounts/register/", register, name="register"),
+    path("accounts/member/", Reset.as_view(register=True, template_name="registration/register.html"), name="member-register"),
     path("accounts/reset/", Reset.as_view(), name="password_reset"),
     path("accounts/reset/sent/", auth.PasswordResetDoneView.as_view(), name="password_reset_done"),
     path("accounts/reset/<uidb64>/<token>/", auth.PasswordResetConfirmView.as_view(), name="password_reset_confirm"),

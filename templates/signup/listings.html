@@ -1,0 +1,19 @@
+{% extends "subscriptions/operator.html" %}
+{% block title %}Public pricing{% endblock %}
+{% block content %}
+<h1>Public pricing</h1>
+{% if form %}
+<h2>{{ edition }}</h2>
+<p>Public listing displays all billing cycles, features, limits and grace days for this exact edition. New revisions require separate approval.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>Save public offer</button></form>
+{% else %}
+<p>Publish terms under Website content in each signup language. For trials, include branch and warehouse access with room for an owner, a branch and a warehouse.</p>
+<p>Once a public offer is configured, manual business creation no longer starts an automatic trial. Existing trials keep their original terms.</p>
+<a href="{% url 'platform:configure' 'plan' %}">Publish a package revision</a>
+{% for row in editions %}
+<section><h2>{{ row }}</h2>
+<p>{% if not row.sellable %}Retired{% elif row.offer.visible %}Listed{% else %}Private{% endif %} · {{ row.trial_days }} trial days</p>
+{% if row.sellable %}<a href="{% url 'platform:offer' row.pk %}">Manage listing and defaults</a>{% endif %}
+</section>{% empty %}<p>No packages yet.</p>{% endfor %}
+{% endif %}
+{% endblock %}

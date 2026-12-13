@@ -1,0 +1,24 @@
+<section class="wrap" id="plans">
+<h2>{% if bn %}প্যাকেজ তুলনা করুন{% else %}Compare packages{% endif %}</h2>
+<div class="offers">
+{% for plan in plans %}
+<article class="plan">
+<h3>{{ plan.edition.package.name }}</h3>
+<dl>
+{% for price in plan.prices %}
+<dt>{% if bn %}{{ price.months }} মাস{% else %}{{ price.get_months_display }}{% endif %}</dt><dd>{{ price.currency }} {{ price.amount|floatformat:"2u" }}{% if price.setup_fee %} + {% if bn %}এককালীন সেটআপ{% else %}one-time setup{% endif %} {{ price.currency }} {{ price.setup_fee|floatformat:"2u" }}{% endif %}</dd>
+{% endfor %}
+</dl>
+<p>{% if plan.eligible %}{{ plan.edition.trial_days }} {% if bn %}দিনের ট্রায়াল{% else %}trial days{% endif %} · {% endif %}{{ plan.edition.grace_days }} {% if bn %}দিন অতিরিক্ত সময়{% else %}grace days{% endif %}</p>
+<dl>{% for name,limit in plan.limits %}<dt>{{ name }}</dt><dd>{{ limit|default_if_none:"—" }}</dd>{% endfor %}</dl>
+<details><summary>{% if bn %}সুবিধাসমূহ{% else %}Included features{% endif %}</summary>
+<ul>{% for feature in plan.features %}<li>{{ feature }}</li>{% endfor %}</ul></details>
+{% if user.is_authenticated %}<a class="more" href="{% url 'workspace:home' %}">{{ labels.open_workspace }} →</a>
+{% elif plan.eligible and signup_open %}<a class="btn" href="{% url 'public:signup' %}?plan={{ plan.offer.pk }}">{{ labels.start_free_trial }} →</a>
+{% elif plan.eligible %}<p>{% if bn %}নিবন্ধন আপাতত বন্ধ।{% else %}Registration is currently closed.{% endif %}</p>
+{% else %}<a href="{% url 'public:contact' %}" class="more">{{ labels.contact_support }} →</a>{% endif %}
+</article>
+{% empty %}<p>{% if bn %}এখনো কোনো প্যাকেজ প্রকাশ করা হয়নি।{% else %}No public packages are available yet.{% endif %}</p>{% endfor %}
+</div>
+{% if plans %}<p>{% if bn %}— চিহ্নের অর্থ নির্দিষ্ট সীমা নেই।{% else %}A dash means no configured limit. Storage is measured in bytes.{% endif %}</p>{% endif %}
+</section>

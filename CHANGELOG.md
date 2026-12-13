@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased · Phase 14.4 · 2026-12-13
+
+Added bilingual owner setup with saved progress, optional revisits, industry presets shared with signup, scoped location reuse and configurable default POS tax. Requires onboarding.0001_initial before serving requests.
+
+## Unreleased · Phase 14.3 recovery · 2026-12-13
+
+Recovered public pricing approvals, email and optional phone verification, atomic trial creation and signup cleanup. Apply signup.0001_initial. Existing internal prices stay private until separately listed. See docs/SIGNUP.md for instructions and docs/KNOWN_ISSUES.md for operating limits.
+
 ## Unreleased · Phase 14.2 · 2026-12-12
 
 Added a platform-only bilingual website editor with private drafts, publication and withdrawal, version protection, audit events, editable branding, PNG/JPEG normalization, product guides, ordered FAQ and navigation, contact and social links, categories, blog articles, metadata and legal review controls. Apply website.0001_initial. Built-in legal templates now stay private until approved and published. No new dependency.

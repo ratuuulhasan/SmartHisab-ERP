@@ -74,15 +74,24 @@ def trial_available(settings, at):
                 and settings.trial.trial_days > 0)
 
 
-def onboard(business):
+def onboard(business, *, trial_edition=None, self_service=False):
     Account.objects.create(business=business)
     settings = PlatformSettings.objects.select_related("trial").filter(pk=1).first()
     if settings and settings.maintenance:
         raise PermissionDenied("Platform maintenance is in progress.")
     start = timezone.now()
-    if trial_available(settings, start):
-        Coverage.objects.create(business=business, edition=settings.trial, kind="trial", starts=start,
-                                ends=start + timedelta(days=settings.trial.trial_days))
+    if self_service:
+        from apps.signup.models import Offer
+        from django.conf import settings as config
+        if (config.SIGNUP_VERIFY_PHONE or Offer.objects.exists()
+                or Coverage.objects.filter(business__owner=business.owner, kind="trial").exists()):
+            return
+    edition = trial_edition or (settings.trial if trial_available(settings, start) else None)
+    if edition:
+        if not edition.sellable or edition.published > start or not edition.trial_days:
+            raise ValidationError("Trial unavailable.")
+        Coverage.objects.create(business=business, edition=edition, kind="trial", starts=start,
+                                ends=start + timedelta(days=edition.trial_days))
         refresh(business, start)
 
 

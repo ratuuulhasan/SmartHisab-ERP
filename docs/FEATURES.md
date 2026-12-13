@@ -1,5 +1,9 @@
 # Feature catalogue
 
+P14-04 · English and Bangla workspace setup for existing and new businesses, industry presets, location reuse, POS defaults, linked catalogue, inventory and team tasks, plus a resumable checklist.
+
+14.3 adds [approved public pricing and verified trials](SIGNUP.md). Operators control visibility separately from private plan sales. Registration verifies email and optionally phone, validates the accepted terms revision and creates initial operating records in one transaction.
+
 14.2 adds the [public website editor](WEBSITE_CMS.md), including language-specific defaults, branding, sections, navigation, notices, contact links, testimonials, FAQ, industry and feature copy, SEO fields, legal copy, category filters, blog articles, draft review, withdrawal and platform audit. Billing and tenant settings remain independent.
 
 Public feature guides cover register shifts and payment, purchase receipts and supplier dues, and ledger review. The homepage, features index, tour and related business solution links use the same bilingual guide catalogue.

@@ -7,6 +7,8 @@ from django.views.decorators.http import require_safe
 
 from apps.subscriptions.models import PlatformSettings
 from apps.subscriptions.policy import trial_available
+from apps.signup.models import Offer
+from apps.signup.offers import comparison
 from . import content
 from .catalog import LEGAL
 from .forms import accent
@@ -24,6 +26,10 @@ def image(request, pk):
 @never_cache
 @require_safe
 def page(request, key="home", industry=None, feature=None, post=None):
+    return render(request, "website/page.html", page_context(request, key, industry, feature, post))
+
+
+def page_context(request, key="home", industry=None, feature=None, post=None):
     language = request.LANGUAGE_CODE
     rows = published(language, post)
 
@@ -60,7 +66,15 @@ def page(request, key="home", industry=None, feature=None, post=None):
         listing = posts.order_by("data__position", "-pk").values(
             "entry__slug", "data__title", "data__description", "data__category")
         articles = Paginator(listing, 10).get_page(request.GET.get("page"))
-    return render(request, "website/page.html", {
+    cards_for_sale = comparison() if key in ("pricing", "trial", "home") else []
+    program = Offer.objects.exists()
+    if program:
+        days = 0
+    signup_open = (bool(rows["page", "terms"].get("revision"))
+                   and not (settings and settings.maintenance))
+    return {
+        "program": program, "plans": cards_for_sale, "signup_open": signup_open,
+        "can_register": signup_open and any(card["eligible"] for card in cards_for_sale),
         "site_name": brand.get("title") or (settings.name if settings else "SmartHisab ERP"),
         "accent": accent(brand.get("color") or (settings.color if settings else "")),
         "fragment": industry and request.headers.get("HX-Request") == "true",
@@ -76,4 +90,4 @@ def page(request, key="home", industry=None, feature=None, post=None):
         "category": rows.get(("category", item.get("category"))),
         **{k: collection(k) for k in ("navigation", "footer", "social", "section", "testimonial")},
         "categories": collection("category"),
-    })
+    }

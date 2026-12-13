@@ -1,0 +1,4 @@
+{% csrf_token %}
+<input type="hidden" name="version" value="{{ progress.version }}">
+<input type="hidden" name="step" value="{{ step }}">
+<input type="hidden" name="branch" value="{{ ctx.branch.pk|default:'' }}">

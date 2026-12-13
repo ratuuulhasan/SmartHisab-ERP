@@ -1,4 +1,14 @@
-{% extends "base.html" %}{% load books_ui %}{% block content %}
+{% extends "base.html" %}{% load books_ui i18n %}{% block content %}
+{% get_current_language as language %}
+{% if setup_step %}
+<section class="setup-card">
+<strong>{% if language == "bn" %}ব্যবসা সেটআপ{% else %}Business setup{% endif %} · {{ ctx.business.name }}</strong>
+<a href="{% url 'workspace:setup' ctx.business.pk %}">
+{% if setup_step == 13 %}{% if language == "bn" %}সেটআপ দেখুন{% else %}Review setup{% endif %}
+{% elif setup_step == 1 %}{% if language == "bn" %}শুরু করুন{% else %}Start setup{% endif %}
+{% else %}{% if language == "bn" %}আবার শুরু করুন{% else %}Resume setup{% endif %} · {{ setup_step }}/12{% endif %} →</a>
+</section>
+{% endif %}
 {% if industry_read %}<nav><a href="{% url 'industry' ctx.business.pk ctx.branch.pk %}">{{ "Industry operations"|ui }}</a></nav>{% endif %}
 {% if integration_read %}<nav><a href="{% url 'integrations' ctx.business.pk ctx.branch.pk %}">{{ "Integrations"|ui }}</a></nav>{% endif %}
 {% if books_read %}<nav><a href="{% url 'books' ctx.business.pk ctx.branch.pk 'dashboard' %}">{{ "Business dashboard"|ui }}</a></nav>{% endif %}
