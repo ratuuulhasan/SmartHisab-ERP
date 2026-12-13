@@ -1,5 +1,7 @@
 # Changelog
 
+P16-06 · Separate POS receipt permission and distinguish invoicing from delivery.
+
 P16-05 · Owner-approved customer group pricing through POS and returns.
 
 P16-04 · Meter one unit per successful new POS sale across branches per coverage term.

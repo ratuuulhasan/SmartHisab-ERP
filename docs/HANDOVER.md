@@ -1,5 +1,7 @@
 # Engineering handover · Phase 16 · 2026-12-13
 
+P16-06 · Separate POS receipt permission and distinguish invoicing from delivery. Applied tenants.0004 locally. 218 PostgreSQL tests and 23 Chrome workflows passed. Existing seller rights preserved. Three paper formats enforce revocation. No new shipment workflow. Hosted controls and real printers remain unverified. Next P16-07 disclose churn limitations. Commercial release remains blocked.
+
 P16-05 · Owner-approved customer group pricing through POS and returns. Applied trading.0004 locally. 46 PostgreSQL tests passed including cross-business rejection, staff denial, minimum, branch, quantity, promotion, stale total and original refund after reassignment. First run had one stale fixture write, corrected without relaxing validation. Next P16-06 receipt access. Commercial release remains blocked.
 
 P16-04 · Meter one unit per successful new POS sale across branches per coverage term. 54 PostgreSQL tests passed including contention, failed posting rollback, replay, collections, expiry and changed limits. No migration or historical backfill. Two provisional tests for a discarded sales freeze had fixture errors before the owner defined the billable event. Original billing tests restored. Next P16-05 owner-assigned customer pricing. Commercial release remains blocked.

@@ -1,5 +1,7 @@
 # Open issues
 
+P16-06 · Separate POS receipt permission and distinguish invoicing from delivery. P15-F05 and P15-F08 still requires broader acceptance.
+
 P16-05 · Owner-approved customer group pricing through POS and returns. P15-F06 verified on disposable fixtures.
 
 P16-04 · Meter one unit per successful new POS sale across branches per coverage term. P15-F04 verified on disposable fixtures.

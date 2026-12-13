@@ -1,5 +1,7 @@
 # API contract
 
+P16-06 · Successful checkout and collection return can_print and a navigation url. Without receipt access the URL leads to the POS station showing the posted invoice number. Re-check permission on every receipt request. Invoicing a saved order makes no shipping assertion.
+
 P16-05 · GET /api/v1/pos/<business>/<branch>/items/ accepts an optional in-business customer ID for quantity-one prices. Preview and checkout accept customer at cart level. Only variant, qty and discount belong on each line. Use the preview price for actual quantity.
 
 P16-03 · GET /api/v1/books/{business}/{branch}/reports/ledger/ returns a one-based page of 25 rows sorted by business date, document and journal pair. Use page=2 with unchanged filters. Top-level count, page, page_size, next and previous accompany tables. Links are page numbers or null. Invalid page numbers return 400 and out-of-range pages return 404. Running balances include earlier pages. Each request sees its own snapshot. For an entire statement use the separate authorized export. Other financial table shapes are unchanged.

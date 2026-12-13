@@ -1,7 +1,7 @@
 from decimal import localcontext
 from collections.abc import Mapping
 from django.contrib.auth.decorators import login_required
-from django.core.exceptions import ValidationError
+from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.paginator import Paginator
 from django.db.models import Q
 from django.http import Http404
@@ -36,7 +36,7 @@ def station(request,business,branch):
     return render(request,"pos/station.html",{"ctx":ctx,"shift":active,"expected":shift_cash(active) if active else None,
         "last":shifts.exclude(closed=None).order_by("-closed").first(), "setup":ctx.allows("pos.setup"),
         "rewards":policy(ctx.business).permits("rewards","write"),
-        "discounts":ctx.allows("pos.discount"), "registers":Register.objects.filter(business=ctx.business,warehouse__branch=ctx.branch),
+        "can_print":ctx.allows("pos.print"), "discounts":ctx.allows("pos.discount"), "registers":Register.objects.filter(business=ctx.business,warehouse__branch=ctx.branch),
         "warehouses":Warehouse.objects.filter(business=ctx.business,branch=ctx.branch),
         "customers":Contact.objects.filter(business=ctx.business,customer=True).order_by("name"),
         "products":Product.objects.filter(business=ctx.business,active=True).order_by("name") if ctx.allows("pos.setup") else [],
@@ -78,10 +78,13 @@ def command(request,business,branch,operation):
                     raise ValidationError("Idempotency key does not match the request.")
                 data = data.copy()
                 data["key"] = header
+            can_print = scope(request.user,request.session,business,branch).allows("pos.print")
             result = post(request.user,request.session,business,branch,
                           "sale" if operation == "checkout" else "collection",data)
             return Response({"id":result.document_id,"number":result.number,"total":str(result.document.total),
-                "due":str(result.due),"url":reverse("pos-receipt",args=[business,branch,result.document_id,"80mm"])})
+                "due":str(result.due), "can_print":can_print,
+                "url":reverse("pos-receipt",args=[business,branch,result.document_id,"80mm"]) if can_print
+                      else reverse("pos",args=[business,branch])})
         if operation == "preview":
             ctx = scope(request.user,request.session,business,branch)
             with localcontext() as precision:
@@ -101,6 +104,8 @@ def command(request,business,branch,operation):
 @login_required
 def receipt(request,business,branch,pk,paper):
     ctx = scope(request.user,request.session,business,branch)
+    if not ctx.allows("pos.print"):
+        raise PermissionDenied
     if paper not in {"58mm","80mm","a4"}:
         raise Http404
     rows = Receipt.objects.filter(business=ctx.business,document__branch=ctx.branch)

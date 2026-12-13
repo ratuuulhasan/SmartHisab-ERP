@@ -1,5 +1,7 @@
 # Security boundaries
 
+P16-06 · Viewing any printable POS receipt requires pos.sell and pos.print, a readable POS subscription, the selected business and branch, and the original cashier or owner. The sales history still shows invoice numbers and totals for the cashier. Sales can be issued without print access. The migration preserves prior seller access, so review existing roles and remove pos.print where necessary. Revocation affects subsequent requests. Previously saved or physically printed copies cannot be recalled.
+
 P16-01 · The outer indexing middleware applies private, no-cache and no-store on all non-public pages including ledger API results and error responses. Verify the proxy retains these directives on staging.
 
 P14-10 · Apply ownership, branch permissions and entitlement checks regardless of search headers. Indexing is opt-in. Crawlers can read the noindex response on login and restricted routes. Production self-service creation stays pending outside verified enrollment. Check source IP handling, private file routing and TLS on the actual host. Keep unsubscribe paths out of logs.

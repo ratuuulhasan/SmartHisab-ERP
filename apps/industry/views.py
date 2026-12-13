@@ -89,7 +89,9 @@ def workspace(request, business, branch, op=None):
         data["cases"] = ServiceCase.objects.filter(branch=ctx.branch).prefetch_related("caseevent_set").order_by("-pk")[:50]
     if DINING in features:
         data["tables"] = DiningTable.objects.filter(branch=ctx.branch).order_by("name")
-        data["tickets"] = Ticket.objects.filter(table__branch=ctx.branch).select_related("table").order_by("-pk")[:50]
+        data["can_print"] = (ctx.allows("pos.sell") and ctx.allows("pos.print")
+                             and policy(ctx.business).permits("pos"))
+        data["tickets"] = Ticket.objects.filter(table__branch=ctx.branch).select_related("table", "invoice").order_by("-pk")[:50]
     return render(request, "industry/workspace.html", data)
 
 

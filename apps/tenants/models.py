@@ -55,6 +55,7 @@ class Grant(models.TextChoices):
     CORRECT_REQUEST = "correct.request", "Request stock changes and returns"
     CORRECT_APPROVE = "correct.approve", "Approve or reject stock changes and returns"
     CORRECT_POST = "correct.post", "Post approved returns, dispatch and receive stock"
+    POS_PRINT = "pos.print", "View and print own POS receipts"
     POS_SELL = "pos.sell", "Operate own shift and issue sales"
     POS_REVIEW = "pos.review", "Review other cashiers' shift variances"
     POS_SETUP = "pos.setup", "Configure registers and product tax"

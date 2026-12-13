@@ -49,7 +49,10 @@ def main():
                 "for active in (True, False):\n"
                 "    b = Business.objects.create(name='Phase 01 fixture', owner=u, active=active)\n"
                 "    Membership.objects.create(business=b, user=u)\n"
-                "    Branch.objects.create(business=b, name='Existing outlet')")
+                "    Branch.objects.create(business=b, name='Existing outlet')\n"
+                "    from apps.tenants.models import Role\n"
+                "    Role.objects.create(business=b,name='Legacy cashier',grants=['pos.sell'])\n"
+                "    Role.objects.create(business=b,name='Legacy accountant',grants=['books.view'])")
             run(sys.executable, "manage.py", "migrate", "catalogue", "0002", "--noinput")
             run(sys.executable, "manage.py", "shell", "-c",
                 "from apps.catalogue.models import Product, Unit, Variant\n"
@@ -122,6 +125,10 @@ def main():
                 "from apps.pos.models import Receipt\n"
                 "from apps.trading.models import Balance\n"
                 "from apps.corrections.models import Request\n"
+                "from apps.tenants.models import Role\n"
+                "assert Role.objects.filter(name='Legacy cashier',grants=['pos.sell','pos.print']).count()==2\n"
+                "assert Role.objects.filter(name='Legacy accountant',grants=['books.view']).count()==2\n"
+                "print('PASS Legacy receipt access preserved for existing sellers only')\n"
                 "r=Receipt.objects.get(number='PRIOR-1'); b=Balance.objects.get(variant__sku='UPGRADE')\n"
                 "assert r.cash==25 and r.credit==0 and r.snapshot['lines'][0]['stock'][0]['cost']=='4.00'\n"
                 "assert b.qty==2 and b.value==8 and r.document.journal.count()==3 and not Request.objects.exists()\n"

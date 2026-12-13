@@ -4,6 +4,7 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 
 |ID|State|Deliverable|
 |---|---|---|
+|P16-06|completed|Separate POS receipt permission and distinguish invoicing from delivery. P15-F05 and P15-F08 remains open.|
 |P16-05|completed|Owner-approved customer group pricing through POS and returns. P15-F06 locally verified.|
 |P16-04|completed|Meter one unit per successful new POS sale across branches per coverage term. P15-F04 locally verified.|
 |P16-03|completed|Bound ledger API pages and recheck access after nonblocking report reads. P15-F11 remains open.|

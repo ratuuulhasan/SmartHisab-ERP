@@ -1,5 +1,7 @@
 # Relational design
 
+Tenants 0004 appends pos.print once to existing roles with pos.sell. New sellers need an explicit grant. Schema rollback retains the JSON grant, which older code ignores. If reapplying this migration, recheck all role restrictions before allowing access.
+
 Trading 0004 adds an optional protected price group on customer contacts with a composite business foreign key and a customer-role check. Existing contacts keep general pricing.
 
 pos.0004_variance_approval adds one immutable approval per closed shift with a nonzero difference. PostgreSQL enforces the composite business and shift reference, independent reviewer, reason and immutability. No historical approvals are inferred.
