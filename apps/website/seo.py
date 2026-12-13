@@ -3,6 +3,7 @@ from django.conf import settings
 from django.http import HttpResponse
 from django.shortcuts import render
 from django.urls import reverse
+from django.utils.cache import add_never_cache_headers
 from django.views.decorators.http import require_safe
 
 from .catalog import LEGAL, PAGES, defaults
@@ -13,6 +14,7 @@ def indexing_policy(get_response):
     def middleware(request):
         response = get_response(request)
         if not getattr(response, "public_page", False):
+            add_never_cache_headers(response)
             response["X-Robots-Tag"] = "noindex, nofollow, noarchive"
         return response
     return middleware

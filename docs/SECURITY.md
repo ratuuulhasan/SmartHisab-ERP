@@ -1,5 +1,7 @@
 # Security boundaries
 
+P16-01 · The outer indexing middleware applies private, no-cache and no-store on all non-public pages including ledger API results and error responses. Verify the proxy retains these directives on staging.
+
 P14-10 · Apply ownership, branch permissions and entitlement checks regardless of search headers. Indexing is opt-in. Crawlers can read the noindex response on login and restricted routes. Production self-service creation stays pending outside verified enrollment. Check source IP handling, private file routing and TLS on the actual host. Keep unsubscribe paths out of logs.
 
 P14-09 · Attachments require selected active ownership or the active platform superuser route. Bind ticket and reply together, normalize to PNG, prevent caching, audit downloads and conceal author addresses. A summary grant confers no ticket privileges. Owner billing support remains available on expiry. Keep guides public and ticket content private.

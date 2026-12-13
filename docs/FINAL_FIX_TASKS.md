@@ -1,5 +1,7 @@
 # Phase 15 remediation register
 
+P16-01 · Private responses use no-store by default. PostgreSQL passed 26 release, ledger, tenant and hardening checks. No migration. Proxy verification is open. Parent P15-F05 remains open for outstanding acceptance.
+
 2026-12-13 · Baseline 6269e92 · All items open. [Audit evidence](FINAL_AUDIT_REPORT.md)
 
 F01 means P15-F01 throughout the audit. Numeric dependencies use the same prefix. P0 blocks customer exposure. P1 precedes acceptance of the affected workflow. P2 is conditional on advertised scope. Priorities are recommendations for planning. No remediation or deployment is authorized by this document.

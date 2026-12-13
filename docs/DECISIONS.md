@@ -1,5 +1,7 @@
 # Decision record
 
+P16-01 · Private responses use no-store by default.
+
 ## P14-10 · Trial verification and indexing
 
 In production the verified signup path controls public trials even before an offer exists. Preserve explicit operator provisioning and local legacy fixtures. Use page-level discovery approval and a single production origin. Exclude query filters, drafts and unpublished policies. SMS retries now use a deterministic delivery-specific signed opt-out link. Accept previous timestamped links for existing recipients.

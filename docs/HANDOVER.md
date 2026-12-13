@@ -1,4 +1,6 @@
-# Engineering handover · Phase 15 · 2026-12-13
+# Engineering handover · Phase 16 · 2026-12-13
+
+P16-01 · Private responses use no-store by default. PostgreSQL passed 26 release, ledger, tenant and hardening checks. No migration. Proxy verification is open. Next P16-02 independent shift review. Commercial release remains blocked.
 
 Started clean at 6269e92. Added [final audit](FINAL_AUDIT_REPORT.md), [remediation register](FINAL_FIX_TASKS.md) and tests/test_phase15_audit.py. Updated status, task tracking, release checklist, known issues and changelog. No settings, application, schema, live data or dependency changes.
 

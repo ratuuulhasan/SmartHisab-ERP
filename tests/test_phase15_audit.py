@@ -140,6 +140,8 @@ def test_ledger_delivery_observations(shop, client):
     first = client.get("/api/v1" + path, {"page": 1})
     api = client.get("/api/v1" + path, {"page": 2})
     assert first.status_code == api.status_code == page.status_code == 200
+    for response in (first, api, page):
+        assert {"private", "no-store"} <= set(response["Cache-Control"].split(", "))
     print("AUDIT ledger", "html rows", len(page.context["tables"][0]["page"]),
           "API rows page=2", len(api.json()["tables"][0]["rows"]), "same pages", first.json() == api.json(),
           "html queries", len(queries),

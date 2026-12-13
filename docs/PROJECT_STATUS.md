@@ -1,6 +1,8 @@
 # Project status · 2026-12-13
 
-## Current · P15-A01 complete · Commercial pilot blocked
+P16-01 · Private responses use no-store by default. PostgreSQL passed 26 release, ledger, tenant and hardening checks. No migration. Proxy verification is open. Next P16-02 independent shift review. Commercial release remains blocked.
+
+## Historical · P15-A01 complete · Commercial pilot blocked
 
 Independent Phase 15 repository audit of 6269e92. [Report](FINAL_AUDIT_REPORT.md) covers 40 catalogue modules and 10 website areas. Of 150 grouped checks, 101 worked within the tested scope, 25 were partial, 15 missing, one broken and eight untested. See [15 open tasks](FINAL_FIX_TASKS.md). The observed ledger API repeats the same rows on consecutive pages. Additional evidence is required for conditional controls, providers, physical devices and staging.
 

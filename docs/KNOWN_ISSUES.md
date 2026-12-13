@@ -1,5 +1,7 @@
 # Open issues
 
+P16-01 · Private responses use no-store by default. P15-F05 still requires broader acceptance.
+
 ## Phase 15 · High · P15-F05 and P15-F11
 
 The ledger API returned identical 31-row results for page 1 and 2. The ledger HTML request locked a business row. Neither ledger response supplied Cache-Control on the local client. No shared-cache disclosure or duplicate financial posting was observed. See [findings](FINAL_AUDIT_REPORT.md) and [acceptance tasks](FINAL_FIX_TASKS.md).

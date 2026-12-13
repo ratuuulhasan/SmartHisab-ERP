@@ -1,5 +1,7 @@
 # Changelog
 
+P16-01 · Private responses use no-store by default.
+
 ## Phase 15 · Independent audit · 2026-12-13
 
 Added catalogue and SRS findings, remediation acceptance criteria, bilingual navigation checks, a purchase-to-sale reconciliation and ledger response measurements. No production changes.

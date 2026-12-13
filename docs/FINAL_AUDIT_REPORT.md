@@ -1,5 +1,7 @@
 # SmartHisab ERP · Phase 15 independent repository audit
 
+**Phase 16 follow-up** · P16-01 · Private responses use no-store by default. PostgreSQL passed 26 release, ledger, tenant and hardening checks. No migration. Proxy verification is open. Counts below describe the original baseline.
+
 **NOT READY for a commercial pilot** · 2026-12-13 · Reviewed main at 6269e92
 
 Hold customer onboarding. A local transaction reconciled from receipt to sale and the regression suite passed. Commercial sign-off still lacks verified provider settlement, a production-host recovery rehearsal and several required accounting controls. The ledger API delivered duplicate pages. [Remediation register](FINAL_FIX_TASKS.md) gives dependencies and acceptance tests. No production code, customer data or schema changed during this audit.

@@ -60,7 +60,11 @@ def test_private_default_and_csrf(client):
     select(client, user, shop)
     for path in ("/app/", f"/billing/{shop.pk}/", "/platform/analytics/"):
         assert "noindex" in client.get(path)["X-Robots-Tag"]
-    assert client.get("/platform/analytics/").status_code == 403
+    forbidden = client.get("/platform/analytics/")
+    assert forbidden.status_code == 403
+    for response in (forbidden, client.get("/app/"), client.get(f"/billing/{shop.pk}/"),
+                     client.get("/api/v1/auth/me/"), Client().get("/accounts/login/")):
+        assert {"private", "no-store"} <= set(response["Cache-Control"].split(", "))
     strict = Client(enforce_csrf_checks=True)
     strict.force_login(admin)
     assert "noindex" in strict.get("/platform/")["X-Robots-Tag"]

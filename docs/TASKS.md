@@ -4,6 +4,7 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 
 |ID|State|Deliverable|
 |---|---|---|
+|P16-01|completed|Private responses use no-store by default. P15-F05 remains open.|
 |P15-A01|completed|Independent repository and application audit. See FINAL_AUDIT_REPORT.md and FINAL_FIX_TASKS.md for the 15 open remediation items. No release approval.|
 |P14-01|completed|Responsive public architecture, three feature guides, six solution pages and shared initial trial policy. 132 tests and 13 Chrome workflows passed. See K-028 and K-029.|
 |P14-02|completed|Website CMS. Verified operator scope, drafts, publication, media, sanitization and audit. 144 tests and 14 Chrome workflows passed. See K-030.|
