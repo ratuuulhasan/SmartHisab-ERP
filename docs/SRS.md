@@ -1,5 +1,7 @@
 # Software requirements specification
 
+FR-034 · Selected owners and active platform superusers can exchange private support messages and images. Visitors search published localized guides and FAQs. Operators can reconcile subscription collections, externally confirmed refunds and recurring estimates by currency.
+
 FR-033 · Visitors can practice synthetic sales in expiring session-scoped shops. Platform staff with superuser authorization can review consented inquiries, manage codes and track verified trial conversion. Marketing consent is optional.
 
 FR-032 · The active owner can review current and prepaid terms, compare next-term upgrades and downgrades, schedule renewal invoices, inspect payment history, select expiry notices, update future billing details and request cancellation. Keep feature and quota checks effective at term boundaries.

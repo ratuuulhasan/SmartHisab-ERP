@@ -1,5 +1,7 @@
 # Relational design
 
+subscriptions.0010_support_center adds Ticket category and priority, nullable Reply.from_platform for historical messages and optional Reply.attachment bytes. ConfirmedRefund protects the verified Payment and operator references with a unique external reference, positive decimal amount and recording time. Currency and business derive from the payment and invoice. CMS guide uses existing Entry and Revision.
+
 signup.0002_demo_and_acquisition · DemoBusiness has a unique capability hash and expiration index. DemoSale cascades only from its synthetic shop. SalesLead owns versioned operator follow-up history through SalesNote. Referral codes are unique. Consent constraints protect optional Application and SalesLead campaign and referral fields and Application lead linkage. Existing applications remain unattributed.
 
 subscriptions.0009_owner_portal · BillingProfile has a protected business primary key, future invoice label and address, reminder offsets and opt-in. ExpiryNotice references scoped Coverage with a unique coverage and days pair, delivery state and claim timestamp. New Invoice snapshots include billing_address and change_kind. Existing snapshots are preserved.

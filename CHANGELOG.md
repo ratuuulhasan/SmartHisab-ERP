@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · Phase 14.9 · 2026-12-13
+
+Added private ticket screenshots, category and priority filters, localized CMS help search and platform subscription analytics. Operators can record externally confirmed refunds. Apply subscriptions.0010_support_center before serving traffic. See docs/SUPPORT_ANALYTICS.md.
+
 ## Unreleased · Phase 14.8 · 2026-12-13
 
 Added expiring demo shops for six industries, simulated stock and sales, guided demo requests, contact and enterprise inquiries, operator follow-ups, opt-in referral and campaign attribution and verified trial conversion counts. Apply signup.0002_demo_and_acquisition and schedule expire_demos.

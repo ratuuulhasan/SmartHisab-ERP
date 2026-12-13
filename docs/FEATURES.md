@@ -1,5 +1,7 @@
 # Feature catalogue
 
+P14-09 · [Support and analytics](SUPPORT_ANALYTICS.md) covers ticket queues, categories, priority, replies, closing, protected images, guide publication, help search, SaaS subscription status and cash measures.
+
 P14-08 · [Demos and sales](DEMO_AND_SALES.md) includes six private demo store types, reset and expiry, guided demo requests, enterprise quotes, contact inquiries, sales notes and opt-in campaign and referral reporting.
 
 P14-07 · [Owner portal](SUBSCRIPTION_PORTAL.md) includes billing history filters, term dates, feature and cap comparisons, renewal scheduling, invoice details, selectable portal reminders, optional owner email and cancellation requests.

@@ -1,5 +1,10 @@
 # SmartHisab ERP commercial release checklist · 2026-12-12
 
+## Local addendum · 2026-12-13 · P14-09
+
+- [x] 200 tests on full PostgreSQL audit, then 23 focused checks including a new concurrent refund case. Final 23 Chrome workflows passed. Local subscriptions.0010 applied.
+- [ ] Review K-038, reconcile external refund statements, verify screenshot retention, publish reviewed bilingual guides and load-test reports. Existing operational and security gates remain open.
+
 ## Local addendum · 2026-12-13 · P14-08
 
 - [x] 197 PostgreSQL tests and 21 Chrome workflows on final runs. Verified demo isolation and cleanup, opt-in attribution, paid trial deduplication and operator follow-ups. Upgrade, restore, prior-code read and Passenger checks passed.

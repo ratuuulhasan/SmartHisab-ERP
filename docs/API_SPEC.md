@@ -1,5 +1,7 @@
 # API contract
 
+P14-09 HTML · GET /help/?q= and /faq/?q= search public content. POST /billing/<business>/ticket/ creates a ticket. GET or POST /billing/<business>/tickets/<ticket>/ and /platform/ticket/<ticket>/ read, reply or close. Append file/<reply>/ to either detail URL for a scoped download. Platform superusers use /platform/support/ with category, priority and status filters, /platform/analytics/ and the CSRF-protected /platform/analytics/refund/ form. No public finance API.
+
 P14-08 · Public HTML GET /demo/ and CSRF POST /demo/session/ accept start, sell, reset and end. Subsequent actions require store and version, with stale 409, unavailable 410 and throttled 429 responses. /demo/request/ and /contact/sales/ handle inquiries. /platform/sales/ manages codes and inquiries, leads/<uuid>/ appends a follow-up and codes/<id>/disable/ requires POST.
 
 P14-07 · GET /api/v1/subscriptions/current/ includes package, readable features, plan limits, workspace write status, grace_until and scheduled terms. The existing renewal POST accepts a sellable published price and request UUID for any next-term change. Selected-owner HTML routes /billing/<business>/preferences/ and /billing/<business>/cancellation/ use CSRF-protected POST. Filter history with status and page.

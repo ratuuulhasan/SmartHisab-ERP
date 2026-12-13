@@ -1,5 +1,7 @@
 # Phase gates
 
+P14-09 acceptance details and metric definitions are in [Support and analytics](SUPPORT_ANALYTICS.md). Verify private reply downloads, published search, current subscription state and reconciled net collections on PostgreSQL. P14-10 requires separate authorization.
+
 ## Commercial website and portal
 
 One bounded delivery per instruction. Local development can proceed on the Phase 13 source while staging and pilot gates remain open.

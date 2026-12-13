@@ -1,5 +1,9 @@
 # Decision record
 
+## P14-09 · Private support and platform reporting
+
+Keep the existing open and closed ticket workflow, owner recovery path, announcement slots and CMS revision controls. Separate aggregate subscription cash from merchant revenue. Share term evaluation with authorization to avoid relying on stale scheduler state. [Support operations](SUPPORT_ANALYTICS.md) defines the 30-day observation window and confirmed external refund procedure.
+
 ## P14-08 · Synthetic storefronts and platform attribution
 
 Keep demos outside merchant tenants so no demo membership can reach production operations. Derive conversion from verified signup, trial coverage and the existing settled billing records instead of mutable browser events. Keep attribution optional and separate from merchant CRM.

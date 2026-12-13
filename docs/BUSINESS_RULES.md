@@ -1,5 +1,7 @@
 # Posting and commercial rules
 
+P14-09 · [Metric definitions](SUPPORT_ANALYTICS.md) govern recurring estimates, churn, trial conversion and cash. A confirmed refund is an operator record of a completed external event. Serialize on the verified payment, deduplicate the reference and cap cumulative refunds. Never post it to a tenant journal.
+
 P14-08 · Demo actions cannot post to ERP ledgers. Verified website trials with at least one subsequently verified payment for their own paid subscription count once, including early payment. Limit acquisition grouping to opted-in attribution. See [metric definitions](DEMO_AND_SALES.md).
 
 P14-07 · Compare the target edition with the last confirmed term by grants and limits. A different verified price clears the previous recurring instruction. An open invoice defers an unrelated scheduled invoice. Profile changes apply only to future documents. A cancellation request stops scheduled issuance and starts support review. See [portal rules](SUBSCRIPTION_PORTAL.md).

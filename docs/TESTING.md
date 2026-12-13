@@ -1,5 +1,7 @@
 # Verification strategy
 
+P14-09 · tests/test_support_analytics.py checks normalized and rejected uploads, scoped downloads, closed replies, queue access, published-only search, current terms, prepayment, setup fees, refund idempotency, concurrent limits and churn. scripts/browser_smoke.mjs verifies bilingual 360 px help, keyboard submission, ticket replies and platform cash.
+
 For platform sales in Chrome, follow a visitor inquiry from the mobile demo to the operator dashboard, generate a referral link and save a qualified follow-up. K-037 records the separate time-dependent merchant CRM retry finding.
 
 P14-08 · tests/test_acquisition.py covers two browser sessions, tampering, replay, demo expiry and cleanup, rate limits, maintenance, operator guards, follow-up conflicts, attribution consent and verified conversion deduplication. Chrome exercises the mobile demo, sale, reset and guided inquiry.

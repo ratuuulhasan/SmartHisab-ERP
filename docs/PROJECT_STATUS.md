@@ -1,6 +1,12 @@
 # Project status · 2026-12-13
 
-## Current · P14-08 verified locally
+## Current · P14-09 verified locally
+
+Code cd07a73 adds private ticket images, priority and category filters, searchable localized guides, subscription metrics and operator-confirmed external refunds. Local PostgreSQL subscriptions.0010_support_center applied. No drift or dependency errors. Full audit passed 200 tests. A later focused run including the added refund race passed 23 tests. Final Chrome run passed 23 workflows. No failed checks in these runs. K-038 records operating limits. K-037, live provider verification and HSTS W005 and W021 remain open. No production deployment.
+
+Stopped at 14.9. Next only on instruction is P14-10 SEO, security, testing and commercial release verification.
+
+## Historical · P14-08 verified locally
 
 Code 711828b adds six isolated synthetic stores, inquiries, operator follow-ups, referral codes, opt-in campaign attribution and verified trial conversion counts. Local signup.0002_demo_and_acquisition applied with no migration drift. Final PostgreSQL run passed 197 tests and Chrome passed 21 workflows. An earlier run exposed a reproducible time-dependent CRM retry issue K-037 that remains open despite the green rerun. K-036 covers hosted demo operations. HSTS W005 and W021 remain. No deployment.
 

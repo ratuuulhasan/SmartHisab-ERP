@@ -1,5 +1,7 @@
 # Public website editing · Phase 14.2
 
+P14-09 · Create a guide in each supported language to populate /help/. Supply title, plain body and position. Only published guides enter help search. Existing FAQ visibility and announcement and maintenance slots continue to apply.
+
 ## Operator workflow
 
 1. Sign in with an active platform superuser and choose **Platform administration → Website content** at /platform/website/. A staff flag or tenant owner role alone grants no access.

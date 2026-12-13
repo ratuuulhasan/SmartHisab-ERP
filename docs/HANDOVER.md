@@ -1,4 +1,14 @@
-# Engineering handover · Phase 14.8 · 2026-12-13
+# Engineering handover · Phase 14.9 · 2026-12-13
+
+Started from clean 451bdc2 after verifying Phase 14.8 and applied PostgreSQL migrations through subscriptions.0009. Code cd07a73 modifies apps/subscriptions and apps/website, templates, static/website.css, scripts/browser_smoke.mjs and tests/test_support_analytics.py. See [operating guide](SUPPORT_ANALYTICS.md). Existing owner and platform guards, CMS publication and announcements remain in place.
+
+Local demo applied subscriptions.0010_support_center using python manage.py migrate --noinput. Run python manage.py check, python manage.py migrate --check, python manage.py makemigrations --check --dry-run and python -m pip check. All passed. Reloaded the existing loopback server. Anonymous /help/ returned 200. /platform/support/ and /platform/analytics/ returned 302.
+
+Run python scripts/check_postgres.py --audit --rollback with PostgreSQL tools available. 200 tests passed including upgrade, restore, prior-code read, cron and Passenger checks in the audit process. Deployment checks reported HSTS W005 and W021. After adding the concurrent refund and churn test, a disposable PostgreSQL run with PYTEST_ADDOPTS set to "tests/test_support_analytics.py tests/test_platform_workflows.py tests/test_subscriptions.py" passed 23 overlapping tests. Set CHROME_BIN and run python scripts/check_browser.py. Final result was 23 passing workflows including mobile help search, support and verified collections. No external settlement, CMS publication on the local demo or live deployment.
+
+Review K-038 and existing K-037 before rollout. Stop here. After explicit instruction begin P14-10 by inventorying public SEO metadata and private indexing protections.
+
+## Historical handover · Phase 14.8 · 2026-12-13
 
 Started from clean 27a904b. The existing localhost PostgreSQL cluster was stopped. Started the existing data directory without initialization, then verified the baseline. Added signup demo, acquisition and sales views, platform sales links, public forms, consent constraints, signup attribution, operator templates, styles, demo expiration command, PostgreSQL and browser tests. See [operating guide](DEMO_AND_SALES.md).
 

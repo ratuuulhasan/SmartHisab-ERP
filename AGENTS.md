@@ -1,5 +1,7 @@
 # Engineering instructions
 
+Phase 14.9 keeps ticket images private to selected active owners and platform superusers. Preserve ticket and reply scoping, image normalization and download auditing. Publish help guides through the existing CMS. Keep platform collection and confirmed refund metrics independent of merchant ledgers. See docs/SUPPORT_ANALYTICS.md.
+
 Phase 14.2 uses platform-owned website revisions. Route CMS writes through apps.website.services.change and the platform guard. Public readers may select published content and approved defaults only. Keep drafts, archived media and editorial history private. Preserve plain-text validation, template escaping, image normalization, version checks and transactional platform audit events. See docs/WEBSITE_CMS.md.
 
 Phase 14 uses PostgreSQL throughout. Keep public content, authenticated workspace and operator navigation separate. Resolve entry points through public:home, workspace:home and platform:dashboard. Preserve existing scoped module URLs. Never expose tenant rows, support data, internal prices or draft content through public views. Public pages need bilingual keyboard and narrow viewport checks. Stop at each authorized subphase boundary.

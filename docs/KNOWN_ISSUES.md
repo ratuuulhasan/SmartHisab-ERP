@@ -1,5 +1,9 @@
 # Open issues
 
+## K-038 · SaaS reporting scope and support operations
+
+Reconcile recorded refunds against external statements manually. Churn uses historical coverage dates without historical suspension flags. Sector grouping reflects current classification. Review screenshot retention, backup access and storage growth, and load-test the in-memory current-term summary at target business count before rollout.
+
 ## K-037 · Existing CRM retry payload changes across seconds
 
 During the Phase 14.8 regression run, test_adapter_retry_idempotency_and_ambiguous_delivery failed with different signed unsubscribe links on the same SMS idempotency key. An isolated clock check reproduced identical tokens within one second and different tokens one second apart with identical decoded payloads. apps/engagement/notifications.py regenerates the signed token on dispatch. This affects the separate tenant CRM. No outbound messaging is used by Phase 14.8. Before enabling live CRM SMS, address stable rendering across retry delays while preserving consent checks and existing opt-out links. Add a regression crossing a second boundary.
