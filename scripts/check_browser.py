@@ -31,7 +31,7 @@ def main():
         from apps.subscriptions.models import Edition, Feature, Package, PlatformSettings
         edition = Edition.objects.create(package=Package.objects.create(name="Browser trial"), revision=1,
                                          trial_days=7, features=Feature.values)
-        PlatformSettings.objects.create(pk=1, trial=edition)
+        PlatformSettings.objects.create(pk=1, trial=edition, bank_instructions="Isolated browser fixture")
         edition.price_set.create(months=1, amount="99.00", currency="BDT")
         password = secrets.token_urlsafe(30)
         actor = User.objects.create_user("browser@example.invalid", password)

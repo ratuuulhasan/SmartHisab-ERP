@@ -5,8 +5,9 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.paginator import Paginator
 from django.db import transaction
-from django.db.models import Count, Sum
-from django.http import Http404, JsonResponse
+from django.db.models import Count, Prefetch, Sum
+from django.http import Http404, HttpResponse, JsonResponse
+from django.views.decorators.cache import never_cache
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
@@ -57,7 +58,7 @@ def dashboard(request):
     return render(request, "subscriptions/platform.html", {
         "businesses": Paginator(rows, 30).get_page(request.GET.get("page")), "search": search,
         "business_count": Business.objects.count(), "states": Account.objects.values("state").annotate(total=Count("pk")).order_by("state"),
-        "receipts": receipts, "payments": Payment.objects.filter(status="pending").select_related("invoice__business").order_by("pk")[:50],
+        "receipts": receipts, "payments": Payment.objects.filter(status="pending").defer("evidence").select_related("invoice__business").order_by("pk")[:50],
         "editions": Edition.objects.filter(sellable=True).select_related("package").prefetch_related("price_set"),
         "events": Event.objects.select_related("actor", "business").order_by("-pk")[:30],
         "tickets": Ticket.objects.filter(closed=False).select_related("business").order_by("pk")[:50],
@@ -99,7 +100,7 @@ def business_detail(request, pk):
     return render(request, "subscriptions/business.html", {
         "business": business, "terms": terms, "usage": usage(business, terms), "trial": forms.TrialForm(),
         "invoices": Invoice.objects.filter(business=business).order_by("-pk"),
-        "payments": Payment.objects.filter(invoice__business=business).order_by("-pk"),
+        "payments": Payment.objects.filter(invoice__business=business).defer("evidence").order_by("-pk"),
     })
 
 
@@ -117,25 +118,64 @@ def business_action(request, pk, action):
 
 
 @platform
+@never_cache
 def verify(request, pk):
-    payment = get_object_or_404(Payment.objects.select_related("invoice__business"), pk=pk)
-    title = f"Review {payment.reference} · {payment.amount} {payment.currency} · {payment.invoice.business.name}"
-    return edit_form(request, title, forms.VerificationForm(request.POST or None),
-        lambda v: billing.review(request.user, pk, v["decision"] == "approve", v["reason"]), "platform:dashboard", portal=True)
+    payment = get_object_or_404(Payment.objects.defer("evidence").select_related("invoice__business"), pk=pk)
+    form = forms.VerificationForm(request.POST if request.method == "POST" else None)
+    if form.is_valid():
+        try:
+            billing.review(request.user, pk, form.cleaned_data["decision"] == "approve", form.cleaned_data["reason"])
+        except ValidationError as exc:
+            form.add_error(None, " ".join(exc.messages))
+        else:
+            return redirect("platform:dashboard")
+    return render(request, "subscriptions/review.html", {"payment": payment, "form": form})
+
+
+@platform
+@never_cache
+def proof(request, pk):
+    payment = get_object_or_404(Payment, pk=pk, evidence__isnull=False)
+    audit(request.user, payment.invoice.business, "payment.proof_view", pk)
+    response = HttpResponse(bytes(payment.evidence), content_type="image/png")
+    response["Content-Security-Policy"] = "default-src 'none'; sandbox"
+    response["X-Content-Type-Options"] = "nosniff"
+    return response
 
 
 @login_required
+@never_cache
+def document(request, pk, target, kind):
+    business = owner_business(request, pk)
+    invoice = get_object_or_404(Invoice, business=business, pk=target)
+    payment = None
+    if kind == "receipt":
+        payment = get_object_or_404(Payment.objects.defer("evidence"), invoice=invoice,
+                                    invoice__status="paid", status="verified")
+    elif kind != "invoice":
+        raise Http404
+    response = render(request, "subscriptions/document.html", {"invoice": invoice, "payment": payment})
+    number = payment.pk if payment else invoice.pk
+    response["Content-Disposition"] = f'attachment; filename="subscription-{kind}-{number}.html"'
+    return response
+
+
+@login_required
+@never_cache
 def account(request, pk):
     business = owner_business(request, pk)
     terms = policy(business)
     return render(request, "subscriptions/account.html", {"business": business, "terms": terms,
         "usage": usage(business, terms) if terms.permits(mode="read") else [], "export_allowed": terms.permits(mode="export"),
-        "renew": forms.RenewalForm(initial={"key": uuid4()}), "invoices": Invoice.objects.filter(business=business).prefetch_related("payment_set").order_by("-pk"),
+        "renew": forms.RenewalForm(initial={"key": uuid4()}),
+        "invoices": Invoice.objects.filter(business=business).select_related("price__edition__package").prefetch_related(
+            Prefetch("payment_set", queryset=Payment.objects.defer("evidence").order_by("-pk"))).order_by("-pk"),
         "grants": SupportGrant.objects.filter(business=business, revoked=False, ends__gt=timezone.now()).select_related("operator"),
         "tickets": Ticket.objects.filter(business=business).order_by("-pk")})
 
 
 @login_required
+@never_cache
 def account_form(request, pk, action, target=None):
     business = owner_business(request, pk)
     post = request.POST if request.method == "POST" else None
@@ -150,9 +190,18 @@ def account_form(request, pk, action, target=None):
             lambda v: billing.issue(request.user, pk, v["price"].pk, v["key"], v["coupon"]), done)
     if action == "receipt":
         invoice = get_object_or_404(Invoice, business=business, pk=target)
-        form = forms.ReceiptForm(post, initial={"amount": invoice.total, "currency": invoice.currency})
-        return edit_form(request, f"Submit payment for invoice {invoice.pk}", form,
-            lambda v: billing.submit(request.user, pk, invoice.pk, v["reference"], v["amount"], v["currency"]), done)
+        methods = billing.methods()
+        form = forms.ReceiptForm(methods, post, request.FILES or None,
+                                 initial={"amount": invoice.total, "currency": invoice.currency})
+        if form.is_valid():
+            try:
+                billing.submit(request.user, pk, invoice.pk, **form.cleaned_data)
+            except ValidationError as exc:
+                form.add_error(None, " ".join(exc.messages))
+            else:
+                return redirect(done)
+        return render(request, "subscriptions/payment.html", {"invoice": invoice, "form": form,
+            "methods": methods, "pending": invoice.payment_set.filter(status="pending").exists()})
     if action == "withdraw":
         invoice = get_object_or_404(Invoice, business=business, pk=target)
         return edit_form(request, f"Withdraw invoice {invoice.pk}", forms.ConfirmWithdrawal(post),

@@ -26,7 +26,8 @@ def test_operator_and_owner_portal_journey(client):
             "grace_days": 1, "price_1": "111.25", "branches": 1, "expired_read": "on"}
     assert client.post("/platform/configure/plan/", plan).status_code == 302
     edition = Edition.objects.get()
-    assert client.post("/platform/configure/settings/", {"trial": edition.pk, "name": "Hisab", "color": "#a51030"}).status_code == 302
+    assert client.post("/platform/configure/settings/", {"trial": edition.pk, "name": "Hisab",
+        "color": "#a51030", "bank_instructions": "Test bank"}).status_code == 302
     assert client.post("/platform/configure/business/", {"owner_email": owner.email, "name": "Retailer"}).status_code == 302
     business = Business.objects.get()
     assert Account.objects.get().state == "trial"
@@ -45,8 +46,10 @@ def test_operator_and_owner_portal_journey(client):
     assert client.post(base+"renew/", {"key": uuid4(), "price": new_price.pk, "coupon": "FIVE"}).status_code == 302
     inv = Invoice.objects.get()
     assert inv.total == 190 and inv.discount == 10
-    assert client.post(base+f"receipt/{inv.pk}/", {"reference": "bank-123", "amount": "190", "currency": "BDT"}).status_code == 302
+    assert client.post(base+f"receipt/{inv.pk}/", {"method": "bank", "reference": "bank-123",
+        "amount": "190", "currency": "BDT"}).status_code == 302
     proof = Payment.objects.get()
+    assert proof.method == "bank"
     assert client.post(base+f"withdraw/{inv.pk}/", {"confirm": "on"}).status_code == 200
     client.force_login(operator)
     assert client.post(f"/platform/verify/{proof.pk}/", {"decision": "approve", "reason": "Statement 123"}).status_code == 302

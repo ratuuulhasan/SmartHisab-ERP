@@ -1,4 +1,5 @@
 import calendar
+from hashlib import sha256
 from datetime import timedelta
 from decimal import Decimal, ROUND_HALF_UP
 from uuid import NAMESPACE_URL, uuid5
@@ -46,7 +47,8 @@ def publish(actor, values):
                                      trial_days=values["trial_days"], grace_days=values["grace_days"],
                                      expired_read=values["expired_read"], expired_export=values["expired_export"])
     for months, amount in values["prices"].items():
-        price = Price(edition=edition, months=months, currency=values["currency"], amount=amount)
+        price = Price(edition=edition, months=months, currency=values["currency"], amount=amount,
+                      setup_fee=values.get("setup_fee") or Decimal("0.00"))
         price.full_clean()
         price.save()
     if previous:
@@ -98,31 +100,65 @@ def _issue(user, business, price_id, key, coupon_code=""):
         if not coupon:
             raise ValidationError("Coupon is invalid or expired.")
         discount = (price.amount * coupon.percent / 100).quantize(Decimal(".01"), rounding=ROUND_HALF_UP)
-    total = price.amount - discount
+    first = not Coverage.objects.filter(business=business, kind="paid").exists()
+    fee = price.setup_fee if first else Decimal("0.00")
+    subtotal = price.amount + fee
+    if subtotal >= Decimal("1e12"):
+        raise ValidationError("Invoice exceeds the billing limit.")
+    total = subtotal - discount
     if total <= 0:
         raise ValidationError("Discount leaves no payable amount.")
     invoice = Invoice.objects.create(business=business, key=key, price=price, currency=price.currency,
-                                     subtotal=price.amount, discount=discount, total=total, coupon_code=code)
+                                     billed_to=business.name, plan_label=str(price.edition), setup_fee=fee,
+                                     subtotal=subtotal, discount=discount, total=total, coupon_code=code)
     audit(user, business, "invoice.issue", invoice.pk)
     return invoice
 
 
+def methods():
+    settings = PlatformSettings.objects.filter(pk=1).first() or PlatformSettings()
+    options = {"bank": ("Bank transfer", settings.bank_instructions.strip()),
+               "mobile": ("Mobile banking", settings.mobile_instructions.strip())}
+    return {key: value for key, value in options.items() if value[1]}
+
+
+def submit(user, business_id, invoice_id, reference, amount, currency, *, method="manual", evidence=None):
+    owner(user, business_id)
+    image = None
+    if evidence:
+        from apps.website.forms import png
+        image = png(evidence, "proof")
+    return _submit(user, business_id, invoice_id, reference, amount, currency, method, image)
+
+
 @transaction.atomic
-def submit(user, business_id, invoice_id, reference, amount, currency):
+def _submit(user, business_id, invoice_id, reference, amount, currency, method, image):
     business = lock_business(business_id)
     owner(user, business_id)
+    if Account.objects.get(business=business).cancelled:
+        raise PermissionDenied
     invoice = get_object_or_404(Invoice, business=business, pk=invoice_id)
     if amount != invoice.total or currency != invoice.currency:
         raise ValidationError("Submit the exact outstanding invoice amount and currency.")
     reference = reference.strip().upper()
     if not reference or len(reference) > 100:
         raise ValidationError("A bank or payment reference is required.")
+    digest = sha256(image).hexdigest() if image else ""
     payment = Payment.objects.filter(invoice=invoice, reference=reference).first()
     if payment:
+        if (payment.method, payment.evidence_hash) != (method, digest):
+            raise ValidationError("Reference already submitted with different details.")
         return payment
+    if method != "manual" and method not in methods():
+        raise ValidationError("Select an enabled payment method.")
+    if invoice.payment_set.filter(status="pending").exists():
+        raise ValidationError("A payment is already awaiting review.")
+    if method != "manual" and Payment.objects.filter(status="verified", reference=reference).exists():
+        raise ValidationError("Unable to accept this payment. Contact support.")
     if invoice.status != "open":
         raise ValidationError("This invoice is no longer open.")
     payment = Payment.objects.create(invoice=invoice, reference=reference, amount=amount,
+                                     method=method, evidence=image, evidence_hash=digest,
                                      currency=currency, submitted_by=user)
     audit(user, business, "payment.submit", payment.pk)
     return payment
@@ -167,6 +203,10 @@ def review(actor, payment_id, approve, reason):
     if not reason.strip():
         raise ValidationError("Record the verification evidence or rejection reason.")
     if approve:
+        if (payment.amount, payment.currency) != (invoice.total, invoice.currency):
+            raise ValidationError("Payment does not match this invoice.")
+        if payment.evidence_hash and sha256(bytes(payment.evidence or b"")).hexdigest() != payment.evidence_hash:
+            raise ValidationError("The uploaded evidence does not match its recorded digest.")
         if not business.active or Account.objects.get(business=business).cancelled:
             raise ValidationError("Restore the business before settlement.")
         last = Coverage.objects.filter(business=business).order_by("-starts", "-pk").first()
@@ -185,7 +225,7 @@ def review(actor, payment_id, approve, reason):
         with transaction.atomic():
             payment.save(update_fields=["status", "reason", "reviewed_by", "reviewed_at"])
     except IntegrityError as exc:
-        raise ValidationError("This payment reference has already been verified.") from exc
+        raise ValidationError("This payment reference or proof has already been verified.") from exc
     if approve:
         Payment.objects.filter(invoice=invoice, status="pending").update(status="rejected", reviewed_by=actor,
             reviewed_at=now, reason="Invoice settled by another receipt.")

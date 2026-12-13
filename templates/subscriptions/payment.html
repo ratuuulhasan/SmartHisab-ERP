@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block content %}
+<a href="{% url 'billing' invoice.business_id %}">Back to subscription</a>
+<h1>Manual payment · Invoice #{{ invoice.pk }}</h1>
+<section><h2>{{ invoice.plan_label|default:invoice.price.edition }} · {{ invoice.price.get_months_display }}</h2>
+<p>Pay exactly <strong>{{ invoice.total }} {{ invoice.currency }}</strong>. Include invoice #{{ invoice.pk }} with your transfer.</p>
+{{ form.non_field_errors }}
+{% if invoice.status != 'open' %}<p>Invoice {{ invoice.status }}</p>
+{% elif pending %}<p>Pending verification. Do not pay again.</p>
+{% elif methods %}
+{% for label, instructions in methods.values %}<h3>{{ label }}</h3>{{ instructions|linebreaks }}{% endfor %}
+<p>Enter the transaction reference after payment. Never submit a PIN, password or card number. Coverage starts only after independent verification.</p>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+{% for field in form %}<p>{{ field.label_tag }} {{ field }} {{ field.help_text }} {{ field.errors }}</p>{% endfor %}
+<button>Submit for verification</button></form>
+{% else %}<p>Payment instructions are unavailable. Contact support before paying.</p>{% endif %}</section>
+{% endblock %}

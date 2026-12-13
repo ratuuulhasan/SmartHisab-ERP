@@ -33,4 +33,6 @@ def renew(request):
         invoice = issue(request.user, v["business_id"], v["price_id"], v["key"], v.get("coupon", ""))
     except DomainError as exc:
         raise serializers.ValidationError(exc.messages) from exc
-    return Response({"invoice_id": invoice.pk, "status": invoice.status, "total": str(invoice.total), "currency": invoice.currency})
+    return Response({"invoice_id": invoice.pk, "status": invoice.status, "total": str(invoice.total),
+                     "currency": invoice.currency, "discount": str(invoice.discount),
+                     "setup_fee": str(invoice.setup_fee), "subtotal": str(invoice.subtotal)})

@@ -60,6 +60,8 @@ class Edition(models.Model):
 
 
 class Price(models.Model):
+    setup_fee = models.DecimalField(max_digits=14, decimal_places=2, default=Decimal("0.00"),
+                                    validators=[MinValueValidator(0)])
     edition = models.ForeignKey(Edition, on_delete=models.PROTECT)
     months = models.PositiveSmallIntegerField(choices=CYCLES)
     currency = models.CharField(max_length=3, validators=[RegexValidator(r"^[A-Z]{3}$")])
@@ -72,10 +74,13 @@ class Price(models.Model):
         ]
 
     def __str__(self):
-        return f"{self.edition} · {self.get_months_display()} · {self.amount} {self.currency}"
+        fee = f" + first setup {self.setup_fee} {self.currency}" if self.setup_fee else ""
+        return f"{self.edition} · {self.get_months_display()} · {self.amount} {self.currency}{fee}"
 
 
 class PlatformSettings(models.Model):
+    bank_instructions = models.TextField(blank=True, max_length=600)
+    mobile_instructions = models.TextField(blank=True, max_length=600)
     name = models.CharField(max_length=100, default="SmartHisab ERP")
     color = models.CharField(max_length=7, default="#B51030", validators=[RegexValidator(r"^#[0-9a-fA-F]{6}$")])
     maintenance = models.BooleanField(default=False)
@@ -119,6 +124,9 @@ class Coupon(models.Model):
 
 
 class Invoice(models.Model):
+    setup_fee = models.DecimalField(max_digits=14, decimal_places=2, default=Decimal("0.00"))
+    billed_to = models.CharField(max_length=255, blank=True)
+    plan_label = models.CharField(max_length=180, blank=True)
     business = models.ForeignKey(Business, on_delete=models.PROTECT)
     price = models.ForeignKey(Price, on_delete=models.PROTECT)
     key = models.UUIDField()
@@ -142,6 +150,10 @@ class Invoice(models.Model):
 
 
 class Payment(models.Model):
+    method = models.CharField(max_length=12, default="manual", choices=[
+        ("manual", "Manual"), ("bank", "Bank transfer"), ("mobile", "Mobile banking")])
+    evidence = models.BinaryField(null=True)
+    evidence_hash = models.CharField(max_length=64, blank=True)
     invoice = models.ForeignKey(Invoice, on_delete=models.PROTECT)
     reference = models.CharField(max_length=100)
     amount = models.DecimalField(max_digits=14, decimal_places=2)
@@ -155,6 +167,8 @@ class Payment(models.Model):
     class Meta:
         constraints = [
             models.UniqueConstraint(fields=["reference"], condition=models.Q(status="verified"), name="verified_receipt_once"),
+            models.UniqueConstraint(fields=["evidence_hash"], condition=~models.Q(evidence_hash="") &
+                                    models.Q(status="verified"), name="verified_image_once"),
             models.UniqueConstraint(fields=["invoice"], condition=models.Q(status="verified"), name="verified_invoice_once"),
             models.UniqueConstraint(fields=["invoice","reference"], name="submitted_reference_once"),
             models.CheckConstraint(condition=models.Q(amount__gt=0), name="positive_proof_amount"),

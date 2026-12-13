@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartHisab · Invoice #{{ invoice.pk }}</title>
+<style>body{font:1rem/1.6 system-ui;max-width:42rem;margin:5% auto;padding:1rem;overflow-wrap:anywhere}h1{color:#b51030;border-bottom:2px solid}</style>
+<body><strong>SmartHisab ERP · Subscription</strong>
+<h1>{% if payment %}Payment receipt #{{ payment.pk }}{% else %}Invoice #{{ invoice.pk }}{% endif %}</h1>
+<p>{{ invoice.billed_to|default:invoice.business.name }} · Business #{{ invoice.business_id }}</p>
+<p>Invoice #{{ invoice.pk }} · {{ invoice.created }} · {{ invoice.status }}</p>
+<h2>{{ invoice.plan_label|default:invoice.price.edition }} · {{ invoice.price.get_months_display }}</h2>
+<p>Subscription {{ invoice.price.amount }}<br>Setup {{ invoice.setup_fee }}<br>Subtotal {{ invoice.subtotal }}<br>Discount {{ invoice.discount }} {{ invoice.coupon_code }}</p>
+<strong>Total {{ invoice.total }} {{ invoice.currency }}</strong>
+{% if payment %}<p>Verified {{ payment.reviewed_at }} · {{ payment.get_method_display }} · {{ payment.reference }}</p>
+<p>Paid coverage {{ invoice.coverage.starts }} – {{ invoice.coverage.ends }}</p>{% endif %}</body></html>

@@ -149,6 +149,10 @@ try {
     await waitFor("document.body?.innerText.includes('Invoice #')");
     assert.ok(await evaluate("document.body.innerText.includes('99.00 BDT')"));
     console.log('PASS Chrome login, workspace selection, scoped branches, rejected foreign switch and owner renewal invoice');
+    await evaluate("document.querySelector('a[href*=\"/receipt/\"]').click()");
+    await waitFor("Boolean(document.querySelector('#id_reference'))");
+    await evaluate("document.querySelector('#id_reference').value='BROWSER-145';document.querySelector('#id_reference').form.requestSubmit()");
+    await waitFor("document.body.innerText.includes('BROWSER-145') && document.body.innerText.includes('pending')");
     const catalogue = BASE_URL + '/catalogue/' + OWN_BUSINESS + '/';
     await command('Page.navigate', { url: catalogue + 'manage/create/' }, sessionId);
     await waitFor("Boolean(document.querySelector('#id_sku'))");
@@ -344,6 +348,11 @@ try {
     await waitFor("Boolean(document.querySelector('a[href=\"/platform/\"]'))");
     await evaluate("document.querySelector('a[href=\"/platform/\"]').click()");
     await waitFor("Boolean(document.querySelector('a[href=\"/platform/website/\"]'))");
+    await evaluate("document.querySelector('a[href*=\"/platform/verify/\"]').click()");
+    await waitFor("Boolean(document.querySelector('#id_decision'))");
+    await evaluate("document.querySelector('#id_decision').value='approve';document.querySelector('#id_reason').value='Isolated statement matched';document.querySelector('#id_reason').form.requestSubmit()");
+    await waitFor("document.body.innerText.includes('Verified collections') && document.body.innerText.includes('BDT 99.00')");
+    console.log('PASS Chrome owner payment submission and independent operator settlement');
     await evaluate("document.querySelector('a[href=\"/platform/website/\"]').click()");
     await waitFor("Boolean(document.querySelector('a[href$=\"/page/about/\"]'))");
     await evaluate("document.querySelector('a[href$=\"/page/about/\"]').click()");

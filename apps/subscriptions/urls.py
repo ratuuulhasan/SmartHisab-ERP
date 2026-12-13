@@ -14,6 +14,7 @@ operator_routes = [
     path("business/<int:pk>/", views.business_detail, name="business"),
     path("business/<int:pk>/<slug:action>/", views.business_action, name="business-action"),
     path("verify/<int:pk>/", views.verify, name="verify"),
+    path("proof/<int:pk>/", views.proof, name="proof"),
     path("ticket/<int:target>/", views.tickets, name="ticket"),
 ]
 
@@ -21,6 +22,7 @@ urlpatterns = [
     path("platform/", include((operator_routes, "platform"))),
     path("support/summary/<int:target>/", views.inspect, name="support-summary"),
     path("billing/<int:pk>/", views.account, name="billing"),
+    path("billing/<int:pk>/documents/<int:target>/<slug:kind>/", views.document, name="billing-document"),
     path("billing/<int:pk>/export/", views.export, name="workspace-export"),
     path("billing/<int:pk>/revoke/<int:target>/", views.revoke, name="support-revoke"),
     path("billing/<int:pk>/tickets/<int:target>/", views.tickets, name="billing-ticket"),

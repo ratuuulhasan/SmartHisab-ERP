@@ -1,9 +1,15 @@
 {% extends "base.html" %}{% block content %}<a href="{% url 'workspace:home' %}">Workspace</a><h1>{{ business.name }} subscription</h1>
 <section><h2>{{ terms.state|capfirst }}</h2>{% if terms.term %}<p>{{ terms.term.edition }} · coverage ends {{ terms.term.ends|default:"without a scheduled cutoff" }}</p>{% endif %}
 {% if export_allowed %}<a href="{% url 'workspace-export' business.pk %}">Export workspace records</a>{% endif %}
+<h2>Subscription checkout</h2><p>Choose a plan and billing cycle. Coupons apply to the subscription price. Setup is charged only on the first paid term. Review your invoice before sending money.</p>
 <form method="post" action="{% url 'billing-action' business.pk 'renew' %}">{% csrf_token %}{{ renew.as_p }}<button>Request subscription invoice</button></form></section>
 <section><h2>Invoices</h2><p><a href="{% url 'billing-action' business.pk 'schedule' %}">Configure scheduled renewal invoices</a></p>{% for i in invoices %}<h3>Invoice #{{ i.pk }}</h3><p>{{ i.created }} · {{ i.price.edition }} · {{ i.price.get_months_display }}</p><p>Subtotal {{ i.subtotal }} · Discount {{ i.discount }} · Total {{ i.total }} {{ i.currency }} · {{ i.status }}</p>
-{% for receipt in i.payment_set.all %}<p>{{ receipt.reference }} · {{ receipt.status }} · {{ receipt.reason }}</p>{% endfor %}{% if i.status == "open" %}<nav><a href="{% url 'billing-target' business.pk 'receipt' i.pk %}">Submit manual payment</a><a href="{% url 'billing-target' business.pk 'withdraw' i.pk %}">Withdraw invoice</a></nav>{% endif %}{% empty %}<p>No subscription invoices.</p>{% endfor %}</section>
+{% if i.setup_fee %}<p>Setup included in subtotal · {{ i.setup_fee }} {{ i.currency }}</p>{% endif %}
+<a href="{% url 'billing-document' business.pk i.pk 'invoice' %}">Download invoice #{{ i.pk }}</a>
+{% for receipt in i.payment_set.all %}<p>{{ receipt.get_method_display }} · {{ receipt.reference }} · {{ receipt.status }}
+{% if receipt.status == "verified" %}<a href="{% url 'billing-document' business.pk i.pk 'receipt' %}">Download receipt #{{ receipt.pk }}</a>
+{% elif receipt.status == "rejected" %} · {{ receipt.reason }}{% endif %}</p>{% endfor %}
+{% if i.status == "open" %}<nav><a href="{% url 'billing-target' business.pk 'receipt' i.pk %}">Submit manual payment</a><a href="{% url 'billing-target' business.pk 'withdraw' i.pk %}">Withdraw invoice</a></nav>{% endif %}{% empty %}<p>No subscription invoices.</p>{% endfor %}</section>
 {% include "subscriptions/usage.html" %}
 <section><h2>Support</h2><nav><a href="{% url 'billing-action' business.pk 'ticket' %}">Open ticket</a><a href="{% url 'billing-action' business.pk 'grant' %}">Authorize summary access</a></nav>
 {% for t in tickets %}<p><a href="{% url 'billing-ticket' business.pk t.pk %}">{{ t.subject }}</a> · {{ t.closed|yesno:"Closed,Open" }}</p>{% endfor %}

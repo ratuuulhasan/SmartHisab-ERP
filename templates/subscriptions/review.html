@@ -1,0 +1,10 @@
+{% extends "subscriptions/operator.html" %}{% block content %}
+<h1>Verify payment #{{ payment.pk }}</h1>
+<section><h2>{{ payment.invoice.business.name }} · Invoice #{{ payment.invoice_id }}</h2>
+<p>Expected {{ payment.invoice.total }} {{ payment.invoice.currency }} · Submitted {{ payment.amount }} {{ payment.currency }}</p>
+<p>{{ payment.get_method_display }} · {{ payment.reference }} · {{ payment.status }}</p>
+{% if payment.evidence_hash %}<a href="{% url 'platform:proof' payment.pk %}" target="_blank" rel="noopener">Inspect private evidence</a>{% endif %}
+{% if payment.status == "pending" %}
+<p>Match the settled transaction, beneficiary, reference, amount, currency and invoice to an independent statement. A screenshot alone is insufficient. Rejection reasons are visible to the owner.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>Record decision</button></form>
+{% endif %}</section>{% endblock %}

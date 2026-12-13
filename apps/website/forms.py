@@ -38,9 +38,10 @@ def png(upload, kind):
         raise ValidationError("Maximum file size is 1 MiB.")
     try:
         with Image.open(upload, formats=("PNG", "JPEG")) as source:
-            if max(source.size) > 2048 or source.width * source.height > 2000000 or source.is_animated:
+            if (max(source.size) > 2048 or source.width * source.height > 2000000
+                    or getattr(source, "is_animated", False)):
                 raise ValidationError("Use a still image up to 2048 px per side and two megapixels.")
-            limit = {"favicon": 64, "logo": 320, "hero": 1200}[kind]
+            limit = {"favicon": 64, "logo": 320, "hero": 1200, "proof": 1600}[kind]
             source.thumbnail((limit, limit))
             clean = source.convert("RGBA")
             clean.info.clear()

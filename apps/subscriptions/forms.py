@@ -6,6 +6,8 @@ from .models import Announcement, Coupon, Edition, Feature, PlatformSettings, Pr
 
 
 class PublishForm(forms.Form):
+    setup_fee = forms.DecimalField(required=False, min_value=0, max_digits=14, decimal_places=2,
+                                   label="One-time fee on first paid subscription (all cycles)")
     name = forms.CharField(max_length=100, label="Package name (reuse to publish a revision)")
     features = forms.MultipleChoiceField(choices=Feature.choices, widget=forms.CheckboxSelectMultiple)
     currency = forms.CharField(max_length=3, initial="BDT", validators=[RegexValidator("^[A-Z]{3}$")])
@@ -37,7 +39,7 @@ class PublishForm(forms.Form):
 class SettingsForm(forms.ModelForm):
     class Meta:
         model = PlatformSettings
-        fields = ["name", "color", "maintenance", "trial"]
+        fields = ["name", "color", "maintenance", "trial", "bank_instructions", "mobile_instructions"]
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -66,6 +68,13 @@ class RenewalForm(forms.Form):
 
 
 class ReceiptForm(forms.Form):
+    method = forms.ChoiceField()
+    evidence = forms.FileField(required=False, help_text="Optional PNG or JPEG, up to 1 MiB. Hide sensitive details.")
+
+    def __init__(self, methods, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["method"].choices = [(key, label) for key, (label, _) in methods.items()]
+
     reference = forms.CharField(max_length=100)
     amount = forms.DecimalField(max_digits=14, decimal_places=2)
     currency = forms.CharField(max_length=3)
@@ -82,7 +91,8 @@ class ScheduleForm(forms.Form):
 
 
 class VerificationForm(forms.Form):
-    decision = forms.ChoiceField(choices=[("approve", "Verify payment"), ("reject", "Reject payment")])
+    decision = forms.ChoiceField(choices=[("", "Choose after checking the statement"),
+                                         ("approve", "Verify payment"), ("reject", "Reject payment")])
     reason = forms.CharField(max_length=250, label="Verification evidence or rejection reason")
 
 
