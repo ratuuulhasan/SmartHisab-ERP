@@ -1,5 +1,7 @@
 # Install SmartHisab ERP on Python-enabled cPanel
 
+Phase 18 · Allow PostgreSQL migration 0005 to run outside a wrapping transaction. Check pg_index.indisvalid for trade_branch_date_idx after interruption before retrying. Budget database slots across Passenger and cron. Production logs use sanitized JSON stderr instead of Django admin email. Verify host forwarding and independent redaction of access logs before opening traffic.
+
 P14-10 · Put the canonical exact hostname first in DJANGO_ALLOWED_HOSTS. Replace the example release path everywhere, including the cron environment. Apply migrations through subscriptions.0010_support_center. Validate /robots.txt and /sitemap.xml over HTTPS and confirm noindex headers reach login, /app/ and /platform/ without proxy caching. Keep sandbox reconciliation confined to isolated acceptance installations. Use the [release checklist](RELEASE_CHECKLIST.md) before switching traffic.
 
 P14-08 · Apply signup.0002_demo_and_acquisition and schedule expire_demos every five minutes. See [cleanup, privacy and proxy checks](DEMO_AND_SALES.md).

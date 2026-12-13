@@ -1,5 +1,7 @@
 # Changelog
 
+2026-12-14 · P18-01 added restricted production log output, PostgreSQL branch/date index, grouped financial summaries, optional inventory API pagination, reset and concurrency regressions, and a local workload runner. Commercial approval remains blocked.
+
 2026-12-13 · P17-01 added repeatable six-business financial and access tests, optional browser screenshots and a simulation report. No production schema changes.
 
 P16-07 · Label estimated churn and explain missing suspension history.

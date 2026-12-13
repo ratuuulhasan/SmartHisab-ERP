@@ -1,5 +1,7 @@
 # Decision record
 
+2026-12-14 · P18-01 keeps PostgreSQL as the only database target. Use a concurrent branch/date index, explicit inventory paging for compatibility, bounded local workers, and allowlisted production log fields. Keep proxy trust and HSTS domain options explicit.
+
 P17-01 uses six tenants together in a disposable PostgreSQL test database to check foreign IDs. Independent control totals derive from input amounts. Browser evidence uses a separate isolated shop.
 
 P16-07 · Label estimated churn and explain missing suspension history.

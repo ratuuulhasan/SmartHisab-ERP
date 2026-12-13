@@ -36,6 +36,9 @@ def main():
                 f"CREATE ROLE phase_one LOGIN CREATEDB PASSWORD '{password}';", text=True)
             run("createdb", "-O", "phase_one", "phase_one")
             env.update(PGDATABASE="phase_one", PGUSER="phase_one", PGPASSWORD=password)
+            if "--performance" in sys.argv:
+                run(sys.executable, "-m", "pytest", "-qs", "tests/performance_local.py")
+                return
             if "--simulation" in sys.argv:
                 run(sys.executable, "-m", "pytest", "-qs", "tests/test_business_simulation.py")
                 return

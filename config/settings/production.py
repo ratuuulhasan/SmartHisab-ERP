@@ -55,3 +55,17 @@ EMAIL_USE_TLS = True
 EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
 EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
 DEFAULT_FROM_EMAIL = os.environ["DEFAULT_FROM_EMAIL"]
+
+# The hosting operator routes sanitized stderr to the alerting service.
+# Never mail raw Django tracebacks or log reset URLs and provider callback data.
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {"safe": {"()": "config.safe_logging.EventFormatter"}},
+    "handlers": {"safe": {"class": "logging.StreamHandler", "formatter": "safe", "level": "WARNING"}},
+    "root": {"handlers": ["safe"], "level": "WARNING"},
+    "loggers": {
+        name: {"handlers": ["safe"], "level": "WARNING", "propagate": False}
+        for name in ("django", "django.server")
+    },
+}

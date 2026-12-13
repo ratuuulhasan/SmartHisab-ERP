@@ -1,5 +1,7 @@
 # Dependency inventory
 
+P18-01 · 2026-12-14 · No new dependencies. PyPI release JSON reported zero listed vulnerabilities across 23 pins. pip check, npm QA audit, direct npm advisory checks and local browser asset hashes passed. See [limits](SECURITY_AUDIT.md).
+
 P14-10 · 2026-12-13. No new packages or browser assets. Checked 23 pinned releases using PyPI JSON. No yanked release or active advisory was returned. npm audit --prefix scripts --package-lock-only --ignore-scripts reported zero vulnerabilities for the test tool lock. Repeat before distribution and verify bundled notices and commercial terms independently.
 
 ## Public browser assets · 2026-12-12

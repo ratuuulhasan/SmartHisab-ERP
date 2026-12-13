@@ -4,6 +4,7 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 
 |ID|State|Deliverable|
 |---|---|---|
+|P18-01|completed|Local hardening, PostgreSQL regression, Chrome, deployment checks and 10/50/100 session measurements. Hosted release remains blocked under F01–F15.|
 |P17-01|completed|Six isolated operating cycles, independent control totals, access denials and Chrome evidence. See BUSINESS_SIMULATION_REPORT.md. Hosted release gates remain open.|
 |P16-08|pending|F05 warehouse access matrix and revocation regression. Confirm existing grant mapping and transfer authority.|
 |P16-07|completed|Label estimated churn and explain missing suspension history. P15-F10 remains open.|

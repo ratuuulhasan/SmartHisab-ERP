@@ -1,4 +1,10 @@
-# Engineering handover · Phase 17 · 2026-12-13
+# Engineering handover · Phase 18 · 2026-12-14
+
+P18-01 · 2026-12-14 · Local hardening checks complete. **NOT READY**. [Security review](SECURITY_AUDIT.md) and [load measurements](PERFORMANCE_REPORT.md) record 223 PostgreSQL tests and 23 Chrome workflows passed. Both measured runs completed 800 requests each with zero HTTP errors after fixing benchmark connection retention. Updated 100-client p95 was 5.75 s with ten processing slots. W005 and W021 remain. All 13 open audit items including seven P0 gates carry forward. Next P16-08 requires the warehouse grant matrix and revocation tests.
+
+Changed accounting queries and optional inventory paging, production logging and release checks. Trading 0005 builds trade_branch_date_idx concurrently. It passed the isolated upgrade and local demo validity check. Use python scripts/check_postgres.py --audit --rollback, python scripts/check_browser.py with CHROME_BIN set and python scripts/check_postgres.py --performance separately. Capture sanitized stderr and verify alerts before staging. Review hosted PostgreSQL connection limits, index validity, private media and privileged access before requesting any pilot.
+
+## Historical Phase 17
 
 P17-01 completed on isolated PostgreSQL. [Six-business simulation](BUSINESS_SIMULATION_REPORT.md) matched 110 journals, 236 pairs, stock, subledgers, profit and balance sheets. All 30 foreign invoice substitutions returned 404. Full regression passed 219 tests in 183.98 seconds. Chrome passed 23 workflows. No runtime changes or migrations. Commercial release remains NOT READY with 13 open audit items including seven P0 gates. Next pending work is P16-08 warehouse access rules and revocation tests.
 

@@ -1,5 +1,8 @@
 """Offline production startup and collected asset checks for the audit runner."""
 import os
+import io
+import json
+import logging
 import subprocess
 import sys
 from pathlib import Path
@@ -14,6 +17,26 @@ def main():
     assert settings.DATABASES["default"]["OPTIONS"]["sslmode"] == "verify-full"
     assert settings.SESSION_COOKIE_SECURE and settings.CSRF_COOKIE_SECURE
     assert settings.REQUIRE_VERIFIED_TRIAL and settings.EMAIL_USE_TLS
+    assert settings.SESSION_COOKIE_HTTPONLY and settings.SESSION_COOKIE_SAMESITE == "Lax"
+    for name in ("django.request", "django.security.csrf", "django.server"):
+        logger = logging.getLogger(name)
+        parent = logger
+        while not parent.handlers:
+            parent = parent.parent
+        assert len(parent.handlers) == 1 and not parent.propagate
+        handler = parent.handlers[0]
+        capture = io.StringIO()
+        original = handler.setStream(capture)
+        try:
+            raise ValueError("fixture-private-value")
+        except ValueError:
+            logger.exception("Synthetic /reset/fixture-private-value/", extra={"status_code": 500})
+        finally:
+            handler.setStream(original)
+        assert "fixture-private-value" not in capture.getvalue()
+        event = json.loads(capture.getvalue())
+        assert event["status"] == 500 and event["exception"] == "ValueError"
+    print("PASS production Django error and CSRF log redaction")
     for asset in ("pos.js", "pos.css", "vendor/chartjs/chart.umd.min.js", "website.css", "website.js"):
         assert (Path(settings.STATIC_ROOT) / asset).stat().st_size
     client = Client(HTTP_HOST="audit.invalid")

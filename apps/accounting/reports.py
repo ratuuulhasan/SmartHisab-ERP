@@ -1,7 +1,7 @@
 from collections import defaultdict
 from decimal import Decimal
 from django.core.exceptions import PermissionDenied, ValidationError
-from django.db.models import Case, F, Q, Sum, Value, When, Window
+from django.db.models import BooleanField, Case, F, Q, Sum, Value, When, Window
 from django.db.models.functions import Coalesce
 
 from apps.trading.models import Document, JournalTransfer, Movement
@@ -50,7 +50,7 @@ def report(ctx,kind,start,end,*,all_branches=False,account="",contact=None,lazy_
         raise PermissionDenied
     if kind not in REPORTS or start>end:
         raise ValidationError("Invalid report or date range.")
-    chart_rows = chart(ctx.business)
+    chart_rows = chart(ctx.business) if account or kind not in ("inventory","ledger","parties") else {}
     if account and account not in chart_rows:
         raise ValidationError("Unknown chart account.")
     docs = Document.objects.filter(business=ctx.business,date__lte=end,postingevent__isnull=False)
@@ -77,7 +77,22 @@ def report(ctx,kind,start,end,*,all_branches=False,account="",contact=None,lazy_
                       ((r["code"],r["name"],r["kind"],r["flow"],r["active"]) for r in sorted(chart_rows.values(),key=lambda r:r["code"])))]
     before = pairs.filter(document__date__lt=start)
     during = pairs.filter(document__date__gte=start)
-    opening,current = turnover(before),turnover(during)
+    opening = defaultdict(lambda:[ZERO,ZERO])
+    current = defaultdict(lambda:[ZERO,ZERO])
+    if kind == "ledger":
+        # A running balance needs only the selected account's opening turnover.
+        if account:
+            opening.update(turnover(before.filter(Q(debit__name=account)|Q(credit__name=account))))
+    elif kind != "parties":
+        # Read historical and current totals in one grouped scan.
+        period = Case(When(document__date__lt=start,then=Value(True)),
+                      default=Value(False),output_field=BooleanField())
+        grouped_periods = pairs.annotate(prior_period=period).values_list(
+            "debit__name","credit__name","prior_period").annotate(value=Sum("amount")).order_by()
+        for debit,credit,prior_period,value in grouped_periods:
+            bucket = opening if prior_period else current
+            bucket[debit][0] += value
+            bucket[credit][1] += value
     def net(row):
         return row[0]-row[1]
     names = sorted(set(opening)|set(current),key=lambda n:chart_rows[n]["code"])

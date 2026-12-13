@@ -175,10 +175,10 @@ def api_report(request,business,branch,kind,ctx):
     if form.errors:
         return error_response("invalid_input","Invalid report filters.",400,form.errors)
     payload = {"currency": "BDT", "tables": []}
-    if kind == "ledger":
+    if kind == "ledger" or (kind == "inventory" and "page" in request.query_params):
         value = request.query_params.get("page", "1")
         if not value.isascii() or not value.isdecimal() or len(value) > 9 or int(value) < 1:
-            return error_response("invalid_input", "Invalid ledger page.", 400)
+            return error_response("invalid_input", "Invalid report page.", 400)
         paginator = Paginator(tables[0]["rows"], 25)
         if int(value) > paginator.num_pages:
             raise Http404

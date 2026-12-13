@@ -56,6 +56,7 @@ class Document(Owned):
     landed = amount()
 
     class Meta(Owned.Meta):
+        indexes = [models.Index(fields=["business","branch","date","id"], name="trade_branch_date_idx")]
         constraints = [*Owned.Meta.constraints, models.UniqueConstraint(fields=["business","key"], name="trading_key_once")]
 
     def __str__(self):

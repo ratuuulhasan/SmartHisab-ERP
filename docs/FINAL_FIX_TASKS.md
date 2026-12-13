@@ -1,5 +1,7 @@
 # Phase 15 remediation register
 
+P18-01 · F05 and F11 remain open. See [security acceptance](SECURITY_AUDIT.md) and [performance evidence](PERFORMANCE_REPORT.md). Confirm warehouse grants, operator MFA, hosted proxy policy, authenticated external client lifecycle, unpaged memory and load budgets.
+
 ## Phase 16 · NOT READY · 2026-12-13
 
 F04 and F06 passed local acceptance. 13 of 15 audit items remain open, including seven P0 gates. F05, F07, F08, F10 and F11 have partial fixes. Earlier status and next-step entries below are historical.

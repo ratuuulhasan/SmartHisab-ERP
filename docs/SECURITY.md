@@ -1,5 +1,7 @@
 # Security boundaries
 
+P18-01 · Production warnings and errors use allowlisted JSON on stderr. Configure restricted alert collection and redact proxy paths, callbacks and private credentials outside Django. See [audit](SECURITY_AUDIT.md).
+
 P16-06 · Viewing any printable POS receipt requires pos.sell and pos.print, a readable POS subscription, the selected business and branch, and the original cashier or owner. The sales history still shows invoice numbers and totals for the cashier. Sales can be issued without print access. The migration preserves prior seller access, so review existing roles and remove pos.print where necessary. Revocation affects subsequent requests. Previously saved or physically printed copies cannot be recalled.
 
 P16-01 · The outer indexing middleware applies private, no-cache and no-store on all non-public pages including ledger API results and error responses. Verify the proxy retains these directives on staging.
