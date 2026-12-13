@@ -1,5 +1,9 @@
 # Decision record
 
+## P14-07 · Term changes and owner notices
+
+Use the existing verified invoice and coverage path for every change. Compare capabilities independently of price or cycle. Preserve excess records on downgrade. Deliver reminders in the portal by default. Email requires explicit opt-in. Use a unique notice and a durable claim to avoid automatic duplicate sends. Keep cancellation under platform review.
+
 ## P14-06 · Test settlement isolation
 
 Use a separate subscription attempt queue instead of tenant POS mappings. A signed notification schedules a provider lookup. Never convert sandbox matches into paid terms. Poll aamarPay unless a trusted relay is configured. Require provider contracts before adding bKash and Nagad network access.

@@ -1,5 +1,9 @@
 # Open issues
 
+## K-035 · Owner reminder operations
+
+Hosted SMTP delivery, mailbox placement and cPanel job timing need operational acceptance. Missed 24-hour notice windows are not replayed. Inspect stale sending and review states before manual follow-up. Changes are next-term only. No mid-term proration. The existing workspace export covers workspace configuration and membership only. K-034 still limits automatic checkout.
+
 ## K-034 · Gateway acceptance pending
 
 No merchant sandbox credentials or authorized HTTPS callback host were provided. SSLCommerz and aamarPay need hosted verification. Native aamarPay signed delivery is unconfirmed. bKash and Nagad require official merchant contracts and credentials. No live activation. See [acceptance steps](SUBSCRIPTION_SANDBOX.md).

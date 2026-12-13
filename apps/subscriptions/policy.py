@@ -16,6 +16,10 @@ class Policy:
     term: Coverage | None
     next_check: datetime | None = None
 
+    @property
+    def workspace_writable(self):
+        return self.permits(mode="write") and not PlatformSettings.objects.filter(pk=1, maintenance=True).exists()
+
     def permits(self, feature=None, mode="read"):
         if not self.term or self.state in ("cancelled", "suspended", "pending"):
             return False
@@ -32,7 +36,7 @@ def policy(business, at=None):
         return Policy("cancelled", None)
     if not business.active:
         return Policy("suspended", None)
-    term = Coverage.objects.filter(business=business, starts__lte=at).select_related("edition").order_by("-starts", "-pk").first()
+    term = Coverage.objects.filter(business=business, starts__lte=at).select_related("edition__package").order_by("-starts", "-pk").first()
     if not term:
         return Policy("pending", None)
     if term.ends is None or at < term.ends:

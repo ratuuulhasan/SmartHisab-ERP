@@ -124,6 +124,8 @@ class Coupon(models.Model):
 
 
 class Invoice(models.Model):
+    billing_address = models.CharField(max_length=300, blank=True)
+    change_kind = models.CharField(max_length=24, blank=True)
     setup_fee = models.DecimalField(max_digits=14, decimal_places=2, default=Decimal("0.00"))
     billed_to = models.CharField(max_length=255, blank=True)
     plan_label = models.CharField(max_length=180, blank=True)
@@ -195,6 +197,27 @@ class Event(models.Model):
     action = models.CharField(max_length=60)
     detail = models.CharField(max_length=250)
     at = models.DateTimeField(default=timezone.now)
+
+
+class BillingProfile(models.Model):
+    business = models.OneToOneField(Business, primary_key=True, on_delete=models.PROTECT)
+    name = models.CharField(max_length=120, blank=True)
+    address = models.CharField(max_length=300, blank=True)
+    email_reminders = models.BooleanField(default=False)
+    reminder_days = models.JSONField(default=list)
+
+
+class ExpiryNotice(models.Model):
+    coverage = models.ForeignKey(Coverage, on_delete=models.PROTECT)
+    days = models.PositiveSmallIntegerField()
+    created = models.DateTimeField(default=timezone.now)
+    delivery = models.CharField(max_length=12, default="portal", db_index=True)
+    claimed = models.DateTimeField(null=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["coverage", "days"], name="subscription_notice_once"),
+        ]
 
 
 class SandboxAttempt(models.Model):

@@ -1,5 +1,7 @@
 # Verification strategy
 
+P14-07 · tests/test_subscription_portal.py covers owner scope, scheduled changes, limits, retained records, billing snapshots, cancellation, default and selected reminder windows, email suppression, failure and concurrent notice creation. Chrome checks current trial details, reminder settings and renewal options.
+
 P14-06 · tests/test_subscription_sandbox.py exercises mocked provider responses, signed IPN and relay, replay, mismatches, scope, retries, duplicate settlement identifiers, concurrent initiation and no paid activation. External provider acceptance is a separate gate.
 
 P14-05 · tests/test_manual_checkout.py exercises first fees, coupon rounding, invalid evidence, method controls, active tenant scope, private operator access, repeated approvals and duplicate-image rollback. Existing subscription race tests exercise concurrent verification. Chrome submits a bank reference and switches to a separate operator for approval.

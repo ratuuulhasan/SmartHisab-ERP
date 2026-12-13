@@ -1,5 +1,7 @@
 # Feature catalogue
 
+P14-07 · [Owner portal](SUBSCRIPTION_PORTAL.md) includes billing history filters, term dates, feature and cap comparisons, renewal scheduling, invoice details, selectable portal reminders, optional owner email and cancellation requests.
+
 P14-06 · [Subscription sandbox](SUBSCRIPTION_SANDBOX.md) adds SSLCommerz and aamarPay session and lookup adapters, notification validation and an operator queue. bKash and Nagad remain local test doubles.
 
 P14-05 · [Manual checkout](MANUAL_CHECKOUT.md) includes optional first-time fees, coupon discounts, bank transfer and mobile banking instructions, private proof review and printable HTML documents.

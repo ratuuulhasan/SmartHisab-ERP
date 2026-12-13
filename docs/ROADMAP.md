@@ -12,7 +12,7 @@ One bounded delivery per instruction. Local development can proceed on the Phase
 |14.4|Onboarding wizard|14.3 tenant defaults|Persist twelve steps, validate access, skip and revisit optional work, reuse locations and resume safely. Verified locally in P14-04.|
 |14.5|[Subscription checkout and manual payment](MANUAL_CHECKOUT.md)|14.3–4, billing snapshots and private evidence|Recompute fees and coupons, reject duplicate proofs and issue one receipt per verified payment.|
 |14.6|[Automatic gateway adapters](SUBSCRIPTION_SANDBOX.md)|14.5 and provider documentation|Test amount, currency, signatures, retries and reconciliation in sandbox. Require provider acceptance before activation. Hosted checks tracked under K-034.|
-|14.7|Subscription portal and renewal|14.5–6 and entitlement policies|Verify owner scope, lifecycle, reminder deduplication, export, receipts, plan changes and cancellation.|
+|14.7|[Subscription portal and renewal](SUBSCRIPTION_PORTAL.md)|14.5 verified settlement, 14.6 sandbox isolation and entitlement policies|Verify owner scope, lifecycle, reminder deduplication, export, receipts, plan changes and cancellation. Keep K-034 independent of manual verification.|
 |14.8|Live demo and leads|14.2–7 and consent policy|Isolate expiring demos, prevent external effects and verify reset, referral attribution and lead access.|
 |14.9|Support and sales analytics|14.7–8, subscription events|Verify tenant tickets and private attachments. Reconcile documented SaaS metrics independently from merchant ledgers.|
 |14.10|SEO, security and commercial verification|14.1–9, staging authorization and audit gates|Validate indexing boundaries, accessibility, providers, cron, recovery and release checklist before sign-off.|

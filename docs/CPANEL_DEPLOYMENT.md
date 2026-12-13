@@ -1,5 +1,7 @@
 # Install SmartHisab ERP on Python-enabled cPanel
 
+P14-07 · Apply subscriptions.0009_owner_portal and schedule send_subscription_reminders alongside expiry and renewal processing. See [cron commands and delivery recovery](SUBSCRIPTION_PORTAL.md). Verify TLS SMTP on the authorized host before enabling owner emails.
+
 P14-06 · Leave sandbox credentials blank on the commercial host. For an isolated test environment apply migration 0008 and run the [reconciliation cron and acceptance procedure](SUBSCRIPTION_SANDBOX.md).
 
 For P14-05 apply subscriptions.0007_manual_checkout before serving the new code. Configure and verify manual payment destinations under Platform settings. Include PostgreSQL evidence in restricted backups. See [operating procedure](MANUAL_CHECKOUT.md).

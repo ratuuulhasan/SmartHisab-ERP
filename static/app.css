@@ -36,6 +36,10 @@ header form { display:flex; align-items:center; flex-wrap:wrap; gap:.4rem; }
 th, td { text-align:start; padding:.45rem; vertical-align:top; }
 .scroll-table tbody tr { border-top:1px solid #aaa; }
 [aria-current="page"] { font-weight:700; text-decoration-thickness:3px; }
+.subscription-options { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem }
+.subscription-options article { padding:1rem;border:1px solid #999;border-top:4px solid var(--primary);border-radius:.6rem;overflow-wrap:anywhere;min-width:0 }
+.subscription-options input,.subscription-options button,#id_price { max-width:100%;box-sizing:border-box }
+.subscription-options summary,#subscription-details summary { cursor:pointer;padding:.5rem 0 }
 html[data-theme="dark"] { color-scheme:dark; background:#211d22; color:#faf6f7; }
 [data-theme="dark"] section,[data-theme="dark"] header { background:#302b31; border-color:#756a70; }
 [data-theme="dark"] a,[data-theme="dark"] .errorlist { color:#ffb7c4; }

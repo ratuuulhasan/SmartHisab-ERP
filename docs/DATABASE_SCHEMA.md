@@ -1,5 +1,7 @@
 # Relational design
 
+subscriptions.0009_owner_portal · BillingProfile has a protected business primary key, future invoice label and address, reminder offsets and opt-in. ExpiryNotice references scoped Coverage with a unique coverage and days pair, delivery state and claim timestamp. New Invoice snapshots include billing_address and change_kind. Existing snapshots are preserved.
+
 subscriptions.0008_sandbox_reconciliation · SandboxAttempt inherits ownership through protected Invoice. Unique provider per invoice, random reference, hashed merchant and unique nonempty provider transaction hash. Due time doubles as the lease expiry while checking. SandboxEvent stores unique hashed identity and digest linked to the attempt.
 
 subscriptions.0007_manual_checkout adds setup_fee to Price and Invoice, billed_to and plan_label snapshots, PlatformSettings instructions and Payment method, evidence bytes and hash. A partial unique index covers verified nonempty hashes. Verified Payment and its paid Invoice supply the permanent receipt identity and coverage.

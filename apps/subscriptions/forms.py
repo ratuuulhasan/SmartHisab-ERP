@@ -1,6 +1,7 @@
 from decimal import Decimal
 
 from django import forms
+from django.db.models.functions import Now
 from django.core.validators import RegexValidator
 from .models import Announcement, Coupon, Edition, Feature, PlatformSettings, Price, RESOURCES
 
@@ -62,7 +63,8 @@ class AnnouncementForm(forms.ModelForm):
 
 
 class RenewalForm(forms.Form):
-    price = forms.ModelChoiceField(queryset=Price.objects.filter(edition__sellable=True).select_related("edition__package"))
+    price = forms.ModelChoiceField(queryset=Price.objects.filter(edition__sellable=True,
+                                   edition__published__lte=Now()).select_related("edition__package"))
     coupon = forms.CharField(max_length=50, required=False)
     key = forms.UUIDField(widget=forms.HiddenInput)
 
@@ -85,9 +87,23 @@ class ConfirmWithdrawal(forms.Form):
 
 
 class ScheduleForm(forms.Form):
-    price = forms.ModelChoiceField(queryset=Price.objects.filter(edition__sellable=True),
+    price = forms.ModelChoiceField(queryset=Price.objects.filter(edition__sellable=True, edition__published__lte=Now()),
                                    required=False, empty_label="Disable scheduled invoices")
     lead_days = forms.IntegerField(min_value=0, max_value=28, label="Days before coverage ends")
+
+
+class PreferencesForm(forms.Form):
+    name = forms.CharField(max_length=120, required=False, label="Invoice name (defaults to business name)")
+    address = forms.CharField(max_length=300, required=False, label="Billing address")
+    reminder_days = forms.TypedMultipleChoiceField(coerce=int, required=False, widget=forms.CheckboxSelectMultiple,
+        choices=[(n, f"{n} days before" if n > 1 else "One day before" if n else "On expiry")
+                 for n in (30, 14, 7, 3, 1, 0)], label="Portal reminders")
+    email_reminders = forms.BooleanField(required=False, label="Also email these reminders to my owner account")
+
+
+class CancellationForm(forms.Form):
+    reason = forms.CharField(max_length=500, widget=forms.Textarea)
+    confirm = forms.BooleanField(label="Request cancellation review and stop scheduled invoices. Existing terms and invoices remain until review.")
 
 
 class VerificationForm(forms.Form):

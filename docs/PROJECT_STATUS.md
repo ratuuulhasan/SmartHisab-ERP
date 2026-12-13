@@ -1,6 +1,12 @@
 # Project status · 2026-12-13
 
-## Current · P14-06 local verification passed, hosted acceptance blocked
+## Current · P14-07 verified locally
+
+Owner portal, renewal scheduling, next-term changes, history, billing preferences, configurable reminders, cancellation requests and entitlement checks passed 191 PostgreSQL tests and 19 Chrome workflows. No outstanding local test failures. subscriptions.0009_owner_portal applied locally. No migration drift. HSTS W005 and W021 remain. K-035 covers hosted reminder operations and K-034 still blocks external automatic payments.
+
+Stop at 14.7. Next only on instruction is P14-08, beginning with isolated, expiring demo sessions and restrictions on real external effects.
+
+## Historical · P14-06 local verification passed, hosted acceptance blocked
 
 SSLCommerz and aamarPay sandbox adapters, signed wakeups, operator queue and reconciliation jobs are implemented. bKash and Nagad remain fixture-only. subscriptions.0008_sandbox_reconciliation applied locally, no pending migration or model drift. Final results 180 PostgreSQL tests and 18 Chrome workflows passed. No outstanding local test failures. W005 and W021 remain.
 

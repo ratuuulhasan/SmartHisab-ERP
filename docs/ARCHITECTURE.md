@@ -1,5 +1,7 @@
 # System architecture
 
+P14-07 · subscriptions.portal coordinates owner preferences, plan comparison and cancellation through existing services. The coverage policy resolves effective access at request time. subscriptions.reminders uses PostgreSQL for notice deduplication and email claims and Django mail for delivery outside transactions.
+
 P14-06 · Subscription gateways use bounded standard-library HTTPS calls outside atomic reservation and reconciliation transactions. The protected invoice supplies the tenant scope. The existing manual settlement service remains the real payment path.
 
 P14-05 · Existing subscriptions.billing owns invoice issue and locked settlement. Customer and operator views share immutable records. Evidence normalization precedes the business lock. No external provider event or new worker is required.

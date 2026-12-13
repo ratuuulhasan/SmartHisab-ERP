@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · Phase 14.7 · 2026-12-13
+
+Added owner term details, capability-based plan comparison, scheduled renewal safeguards, paginated billing history, future billing information, cancellation requests and configurable expiry notices. Apply subscriptions.0009_owner_portal and schedule send_subscription_reminders.
+
 ## Unreleased · Phase 14.6 · 2026-12-13
 
 Added isolated subscription sandbox attempts, SSLCommerz and aamarPay request and lookup adapters, signed notifications, deduplication, operator review and a bounded reconciliation command. Local bKash and Nagad test doubles only. Requires subscriptions.0008_sandbox_reconciliation. Hosted verification and live payments remain unavailable.

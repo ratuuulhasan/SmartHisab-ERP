@@ -1,5 +1,7 @@
 # API contract
 
+P14-07 · GET /api/v1/subscriptions/current/ includes package, readable features, plan limits, workspace write status, grace_until and scheduled terms. The existing renewal POST accepts a sellable published price and request UUID for any next-term change. Selected-owner HTML routes /billing/<business>/preferences/ and /billing/<business>/cancellation/ use CSRF-protected POST. Filter history with status and page.
+
 P14-06 · Owner POST /billing/<business>/sandbox/<invoice>/<provider>/ starts one test attempt. Platform GET /platform/sandbox/ and POST /platform/sandbox/retry/<attempt>/ require a superuser. See [signed event contract](SUBSCRIPTION_SANDBOX.md) for POST /api/v1/subscriptions/sandbox/<provider>/ and informational returns.
 
 P14-05 · POST /api/v1/subscriptions/renew/ also returns subtotal, setup_fee and discount as decimal strings. Owner HTML routes under /billing/<business>/ include receipt/<invoice>/ for multipart submission and documents/<invoice>/invoice/ or documents/<invoice>/receipt/ for private downloads. Platform operators review at /platform/verify/<payment>/ and inspect normalized PNGs at /platform/proof/<payment>/. CSRF applies to browser writes.

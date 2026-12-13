@@ -1,5 +1,10 @@
 # SmartHisab ERP commercial release checklist · 2026-12-12
 
+## Local addendum · 2026-12-13 · P14-07
+
+- [x] 191 PostgreSQL tests and 19 Chrome workflows. Plan changes, retained data, manual settlement, billing visibility, concurrent reminder creation and opt-in delivery tested. Upgrade, restore, prior-code read, cron smoke and Passenger checks passed.
+- [ ] Verify owner email delivery, expiry timing and cron capacity on the authorized host. Review uncertain SMTP handoffs, K-034, K-035 and HSTS W005 and W021. See [portal deployment notes](SUBSCRIPTION_PORTAL.md).
+
 ## Local addendum · 2026-12-13 · P14-06
 
 - [x] 180 PostgreSQL tests and 18 Chrome workflows. Local signed forms, relay replay checks, amount and currency mismatches, timeouts, duplicate transaction and no entitlement changes covered. Restore, prior-code read, four existing cron jobs and Passenger passed.

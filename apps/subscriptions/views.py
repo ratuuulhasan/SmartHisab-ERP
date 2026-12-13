@@ -15,7 +15,7 @@ from django.views.decorators.http import require_POST
 from apps.authentication.models import User
 from apps.tenants.models import Business
 from apps.tenants.services import open_business
-from . import billing, forms, support
+from . import billing, forms, portal, support
 from .gateways import available
 from .models import (Account, Announcement, Coupon, Edition, Event, Invoice, Payment, PlatformSettings,
                      SupportGrant, Ticket)
@@ -166,12 +166,21 @@ def document(request, pk, target, kind):
 def account(request, pk):
     business = owner_business(request, pk)
     terms = policy(business)
+    details = portal.details(business, terms)
+    history = Invoice.objects.filter(business=business).select_related(
+        "price__edition__package", "coverage").prefetch_related(
+            Prefetch("payment_set", queryset=Payment.objects.defer("evidence").order_by("-pk")),
+            "sandbox_attempts").order_by("-pk")
+    status = request.GET.get("status", "")
+    if status in ("open", "paid", "void"):
+        history = history.filter(status=status)
+    else:
+        status = ""
     return render(request, "subscriptions/account.html", {"business": business, "terms": terms,
+        **details, "plans": portal.choices(details["last"]), "status": status,
         "usage": usage(business, terms) if terms.permits(mode="read") else [], "export_allowed": terms.permits(mode="export"),
         "renew": forms.RenewalForm(initial={"key": uuid4()}), "sandbox": list(available(pk)),
-        "invoices": Invoice.objects.filter(business=business).select_related("price__edition__package").prefetch_related(
-            Prefetch("payment_set", queryset=Payment.objects.defer("evidence").order_by("-pk")),
-            "sandbox_attempts").order_by("-pk"),
+        "invoices": Paginator(history, 10).get_page(request.GET.get("page")),
         "grants": SupportGrant.objects.filter(business=business, revoked=False, ends__gt=timezone.now()).select_related("operator"),
         "tickets": Ticket.objects.filter(business=business).order_by("-pk")})
 
@@ -182,6 +191,13 @@ def account_form(request, pk, action, target=None):
     business = owner_business(request, pk)
     post = request.POST if request.method == "POST" else None
     done = f"/billing/{pk}/"
+    if action == "preferences":
+        form = forms.PreferencesForm(post, initial=portal.preferences(business))
+        return edit_form(request, "Billing and expiry reminders", form,
+                         lambda v: portal.update(request.user, pk, v), done)
+    if action == "cancellation":
+        return edit_form(request, "Request subscription cancellation", forms.CancellationForm(post),
+                         lambda v: portal.cancel_request(request.user, pk, v["reason"]), done)
     if action == "schedule":
         settings = Account.objects.get(business=business)
         form = forms.ScheduleForm(post, initial={"price": settings.renewal_price_id, "lead_days": settings.renewal_lead_days})

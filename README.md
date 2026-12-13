@@ -1,5 +1,7 @@
 # SmartHisab ERP
 
+Owners can choose **Subscription and support** from the active workspace. See [renewal, plan changes and reminder setup](docs/SUBSCRIPTION_PORTAL.md).
+
 See the [subscription sandbox guide](docs/SUBSCRIPTION_SANDBOX.md) for optional gateway verification and reconciliation. Sandbox matches never grant paid access.
 
 For subscription invoices, transfer instructions and independent approval see [manual checkout](docs/MANUAL_CHECKOUT.md). Configure authorized destinations before accepting payments.

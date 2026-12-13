@@ -1,0 +1,39 @@
+<section id="subscription-details">
+<h2>{{ terms.state|capfirst }}{% if terms.term %} · {{ terms.term.edition }}{% endif %}</h2>
+{% if terms.term %}
+<p>Current term · {{ terms.term.starts }} – {{ terms.term.ends|default:"No scheduled cutoff" }}</p>
+{% if terms.state == "trial" %}<p><strong>{{ days }} trial day{{ days|pluralize }} remaining</strong></p>
+{% elif terms.state == "grace" %}<p role="status">Grace period ends {{ terms.next_check }}.</p>
+{% elif terms.state == "expired" %}<p role="status">Subscription expired. Renew below to restore access.</p>{% endif %}
+<p>Workspace writes · {{ writable|yesno:"Allowed,Blocked" }} · Export · {{ export_allowed|yesno:"Allowed,Blocked" }}</p>
+<details><summary>Enabled features ({{ features|length }})</summary>
+<ul>{% for label in features %}<li>{{ label }}</li>{% empty %}<li>No enabled features</li>{% endfor %}</ul></details>
+{% else %}<p>Select a plan below to start a paid subscription.</p>{% endif %}
+{% if upcoming %}<h3>Confirmed next terms</h3>
+{% for term in upcoming %}<p>{{ term.edition }} · {{ term.starts }} – {{ term.ends }}</p>{% endfor %}{% endif %}
+{% if account.renewal_price %}<p>Scheduled invoice · {{ account.renewal_price }} · {{ account.invoice_due|default:"No next issue date" }}</p>
+{% if not account.renewal_price.edition.sellable %}<p role="status">This price has retired. Select a current offer.</p>{% endif %}{% endif %}
+<nav><a href="{% url 'billing-action' business.pk 'schedule' %}">Configure scheduled renewal invoices</a>
+<a href="{% url 'billing-action' business.pk 'preferences' %}">Billing and expiry reminders</a>
+<a href="#history">Billing history</a></nav>
+{% if notices %}<details><summary>Recent expiry reminders</summary>
+{% for notice in notices %}<p>{{ notice.created }} · {{ notice.coverage.edition }} · Term end {{ notice.coverage.ends }} · {{ notice.delivery }}</p>{% endfor %}
+</details>{% endif %}
+</section>
+<section id="renewal">
+<h2>Renew or change plan</h2>
+<p>Verified payments start {% if last.ends and last.ends > now %}after {{ last.ends }}{% else %}on verification{% endif %}. Your existing data stays in place. Lower limits restrict new usage. Choosing a different price clears the previous invoice schedule on approval.</p>
+<div class="subscription-options">
+{% for price, kind, changes, key in plans %}
+<article><h3>{{ kind }} · {{ price.edition }}</h3><p>{{ price.get_months_display }} · {{ price.amount }} {{ price.currency }}</p>
+{% if price.setup_fee %}<p>First paid setup only · {{ price.setup_fee }} {{ price.currency }}</p>{% endif %}
+<details><summary>Features and changes</summary>
+{% if changes %}<ul>{% for change in changes %}<li>{{ change }}</li>{% endfor %}</ul>{% endif %}
+<p>{{ price.edition.features|join:", " }}</p>
+{% for resource, limit in price.edition.limits.items %}<p>{{ resource }} · {{ limit }}</p>{% endfor %}
+</details>
+<form method="post" action="{% url 'billing-action' business.pk 'renew' %}">{% csrf_token %}
+<input type="hidden" name="price" value="{{ price.pk }}"><input type="hidden" name="key" value="{{ key }}">
+<label>Coupon (optional) <input name="coupon" maxlength="50"></label>
+<button>Request {{ kind|lower }} invoice</button></form></article>
+{% empty %}<p>No offers available. Contact support below.</p>{% endfor %}</div></section>

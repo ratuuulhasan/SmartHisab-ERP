@@ -1,5 +1,7 @@
 # Software requirements specification
 
+FR-032 · The active owner can review current and prepaid terms, compare next-term upgrades and downgrades, schedule renewal invoices, inspect payment history, select expiry notices, update future billing details and request cancellation. Keep feature and quota checks effective at term boundaries.
+
 FR-031 · Bind sandbox attempts to authorized subscription invoices. Verify provider status independently, deduplicate signed events, reconcile uncertain outcomes and keep test results outside paid coverage.
 
 FR-030 · Owners can obtain a priced subscription invoice, submit a manual payment and download a verified receipt. An independent platform operator checks settlement. Replays cannot extend coverage twice.

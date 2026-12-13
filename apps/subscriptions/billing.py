@@ -12,6 +12,8 @@ from django.utils import timezone
 from apps.tenants.models import Business, Membership
 from .models import Account, Coupon, Coverage, Edition, Feature, Invoice, Package, Payment, PlatformSettings, Price, RESOURCES
 from .policy import audit, refresh
+from .models import BillingProfile
+from .plans import compare
 
 
 def operator(user):
@@ -91,7 +93,8 @@ def _issue(user, business, price_id, key, coupon_code=""):
         if (existing.price_id, existing.coupon_code) != (price_id, code):
             raise ValidationError("Renewal key was already used with different terms.")
         return existing
-    price = get_object_or_404(Price.objects.select_related("edition"), pk=price_id, edition__sellable=True)
+    price = get_object_or_404(Price.objects.select_related("edition"), pk=price_id, edition__sellable=True,
+                              edition__published__lte=timezone.now())
     if Invoice.objects.filter(business=business, status="open").exists():
         raise ValidationError("An unpaid invoice already exists.")
     discount = Decimal("0.00")
@@ -108,8 +111,12 @@ def _issue(user, business, price_id, key, coupon_code=""):
     total = subtotal - discount
     if total <= 0:
         raise ValidationError("Discount leaves no payable amount.")
+    last = Coverage.objects.filter(business=business).select_related("edition").order_by("-starts", "-pk").first()
+    kind, _ = compare(last.edition if last else None, price.edition)
+    profile = BillingProfile.objects.filter(business=business).first() or BillingProfile()
     invoice = Invoice.objects.create(business=business, key=key, price=price, currency=price.currency,
-                                     billed_to=business.name, plan_label=str(price.edition), setup_fee=fee,
+                                     change_kind=kind, billing_address=profile.address,
+                                     billed_to=profile.name or business.name, plan_label=str(price.edition), setup_fee=fee,
                                      subtotal=subtotal, discount=discount, total=total, coupon_code=code)
     audit(user, business, "invoice.issue", invoice.pk)
     return invoice
@@ -218,7 +225,12 @@ def review(actor, payment_id, approve, reason):
             kind="paid", starts=start, ends=add_months(start, invoice.price.months))
         invoice.status = "paid"
         invoice.save(update_fields=["status", "coverage"])
-        schedule_next(Account.objects.get(business=business), invoice.coverage)
+        account = Account.objects.get(business=business)
+        if account.renewal_price_id and account.renewal_price_id != invoice.price_id:
+            account.renewal_price = None
+            account.save(update_fields=["renewal_price"])
+            audit(actor, business, "renewal.schedule_cleared", invoice.pk)
+        schedule_next(account, invoice.coverage)
     payment.status = "verified" if approve else "rejected"
     payment.reason, payment.reviewed_by, payment.reviewed_at = reason, actor, now
     try:
@@ -266,7 +278,10 @@ def schedule_next(account, last):
 def recurring(user, business_id, price, lead_days):
     business = lock_business(business_id)
     owner(user, business_id)
-    if not 0 <= lead_days <= 28 or (price and not price.edition.sellable):
+    if Account.objects.get(business=business).cancelled:
+        raise PermissionDenied
+    if not 0 <= lead_days <= 28 or (price and not Price.objects.filter(
+            pk=price.pk, edition__sellable=True, edition__published__lte=timezone.now()).exists()):
         raise ValidationError("Invalid renewal instruction.")
     last = Coverage.objects.filter(business=business).order_by("-starts", "-pk").first()
     if price and (not last or not last.ends):
@@ -282,13 +297,19 @@ def recurring(user, business_id, price, lead_days):
 def scheduled_invoice(business_id, at):
     business = lock_business(business_id)
     account = Account.objects.select_related("renewal_price__edition").get(business=business)
-    if not business.active or not account.invoice_due or account.invoice_due > at:
+    if account.cancelled or not business.active or not account.invoice_due or account.invoice_due > at:
         return False
     price = account.renewal_price
-    if price and price.edition.sellable and not Invoice.objects.filter(business=business, status="open").exists():
+    if price and price.edition.sellable and Invoice.objects.filter(business=business, status="open").exists():
+        account.invoice_due = at + timedelta(days=1)
+        account.save(update_fields=["invoice_due"])
+        return False
+    if price and price.edition.sellable and price.edition.published <= at:
         last = Coverage.objects.filter(business=business).order_by("-starts", "-pk").first()
         key = uuid5(NAMESPACE_URL, f"smarthisab:renew/{business.pk}/{last.pk}/{price.pk}")
-        _issue(None, business, price.pk, key)
+        invoice = _issue(None, business, price.pk, key)
+        if invoice.status == "void":
+            audit(None, business, "renewal.withdrawn", invoice.pk)
     elif price and not price.edition.sellable:
         audit(None, business, "renewal.price_retired", price.pk)
     account.invoice_due = None

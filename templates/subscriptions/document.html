@@ -4,6 +4,8 @@
 <body><strong>SmartHisab ERP · Subscription</strong>
 <h1>{% if payment %}Payment receipt #{{ payment.pk }}{% else %}Invoice #{{ invoice.pk }}{% endif %}</h1>
 <p>{{ invoice.billed_to|default:invoice.business.name }} · Business #{{ invoice.business_id }}</p>
+{% if invoice.billing_address %}<p>{{ invoice.billing_address }}</p>{% endif %}
+{% if invoice.change_kind %}<p>{{ invoice.change_kind }}</p>{% endif %}
 <p>Invoice #{{ invoice.pk }} · {{ invoice.created }} · {{ invoice.status }}</p>
 <h2>{{ invoice.plan_label|default:invoice.price.edition }} · {{ invoice.price.get_months_display }}</h2>
 <p>Subscription {{ invoice.price.amount }}<br>Setup {{ invoice.setup_fee }}<br>Subtotal {{ invoice.subtotal }}<br>Discount {{ invoice.discount }} {{ invoice.coupon_code }}</p>

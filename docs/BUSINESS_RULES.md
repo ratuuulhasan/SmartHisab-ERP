@@ -1,5 +1,7 @@
 # Posting and commercial rules
 
+P14-07 · Compare the target edition with the last confirmed term by grants and limits. A different verified price clears the previous recurring instruction. An open invoice defers an unrelated scheduled invoice. Profile changes apply only to future documents. A cancellation request stops scheduled issuance and starts support review. See [portal rules](SUBSCRIPTION_PORTAL.md).
+
 P14-06 · A matched sandbox lookup never settles an invoice. A browser return or signed notification cannot change entitlements. An eligible open BDT invoice must have no pending manual proof. Repeat initiation reuses the existing attempt.
 
 P14-05 · While no paid coverage exists, add the cycle price’s setup fee. Deduct the coupon percentage from the cycle amount only, rounded half up to cents. Reject nonpositive totals and overflow. Approval under the business lock verifies amount, currency and proof integrity. Extend from the latest dated term end or now, whichever is later.

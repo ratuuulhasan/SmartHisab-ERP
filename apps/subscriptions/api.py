@@ -4,6 +4,9 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from .billing import issue, owner
 from .policy import policy
+from .models import Coverage
+from django.utils import timezone
+from django.views.decorators.cache import never_cache
 
 
 class Renewal(serializers.Serializer):
@@ -13,11 +16,19 @@ class Renewal(serializers.Serializer):
     coupon = serializers.CharField(max_length=50, required=False, allow_blank=True)
 
 
+@never_cache
 @api_view(["GET"])
 def current(request):
     business = owner(request.user, request.session.get("business"))
     terms = policy(business)
+    edition = terms.term.edition if terms.term else None
+    following = Coverage.objects.filter(business=business, starts__gt=timezone.now()).order_by("starts", "pk")
     return Response({"business_id": business.pk, "state": terms.state,
+                     "package": str(edition) if edition else None,
+                     "features": [f for f in edition.features if terms.permits(f)] if edition else [],
+                     "limits": edition.limits if edition else {},
+                     "write": terms.workspace_writable, "grace_until": terms.next_check if terms.state == "grace" else None,
+                     "scheduled": list(following.values("edition_id", "starts", "ends")),
                      "edition_id": terms.term.edition_id if terms.term else None,
                      "ends": terms.term.ends if terms.term else None, "export": terms.permits(mode="export")})
 

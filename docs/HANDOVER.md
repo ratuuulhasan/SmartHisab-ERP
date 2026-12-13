@@ -1,4 +1,14 @@
-# Engineering handover · Phase 14.6 · 2026-12-13
+# Engineering handover · Phase 14.7 · 2026-12-13
+
+Started from clean 02e0dd8. Changed subscription models, API, billing, forms, policy, views, portal templates, document snapshots, styles and Chrome checks. Added plans.py, portal.py, reminders.py, send_subscription_reminders, migration 0009_owner_portal, tests/test_subscription_portal.py and the [owner and cron guide](SUBSCRIPTION_PORTAL.md).
+
+Local PostgreSQL migration applied. Verify with `python manage.py migrate --check`, `python manage.py makemigrations --check --dry-run`, `python manage.py check` and `python -m pip check`. A rolled-back demo check used in-memory email and created two notices with zero emails. Owner billing returned 200. The restarted local server redirected anonymous workspace and billing requests to login. No live deployment.
+
+Verification used `python scripts/check_postgres.py --audit --rollback` and `python scripts/check_browser.py` with CHROME_BIN set. Initial run had one fixture failure because the proposed downgrade also removed unrelated caps. Separate mixed-change and downgrade assertions now pass. Final run passed 191 in 266.63 seconds and 19 Chrome workflows. Upgrade, isolated restore, prior-code read, four existing cron jobs, Passenger and static checks passed. Deployment warnings W005 and W021 remain. Follow K-035 for hosted SMTP and cron verification. K-034 is unchanged.
+
+Stop at P14-07. On instruction begin P14-08 with demo session isolation and external-effect controls.
+
+## Historical · Phase 14.6
 
 Started from clean fb3142b. Added subscriptions gateway adapters, reconciliation services, sandbox views and routes, models and migration, owner and operator templates, a management command, configuration example, PostgreSQL tests, Chrome fixtures and [acceptance guide](SUBSCRIPTION_SANDBOX.md). The manual billing service is unchanged. No new dependency or deployment.
 

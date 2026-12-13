@@ -145,6 +145,13 @@ try {
     assert.equal(await evaluate("fetch('/api/v1/auth/me/').then(r=>r.json()).then(x=>x.business_id)"), Number(OWN_BUSINESS));
     await evaluate("document.querySelector('a[href^=\"/billing/\"]').click()");
     await waitFor("Boolean(document.querySelector('#id_price'))");
+    assert.ok(await evaluate("document.querySelector('#subscription-details').innerText.includes('trial days remaining')"));
+    await evaluate("document.querySelector('a[href$=\"/preferences/\"]').click()");
+    await waitFor("Boolean(document.querySelector('#id_email_reminders'))");
+    await evaluate("document.querySelector('#id_email_reminders').checked=true;document.querySelector('#id_email_reminders').form.requestSubmit()");
+    await waitFor("Boolean(document.querySelector('#id_price'))");
+    assert.ok(await evaluate("document.querySelector('#renewal').innerText.includes('Renewal')"));
+    console.log('PASS Chrome owner subscription details, expiry preferences and renewal options');
     await evaluate("const priceSelect = document.querySelector('#id_price'); priceSelect.selectedIndex = 1; priceSelect.form.requestSubmit()");
     await waitFor("document.body?.innerText.includes('Invoice #')");
     assert.ok(await evaluate("document.body.innerText.includes('99.00 BDT')"));

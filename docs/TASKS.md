@@ -12,7 +12,9 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 |P14-06|blocked|Local work passed. Hosted verification and merchant contracts pending under K-034.|
 |P14-06A|completed|After 14.5 test local adapters, signed notification replay, reconciliation, scope and no paid activation. 180 PostgreSQL tests and 18 Chrome workflows passed.|
 |P14-06B|blocked|K-034 requires authorized merchant credentials, official outstanding provider contracts and approved HTTPS test host for end-to-end acceptance.|
-|P14-07|pending|Subscription portal and renewal|
+|P14-07|completed|Owner portal verified locally against manual settlement and sandbox isolation. 191 PostgreSQL tests and 19 Chrome workflows. See K-034 and K-035.|
+|P14-07A|completed|Owner details, next-term changes, invoice history, preferences, export control and cancellation requests|
+|P14-07B|completed|Concurrent notice deduplication, opt-in email tests, suppression, renewal and entitlement boundaries|
 |P14-08|pending|Live demo and leads|
 |P14-09|pending|Support and sales analytics|
 |P14-10|pending|SEO, security and commercial verification|
