@@ -15,7 +15,7 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 |P14-07|completed|Owner portal verified locally against manual settlement and sandbox isolation. 191 PostgreSQL tests and 19 Chrome workflows. See K-034 and K-035.|
 |P14-07A|completed|Owner details, next-term changes, invoice history, preferences, export control and cancellation requests|
 |P14-07B|completed|Concurrent notice deduplication, opt-in email tests, suppression, renewal and entitlement boundaries|
-|P14-08|pending|Live demo and leads|
+|P14-08|completed|Session-isolated demo stores, consented sales inquiries, referral management and verified conversion counts. Local checks passed. See K-036 and unrelated CRM finding K-037.|
 |P14-09|pending|Support and sales analytics|
 |P14-10|pending|SEO, security and commercial verification|
 |P00-001|completed|Initialize Git and isolated interpreter|

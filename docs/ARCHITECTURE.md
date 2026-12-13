@@ -1,5 +1,7 @@
 # System architecture
 
+P14-08 · signup.demo owns the ephemeral simulation. signup.acquisition and sales_views operate on platform inquiries. The existing public CMS supplies the outer page layout and branding. Only the operator dashboard queries the verified trial cohort. No payment or tenant permissions are added to demo sessions.
+
 P14-07 · subscriptions.portal coordinates owner preferences, plan comparison and cancellation through existing services. The coverage policy resolves effective access at request time. subscriptions.reminders uses PostgreSQL for notice deduplication and email claims and Django mail for delivery outside transactions.
 
 P14-06 · Subscription gateways use bounded standard-library HTTPS calls outside atomic reservation and reconciliation transactions. The protected invoice supplies the tenant scope. The existing manual settlement service remains the real payment path.

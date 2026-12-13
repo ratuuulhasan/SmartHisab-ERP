@@ -1,5 +1,13 @@
 # Open issues
 
+## K-037 · Existing CRM retry payload changes across seconds
+
+During the Phase 14.8 regression run, test_adapter_retry_idempotency_and_ambiguous_delivery failed with different signed unsubscribe links on the same SMS idempotency key. An isolated clock check reproduced identical tokens within one second and different tokens one second apart with identical decoded payloads. apps/engagement/notifications.py regenerates the signed token on dispatch. This affects the separate tenant CRM. No outbound messaging is used by Phase 14.8. Before enabling live CRM SMS, address stable rendering across retry delays while preserving consent checks and existing opt-out links. Add a regression crossing a second boundary.
+
+## K-036 · Demo and acquisition operations
+
+The demo covers sample sales and stock only. Hosted cleanup cadence, proxy source address handling, inquiry retention and privacy terms require operator acceptance. Referral codes track attribution only and do not create rewards. A public signup needs an eligible offer and published terms. See [operations](DEMO_AND_SALES.md).
+
 ## K-035 · Owner reminder operations
 
 Hosted SMTP delivery, mailbox placement and cPanel job timing need operational acceptance. Missed 24-hour notice windows are not replayed. Inspect stale sending and review states before manual follow-up. Changes are next-term only. No mid-term proration. The existing workspace export covers workspace configuration and membership only. K-034 still limits automatic checkout.

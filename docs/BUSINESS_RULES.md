@@ -1,5 +1,7 @@
 # Posting and commercial rules
 
+P14-08 · Demo actions cannot post to ERP ledgers. Verified website trials with at least one subsequently verified payment for their own paid subscription count once, including early payment. Limit acquisition grouping to opted-in attribution. See [metric definitions](DEMO_AND_SALES.md).
+
 P14-07 · Compare the target edition with the last confirmed term by grants and limits. A different verified price clears the previous recurring instruction. An open invoice defers an unrelated scheduled invoice. Profile changes apply only to future documents. A cancellation request stops scheduled issuance and starts support review. See [portal rules](SUBSCRIPTION_PORTAL.md).
 
 P14-06 · A matched sandbox lookup never settles an invoice. A browser return or signed notification cannot change entitlements. An eligible open BDT invoice must have no pending manual proof. Repeat initiation reuses the existing attempt.

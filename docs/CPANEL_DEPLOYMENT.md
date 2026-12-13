@@ -1,5 +1,7 @@
 # Install SmartHisab ERP on Python-enabled cPanel
 
+P14-08 · Apply signup.0002_demo_and_acquisition and schedule expire_demos every five minutes. See [cleanup, privacy and proxy checks](DEMO_AND_SALES.md).
+
 P14-07 · Apply subscriptions.0009_owner_portal and schedule send_subscription_reminders alongside expiry and renewal processing. See [cron commands and delivery recovery](SUBSCRIPTION_PORTAL.md). Verify TLS SMTP on the authorized host before enabling owner emails.
 
 P14-06 · Leave sandbox credentials blank on the commercial host. For an isolated test environment apply migration 0008 and run the [reconciliation cron and acceptance procedure](SUBSCRIPTION_SANDBOX.md).

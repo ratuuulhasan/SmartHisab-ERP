@@ -1,5 +1,7 @@
 # API contract
 
+P14-08 · Public HTML GET /demo/ and CSRF POST /demo/session/ accept start, sell, reset and end. Subsequent actions require store and version, with stale 409, unavailable 410 and throttled 429 responses. /demo/request/ and /contact/sales/ handle inquiries. /platform/sales/ manages codes and inquiries, leads/<uuid>/ appends a follow-up and codes/<id>/disable/ requires POST.
+
 P14-07 · GET /api/v1/subscriptions/current/ includes package, readable features, plan limits, workspace write status, grace_until and scheduled terms. The existing renewal POST accepts a sellable published price and request UUID for any next-term change. Selected-owner HTML routes /billing/<business>/preferences/ and /billing/<business>/cancellation/ use CSRF-protected POST. Filter history with status and page.
 
 P14-06 · Owner POST /billing/<business>/sandbox/<invoice>/<provider>/ starts one test attempt. Platform GET /platform/sandbox/ and POST /platform/sandbox/retry/<attempt>/ require a superuser. See [signed event contract](SUBSCRIPTION_SANDBOX.md) for POST /api/v1/subscriptions/sandbox/<provider>/ and informational returns.

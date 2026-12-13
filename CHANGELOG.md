@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · Phase 14.8 · 2026-12-13
+
+Added expiring demo shops for six industries, simulated stock and sales, guided demo requests, contact and enterprise inquiries, operator follow-ups, opt-in referral and campaign attribution and verified trial conversion counts. Apply signup.0002_demo_and_acquisition and schedule expire_demos.
+
 ## Unreleased · Phase 14.7 · 2026-12-13
 
 Added owner term details, capability-based plan comparison, scheduled renewal safeguards, paginated billing history, future billing information, cancellation requests and configurable expiry notices. Apply subscriptions.0009_owner_portal and schedule send_subscription_reminders.

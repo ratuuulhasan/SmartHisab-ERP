@@ -1,5 +1,7 @@
 # Relational design
 
+signup.0002_demo_and_acquisition · DemoBusiness has a unique capability hash and expiration index. DemoSale cascades only from its synthetic shop. SalesLead owns versioned operator follow-up history through SalesNote. Referral codes are unique. Consent constraints protect optional Application and SalesLead campaign and referral fields and Application lead linkage. Existing applications remain unattributed.
+
 subscriptions.0009_owner_portal · BillingProfile has a protected business primary key, future invoice label and address, reminder offsets and opt-in. ExpiryNotice references scoped Coverage with a unique coverage and days pair, delivery state and claim timestamp. New Invoice snapshots include billing_address and change_kind. Existing snapshots are preserved.
 
 subscriptions.0008_sandbox_reconciliation · SandboxAttempt inherits ownership through protected Invoice. Unique provider per invoice, random reference, hashed merchant and unique nonempty provider transaction hash. Due time doubles as the lease expiry while checking. SandboxEvent stores unique hashed identity and digest linked to the attempt.

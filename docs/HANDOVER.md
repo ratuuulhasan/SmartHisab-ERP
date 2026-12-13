@@ -1,4 +1,18 @@
-# Engineering handover · Phase 14.7 · 2026-12-13
+# Engineering handover · Phase 14.8 · 2026-12-13
+
+Started from clean 27a904b. The existing localhost PostgreSQL cluster was stopped. Started the existing data directory without initialization, then verified the baseline. Added signup demo, acquisition and sales views, platform sales links, public forms, consent constraints, signup attribution, operator templates, styles, demo expiration command, PostgreSQL and browser tests. See [operating guide](DEMO_AND_SALES.md).
+
+Local signup.0002_demo_and_acquisition applied. Use `python manage.py migrate --noinput`, `python manage.py migrate --check`, `python manage.py makemigrations --check --dry-run`, `python manage.py check` and `python -m pip check`. The first check caught a reverse relation collision with merchant FollowUp. Renamed the new platform model SalesNote before generating the migration. No model drift. Local `python manage.py expire_demos` removed zero expired demo shops. Schedule this separately from expire_signups. No new dependency, credentials, CMS publications or deployment.
+
+Local /demo/, /demo/request/ and /contact/sales/ responded 200. /platform/sales/ redirected anonymous visitors to login and returned 200 in a rolled-back operator check. No visible trial offers were present in the local database. Use the existing approval process in SIGNUP.md for real trial enrollment.
+
+Verification commands are `python scripts/check_postgres.py --audit --rollback` and `python scripts/check_browser.py` with CHROME_BIN set. Initial audit passed 195 and failed two new operator fixture setups because the test user factory requires a password. Supplied the existing test password. The next audit passed all Phase 14.8 tests and 196 overall, with a separate tenant CRM retry failure. A controlled clock check reproduced K-037 without dispatching anything. The final Chrome run passed 21 workflows including mobile demo sale, reset, inquiry, operator code creation and follow-up.
+
+Code commit 711828b reached GitHub main. The unchanged final PostgreSQL rerun passed 197 tests in 142.13 seconds. Restore, prior-code read, four existing cron commands, 43 static files and Passenger checks passed. HSTS W005 and W021 remain. The pass does not resolve K-037.
+
+Stop at 14.8. Next only after instruction is P14-09, customer support and platform sales analytics. Reuse the existing support tickets, subscription settlement records and verified trial cohort. K-037 needs separate tenant CRM work.
+
+## Historical · Phase 14.7
 
 Started from clean 02e0dd8. Changed subscription models, API, billing, forms, policy, views, portal templates, document snapshots, styles and Chrome checks. Added plans.py, portal.py, reminders.py, send_subscription_reminders, migration 0009_owner_portal, tests/test_subscription_portal.py and the [owner and cron guide](SUBSCRIPTION_PORTAL.md).
 

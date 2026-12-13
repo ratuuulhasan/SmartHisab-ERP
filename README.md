@@ -1,5 +1,7 @@
 # SmartHisab ERP
 
+Try the signed-out /demo/ or open /platform/sales/ as a platform superuser. See [demo and sales operations](docs/DEMO_AND_SALES.md) for referrals, conversion definitions and expiration cleanup.
+
 Owners can choose **Subscription and support** from the active workspace. See [renewal, plan changes and reminder setup](docs/SUBSCRIPTION_PORTAL.md).
 
 See the [subscription sandbox guide](docs/SUBSCRIPTION_SANDBOX.md) for optional gateway verification and reconciliation. Sandbox matches never grant paid access.

@@ -1,5 +1,10 @@
 # SmartHisab ERP commercial release checklist · 2026-12-12
 
+## Local addendum · 2026-12-13 · P14-08
+
+- [x] 197 PostgreSQL tests and 21 Chrome workflows on final runs. Verified demo isolation and cleanup, opt-in attribution, paid trial deduplication and operator follow-ups. Upgrade, restore, prior-code read and Passenger checks passed.
+- [ ] Verify proxy source handling, cPanel expire_demos schedule, inquiry retention and privacy policy. Review K-036 and HSTS W005 and W021. Resolve K-037 before live CRM SMS retries. No production deployment or commercial clearance.
+
 ## Local addendum · 2026-12-13 · P14-07
 
 - [x] 191 PostgreSQL tests and 19 Chrome workflows. Plan changes, retained data, manual settlement, billing visibility, concurrent reminder creation and opt-in delivery tested. Upgrade, restore, prior-code read, cron smoke and Passenger checks passed.

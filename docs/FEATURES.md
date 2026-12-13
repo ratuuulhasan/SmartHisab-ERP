@@ -1,5 +1,7 @@
 # Feature catalogue
 
+P14-08 · [Demos and sales](DEMO_AND_SALES.md) includes six private demo store types, reset and expiry, guided demo requests, enterprise quotes, contact inquiries, sales notes and opt-in campaign and referral reporting.
+
 P14-07 · [Owner portal](SUBSCRIPTION_PORTAL.md) includes billing history filters, term dates, feature and cap comparisons, renewal scheduling, invoice details, selectable portal reminders, optional owner email and cancellation requests.
 
 P14-06 · [Subscription sandbox](SUBSCRIPTION_SANDBOX.md) adds SSLCommerz and aamarPay session and lookup adapters, notification validation and an operator queue. bKash and Nagad remain local test doubles.

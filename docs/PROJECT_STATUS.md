@@ -1,6 +1,12 @@
 # Project status · 2026-12-13
 
-## Current · P14-07 verified locally
+## Current · P14-08 verified locally
+
+Code 711828b adds six isolated synthetic stores, inquiries, operator follow-ups, referral codes, opt-in campaign attribution and verified trial conversion counts. Local signup.0002_demo_and_acquisition applied with no migration drift. Final PostgreSQL run passed 197 tests and Chrome passed 21 workflows. An earlier run exposed a reproducible time-dependent CRM retry issue K-037 that remains open despite the green rerun. K-036 covers hosted demo operations. HSTS W005 and W021 remain. No deployment.
+
+Stop at 14.8. Next only on instruction is P14-09 customer support and platform sales analytics.
+
+## Historical · P14-07 verified locally
 
 Owner portal, renewal scheduling, next-term changes, history, billing preferences, configurable reminders, cancellation requests and entitlement checks passed 191 PostgreSQL tests and 19 Chrome workflows. No outstanding local test failures. subscriptions.0009_owner_portal applied locally. No migration drift. HSTS W005 and W021 remain. K-035 covers hosted reminder operations and K-034 still blocks external automatic payments.
 

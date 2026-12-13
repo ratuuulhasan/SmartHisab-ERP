@@ -1,5 +1,9 @@
 # Verification strategy
 
+For platform sales in Chrome, follow a visitor inquiry from the mobile demo to the operator dashboard, generate a referral link and save a qualified follow-up. K-037 records the separate time-dependent merchant CRM retry finding.
+
+P14-08 · tests/test_acquisition.py covers two browser sessions, tampering, replay, demo expiry and cleanup, rate limits, maintenance, operator guards, follow-up conflicts, attribution consent and verified conversion deduplication. Chrome exercises the mobile demo, sale, reset and guided inquiry.
+
 P14-07 · tests/test_subscription_portal.py covers owner scope, scheduled changes, limits, retained records, billing snapshots, cancellation, default and selected reminder windows, email suppression, failure and concurrent notice creation. Chrome checks current trial details, reminder settings and renewal options.
 
 P14-06 · tests/test_subscription_sandbox.py exercises mocked provider responses, signed IPN and relay, replay, mismatches, scope, retries, duplicate settlement identifiers, concurrent initiation and no paid activation. External provider acceptance is a separate gate.

@@ -1,5 +1,7 @@
 # Security boundaries
 
+P14-08 · A session-held capability, server expiry and row locks isolate simulated sales. Demo reset never grants an ERP identity or extends expiry. Superuser authorization protects platform sales notes and contacts. Separate contact and tracking consent. Never match an inquiry by email alone or accept client-provided lead ownership.
+
 P14-07 · Restrict preferences, history and cancellation requests to the active selected owner. Bind reminders to coverage, recheck active membership and preferences before delivery and address only the owner account. Keep email content minimal and review ambiguous sends. Historical coverage and browser-supplied plan labels cannot grant access.
 
 P14-06 · Restrict sandbox to a designated business, authenticated owner and fixed HTTPS provider hosts. Authenticate notification bytes before processing, bind references to the merchant and invoice and recheck scope at reconciliation. Require separate relay secrets and prevent credential logging. See [provider limitations](SUBSCRIPTION_SANDBOX.md).

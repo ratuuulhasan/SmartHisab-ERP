@@ -1,5 +1,9 @@
 # Decision record
 
+## P14-08 · Synthetic storefronts and platform attribution
+
+Keep demos outside merchant tenants so no demo membership can reach production operations. Derive conversion from verified signup, trial coverage and the existing settled billing records instead of mutable browser events. Keep attribution optional and separate from merchant CRM.
+
 ## P14-07 · Term changes and owner notices
 
 Use the existing verified invoice and coverage path for every change. Compare capabilities independently of price or cycle. Preserve excess records on downgrade. Deliver reminders in the portal by default. Email requires explicit opt-in. Use a unique notice and a durable claim to avoid automatic duplicate sends. Keep cancellation under platform review.

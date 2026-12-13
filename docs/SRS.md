@@ -1,5 +1,7 @@
 # Software requirements specification
 
+FR-033 · Visitors can practice synthetic sales in expiring session-scoped shops. Platform staff with superuser authorization can review consented inquiries, manage codes and track verified trial conversion. Marketing consent is optional.
+
 FR-032 · The active owner can review current and prepaid terms, compare next-term upgrades and downgrades, schedule renewal invoices, inspect payment history, select expiry notices, update future billing details and request cancellation. Keep feature and quota checks effective at term boundaries.
 
 FR-031 · Bind sandbox attempts to authorized subscription invoices. Verify provider status independently, deduplicate signed events, reconcile uncertain outcomes and keep test results outside paid coverage.
