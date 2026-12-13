@@ -1,0 +1,14 @@
+{% extends "subscriptions/operator.html" %}{% block content %}
+<h1>Sandbox reconciliation</h1>
+<p>Test transactions only. No subscription coverage or revenue is granted.</p>
+{% for row in page %}
+<section><h2>{{ row.invoice.business.name }} · Invoice #{{ row.invoice_id }}</h2>
+<p>{{ row.provider }} · {{ row.invoice.total }} {{ row.invoice.currency }} · {{ row.reference }}</p>
+<p>{{ row.state }} · {{ row.reason }} · Checks {{ row.tries }} · Updated {{ row.updated }}</p>
+{% if row.state == 'review' or row.state == 'failed' or row.state == 'cancelled' %}
+<form method="post" action="{% url 'platform:sandbox-retry' row.pk %}">{% csrf_token %}<button>Query existing transaction again</button></form>
+{% endif %}</section>
+{% empty %}<p>No sandbox attempts.</p>{% endfor %}
+{% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">Previous</a>{% endif %}
+{% if page.has_next %}<a href="?page={{ page.next_page_number }}">Next</a>{% endif %}
+{% endblock %}

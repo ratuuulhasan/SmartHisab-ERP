@@ -1,5 +1,7 @@
 # SmartHisab ERP
 
+See the [subscription sandbox guide](docs/SUBSCRIPTION_SANDBOX.md) for optional gateway verification and reconciliation. Sandbox matches never grant paid access.
+
 For subscription invoices, transfer instructions and independent approval see [manual checkout](docs/MANUAL_CHECKOUT.md). Configure authorized destinations before accepting payments.
 
 Business owners can open a business at /app/ and choose Start setup or Resume setup. See the [twelve-step guide](docs/ONBOARDING.md). Apply all migrations before starting the application.

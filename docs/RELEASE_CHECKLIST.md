@@ -1,5 +1,10 @@
 # SmartHisab ERP commercial release checklist · 2026-12-12
 
+## Local addendum · 2026-12-13 · P14-06
+
+- [x] 180 PostgreSQL tests and 18 Chrome workflows. Local signed forms, relay replay checks, amount and currency mismatches, timeouts, duplicate transaction and no entitlement changes covered. Restore, prior-code read, four existing cron jobs and Passenger passed.
+- [ ] K-034 merchant acceptance, bKash and Nagad native contracts, hosted callbacks, real cron timing, provider statement matching and credential rotation remain unverified. Keep sandbox settings disabled on commercial installations. HSTS W005 and W021 remain.
+
 ## Local addendum · 2026-12-13 · P14-05
 
 Passed 164 PostgreSQL tests, 17 Chrome workflows, migration checks, isolated restore, four cron jobs, prior-code read, Passenger and 43 static assets. HSTS W005 and W021 remain. Before accepting money configure verified receiving accounts, check statement matching, review evidence retention and perform hosted acceptance. No live transfer or provider validation. See [operations and rollback](MANUAL_CHECKOUT.md).

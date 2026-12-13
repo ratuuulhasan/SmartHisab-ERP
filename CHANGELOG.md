@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · Phase 14.6 · 2026-12-13
+
+Added isolated subscription sandbox attempts, SSLCommerz and aamarPay request and lookup adapters, signed notifications, deduplication, operator review and a bounded reconciliation command. Local bKash and Nagad test doubles only. Requires subscriptions.0008_sandbox_reconciliation. Hosted verification and live payments remain unavailable.
+
 ## Unreleased · Phase 14.5 · 2026-12-13
 
 Added configurable first-paid setup fees, invoice snapshots, bank and mobile instructions, protected payment evidence, operator statement review and downloadable HTML invoices and receipts. Fixed JPEG handling in the shared image validator. Apply subscriptions.0007_manual_checkout and configure the payment channels.

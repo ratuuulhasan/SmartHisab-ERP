@@ -1,9 +1,11 @@
 from django.urls import include, path
-from . import api, views
+from . import api, sandbox_views, views
 from apps.website import management_views as cms
 from apps.signup.views import listings
 
 operator_routes = [
+    path("sandbox/", sandbox_views.queue, name="sandbox"),
+    path("sandbox/retry/<int:target>/", sandbox_views.retry, name="sandbox-retry"),
     path("offers/", listings, name="offers"),
     path("offers/<int:pk>/", listings, name="offer"),
     path("website/", cms.dashboard, name="website"),
@@ -19,6 +21,9 @@ operator_routes = [
 ]
 
 urlpatterns = [
+    path("billing/<int:pk>/sandbox/<int:target>/<slug:provider>/", sandbox_views.checkout, name="sandbox-checkout"),
+    path("api/v1/subscriptions/sandbox/return/", sandbox_views.returned),
+    path("api/v1/subscriptions/sandbox/<slug:provider>/", sandbox_views.webhook, name="sandbox-hook"),
     path("platform/", include((operator_routes, "platform"))),
     path("support/summary/<int:target>/", views.inspect, name="support-summary"),
     path("billing/<int:pk>/", views.account, name="billing"),

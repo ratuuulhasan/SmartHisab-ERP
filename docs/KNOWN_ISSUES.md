@@ -1,5 +1,9 @@
 # Open issues
 
+## K-034 · Gateway acceptance pending
+
+No merchant sandbox credentials or authorized HTTPS callback host were provided. SSLCommerz and aamarPay need hosted verification. Native aamarPay signed delivery is unconfirmed. bKash and Nagad require official merchant contracts and credentials. No live activation. See [acceptance steps](SUBSCRIPTION_SANDBOX.md).
+
 ## K-033 · Manual checkout operations
 
 Local demo has no authorized transfer instructions. Configure them in Platform settings before accepting submissions. Independent statement matching, proof retention policy and target-host acceptance remain operational gates. Image hashing cannot detect modified copies. Legacy invoice names fall back to current labels. See [manual checkout](MANUAL_CHECKOUT.md).

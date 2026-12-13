@@ -1,5 +1,9 @@
 # Decision record
 
+## P14-06 · Test settlement isolation
+
+Use a separate subscription attempt queue instead of tenant POS mappings. A signed notification schedules a provider lookup. Never convert sandbox matches into paid terms. Poll aamarPay unless a trusted relay is configured. Require provider contracts before adding bKash and Nagad network access.
+
 ## P14-05 · Manual settlement
 
 Reuse the immutable invoice and verified payment as receipt data. Store bounded normalized proof inside PostgreSQL for transactional visibility and backup. Use the existing active-owner billing policy so expired accounts can pay without acquiring module access. Preserve the legacy internal manual submission signature. Web submissions require configured channels.

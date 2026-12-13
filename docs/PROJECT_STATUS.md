@@ -1,6 +1,12 @@
 # Project status · 2026-12-13
 
-## Current · P14-05 completed locally and pushed
+## Current · P14-06 local verification passed, hosted acceptance blocked
+
+SSLCommerz and aamarPay sandbox adapters, signed wakeups, operator queue and reconciliation jobs are implemented. bKash and Nagad remain fixture-only. subscriptions.0008_sandbox_reconciliation applied locally, no pending migration or model drift. Final results 180 PostgreSQL tests and 18 Chrome workflows passed. No outstanding local test failures. W005 and W021 remain.
+
+K-034 blocks provider acceptance. Next task P14-06B is to obtain authorized sandbox accounts, official outstanding merchant contracts and an approved HTTPS callback host, then follow [the acceptance procedure](SUBSCRIPTION_SANDBOX.md). No deployment, live settlement or Phase 14.7 work.
+
+## Historical · P14-05 completed locally and pushed
 
 Manual checkout, private proof review, idempotent paid coverage and receipt downloads are in c37b072. Migration subscriptions.0007_manual_checkout applied locally. Final verification passed 164 PostgreSQL tests and 17 Chrome workflows. No outstanding test failures. HSTS warnings W005 and W021 and operational limits K-033 remain. No real transfer or deployment. Stop here. Next only on instruction is P14-06 automatic payment adapters.
 

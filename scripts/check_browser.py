@@ -49,6 +49,9 @@ def main():
         from apps.signup.models import Offer
         from apps.website.services import change
         settings.EMAIL_FILE_PATH = Path(work) / "mail"
+        settings.SUBSCRIPTION_SANDBOX_BUSINESS = str(first.pk)
+        settings.SUBSCRIPTION_SANDBOX_SECRETS = {}
+        settings.SUBSCRIPTION_TEST_RESULTS = {}
         Offer.objects.create(edition=edition, visible=True)
         change(publisher, "en", "page", "terms", "save",
                {"version": "0", "title": "Browser terms", "body": "Disposable browser fixture"}, {})

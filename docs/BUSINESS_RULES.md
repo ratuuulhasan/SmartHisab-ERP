@@ -1,5 +1,7 @@
 # Posting and commercial rules
 
+P14-06 · A matched sandbox lookup never settles an invoice. A browser return or signed notification cannot change entitlements. An eligible open BDT invoice must have no pending manual proof. Repeat initiation reuses the existing attempt.
+
 P14-05 · While no paid coverage exists, add the cycle price’s setup fee. Deduct the coupon percentage from the cycle amount only, rounded half up to cents. Reject nonpositive totals and overflow. Approval under the business lock verifies amount, currency and proof integrity. Extend from the latest dated term end or now, whichever is later.
 
 P14-04 · POS uses an explicit product tax rule first, then the saved business default, otherwise zero. Setup creates no balances. The summary distinguishes skipped steps from completed ones.

@@ -1,5 +1,7 @@
 # System architecture
 
+P14-06 · Subscription gateways use bounded standard-library HTTPS calls outside atomic reservation and reconciliation transactions. The protected invoice supplies the tenant scope. The existing manual settlement service remains the real payment path.
+
 P14-05 · Existing subscriptions.billing owns invoice issue and locked settlement. Customer and operator views share immutable records. Evidence normalization precedes the business lock. No external provider event or new worker is required.
 
 P14-04 · apps.onboarding coordinates tenant, industry and POS services in an atomic step. Signup and setup share industry templates. Operational data remains in the owning modules. See [setup flow](ONBOARDING.md).

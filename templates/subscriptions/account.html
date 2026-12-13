@@ -6,6 +6,13 @@
 <section><h2>Invoices</h2><p><a href="{% url 'billing-action' business.pk 'schedule' %}">Configure scheduled renewal invoices</a></p>{% for i in invoices %}<h3>Invoice #{{ i.pk }}</h3><p>{{ i.created }} · {{ i.price.edition }} · {{ i.price.get_months_display }}</p><p>Subtotal {{ i.subtotal }} · Discount {{ i.discount }} · Total {{ i.total }} {{ i.currency }} · {{ i.status }}</p>
 {% if i.setup_fee %}<p>Setup included in subtotal · {{ i.setup_fee }} {{ i.currency }}</p>{% endif %}
 <a href="{% url 'billing-document' business.pk i.pk 'invoice' %}">Download invoice #{{ i.pk }}</a>
+{% if sandbox and i.status == 'open' and i.currency == 'BDT' %}
+<section><h4>Sandbox only · No real payment or activation</h4>
+{% for provider in sandbox %}
+<form method="post" action="{% url 'sandbox-checkout' business.pk i.pk provider %}">{% csrf_token %}
+<button>Test {{ provider }} once</button></form>{% endfor %}
+{% for attempt in i.sandbox_attempts.all %}<p>{{ attempt.provider }} · {{ attempt.state }} · {{ attempt.reason }}</p>{% endfor %}
+</section>{% endif %}
 {% for receipt in i.payment_set.all %}<p>{{ receipt.get_method_display }} · {{ receipt.reference }} · {{ receipt.status }}
 {% if receipt.status == "verified" %}<a href="{% url 'billing-document' business.pk i.pk 'receipt' %}">Download receipt #{{ receipt.pk }}</a>
 {% elif receipt.status == "rejected" %} · {{ receipt.reason }}{% endif %}</p>{% endfor %}

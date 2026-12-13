@@ -1,4 +1,14 @@
-# Engineering handover · Phase 14.5 · 2026-12-13
+# Engineering handover · Phase 14.6 · 2026-12-13
+
+Started from clean fb3142b. Added subscriptions gateway adapters, reconciliation services, sandbox views and routes, models and migration, owner and operator templates, a management command, configuration example, PostgreSQL tests, Chrome fixtures and [acceptance guide](SUBSCRIPTION_SANDBOX.md). The manual billing service is unchanged. No new dependency or deployment.
+
+The local demo has subscriptions.0008_sandbox_reconciliation applied. Check with `python manage.py migrate --check`, `python manage.py makemigrations --check --dry-run`, `python manage.py check` and `python -m pip check`. The new command `python manage.py reconcile_subscription_sandbox --limit 1` processed zero demo attempts. The queue returned 200 for an active superuser in a rolled-back check and redirected anonymous requests to login. No credential or real payment data was added.
+
+Run `python scripts/check_postgres.py --audit --rollback` and `python scripts/check_browser.py` with CHROME_BIN set. Initial audit had one IPN test failure because the test sent multipart data. The corrected test checks rejection of multipart and tampered forms and acceptance of a signed URL-encoded form. Final audit passed 180 tests in 155.57s plus upgrade, restore, prior-code read, four existing cron commands, static and Passenger checks. Chrome passed 18 workflows including mock initiation and operator visibility. W005 and W021 remain.
+
+Next within P14-06 is P14-06B authorized test merchant onboarding and hosted callback verification under K-034. Keep paid activation disabled. Do not begin 14.7 without instruction.
+
+## Historical · Phase 14.5
 
 GitHub main includes a1869bb for signup and onboarding and c37b072 for manual checkout. Previous delivery blockers below are historical. No production deployment. Changed subscriptions models, billing, forms, views, API, routes, templates, shared website image validation, browser fixtures, subscription tests and operating documentation. See [manual checkout](MANUAL_CHECKOUT.md).
 

@@ -1,5 +1,7 @@
 # API contract
 
+P14-06 · Owner POST /billing/<business>/sandbox/<invoice>/<provider>/ starts one test attempt. Platform GET /platform/sandbox/ and POST /platform/sandbox/retry/<attempt>/ require a superuser. See [signed event contract](SUBSCRIPTION_SANDBOX.md) for POST /api/v1/subscriptions/sandbox/<provider>/ and informational returns.
+
 P14-05 · POST /api/v1/subscriptions/renew/ also returns subtotal, setup_fee and discount as decimal strings. Owner HTML routes under /billing/<business>/ include receipt/<invoice>/ for multipart submission and documents/<invoice>/invoice/ or documents/<invoice>/receipt/ for private downloads. Platform operators review at /platform/verify/<payment>/ and inspect normalized PNGs at /platform/proof/<payment>/. CSRF applies to browser writes.
 
 P14-04 · Session route workspace:setup at /app/setup/<business>/ serves private HTML. GET reads progress. CSRF-protected POST accepts action (save, skip, resume or revisit), version, step, branch and step fields or revisit target. Success redirects. Invalid or stale input returns 400, access denial 403, mismatched business 404.

@@ -1,5 +1,7 @@
 # Software requirements specification
 
+FR-031 · Bind sandbox attempts to authorized subscription invoices. Verify provider status independently, deduplicate signed events, reconcile uncertain outcomes and keep test results outside paid coverage.
+
 FR-030 · Owners can obtain a priced subscription invoice, submit a manual payment and download a verified receipt. An independent platform operator checks settlement. Replays cannot extend coverage twice.
 
 FR-029 · Owners can resume twelve setup steps per business after logout, skip optional tasks and return to them. Reuse provisioned resources, validate branch and edition on writes and reject conflicting submissions. See [onboarding](ONBOARDING.md).

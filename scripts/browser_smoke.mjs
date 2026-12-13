@@ -149,6 +149,10 @@ try {
     await waitFor("document.body?.innerText.includes('Invoice #')");
     assert.ok(await evaluate("document.body.innerText.includes('99.00 BDT')"));
     console.log('PASS Chrome login, workspace selection, scoped branches, rejected foreign switch and owner renewal invoice');
+    await evaluate("document.querySelector('form[action$=\"/nagad/\"]').requestSubmit()");
+    await waitFor("document.body?.innerText.includes('nagad · waiting')");
+    assert.ok(await evaluate("document.body.innerText.includes('Sandbox only') && !document.body.innerText.includes('Download receipt')"));
+    console.log('PASS Chrome isolated sandbox reservation leaves subscription invoice unpaid');
     await evaluate("document.querySelector('a[href*=\"/receipt/\"]').click()");
     await waitFor("Boolean(document.querySelector('#id_reference'))");
     await evaluate("document.querySelector('#id_reference').value='BROWSER-145';document.querySelector('#id_reference').form.requestSubmit()");
@@ -353,6 +357,10 @@ try {
     await evaluate("document.querySelector('#id_decision').value='approve';document.querySelector('#id_reason').value='Isolated statement matched';document.querySelector('#id_reason').form.requestSubmit()");
     await waitFor("document.body.innerText.includes('Verified collections') && document.body.innerText.includes('BDT 99.00')");
     console.log('PASS Chrome owner payment submission and independent operator settlement');
+    await evaluate("document.querySelector('a[href=\"/platform/sandbox/\"]').click()");
+    await waitFor("document.querySelector('h1')?.innerText.includes('Sandbox reconciliation') && document.body.innerText.includes('nagad')");
+    await command('Page.navigate', {url: BASE_URL + '/platform/'}, sessionId);
+    await waitFor("Boolean(document.querySelector('a[href=\"/platform/website/\"]'))");
     await evaluate("document.querySelector('a[href=\"/platform/website/\"]').click()");
     await waitFor("Boolean(document.querySelector('a[href$=\"/page/about/\"]'))");
     await evaluate("document.querySelector('a[href$=\"/page/about/\"]').click()");

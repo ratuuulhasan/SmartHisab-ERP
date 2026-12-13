@@ -1,5 +1,6 @@
 {% extends "subscriptions/operator.html" %}{% block title %}Platform administration{% endblock %}{% block content %}
 <h1>Platform administration</h1><nav><a href="{% url 'platform:configure' 'business' %}">Register business</a>
+<a href="{% url 'platform:sandbox' %}">Sandbox reconciliation</a>
 <a href="{% url 'platform:configure' 'plan' %}">Publish package</a><a href="{% url 'platform:configure' 'coupon' %}">Create coupon</a>
 <a href="{% url 'platform:configure' 'announcement' %}">Post announcement</a><a href="{% url 'platform:configure' 'settings' %}">Platform settings</a></nav>
 <section><h2>Subscriptions</h2><p>{{ business_count }} registered businesses</p><ul>{% for row in states %}<li>{{ row.state|capfirst }} · {{ row.total }}</li>{% endfor %}</ul>

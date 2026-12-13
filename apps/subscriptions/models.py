@@ -197,6 +197,33 @@ class Event(models.Model):
     at = models.DateTimeField(default=timezone.now)
 
 
+class SandboxAttempt(models.Model):
+    invoice = models.ForeignKey(Invoice, on_delete=models.PROTECT, related_name="sandbox_attempts")
+    provider = models.CharField(max_length=16)
+    merchant = models.CharField(max_length=64)
+    reference = models.CharField(max_length=30, unique=True)
+    state = models.CharField(max_length=16, default="waiting")
+    reason = models.CharField(max_length=60, blank=True)
+    transaction_hash = models.CharField(max_length=64, blank=True)
+    tries = models.PositiveSmallIntegerField(default=0)
+    due = models.DateTimeField(null=True, db_index=True)
+    updated = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["invoice", "provider"], name="sandbox_checkout_once"),
+            models.UniqueConstraint(fields=["provider", "transaction_hash"],
+                                    condition=~models.Q(transaction_hash=""), name="sandbox_transaction_once"),
+        ]
+
+
+class SandboxEvent(models.Model):
+    attempt = models.ForeignKey(SandboxAttempt, on_delete=models.PROTECT)
+    identity = models.CharField(max_length=64, unique=True)
+    digest = models.CharField(max_length=64)
+    received = models.DateTimeField(auto_now_add=True)
+
+
 class Announcement(models.Model):
     title = models.CharField(max_length=120)
     body = models.TextField(max_length=4000)

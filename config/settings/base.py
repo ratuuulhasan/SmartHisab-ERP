@@ -2,6 +2,13 @@ import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parents[2]
+SUBSCRIPTION_SANDBOX_BUSINESS = os.getenv("SUBSCRIPTION_SANDBOX_BUSINESS", "")
+SUBSCRIPTION_SANDBOX_ORIGIN = os.getenv("SUBSCRIPTION_SANDBOX_ORIGIN", "")
+SUBSCRIPTION_SANDBOX_SECRETS = {
+    name: (os.getenv(prefix + "_STORE", ""), os.getenv(prefix + "_SECRET", ""),
+           os.getenv(prefix + "_RELAY_KEY", ""))
+    for name, prefix in (("sslcommerz", "SSL_SANDBOX"), ("aamarpay", "AAMAR_SANDBOX"))
+}
 INSTALLED_APPS = [
     "django.contrib.auth", "django.contrib.contenttypes", "django.contrib.sessions",
     "django.contrib.staticfiles", "rest_framework", "apps.authentication", "apps.tenants", "apps.subscriptions",

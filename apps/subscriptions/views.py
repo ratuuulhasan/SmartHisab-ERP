@@ -16,6 +16,7 @@ from apps.authentication.models import User
 from apps.tenants.models import Business
 from apps.tenants.services import open_business
 from . import billing, forms, support
+from .gateways import available
 from .models import (Account, Announcement, Coupon, Edition, Event, Invoice, Payment, PlatformSettings,
                      SupportGrant, Ticket)
 from .policy import audit, policy, require_access, usage
@@ -167,9 +168,10 @@ def account(request, pk):
     terms = policy(business)
     return render(request, "subscriptions/account.html", {"business": business, "terms": terms,
         "usage": usage(business, terms) if terms.permits(mode="read") else [], "export_allowed": terms.permits(mode="export"),
-        "renew": forms.RenewalForm(initial={"key": uuid4()}),
+        "renew": forms.RenewalForm(initial={"key": uuid4()}), "sandbox": list(available(pk)),
         "invoices": Invoice.objects.filter(business=business).select_related("price__edition__package").prefetch_related(
-            Prefetch("payment_set", queryset=Payment.objects.defer("evidence").order_by("-pk"))).order_by("-pk"),
+            Prefetch("payment_set", queryset=Payment.objects.defer("evidence").order_by("-pk")),
+            "sandbox_attempts").order_by("-pk"),
         "grants": SupportGrant.objects.filter(business=business, revoked=False, ends__gt=timezone.now()).select_related("operator"),
         "tickets": Ticket.objects.filter(business=business).order_by("-pk")})
 

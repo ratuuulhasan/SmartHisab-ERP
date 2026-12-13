@@ -1,5 +1,7 @@
 # Phase 10 integration operations
 
+Subscription billing has separate [Phase 14.6 sandbox instructions](SUBSCRIPTION_SANDBOX.md). Do not reuse tenant integration webhook secrets for it.
+
 ## Environment and ownership
 
 The branch Integrations page requires active membership, the integrations feature and integrations.manage. Connection setup is explicit. One branch can have one woo, payment and courier simulation each. Each connection owns its mappings, jobs and simulated provider objects. Enabling a connection assigns the current operator for incoming events and scheduled refresh. The worker rechecks the operator or submitting user's active branch access, feature and permission before processing.
