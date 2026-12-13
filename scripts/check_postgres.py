@@ -160,9 +160,12 @@ def main():
                 env["PGDATABASE"] = "phase_restore"
                 run(sys.executable, "manage.py", "migrate", "--check")
                 for job in ("schedule_subscription_expiry", "schedule_subscription_renewals",
-                            "run_engagement_jobs", "run_integration_jobs"):
+                            "run_engagement_jobs", "run_integration_jobs", "send_subscription_reminders",
+                            "reconcile_subscription_sandbox"):
                     run(sys.executable, "manage.py", job, "--limit", "1")
-                print("PASS four cron commands on isolated restore", flush=True)
+                for job in ("expire_signups", "expire_demos"):
+                    run(sys.executable, "manage.py", job)
+                print("PASS eight cron commands on isolated restore", flush=True)
                 if "--rollback" in sys.argv:
                     from zipfile import ZipFile
                     prior = Path(temp) / "previous"

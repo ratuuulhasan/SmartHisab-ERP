@@ -6,6 +6,8 @@ ALLOWED_HOSTS = [h.strip() for h in os.environ["DJANGO_ALLOWED_HOSTS"].split(","
 if (len(SECRET_KEY) < 50 or len(set(SECRET_KEY)) < 5 or SECRET_KEY.startswith("django-insecure-")
         or not ALLOWED_HOSTS or any("*" in host or host.startswith(".") or "/" in host for host in ALLOWED_HOSTS)):
     raise ImproperlyConfigured("Configure a strong secret and explicit host names.")
+PUBLIC_ORIGIN = "https://" + ALLOWED_HOSTS[0]
+REQUIRE_VERIFIED_TRIAL = True
 DATABASES = {"default": postgres("verify-full")}
 if not all(os.environ.get(key, "").strip() for key in ("PGDATABASE", "PGUSER", "PGPASSWORD", "PGHOST",
                                                       "EMAIL_HOST", "DEFAULT_FROM_EMAIL")):

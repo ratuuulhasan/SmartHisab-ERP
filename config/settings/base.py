@@ -24,7 +24,9 @@ INSTALLED_APPS = [
     "apps.signup",
     "apps.onboarding",
 ]
+REQUIRE_VERIFIED_TRIAL = False
 MIDDLEWARE = [
+    "apps.website.seo.indexing_policy",
     "django.middleware.security.SecurityMiddleware", "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware", "django.middleware.csrf.CsrfViewMiddleware",

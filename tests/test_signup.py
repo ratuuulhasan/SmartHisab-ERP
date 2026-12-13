@@ -67,7 +67,8 @@ def test_visibility_and_operator_control(client, listing):
     assert not Application.objects.exists()
 
 
-def test_confirm_and_tenant_scope(client, listing):
+def test_confirm_and_tenant_scope(client, listing, settings):
+    settings.REQUIRE_VERIFIED_TRIAL = True
     data = begin(client, listing)
     row = Application.objects.get()
     assert row.phone == "+8801712345678" and data["email_code"] != row.email_digest

@@ -37,7 +37,7 @@ def listings(request, pk=None):
 
 @never_cache
 def register(request):
-    if Offer.objects.exists() or settings.SIGNUP_VERIFY_PHONE:
+    if settings.REQUIRE_VERIFIED_TRIAL or Offer.objects.exists() or settings.SIGNUP_VERIFY_PHONE:
         return redirect("public:signup")
     return Reset.as_view(register=True, template_name="registration/register.html")(request)
 

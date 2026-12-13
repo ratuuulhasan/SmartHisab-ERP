@@ -5,7 +5,16 @@
 <meta name="referrer" content="same-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ item.seo_title|default:title }} · {{ site_name }}</title>
-{% if item.description %}<meta name="description" content="{{ item.description }}">{% endif %}
+{% if seo %}
+<link rel="canonical" href="{{ seo.canonical }}">
+<meta name="description" content="{{ seo.description }}">
+<meta property="og:title" content="{{ seo.title }}">
+<meta property="og:description" content="{{ seo.description }}">
+<meta property="og:site_name" content="{{ site_name }}">
+<meta property="og:type" content="{{ seo.type }}">
+<meta property="og:url" content="{{ seo.canonical }}">
+{% if seo.image %}<meta property="og:image" content="{{ seo.image }}">{% endif %}
+{% else %}<meta name="robots" content="noindex,nofollow">{% endif %}
 {% if favicon %}<link rel="icon" href="{% url 'public:image' favicon.revision %}">{% endif %}
 <meta name="htmx-config" content='{"allowEval":false,"allowScriptTags":false,"historyCacheSize":0}'>
 <link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap-grid.min.css' %}">
@@ -13,7 +22,8 @@
 <script defer src="{% static 'vendor/htmx.org/htmx.min.js' %}"></script>
 <script defer src="{% static 'website.js' %}"></script>
 </head>
-<body style="--accent:{{ accent }}" hx-history="false">
+<body style="--accent:{{ accent }}" hx-history="false"{% if key == "home" and seo %} itemscope itemtype="https://schema.org/WebSite"{% endif %}>
+{% if key == "home" and seo %}<meta itemprop="name" content="{{ site_name }}"><link itemprop="url" href="{{ seo.canonical }}">{% endif %}
 <a class="skip" href="#main">{{ labels.skip_to_content }}</a>
 <header>
 <div class="wrap top">

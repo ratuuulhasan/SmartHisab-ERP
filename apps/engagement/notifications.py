@@ -28,15 +28,22 @@ def destination(profile,channel):
     return profile.email if channel=="email" else profile.phone
 
 
-def unsubscribe_token(profile,channel):
+def unsubscribe_token(profile,channel,delivery_key=None):
     address = destination(profile,channel)
-    return signing.dumps([profile.business_id,profile.pk,channel,salted_hmac(SALT,address).hexdigest()],salt=SALT)
+    payload = [profile.business_id, profile.pk, channel, salted_hmac(SALT, address).hexdigest()]
+    if delivery_key is None:
+        return signing.dumps(payload, salt=SALT)
+    # Retry the same signed opt-out link even when the provider retries minutes later.
+    return "v2." + signing.Signer(salt=SALT + ".delivery").sign_object([*payload, str(delivery_key)])
 
 
 @transaction.atomic
 def unsubscribe(token):
     try:
-        business,pk,channel,digest = signing.loads(token,salt=SALT)
+        if token.startswith("v2."):
+            business, pk, channel, digest, _ = signing.Signer(salt=SALT + ".delivery").unsign_object(token[3:])
+        else:
+            business,pk,channel,digest = signing.loads(token,salt=SALT)
     except (signing.BadSignature,ValueError,TypeError) as exc:
         raise Http404 from exc
     if channel not in ("sms","email"):
@@ -64,7 +71,7 @@ def dispatch(job):
     parsed = urlsplit(origin)
     if parsed.scheme!="https" or not parsed.hostname or parsed.username or parsed.path or parsed.query or parsed.fragment:
         return "unconfigured"
-    link = origin+reverse("crm-unsubscribe",args=[unsubscribe_token(profile,template.channel)])
+    link = origin+reverse("crm-unsubscribe",args=[unsubscribe_token(profile,template.channel,job.key)])
     body = template.body.replace("{customer}",profile.contact.name).replace("{business}",job.business.name)
     body += "\nUnsubscribe: "+link
     address = destination(profile,template.channel)

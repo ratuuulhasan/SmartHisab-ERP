@@ -1,8 +1,10 @@
 from django.core.paginator import Paginator
+from django.conf import settings as django_settings
 from django.db.models import Q
 from django.http import Http404
 from django.shortcuts import render
 from django.utils import timezone
+from django.utils import translation
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
 
@@ -10,7 +12,7 @@ from apps.subscriptions.models import PlatformSettings
 from apps.subscriptions.policy import trial_available
 from apps.signup.models import Offer
 from apps.signup.offers import comparison
-from . import content
+from . import content, seo
 from .catalog import LEGAL
 from .forms import accent
 from .management_views import image_response
@@ -27,11 +29,18 @@ def image(request, pk):
 @never_cache
 @require_safe
 def page(request, key="home", industry=None, feature=None, post=None):
-    context = page_context(request, key, industry, feature, post)
-    if key == "demo":
-        from apps.signup.demo import summary
-        context.update(summary(request))
-    return render(request, "website/page.html", context)
+    if request.GET.get("lang") in ("en", "bn"):
+        request.LANGUAGE_CODE = request.GET["lang"]
+    with translation.override(request.LANGUAGE_CODE):
+        context = page_context(request, key, industry, feature, post)
+        if key == "demo":
+            from apps.signup.demo import summary
+            context.update(summary(request))
+        context["seo"] = seo.metadata(request, context)
+        response = render(request, "website/page.html", context)
+        response.public_page = bool(context["seo"])
+        response["Content-Language"] = request.LANGUAGE_CODE
+        return response
 
 
 def page_context(request, key="home", industry=None, feature=None, post=None):
@@ -79,7 +88,7 @@ def page_context(request, key="home", industry=None, feature=None, post=None):
             "entry__slug", "data__title", "data__description", "data__category")
         articles = Paginator(listing, 10).get_page(request.GET.get("page"))
     cards_for_sale = comparison() if key in ("pricing", "trial", "home") else []
-    program = Offer.objects.exists()
+    program = Offer.objects.exists() or django_settings.REQUIRE_VERIFIED_TRIAL
     if program:
         days = 0
     signup_open = (bool(rows["page", "terms"].get("revision"))

@@ -190,6 +190,7 @@ def test_branch_tenant_and_dispatch_authority(shop):
 
 
 def test_adapter_retry_idempotency_and_ambiguous_delivery(shop,settings,monkeypatch):
+    from unittest.mock import patch
     profile=enroll(shop,phone="+8801700000000",sms_consent=True)
     template,_=execute(shop,"template",name="SMS reminder",channel="sms",body="Hello {customer}")
     settings.ENGAGEMENT_PUBLIC_ORIGIN="https://catalogue.example.invalid"
@@ -206,13 +207,17 @@ def test_adapter_retry_idempotency_and_ambiguous_delivery(shop,settings,monkeypa
     assert notifications.run_one()=="pending" and notifications.run_one() is None
     assert execute(shop,"schedule",**data)[0]==job
     Delivery.objects.filter(pk=job.pk).update(next_attempt=timezone.now()-timedelta(seconds=1))
-    assert notifications.run_one()=="sent"
+    with patch("django.core.signing.time.time", return_value=2000000000):
+        assert notifications.run_one()=="sent"
     assert calls[0]==calls[1] and calls[0]["recipient"]==profile.phone and "/unsubscribe/" in calls[0]["body"]
     execute(shop,"schedule",**{**data,"key":uuid4()})
     def unknown(**kwargs):
         raise TimeoutError
     monkeypatch.setattr(notifications,"import_string",lambda _:unknown)
     assert notifications.run_one()=="uncertain" and notifications.run_one() is None
+    token = calls[0]["body"].split("/unsubscribe/")[1].rstrip("/")
+    notifications.unsubscribe(token)
+    assert not Profile.objects.get(pk=profile.pk).sms_consent
 
 
 def test_email_adapter_renders_optout_without_network(shop,settings,monkeypatch):

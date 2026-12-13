@@ -91,7 +91,7 @@ def onboard(business, *, trial_edition=None, self_service=False):
     if self_service:
         from apps.signup.models import Offer
         from django.conf import settings as config
-        if (config.SIGNUP_VERIFY_PHONE or Offer.objects.exists()
+        if (config.REQUIRE_VERIFIED_TRIAL or config.SIGNUP_VERIFY_PHONE or Offer.objects.exists()
                 or Coverage.objects.filter(business__owner=business.owner, kind="trial").exists()):
             return
     edition = trial_edition or (settings.trial if trial_available(settings, start) else None)

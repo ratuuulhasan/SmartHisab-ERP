@@ -16,7 +16,7 @@
 <a class="eyebrow" href="{% url 'public:home' %}">{{ site_name }}</a>
 {% if fragment %}<h2>{{ title }}</h2>{% else %}<h1>{{ title }}</h1>{% endif %}
 {% if legal and not item.revision %}<p>{% if bn %}এই নীতিটি এখনও প্রকাশ করা হয়নি।{% else %}This policy has not been published yet.{% endif %}</p>{% endif %}
-{% if key == "trial" and program %}
+{% if key == "trial" and program and can_register %}
 <p>{% if bn %}প্যাকেজ নির্বাচন করুন। কোড যাচাইয়ের পর ট্রায়াল শুরু হবে।{% else %}Choose a package. Your trial starts once verification succeeds.{% endif %}</p>
 {% elif key == "trial" and not days %}<p>{{ labels.no_trial_is_currently_available_ }}</p>
 {% elif intro %}<div class="lead">{{ intro|linebreaksbr }}</div>{% endif %}
