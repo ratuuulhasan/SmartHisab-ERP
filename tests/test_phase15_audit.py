@@ -140,6 +140,17 @@ def test_ledger_delivery_observations(shop, client):
     first = client.get("/api/v1" + path, {"page": 1})
     api = client.get("/api/v1" + path, {"page": 2})
     assert first.status_code == api.status_code == page.status_code == 200
+    first_rows = first.json()["tables"][0]["rows"]
+    second_rows = api.json()["tables"][0]["rows"]
+    assert (len(first_rows), len(second_rows)) == (25, 6)
+    assert len({row[1] for row in first_rows + second_rows}) == 31
+    assert first.json()["next"] == 2 and api.json()["previous"] == 1
+    assert api.json()["count"] == 31 and api.json()["next"] is None
+    assert not any("FOR UPDATE" in q["sql"] for q in queries)
+    assert client.get("/api/v1" + path, {"page": 0}).status_code == 400
+    assert client.get("/api/v1" + path, {"page": 3}).status_code == 404
+    assert client.get("/api/v1" + path, {"account": "Bank", "page": 2}).json()["tables"][0]["rows"][-1][-1] == "31.00"
+    assert client.get(path + "export/csv/?page=2").content.count(b"Audit ") == 31
     for response in (first, api, page):
         assert {"private", "no-store"} <= set(response["Cache-Control"].split(", "))
     print("AUDIT ledger", "html rows", len(page.context["tables"][0]["page"]),

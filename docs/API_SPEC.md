@@ -1,5 +1,7 @@
 # API contract
 
+P16-03 · GET /api/v1/books/{business}/{branch}/reports/ledger/ returns a one-based page of 25 rows sorted by business date, document and journal pair. Use page=2 with unchanged filters. Top-level count, page, page_size, next and previous accompany tables. Links are page numbers or null. Invalid page numbers return 400 and out-of-range pages return 404. Running balances include earlier pages. Each request sees its own snapshot. For an entire statement use the separate authorized export. Other financial table shapes are unchanged.
+
 P14-10 · GET or HEAD /robots.txt and /sitemap.xml are anonymous. Regular public CMS routes accept lang=en or lang=bn for a single response. Do not put identifiers or tracking values into canonical URLs. All responses without an explicit public page designation receive X-Robots-Tag noindex, nofollow, noarchive.
 
 P14-09 HTML · GET /help/?q= and /faq/?q= search public content. POST /billing/<business>/ticket/ creates a ticket. GET or POST /billing/<business>/tickets/<ticket>/ and /platform/ticket/<ticket>/ read, reply or close. Append file/<reply>/ to either detail URL for a scoped download. Platform superusers use /platform/support/ with category, priority and status filters, /platform/analytics/ and the CSRF-protected /platform/analytics/refund/ form. No public finance API.

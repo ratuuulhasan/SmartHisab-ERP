@@ -1,5 +1,7 @@
 # Project status · 2026-12-13
 
+P16-03 · Bound ledger API pages and recheck access after nonblocking report reads. 19 PostgreSQL ledger, reporting, accounting and contract tests passed. 31 rows split 25 and 6 with stable balances, full authorized export, 28 HTML queries and zero business row locks. Concurrent posting and revocation passed. No migration. Production load evidence remains open. Next P16-04 prevent sale of unsupported usage caps. Commercial release remains blocked.
+
 P16-02 · Independent immutable approval for closed shift variances. Local pos.0004 applied. PostgreSQL passed 31 variance, POS, accounting and correction tests including concurrent replay. Only the variance review portion is complete. No automatic financial adjustment. Next P16-03 ledger API and read contention. Commercial release remains blocked.
 
 P16-01 · Private responses use no-store by default. PostgreSQL passed 26 release, ledger, tenant and hardening checks. No migration. Proxy verification is open. Next P16-02 independent shift review. Commercial release remains blocked.

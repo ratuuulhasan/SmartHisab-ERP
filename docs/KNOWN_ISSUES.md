@@ -1,5 +1,7 @@
 # Open issues
 
+P16-03 · Bound ledger API pages and recheck access after nonblocking report reads. P15-F11 still requires broader acceptance.
+
 P16-02 · Independent immutable approval for closed shift variances. P15-F07 still requires broader acceptance.
 
 P16-01 · Private responses use no-store by default. P15-F05 still requires broader acceptance.

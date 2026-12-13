@@ -1,5 +1,7 @@
 # Changelog
 
+P16-03 · Bound ledger API pages and recheck access after nonblocking report reads.
+
 P16-02 · Independent immutable approval for closed shift variances.
 
 P16-01 · Private responses use no-store by default.

@@ -1,8 +1,9 @@
 from django import forms
 from dataclasses import replace
+from functools import wraps
 from django.contrib.auth.decorators import login_required
-from django.core.exceptions import ValidationError
-from django.db import transaction
+from django.core.exceptions import PermissionDenied, ValidationError
+from django.db import connection, transaction
 from django.core.paginator import Paginator
 from django.views.decorators.cache import never_cache
 from django.http import Http404
@@ -91,12 +92,33 @@ def action(request,business,branch,op):
         "confirm_final":op in {"lock","close","reconcile"}})
 
 
+def report_snapshot(view):
+    """Materialize an internally consistent read without blocking business writes."""
+    @wraps(view)
+    def read(request, business, branch, kind):
+        outermost = connection.get_autocommit()
+        with transaction.atomic():
+            if outermost:
+                with connection.cursor() as cursor:
+                    cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+            ctx = services.scope(request.user, request.session, business, branch)
+            allowed = set(ctx.branches().values_list("pk", flat=True))
+            response = view(request, business, branch, kind, ctx)
+        # A membership, branch grant or subscription may have changed while reading.
+        fresh = services.scope(request.user, request.session, business, branch)
+        if (ctx.owner != fresh.owner or not allowed.issubset(fresh.branches().values_list("pk", flat=True))
+                or (request.GET.get("selected_branch") and not policy(fresh.business).permits("branch")
+                    and request.GET["selected_branch"] != str(branch))):
+            raise PermissionDenied
+        return response
+    return read
+
+
 @login_required
-@transaction.atomic
-def books(request,business,branch,kind):
+@report_snapshot
+def books(request,business,branch,kind,ctx):
     if kind not in REPORTS:
         raise Http404
-    ctx = services.scope(request.user,request.session,business,branch,lock=True)
     filters,tables = results(ctx,kind,request.GET,lazy_rows=True)
     actions = {k:v for k,v in LABELS.items() if ctx.owner or
                (k=="reconcile" and ctx.allows("books.bank")) or (k not in services.SETUP|{"reconcile"} and ctx.allows("books.post"))}
@@ -145,12 +167,26 @@ def api_action(request,business,branch,op):
 
 
 @api_view(["GET"])
-@transaction.atomic
-def api_report(request,business,branch,kind):
+@report_snapshot
+def api_report(request,business,branch,kind,ctx):
     if kind not in REPORTS:
         raise Http404
-    ctx = services.scope(request.user,request.session,business,branch,lock=True)
-    form,tables = results(ctx,kind,request.query_params)
+    form,tables = results(ctx,kind,request.query_params,lazy_rows=True)
     if form.errors:
         return error_response("invalid_input","Invalid report filters.",400,form.errors)
-    return Response({"currency":"BDT","tables":[{**t,"rows":[[str(v) for v in row] for row in t["rows"]]} for t in tables]})
+    payload = {"currency": "BDT", "tables": []}
+    if kind == "ledger":
+        value = request.query_params.get("page", "1")
+        if not value.isascii() or not value.isdecimal() or len(value) > 9 or int(value) < 1:
+            return error_response("invalid_input", "Invalid ledger page.", 400)
+        paginator = Paginator(tables[0]["rows"], 25)
+        if int(value) > paginator.num_pages:
+            raise Http404
+        page = paginator.page(int(value))
+        tables[0]["rows"] = page.object_list
+        payload.update(count=paginator.count, page=page.number, page_size=paginator.per_page,
+                       next=page.next_page_number() if page.has_next() else None,
+                       previous=page.previous_page_number() if page.has_previous() else None)
+    for table in tables:
+        payload["tables"].append({**table, "rows": [[str(v) for v in row] for row in table["rows"]]})
+    return Response(payload)

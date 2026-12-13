@@ -1,5 +1,7 @@
 # SmartHisab ERP · Phase 15 independent repository audit
 
+**Phase 16 follow-up** · P16-03 · Bound ledger API pages and recheck access after nonblocking report reads. 19 PostgreSQL ledger, reporting, accounting and contract tests passed. 31 rows split 25 and 6 with stable balances, full authorized export, 28 HTML queries and zero business row locks. Concurrent posting and revocation passed. No migration. Production load evidence remains open. Counts below describe the original baseline.
+
 **Phase 16 follow-up** · P16-02 · Independent immutable approval for closed shift variances. Local pos.0004 applied. PostgreSQL passed 31 variance, POS, accounting and correction tests including concurrent replay. Only the variance review portion is complete. No automatic financial adjustment. Counts below describe the original baseline.
 
 **Phase 16 follow-up** · P16-01 · Private responses use no-store by default. PostgreSQL passed 26 release, ledger, tenant and hardening checks. No migration. Proxy verification is open. Counts below describe the original baseline.

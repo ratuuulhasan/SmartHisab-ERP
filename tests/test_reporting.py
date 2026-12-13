@@ -31,6 +31,47 @@ def login(client,shop,user=None):
     return f"/books/{shop[1].pk}/{shop[2].pk}/reports/"
 
 
+@pytest.mark.django_db(transaction=True)
+@pytest.mark.parametrize("revoke", [False, True])
+def test_ledger_snapshot_allows_concurrent_post_and_rechecks_access(client, shop, monkeypatch, revoke):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Event
+    from django.db import connections
+    from apps.accounting import views
+
+    path = "/api/v1" + login(client, shop) + "ledger/"
+    entered, resume = Event(), Event()
+    original = views.results
+
+    def delayed(*args, **kwargs):
+        entered.set()
+        assert resume.wait(15)
+        return original(*args, **kwargs)
+
+    def read():
+        try:
+            return client.get(path)
+        finally:
+            connections.close_all()
+
+    with monkeypatch.context() as patch, ThreadPoolExecutor(max_workers=1) as pool:
+        patch.setattr(views, "results", delayed)
+        future = pool.submit(read)
+        try:
+            assert entered.wait(10)
+            book(shop, "journal", debit="Bank", credit="Opening equity", amount=2)
+            if revoke:
+                Membership.objects.filter(user=shop[0], business=shop[1]).update(active=False)
+        finally:
+            resume.set()
+        response = future.result(timeout=10)
+    if revoke:
+        assert response.status_code == 404
+    else:
+        assert response.json()["count"] == 0
+        assert client.get(path).json()["count"] == 1
+
+
 def test_dashboard_reconciles_returns_dates_and_inventory(client,shop,counter,manager):
     shift,a,b = counter
     base = login(client,shop)
