@@ -1,5 +1,7 @@
 # Changelog
 
+P16-02 · Independent immutable approval for closed shift variances.
+
 P16-01 · Private responses use no-store by default.
 
 ## Phase 15 · Independent audit · 2026-12-13

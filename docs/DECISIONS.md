@@ -1,5 +1,7 @@
 # Decision record
 
+P16-02 · Independent immutable approval for closed shift variances.
+
 P16-01 · Private responses use no-store by default.
 
 ## P14-10 · Trial verification and indexing

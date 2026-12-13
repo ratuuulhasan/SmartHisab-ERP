@@ -40,6 +40,13 @@ class Shift(Owned):
                        models.UniqueConstraint(fields=["business","cashier"], condition=Q(closed=None), name="one_cashier_shift")]
 
 
+class VarianceApproval(Owned):
+    shift = models.OneToOneField(Shift, on_delete=models.PROTECT, related_name="approval")
+    reviewer = link(settings.AUTH_USER_MODEL)
+    reason = models.CharField(max_length=500)
+    reviewed = models.DateTimeField(auto_now_add=True)
+
+
 class ProductTax(Owned):
     product = models.OneToOneField(Product, on_delete=models.PROTECT)
     rate = models.DecimalField(max_digits=6, decimal_places=3)

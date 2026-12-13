@@ -1,5 +1,7 @@
 # Posting and commercial rules
 
+P16-02 · Review shift variances from the selected branch workspace. Only a different authorized pos.review member or owner may approve. Closed nonzero variances including older ones start pending. Approval stores the reviewer, time and reason once. It does not change drawer totals or post an accounting correction. Preserve any supporting evidence separately.
+
 P14-09 · [Metric definitions](SUPPORT_ANALYTICS.md) govern recurring estimates, churn, trial conversion and cash. A confirmed refund is an operator record of a completed external event. Serialize on the verified payment, deduplicate the reference and cap cumulative refunds. Never post it to a tenant journal.
 
 P14-08 · Demo actions cannot post to ERP ledgers. Verified website trials with at least one subsequently verified payment for their own paid subscription count once, including early payment. Limit acquisition grouping to opted-in attribution. See [metric definitions](DEMO_AND_SALES.md).

@@ -1,5 +1,7 @@
 # Relational design
 
+pos.0004_variance_approval adds one immutable approval per closed shift with a nonzero difference. PostgreSQL enforces the composite business and shift reference, independent reviewer, reason and immutability. No historical approvals are inferred.
+
 P14-10 · No schema changes. The sitemap selects live CMS keys and default public routes. No search tables, customer exports or new token storage.
 
 subscriptions.0010_support_center adds Ticket category and priority, nullable Reply.from_platform for historical messages and optional Reply.attachment bytes. ConfirmedRefund protects the verified Payment and operator references with a unique external reference, positive decimal amount and recording time. Currency and business derive from the payment and invoice. CMS guide uses existing Entry and Revision.

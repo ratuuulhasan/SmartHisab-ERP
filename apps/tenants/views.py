@@ -40,6 +40,7 @@ def home(request):
             data["integration_read"] = ctx.branch and ctx.allows("integrations.manage") and terms.permits("integrations", "read")
             data["catalogue_read"] = terms.permits("catalogue") and ctx.allows("product.view")
             data["pos_read"] = ctx.branch and terms.permits("pos") and ctx.allows("pos.sell")
+            data["pos_review"] = ctx.branch and terms.permits("pos") and ctx.allows(Grant.POS_REVIEW)
             data["books_read"] = ctx.branch and terms.permits("accounting") and ctx.allows("books.view")
             data["corrections_read"] = ctx.branch and terms.permits("corrections") and any(
                 ctx.allows(g) for g in ("correct.request","correct.approve","correct.post"))
