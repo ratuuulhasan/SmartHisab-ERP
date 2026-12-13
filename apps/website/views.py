@@ -1,4 +1,5 @@
 from django.core.paginator import Paginator
+from django.db.models import Q
 from django.http import Http404
 from django.shortcuts import render
 from django.utils import timezone
@@ -60,6 +61,13 @@ def page_context(request, key="home", industry=None, feature=None, post=None):
     days = settings.trial.trial_days if trial_available(settings, timezone.now()) else 0
     brand = rows["brand", "site"]
     articles = None
+    search = request.GET.get("q", "").strip()[:100] if key in ("help", "faq") else ""
+    guides = None
+    if key == "help":
+        listing = Revision.objects.filter(state="published", entry__language=language, entry__kind="guide")
+        if search:
+            listing = listing.filter(Q(data__title__icontains=search) | Q(data__body__icontains=search))
+        guides = Paginator(listing.order_by("data__position", "pk").values_list("data", flat=True), 10).get_page(request.GET.get("page"))
     if key == "blog":
         posts = Revision.objects.filter(state="published", entry__language=language, entry__kind="post")
         category = request.GET.get("category")
@@ -86,7 +94,9 @@ def page_context(request, key="home", industry=None, feature=None, post=None):
         "days": days, "legal": key in LEGAL, "item": item, "articles": articles,
         "solutions": cards("industry", [r[0] for r in content.SOLUTIONS]),
         "features": cards("feature", features), "steps": steps,
-        "questions": [(q["title"], q["body"]) for q in collection("faq")],
+        "guides": guides, "search": search,
+        "questions": [(q["title"], q["body"]) for q in collection("faq")
+                      if search.casefold() in (q["title"] + " " + q["body"]).casefold()],
         "labels": {s: r["title"] for (k, s), r in rows.items() if k == "label"},
         "headings": {s: r for (k, s), r in rows.items() if k == "heading"},
         "hero": rows["hero", "home"], "logo": rows["logo", "site"], "favicon": rows["favicon", "site"],

@@ -1,2 +1,11 @@
-{% extends request.resolver_match.namespace|yesno:"subscriptions/operator.html,base.html" %}{% block content %}<h1>{{ ticket.subject }}</h1>{% for r in ticket.reply_set.all %}<section><strong>{{ r.author.email }}</strong> · {{ r.created }}<p>{{ r.body }}</p></section>{% endfor %}
-{% if ticket.closed %}<p>Ticket closed.</p>{% else %}<form method="post">{% csrf_token %}{{ form.as_p }}<button>Reply</button></form><form method="post">{% csrf_token %}<button name="close" value="1">Close ticket</button></form>{% endif %}{% endblock %}
+{% extends request.resolver_match.namespace|yesno:"subscriptions/operator.html,base.html" %}
+{% block content %}
+{% if owner_pk %}<a href="{% url 'billing' owner_pk %}">Subscription and support</a>{% else %}<a href="{% url 'platform:support' %}">Support tickets</a>{% endif %}
+<h1>{{ ticket.subject }}</h1>
+<p>{{ ticket.business.name }} · {{ ticket.get_category_display }} · {{ ticket.get_priority_display }} · {{ ticket.closed|yesno:"Closed,Open" }}</p>
+{% for r in replies %}<section><strong>{{ r.from_platform|yesno:"Platform support,Business owner,Previous message" }}</strong> · {{ r.created }}
+{{ r.body|linebreaks }}
+{% if r.has_file %}<a href="{% if owner_pk %}{% url 'billing-attachment' owner_pk ticket.pk r.pk %}{% else %}{% url 'platform:attachment' ticket.pk r.pk %}{% endif %}">Download image #{{ r.pk }}</a>{% endif %}</section>{% endfor %}
+{% if ticket.closed %}<p>Ticket closed.</p>{% else %}
+<form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button>Reply</button></form>
+<form method="post">{% csrf_token %}<button name="close" value="1">Close ticket</button></form>{% endif %}{% endblock %}

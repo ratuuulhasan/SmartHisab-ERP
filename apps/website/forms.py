@@ -64,7 +64,7 @@ class Editor(forms.Form):
         if kind not in ("logo", "favicon"):
             fields["title"] = text(label={"brand": "Website name", "faq": "Question",
                                           "testimonial": "Attribution"}.get(kind, "Title"))
-        if kind in ("hero", "page", "feature", "industry", "post", "faq", "testimonial", "section", "notice") and not (
+        if kind in ("hero", "page", "feature", "industry", "post", "faq", "guide", "testimonial", "section", "notice") and not (
             kind == "page" and slug == "home"
         ):
             fields["body"] = text(16000, required=not (kind == "page" and slug == "faq"),

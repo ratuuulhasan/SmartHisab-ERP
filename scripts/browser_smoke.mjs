@@ -71,6 +71,21 @@ try {
     await evaluate("document.querySelector('#menu').click(); document.querySelector('#links button[name=language]').click()");
     await waitFor("document.documentElement.lang === 'en' && document.querySelector('.workflow')");
     console.log('PASS Chrome mobile industry to feature navigation and Bangla language round trip');
+    await command('Page.navigate', {url: BASE_URL + '/help/'}, sessionId);
+    await waitFor("Boolean(document.querySelector('#help-search'))");
+    await evaluate("document.querySelector('#help-search').focus()");
+    await command('Input.insertText', {text: '58'}, sessionId);
+    for (const type of ['keyDown', 'keyUp']) {
+        await command('Input.dispatchKeyEvent', {type, key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r'}, sessionId);
+    }
+    await waitFor("location.search.includes('q=58') && document.querySelector('details summary')?.innerText.includes('print receipts')");
+    assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"));
+    await evaluate("document.querySelector('#menu').click(); document.querySelector('#links button[name=language]').click()");
+    await waitFor("document.documentElement.lang === 'bn' && Boolean(document.querySelector('#help-search'))");
+    assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"));
+    await evaluate("document.querySelector('#menu').click(); document.querySelector('#links button[name=language]').click()");
+    await waitFor("document.documentElement.lang === 'en' && Boolean(document.querySelector('#help-search'))");
+    console.log('PASS Chrome mobile keyboard help search and Bengali layout');
     await command('Page.navigate', {url: BASE_URL + '/demo/'}, sessionId);
     await waitFor("Boolean(document.querySelector('#demo-shop button[value=start]'))");
     await evaluate("document.querySelector('#demo-shop select').value='super-shop';document.querySelector('button[value=start]').click()");
@@ -169,6 +184,10 @@ try {
     await waitFor("Boolean(document.querySelector('#id_price'))");
     assert.ok(await evaluate("document.querySelector('#renewal').innerText.includes('Renewal')"));
     console.log('PASS Chrome owner subscription details, expiry preferences and renewal options');
+    await evaluate("document.querySelector('a[href$=\"/ticket/\"]').click()");
+    await waitFor("Boolean(document.querySelector('#id_priority'))");
+    await evaluate("document.querySelector('#id_subject').value='Browser support';document.querySelector('#id_body').value='Help with billing';document.querySelector('#id_body').form.requestSubmit()");
+    await waitFor("document.body.innerText.includes('Browser support') && Boolean(document.querySelector('#id_price'))");
     await evaluate("const priceSelect = document.querySelector('#id_price'); priceSelect.selectedIndex = 1; priceSelect.form.requestSubmit()");
     await waitFor("document.body?.innerText.includes('Invoice #')");
     assert.ok(await evaluate("document.body.innerText.includes('99.00 BDT')"));
@@ -381,6 +400,17 @@ try {
     await evaluate("document.querySelector('#id_decision').value='approve';document.querySelector('#id_reason').value='Isolated statement matched';document.querySelector('#id_reason').form.requestSubmit()");
     await waitFor("document.body.innerText.includes('Verified collections') && document.body.innerText.includes('BDT 99.00')");
     console.log('PASS Chrome owner payment submission and independent operator settlement');
+    await command('Page.navigate', {url: BASE_URL + '/platform/support/'}, sessionId);
+    await waitFor("Boolean(document.querySelector('a[href^=\"/platform/ticket/\"]'))");
+    await evaluate("document.querySelector('a[href^=\"/platform/ticket/\"]').click()");
+    await waitFor("Boolean(document.querySelector('#id_body'))");
+    await evaluate("document.querySelector('#id_body').value='Operator reply';document.querySelector('#id_body').form.requestSubmit()");
+    await waitFor("document.body.innerText.includes('Operator reply')");
+    await command('Page.navigate', {url: BASE_URL + '/platform/analytics/'}, sessionId);
+    await waitFor("document.body.innerText.includes('Net 99.00')");
+    console.log('PASS Chrome ticket submission, platform reply and subscription collections');
+    await command('Page.navigate', {url: BASE_URL + '/platform/'}, sessionId);
+    await waitFor("Boolean(document.querySelector('a[href=\"/platform/sandbox/\"]'))");
     await evaluate("document.querySelector('a[href=\"/platform/sandbox/\"]').click()");
     await waitFor("document.querySelector('h1')?.innerText.includes('Sandbox reconciliation') && document.body.innerText.includes('nagad')");
     await command('Page.navigate', {url: BASE_URL + '/platform/'}, sessionId);

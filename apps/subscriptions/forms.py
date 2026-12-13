@@ -3,7 +3,7 @@ from decimal import Decimal
 from django import forms
 from django.db.models.functions import Now
 from django.core.validators import RegexValidator
-from .models import Announcement, Coupon, Edition, Feature, PlatformSettings, Price, RESOURCES
+from .models import Announcement, Coupon, Edition, Feature, PlatformSettings, Price, RESOURCES, Ticket
 
 
 class PublishForm(forms.Form):
@@ -121,13 +121,23 @@ class OnboardForm(forms.Form):
     owner_email = forms.EmailField()
 
 
-class TicketForm(forms.Form):
-    subject = forms.CharField(max_length=120)
-    body = forms.CharField(max_length=4000, widget=forms.Textarea)
-
-
 class ReplyForm(forms.Form):
     body = forms.CharField(max_length=4000, widget=forms.Textarea)
+    attachment = forms.FileField(required=False, help_text="Private PNG or JPEG up to 1 MiB. Remove passwords and payment details.")
+
+
+class TicketForm(ReplyForm):
+    subject = forms.CharField(max_length=120)
+    category = forms.ChoiceField(choices=Ticket.CATEGORIES, required=False)
+    priority = forms.ChoiceField(choices=Ticket.PRIORITIES, required=False)
+    field_order = ["subject", "category", "priority", "body", "attachment"]
+
+
+class RefundForm(forms.Form):
+    payment = forms.IntegerField(min_value=1, max_value=2**63-1, label="Verified payment ID")
+    reference = forms.SlugField(max_length=100, label="External refund reference")
+    amount = forms.DecimalField(max_digits=14, decimal_places=2, min_value=Decimal("0.01"))
+    confirmed = forms.BooleanField(label="I verified this refund against the external statement in the payment currency.")
 
 
 class GrantForm(forms.Form):

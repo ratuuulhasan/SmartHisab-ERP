@@ -2,7 +2,7 @@
 from . import content
 
 LEGAL = {"terms", "privacy", "retention", "refund"}
-COLLECTIONS = ("faq", "section", "testimonial", "post", "category", "social", "navigation", "footer")
+COLLECTIONS = ("faq", "guide", "section", "testimonial", "post", "category", "social", "navigation", "footer")
 PAGES = ("home", *content.PAGES)
 MEDIA = {"logo", "favicon", "hero"}
 

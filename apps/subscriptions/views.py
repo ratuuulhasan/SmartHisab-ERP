@@ -5,7 +5,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.paginator import Paginator
 from django.db import transaction
-from django.db.models import Count, Prefetch, Sum
+from django.db.models import Prefetch, Sum, Q
 from django.http import Http404, HttpResponse, JsonResponse
 from django.views.decorators.cache import never_cache
 from django.shortcuts import get_object_or_404, redirect, render
@@ -15,10 +15,10 @@ from django.views.decorators.http import require_POST
 from apps.authentication.models import User
 from apps.tenants.models import Business
 from apps.tenants.services import open_business
-from . import billing, forms, portal, support
+from . import analytics, billing, forms, portal, support
 from .gateways import available
 from .models import (Account, Announcement, Coupon, Edition, Event, Invoice, Payment, PlatformSettings,
-                     SupportGrant, Ticket)
+                     ConfirmedRefund, Reply, SupportGrant, Ticket)
 from .policy import audit, policy, require_access, usage
 
 
@@ -50,7 +50,9 @@ def edit_form(request, title, form, save, success, *, portal=False):
 
 
 @platform
+@never_cache
 def dashboard(request):
+    states, _, _ = analytics.snapshot(request.user, timezone.now())
     rows = Business.objects.order_by("name", "pk")
     search = request.GET.get("q", "").strip()
     if search:
@@ -58,7 +60,7 @@ def dashboard(request):
     receipts = Payment.objects.filter(status="verified").values("currency").annotate(total=Sum("amount")).order_by("currency")
     return render(request, "subscriptions/platform.html", {
         "businesses": Paginator(rows, 30).get_page(request.GET.get("page")), "search": search,
-        "business_count": Business.objects.count(), "states": Account.objects.values("state").annotate(total=Count("pk")).order_by("state"),
+        "business_count": sum(states.values()), "states": [{"state": k, "total": v} for k, v in sorted(states.items())],
         "receipts": receipts, "payments": Payment.objects.filter(status="pending").defer("evidence").select_related("invoice__business").order_by("pk")[:50],
         "editions": Edition.objects.filter(sellable=True).select_related("package").prefetch_related("price_set"),
         "events": Event.objects.select_related("actor", "business").order_by("-pk")[:30],
@@ -225,7 +227,8 @@ def account_form(request, pk, action, target=None):
         return edit_form(request, f"Withdraw invoice {invoice.pk}", forms.ConfirmWithdrawal(post),
                          lambda _: billing.void_invoice(request.user, pk, invoice.pk), done)
     if action == "ticket":
-        return edit_form(request, "Open support ticket", forms.TicketForm(post), lambda v: support.ticket(request.user, pk, v), done)
+        return edit_form(request, "Open support ticket", forms.TicketForm(post, request.FILES or None),
+                         lambda v: support.ticket(request.user, pk, v), done)
     if action == "grant":
         return edit_form(request, "Authorize read-only support summary", forms.GrantForm(post),
                          lambda v: support.grant(request.user, pk, v), done)
@@ -245,6 +248,7 @@ def revoke(request, pk, target):
 
 
 @login_required
+@never_cache
 def tickets(request, target, pk=None):
     if pk is None:
         billing.operator(request.user)
@@ -252,16 +256,65 @@ def tickets(request, target, pk=None):
     else:
         business = owner_business(request, pk)
         row = get_object_or_404(Ticket, pk=target, business=business)
-    form = forms.ReplyForm(request.POST or None)
+    form = forms.ReplyForm(request.POST or None, request.FILES or None)
     if request.method == "POST" and (request.POST.get("close") or form.is_valid()):
         try:
             body = None if request.POST.get("close") else form.cleaned_data["body"]
-            support.respond(request.user, target, pk, body)
+            support.respond(request.user, target, pk, body, form.cleaned_data.get("attachment") if body else None)
         except ValidationError as exc:
             form.add_error(None, " ".join(exc.messages))
         else:
             return redirect(request.path)
-    return render(request, "subscriptions/ticket.html", {"ticket": row, "form": form})
+    replies = row.reply_set.defer("attachment").annotate(has_file=Q(attachment__isnull=False)).order_by("pk")
+    return render(request, "subscriptions/ticket.html", {"ticket": row, "form": form, "replies": replies, "owner_pk": pk})
+
+
+@login_required
+@never_cache
+def attachment(request, target, reply, pk=None):
+    scope = Reply.objects.filter(ticket_id=target, attachment__isnull=False).select_related("ticket__business")
+    if pk is None:
+        billing.operator(request.user)
+    else:
+        scope = scope.filter(ticket__business=owner_business(request, pk))
+    row = get_object_or_404(scope, pk=reply)
+    audit(request.user, row.ticket.business, "support.download", row.pk)
+    response = HttpResponse(bytes(row.attachment), content_type="image/png")
+    response["Content-Disposition"] = f'attachment; filename="support-{reply}.png"'
+    response["X-Content-Type-Options"] = "nosniff"
+    return response
+
+
+@platform
+@never_cache
+def queue(request):
+    rows = Ticket.objects.select_related("business").order_by("-pk")
+    status = request.GET.get("status", "open")
+    if status != "all":
+        rows = rows.filter(closed=status == "closed")
+    for key in ("category", "priority"):
+        if request.GET.get(key):
+            rows = rows.filter(**{key: request.GET[key]})
+    return render(request, "subscriptions/queue.html", {
+        "rows": Paginator(rows, 30).get_page(request.GET.get("page")), "status": status,
+        "categories": Ticket.CATEGORIES, "priorities": Ticket.PRIORITIES})
+
+
+@platform
+@never_cache
+def revenue(request):
+    data = analytics.report(request.user)
+    data["payments"] = Paginator(Payment.objects.filter(status="verified").defer("evidence")
+        .select_related("invoice__business").order_by("-pk"), 25).get_page(request.GET.get("page"))
+    data["refunds"] = ConfirmedRefund.objects.select_related("payment").defer("payment__evidence").order_by("-pk")[:25]
+    return render(request, "subscriptions/analytics.html", data)
+
+
+@platform
+@never_cache
+def refund(request):
+    return edit_form(request, "Record an external refund", forms.RefundForm(request.POST or None),
+                     lambda v: analytics.record_refund(request.user, **v), "platform:analytics", portal=True)
 
 
 @login_required

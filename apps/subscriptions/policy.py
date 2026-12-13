@@ -37,6 +37,10 @@ def policy(business, at=None):
     if not business.active:
         return Policy("suspended", None)
     term = Coverage.objects.filter(business=business, starts__lte=at).select_related("edition__package").order_by("-starts", "-pk").first()
+    return term_policy(term, at)
+
+
+def term_policy(term, at):
     if not term:
         return Policy("pending", None)
     if term.ends is None or at < term.ends:

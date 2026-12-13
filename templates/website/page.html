@@ -65,6 +65,19 @@
 <a href="{% url 'public:industry' slug %}" hx-get="{% url 'public:industry' slug %}" hx-select="#description" hx-target="#solution" hx-swap="innerHTML show:top" hx-indicator="#solution">{{ name }} <span aria-hidden="true">↗</span></a>
 {% endfor %}</div><div id="solution" aria-live="polite"></div></div></section>
 {% endif %}
+{% if key == "help" or key == "faq" %}
+<section class="wrap">
+<form method="get" role="search">
+<label for="help-search">{% if bn %}প্রশ্ন বা বিষয় লিখুন{% else %}Search by topic or question{% endif %}</label>
+<input id="help-search" type="search" name="q" maxlength="100" value="{{ search }}">
+<button type="submit">{% if bn %}খুঁজুন{% else %}Search{% endif %}</button></form>
+{% if guides %}<h2>{% if bn %}নির্দেশিকা{% else %}Help articles{% endif %}</h2>
+{% for guide in guides %}<details><summary>{{ guide.title }}</summary>{{ guide.body|linebreaks }}</details>{% endfor %}
+{% if guides.has_previous %}<a href="?q={{ search|urlencode }}&amp;page={{ guides.previous_page_number }}">{% if bn %}আগের{% else %}Previous{% endif %}</a>{% endif %}
+{% if guides.has_next %}<a href="?q={{ search|urlencode }}&amp;page={{ guides.next_page_number }}">{% if bn %}পরের{% else %}Next{% endif %}</a>{% endif %}
+{% elif not questions %}<p>{% if bn %}কোনো ফল পাওয়া যায়নি।{% else %}No results. Try a different topic.{% endif %}</p>{% endif %}
+</section>
+{% endif %}
 {% if key == "home" and not headings.faq.hidden or key == "faq" or key == "help" %}
 <section class="wrap split">
 <div><h2>{{ headings.faq.title }}</h2>

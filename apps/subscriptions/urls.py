@@ -5,6 +5,10 @@ from apps.signup.views import listings
 from apps.signup import sales_views
 
 operator_routes = [
+    path("analytics/", views.revenue, name="analytics"),
+    path("analytics/refund/", views.refund, name="refund"),
+    path("support/", views.queue, name="support"),
+    path("ticket/<int:target>/file/<int:reply>/", views.attachment, name="attachment"),
     path("sales/", sales_views.dashboard, name="sales"),
     path("sales/leads/<uuid:pk>/", sales_views.detail, name="lead"),
     path("sales/codes/<int:pk>/disable/", sales_views.disable, name="disable-code"),
@@ -25,6 +29,7 @@ operator_routes = [
 ]
 
 urlpatterns = [
+    path("billing/<int:pk>/tickets/<int:target>/file/<int:reply>/", views.attachment, name="billing-attachment"),
     path("billing/<int:pk>/sandbox/<int:target>/<slug:provider>/", sandbox_views.checkout, name="sandbox-checkout"),
     path("api/v1/subscriptions/sandbox/return/", sandbox_views.returned),
     path("api/v1/subscriptions/sandbox/<slug:provider>/", sandbox_views.webhook, name="sandbox-hook"),

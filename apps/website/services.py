@@ -24,7 +24,7 @@ def published(language, post=None):
     for slug in LEGAL:
         rows["page", slug]["body"] = ""
     live = Revision.objects.filter(state="published", entry__language=language)
-    live = live.filter(~Q(entry__kind="post") | Q(entry__slug=post))
+    live = live.exclude(entry__kind="guide").filter(~Q(entry__kind="post") | Q(entry__slug=post))
     for kind, slug, data, pk in live.values_list("entry__kind", "entry__slug", "data", "pk"):
         rows[kind, slug] = dict(data, revision=pk)
     return rows

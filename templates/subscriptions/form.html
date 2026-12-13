@@ -1,2 +1,2 @@
 {% extends request.resolver_match.namespace|yesno:"subscriptions/operator.html,base.html" %}{% block content %}{% if portal %}<a href="{% url 'platform:dashboard' %}">Platform administration</a>{% endif %}
-<h1>{{ title }}</h1><section><form method="post">{% csrf_token %}{{ form.as_p }}<button>Submit</button></form></section>{% endblock %}
+<h1>{{ title }}</h1><section><form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button>Submit</button></form></section>{% endblock %}

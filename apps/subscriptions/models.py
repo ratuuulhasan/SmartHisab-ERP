@@ -253,13 +253,30 @@ class Announcement(models.Model):
     created = models.DateTimeField(auto_now_add=True)
 
 
+class ConfirmedRefund(models.Model):
+    payment = models.ForeignKey(Payment, on_delete=models.PROTECT)
+    reference = models.SlugField(max_length=100, unique=True)
+    amount = models.DecimalField(max_digits=14, decimal_places=2)
+    recorded_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    recorded = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.CheckConstraint(condition=models.Q(amount__gt=0), name="subscription_refund_positive")]
+
+
 class Ticket(models.Model):
+    CATEGORIES = (("billing", "Billing"), ("technical", "Technical"), ("account", "Account"), ("general", "General"))
+    PRIORITIES = (("normal", "Normal"), ("high", "High"), ("urgent", "Urgent"))
+    category = models.CharField(max_length=12, choices=CATEGORIES, default="general")
+    priority = models.CharField(max_length=8, choices=PRIORITIES, default="normal")
     business = models.ForeignKey(Business, on_delete=models.PROTECT)
     subject = models.CharField(max_length=120)
     closed = models.BooleanField(default=False)
 
 
 class Reply(models.Model):
+    attachment = models.BinaryField(null=True)
+    from_platform = models.BooleanField(null=True)
     ticket = models.ForeignKey(Ticket, on_delete=models.PROTECT)
     author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
     body = models.TextField(max_length=4000)

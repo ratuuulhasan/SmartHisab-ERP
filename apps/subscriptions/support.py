@@ -5,6 +5,7 @@ from django.shortcuts import get_object_or_404
 from django.utils import timezone
 
 from apps.authentication.models import User
+from apps.website.forms import png
 from .billing import lock_business, operator, owner
 from .models import Reply, SupportGrant, Ticket
 from .policy import audit
@@ -35,14 +36,17 @@ def inspect(actor, grant_id):
 @transaction.atomic
 def ticket(actor, business_id, values):
     business = owner(actor, business_id)
-    row = Ticket.objects.create(business=business, subject=values["subject"])
-    Reply.objects.create(ticket=row, author=actor, body=values["body"])
+    row = Ticket(business=business, subject=values["subject"], category=values.get("category") or "general",
+                 priority=values.get("priority") or "normal")
+    row.full_clean()
+    row.save()
+    _reply(row, actor, values["body"], False, values.get("attachment"))
     audit(actor, business, "support.open", row.pk)
     return row
 
 
 @transaction.atomic
-def respond(actor, pk, business_id, body=None):
+def respond(actor, pk, business_id, body=None, attachment=None):
     rows = Ticket.objects.select_for_update()
     if business_id is None:
         operator(actor)
@@ -52,8 +56,15 @@ def respond(actor, pk, business_id, body=None):
     if row.closed:
         raise ValidationError("Ticket already closed.")
     if body:
-        Reply.objects.create(ticket=row, author=actor, body=body)
+        _reply(row, actor, body, business_id is None, attachment)
     else:
         row.closed = True
         row.save(update_fields=["closed"])
     audit(actor, row.business, "support.reply" if body else "support.close", row.pk)
+
+
+def _reply(row, actor, body, platform, upload):
+    if not body.strip() or len(body) > 4000:
+        raise ValidationError("Enter a message up to 4000 characters.")
+    Reply.objects.create(ticket=row, author=actor, body=body, from_platform=platform,
+                         attachment=png(upload, "proof") if upload else None)

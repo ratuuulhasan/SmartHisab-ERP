@@ -27,6 +27,6 @@
 {% if invoices.has_next %}<a href="?status={{ status }}&amp;page={{ invoices.next_page_number }}#history">More invoices</a>{% endif %}
 {% include "subscriptions/usage.html" %}
 <p><a href="{% url 'billing-action' business.pk 'cancellation' %}">Request cancellation</a></p>
-<section><h2>Support</h2><nav><a href="{% url 'billing-action' business.pk 'ticket' %}">Open ticket</a><a href="{% url 'billing-action' business.pk 'grant' %}">Authorize summary access</a></nav>
+<section><h2>Support</h2><nav><a href="{% url 'public:help' %}">Help center</a><a href="{% url 'billing-action' business.pk 'ticket' %}">Open ticket</a><a href="{% url 'billing-action' business.pk 'grant' %}">Authorize summary access</a></nav>
 {% for t in tickets %}<p><a href="{% url 'billing-ticket' business.pk t.pk %}">{{ t.subject }}</a> · {{ t.closed|yesno:"Closed,Open" }}</p>{% endfor %}
 {% for g in grants %}<p>{{ g.operator.email }} · {{ g.purpose }} · until {{ g.ends }}</p><form method="post" action="{% url 'support-revoke' business.pk g.pk %}">{% csrf_token %}<button>Revoke access</button></form>{% endfor %}</section>{% endblock %}
