@@ -2,6 +2,7 @@ import hashlib
 import json
 import time
 from collections import defaultdict
+from uuid import NAMESPACE_URL, uuid5
 from decimal import Decimal, localcontext
 
 from django.core.exceptions import PermissionDenied, ValidationError
@@ -12,7 +13,7 @@ from django.utils import timezone
 
 from apps.catalogue.models import Component
 from apps.accounting.calendar import require_open
-from apps.subscriptions.policy import require_access
+from apps.subscriptions.policy import meter, require_access
 from apps.tenants.context import resolve
 from apps.tenants.models import AccessEvent
 from apps.trading.models import Balance, Document, PostingEvent
@@ -155,6 +156,8 @@ def _post(ctx,user,op,raw, *, exchange_credit=Decimal(0)):
                                   digest=digest,date=timezone.localdate(),total=total)
     if op == "sale":
         from apps.industry.tracking import prepare, finish
+        # Replays return before document creation. Failures roll back this event.
+        meter(ctx.business, "usage_units", 1, uuid5(NAMESPACE_URL, f"smarthisab:pos:sale:{doc.pk}"))
         prepare(doc, data.get("tracking"))
         issue_stock(doc,rows)
         finish(doc)

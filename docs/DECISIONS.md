@@ -1,5 +1,7 @@
 # Decision record
 
+P16-04 · Meter one unit per successful new POS sale across branches per coverage term.
+
 P16-03 · Bound ledger API pages and recheck access after nonblocking report reads.
 
 P16-02 · Independent immutable approval for closed shift variances.

@@ -22,6 +22,8 @@ class PublishForm(forms.Form):
         for key in RESOURCES:
             self.fields[key] = forms.IntegerField(required=False, min_value=1 if key == "users" else 0,
                 max_value=2**63-1, help_text="Leave blank for unlimited.")
+        self.fields["usage_units"].label = "POS sales per subscription term"
+        self.fields["usage_units"].help_text = "Each posted sale counts once. Leave blank for unlimited."
         for months, label in [(1, "Monthly"), (3, "Quarterly"), (12, "Yearly")]:
             self.fields[f"price_{months}"] = forms.DecimalField(label=label + " price", required=False,
                 max_digits=14, decimal_places=2, min_value=Decimal("0.01"))

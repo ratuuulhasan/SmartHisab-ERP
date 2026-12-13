@@ -1,5 +1,7 @@
 # Posting and commercial rules
 
+P16-04 · One newly posted POS sale consumes one usage unit for the active business term, including a restaurant or replacement sale posted through POS. A return does not refund usage. Holds, quotes, payment collections, retries and failed transactions consume none. Existing meter records remain intact. No retroactive billing for sales before this change. Unlimited plans track activity without a quota.
+
 P16-02 · Review shift variances from the selected branch workspace. Only a different authorized pos.review member or owner may approve. Closed nonzero variances including older ones start pending. Approval stores the reviewer, time and reason once. It does not change drawer totals or post an accounting correction. Preserve any supporting evidence separately.
 
 P14-09 · [Metric definitions](SUPPORT_ANALYTICS.md) govern recurring estimates, churn, trial conversion and cash. A confirmed refund is an operator record of a completed external event. Serialize on the verified payment, deduplicate the reference and cap cumulative refunds. Never post it to a tenant journal.

@@ -1,5 +1,7 @@
 # SmartHisab ERP commercial release checklist · 2026-12-13
 
+P16-04 supersedes the historical K-026 metering finding. One new POS sale counts once under the approved definition. P16-02 adds independent variance review. Finance sign-off remains pending.
+
 ## Phase 15 · NOT READY
 
 Independent baseline audit and separate probes are recorded in [FINAL_AUDIT_REPORT.md](FINAL_AUDIT_REPORT.md). Track [P15-F01 through F15](FINAL_FIX_TASKS.md) and P14-10B before pilot consideration. No candidate was promoted.

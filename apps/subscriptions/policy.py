@@ -118,7 +118,8 @@ def check_mutation(ctx, action, values, target):
 def check_limit(limits, resource, proposed):
     maximum = limits.get(resource)
     if maximum is not None and proposed > maximum:
-        raise ValidationError(f"The subscription limit for {resource} is {maximum}.")
+        label = "POS sales this term" if resource == "usage_units" else resource
+        raise ValidationError(f"The subscription limit for {label} is {maximum}.")
 
 
 def usage(business, current):
@@ -152,6 +153,8 @@ def meter(business, resource, delta, key):
     events = MeterEvent.objects.filter(business=business, resource=resource)
     if resource == "usage_units":
         events = events.filter(coverage=current.term)
+    if resource == "usage_units" and resource not in current.term.edition.limits:
+        return MeterEvent.objects.create(business=business, coverage=current.term, key=key, resource=resource, delta=delta)
     proposed = (events.aggregate(n=Sum("delta"))["n"] or 0) + delta
     if proposed < 0:
         raise ValidationError("Stored bytes cannot be negative.")

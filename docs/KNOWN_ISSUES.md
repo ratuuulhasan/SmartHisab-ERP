@@ -1,5 +1,7 @@
 # Open issues
 
+P16-04 · Meter one unit per successful new POS sale across branches per coverage term. P15-F04 verified on disposable fixtures.
+
 P16-03 · Bound ledger API pages and recheck access after nonblocking report reads. P15-F11 still requires broader acceptance.
 
 P16-02 · Independent immutable approval for closed shift variances. P15-F07 still requires broader acceptance.

@@ -37,7 +37,7 @@ def comparison():
             "offer": offer, "edition": edition, "eligible": can_start(edition),
             "prices": sorted(edition.price_set.all(), key=lambda p: (p.currency, p.months)),
             "features": [label for key, label in Feature.choices if key in edition.features],
-            "limits": [(key.replace("_", " ").capitalize(), edition.limits.get(key)) for key in RESOURCES],
+            "limits": [("POS sales per term" if key == "usage_units" else key.replace("_", " ").capitalize(), edition.limits.get(key)) for key in RESOURCES],
         })
     return cards
 
