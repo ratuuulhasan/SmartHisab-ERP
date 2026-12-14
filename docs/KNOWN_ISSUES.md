@@ -1,5 +1,7 @@
 # Open issues
 
+P21-01 · See [the 1.0.0-rc.3 issue summary](FINAL_KNOWN_ISSUES.md) for the current severity, limitations and acceptance evidence. Historical entries below remain for traceability.
+
 P20-01 · The [pilot findings register](pilot/FINDINGS.md) carries forward all 13 open items. No observed customer runs. No customer defect was verified or closed. Host HSTS review remains open.
 
 P18-01 · High · F05 and F11 still block release. Ten worker slots did not prevent connection exhaustion when simulated clients held idle sessions. Explicit per-request teardown fixed the benchmark. Real pool sizing, per-warehouse rights and hosted controls remain unverified. See [security review](SECURITY_AUDIT.md).

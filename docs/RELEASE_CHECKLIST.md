@@ -1,5 +1,7 @@
 # SmartHisab ERP commercial release checklist · 2026-12-14
 
+P21-01 · 2026-12-14 · **NOT READY**. [Commercial release review](COMMERCIAL_RELEASE_REPORT.md) prepared for internal package 1.0.0-rc.3. Local regression passed 223 PostgreSQL tests and 23 Chrome workflows. Deployment checks retain W005 and W021. No application or schema change. [Thirteen parent findings](FINAL_KNOWN_ISSUES.md) remain open, seven at P0. No professional legal approval or real pilot acceptance was documented. Next P16-08 under F05. No tag, public release or deployment. Use the [production checklist](PRODUCTION_DEPLOYMENT_CHECKLIST.md) for evidence collection. Earlier verification totals are historical.
+
 P20-01 · [Pilot entry and exit checklist](pilot/ACCEPTANCE.md) prepared. Entry remains blocked. Record sign-off in a restricted register and review [open gates](pilot/FINDINGS.md) before any invitation.
 
 P18-01 · 2026-12-14 · Local hardening checks complete. **NOT READY**. [Security review](SECURITY_AUDIT.md) and [load measurements](PERFORMANCE_REPORT.md) record 223 PostgreSQL tests and 23 Chrome workflows passed. Both measured runs completed 800 requests each with zero HTTP errors after fixing benchmark connection retention. Updated 100-client p95 was 5.75 s with ten processing slots. W005 and W021 remain. All 13 open audit items including seven P0 gates carry forward. Next P16-08 requires the warehouse grant matrix and revocation tests.

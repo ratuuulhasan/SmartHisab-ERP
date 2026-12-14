@@ -1,5 +1,7 @@
 # SmartHisab ERP
 
+**1.0.0-rc.3 · Internal evaluation only.** Read the [current commercial decision](docs/COMMERCIAL_RELEASE_REPORT.md), [release notes](docs/RELEASE_NOTES.md), [installation guide](docs/INSTALLATION_GUIDE.md), [customer manual](docs/CUSTOMER_USER_MANUAL.md) and [Super Admin manual](docs/SUPER_ADMIN_MANUAL.md). Earlier archive references below are historical.
+
 [Controlled pilot plan and Bengali user guides](docs/PILOT_TEST_PLAN.md) · Enrollment is on hold. Store completed checklists and reports outside the repository.
 
 Try the signed-out /demo/ or open /platform/sales/ as a platform superuser. See [demo and sales operations](docs/DEMO_AND_SALES.md) for referrals, conversion definitions and expiration cleanup.

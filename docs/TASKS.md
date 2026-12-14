@@ -4,6 +4,8 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 
 |ID|State|Deliverable|
 |---|---|---|
+|P21-01|completed|Internal 1.0.0-rc.3 commercial review and operating documentation. See COMMERCIAL_RELEASE_REPORT.md.|
+|P21-02|blocked|Commercial promotion requires the unresolved release gates, real pilot exit evidence, independent reviews and separate release authorization.|
 |P20-01|completed|Pilot preparation documents, daily controls and local verification only. See PILOT_TEST_PLAN.md.|
 |P20-02|blocked|Real-customer pilot requires the entry evidence in pilot/ACCEPTANCE.md, closure of critical and high security risks and separate written authorization. No customers enrolled.|
 |P18-01|completed|Local hardening, PostgreSQL regression, Chrome, deployment checks and 10/50/100 session measurements. Hosted release remains blocked under F01–F15.|

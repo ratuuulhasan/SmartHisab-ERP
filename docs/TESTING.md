@@ -1,5 +1,7 @@
 # Verification strategy
 
+P21-01 · [Final local verification](COMMERCIAL_RELEASE_REPORT.md) covers PostgreSQL, deployment, migration, restore, Chrome and dependency checks. Preserve the distinction between synthetic acceptance and real customer operation.
+
 P20-01 · See [pilot cases PT01–PT09](PILOT_TEST_PLAN.md) and [daily reconciliation](pilot/DAILY_CLOSE.md). A synthetic regression, browser run or historical simulation cannot count as customer acceptance.
 
 P18-01 · Run the isolated benchmark separately with python scripts/check_postgres.py --performance. It is opt-in and has no remote target. tests/test_phase18.py runs in the standard suite. See [load methodology](PERFORMANCE_REPORT.md).

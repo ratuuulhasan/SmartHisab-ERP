@@ -1,5 +1,7 @@
 # Changelog
 
+2026-12-14 · P21-01 prepared 1.0.0-rc.3 internal evaluation documents, operating manuals, release assessment and outstanding issue list. No code, schema, authorization or deployment changes.
+
 2026-12-14 · P20-01 added the controlled pilot plan, Bengali user guides, daily reconciliation, support and incident procedures, blank forms and a findings register. No real pilot started.
 
 2026-12-14 · P18-01 added restricted production log output, PostgreSQL branch/date index, grouped financial summaries, optional inventory API pagination, reset and concurrency regressions, and a local workload runner. Commercial approval remains blocked.

@@ -1,5 +1,7 @@
 # Feature catalogue
 
+P21-01 · This catalogue includes planned scope. Check the [release assessment](COMMERCIAL_RELEASE_REPORT.md) before making customer claims.
+
 P14-10 · Canonical URLs, Open Graph metadata, homepage WebSite microdata, robots.txt, bilingual sitemap and default noindex policy. Production member registration cannot start an unverified workspace trial. See [release gates](RELEASE_CHECKLIST.md).
 
 P14-09 · [Support and analytics](SUPPORT_ANALYTICS.md) covers ticket queues, categories, priority, replies, closing, protected images, guide publication, help search, SaaS subscription status and cash measures.

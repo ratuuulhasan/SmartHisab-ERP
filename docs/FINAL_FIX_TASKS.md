@@ -1,5 +1,7 @@
 # Phase 15 remediation register
 
+P21-01 · No additional closure. See [current release blockers](FINAL_KNOWN_ISSUES.md). F04 and F06 remain locally accepted.
+
 P18-01 · F05 and F11 remain open. See [security acceptance](SECURITY_AUDIT.md) and [performance evidence](PERFORMANCE_REPORT.md). Confirm warehouse grants, operator MFA, hosted proxy policy, authenticated external client lifecycle, unpaged memory and load budgets.
 
 ## Phase 16 · NOT READY · 2026-12-13

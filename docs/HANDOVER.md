@@ -1,4 +1,12 @@
-# Engineering handover · Phase 20 · 2026-12-14
+# Engineering handover · Phase 21 · 2026-12-14
+
+P21-01 · 2026-12-14 · **NOT READY**. [Commercial release review](COMMERCIAL_RELEASE_REPORT.md) prepared for internal package 1.0.0-rc.3. Local regression passed 223 PostgreSQL tests and 23 Chrome workflows. Deployment checks retain W005 and W021. No application or schema change. [Thirteen parent findings](FINAL_KNOWN_ISSUES.md) remain open, seven at P0. No professional legal approval or real pilot acceptance was documented. Next P16-08 under F05. No tag, public release or deployment.
+
+The input was ca4a576 with application code at d65ce49. Phase 21 adds release documentation only. The evaluation ZIP and SHA-256 companion are local ignored artifacts. Match the ZIP comment to the documentation commit and verify the digest through a trusted channel. Do not treat the earlier rc.2 archive as current. See [verification instructions](INSTALLATION_GUIDE.md) for PostgreSQL audit, Chrome, performance and the full Git history needed for historical rollback.
+
+Resume with warehouse rights for assigned and unassigned staff, owner scope and both sides of transfers. Test revocation across views, APIs, exports and jobs. Preserve every other blocking item and collect approvals outside Git. Reassess the candidate after changes.
+
+## Historical Phase 20
 
 P20-01 · 2026-12-14 · [Controlled pilot preparation](PILOT_TEST_PLAN.md) documented. **HOLD**. No real customer testing, deployment, customer data import or pilot approval. Local PostgreSQL regression passed 223 tests and Chrome passed 23 synthetic workflows. No application change or migration. [Thirteen open items](pilot/FINDINGS.md) include seven P0 gates. Next P16-08 requires an approved warehouse access matrix and revocation tests.
 
