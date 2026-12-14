@@ -1,5 +1,7 @@
 # Open issues
 
+P20-01 · The [pilot findings register](pilot/FINDINGS.md) carries forward all 13 open items. No observed customer runs. No customer defect was verified or closed. Host HSTS review remains open.
+
 P18-01 · High · F05 and F11 still block release. Ten worker slots did not prevent connection exhaustion when simulated clients held idle sessions. Explicit per-request teardown fixed the benchmark. Real pool sizing, per-warehouse rights and hosted controls remain unverified. See [security review](SECURITY_AUDIT.md).
 
 P17-01 found no new discrepancy in the tested cycles. Same-branch warehouse grants, finance approval, staging and the other [open audit items](FINAL_FIX_TASKS.md) still require acceptance. W005 and W021 persist.

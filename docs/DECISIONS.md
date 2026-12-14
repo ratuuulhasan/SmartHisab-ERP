@@ -1,5 +1,7 @@
 # Decision record
 
+P20-01 · Propose a staged, single-branch shadow pilot starting with one business, at most three sequentially, with five reviewed trading days per business. These are proposals pending approval. Keep completed forms private and issue funds, stock and official receipts once through the agreed system.
+
 2026-12-14 · P18-01 keeps PostgreSQL as the only database target. Use a concurrent branch/date index, explicit inventory paging for compatibility, bounded local workers, and allowlisted production log fields. Keep proxy trust and HSTS domain options explicit.
 
 P17-01 uses six tenants together in a disposable PostgreSQL test database to check foreign IDs. Independent control totals derive from input amounts. Browser evidence uses a separate isolated shop.

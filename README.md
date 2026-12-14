@@ -1,5 +1,7 @@
 # SmartHisab ERP
 
+[Controlled pilot plan and Bengali user guides](docs/PILOT_TEST_PLAN.md) · Enrollment is on hold. Store completed checklists and reports outside the repository.
+
 Try the signed-out /demo/ or open /platform/sales/ as a platform superuser. See [demo and sales operations](docs/DEMO_AND_SALES.md) for referrals, conversion definitions and expiration cleanup.
 
 Owners can choose **Subscription and support** from the active workspace. See [renewal, plan changes and reminder setup](docs/SUBSCRIPTION_PORTAL.md).

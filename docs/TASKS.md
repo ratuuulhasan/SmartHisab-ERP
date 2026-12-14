@@ -4,6 +4,8 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 
 |ID|State|Deliverable|
 |---|---|---|
+|P20-01|completed|Pilot preparation documents, daily controls and local verification only. See PILOT_TEST_PLAN.md.|
+|P20-02|blocked|Real-customer pilot requires the entry evidence in pilot/ACCEPTANCE.md, closure of critical and high security risks and separate written authorization. No customers enrolled.|
 |P18-01|completed|Local hardening, PostgreSQL regression, Chrome, deployment checks and 10/50/100 session measurements. Hosted release remains blocked under F01–F15.|
 |P17-01|completed|Six isolated operating cycles, independent control totals, access denials and Chrome evidence. See BUSINESS_SIMULATION_REPORT.md. Hosted release gates remain open.|
 |P16-08|pending|F05 warehouse access matrix and revocation regression. Confirm existing grant mapping and transfer authority.|

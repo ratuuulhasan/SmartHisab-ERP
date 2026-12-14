@@ -1,4 +1,12 @@
-# Engineering handover · Phase 18 · 2026-12-14
+# Engineering handover · Phase 20 · 2026-12-14
+
+P20-01 · 2026-12-14 · [Controlled pilot preparation](PILOT_TEST_PLAN.md) documented. **HOLD**. No real customer testing, deployment, customer data import or pilot approval. Local PostgreSQL regression passed 223 tests and Chrome passed 23 synthetic workflows. No application change or migration. [Thirteen open items](pilot/FINDINGS.md) include seven P0 gates. Next P16-08 requires an approved warehouse access matrix and revocation tests.
+
+Start with docs/PILOT_TEST_PLAN.md. The sixteen documents under docs/pilot/ contain role guides, private-copy templates, acceptance and incident procedures and the findings register. No Phase 19 sign-off was inferred. Keep the authoritative system and fallback agreed in writing. Entry approval and separate named-store authorization are pending.
+
+Reproduce with python scripts/check_postgres.py --audit --rollback and python scripts/check_browser.py using CHROME_BIN. Review W005 and W021 on the authorized host. Keep actual case evidence outside Git. If a defect is reported, reproduce with synthetic data before any patch.
+
+## Historical Phase 18
 
 P18-01 · 2026-12-14 · Local hardening checks complete. **NOT READY**. [Security review](SECURITY_AUDIT.md) and [load measurements](PERFORMANCE_REPORT.md) record 223 PostgreSQL tests and 23 Chrome workflows passed. Both measured runs completed 800 requests each with zero HTTP errors after fixing benchmark connection retention. Updated 100-client p95 was 5.75 s with ten processing slots. W005 and W021 remain. All 13 open audit items including seven P0 gates carry forward. Next P16-08 requires the warehouse grant matrix and revocation tests.
 
