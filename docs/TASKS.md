@@ -4,6 +4,7 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 
 |ID|State|Deliverable|
 |---|---|---|
+|P22-01|completed|Phase 22.1 inventory and resolution plan. Verify original wording, severity and dependencies against both registers. See PHASE_22_ISSUE_TRACKER.md.|
 |P21-R01|completed|Recover Phase 21 state, verify rc.3 archive, demo migration plan and disposable PostgreSQL and Chrome checks. See HANDOVER.md. Release approval remains blocked.|
 |P21-01|completed|Internal 1.0.0-rc.3 commercial review and operating documentation. See COMMERCIAL_RELEASE_REPORT.md.|
 |P21-02|blocked|Commercial promotion requires the unresolved release gates, real pilot exit evidence, independent reviews and separate release authorization.|

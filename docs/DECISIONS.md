@@ -1,5 +1,7 @@
 # Decision record
 
+P22-01 · Keep original P15 IDs and Phase 21 severities. Track warehouse assignments and privileged MFA separately within F05. Keep P16-08 as the first pending work package.
+
 P21-R01 · Preserve the original rc.3 evaluation archive at 5f06285. Recovery evidence belongs in follow-up documentation. Keep existing permissions unchanged until the warehouse matrix is agreed.
 
 P21-01 · Use 1.0.0-rc.3 as the next internal source package identifier after rc.2. Keep the commercial gate closed. A routine documentation commit does not create a version tag. Keep customer evidence, keys, approvals and deployment settings outside the archive.

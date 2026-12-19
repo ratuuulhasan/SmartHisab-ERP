@@ -1,5 +1,7 @@
 # Changelog
 
+2026-12-19 · P22-01 mapped all 13 remaining Phase 21 findings to acceptance criteria and proposed remediation order. Documentation only.
+
 2026-12-19 · P21-R01 verified the Phase 21 snapshot and local migration state after restarting the stopped demo PostgreSQL cluster. Recorded regression evidence and outstanding warehouse access work. No application, migration or release change.
 
 2026-12-14 · P21-01 prepared 1.0.0-rc.3 internal evaluation documents, operating manuals, release assessment and outstanding issue list. No code, schema, authorization or deployment changes.

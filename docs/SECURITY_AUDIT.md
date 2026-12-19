@@ -1,5 +1,7 @@
 # Phase 18 security and reliability audit
 
+P22-01 · [F05 plan](PHASE_22_ISSUE_TRACKER.md) retains warehouse, revocation, MFA and proxy checks. Static review confirmed branch-scoped warehouse selection. No runtime security retest or closure in 22.1.
+
 14 December 2026 · P18-01 · Base 835438b · **NOT READY for commercial release**
 
 ## Scope and evidence

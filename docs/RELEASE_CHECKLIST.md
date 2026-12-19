@@ -1,4 +1,6 @@
-# SmartHisab ERP commercial release checklist · 2026-12-14
+# SmartHisab ERP commercial release checklist · 2026-12-19
+
+P22-01 · **NOT READY**. [13 open findings](PHASE_22_ISSUE_TRACKER.md). Staging blocked pending authorized infrastructure. Customer pilot pending. No gate closed.
 
 P21-01 · 2026-12-14 · **NOT READY**. [Commercial release review](COMMERCIAL_RELEASE_REPORT.md) prepared for internal package 1.0.0-rc.3. Local regression passed 223 PostgreSQL tests and 23 Chrome workflows. Deployment checks retain W005 and W021. No application or schema change. [Thirteen parent findings](FINAL_KNOWN_ISSUES.md) remain open, seven at P0. No professional legal approval or real pilot acceptance was documented. Next P16-08 under F05. No tag, public release or deployment. Use the [production checklist](PRODUCTION_DEPLOYMENT_CHECKLIST.md) for evidence collection. Earlier verification totals are historical.
 

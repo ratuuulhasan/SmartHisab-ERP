@@ -1,0 +1,189 @@
+# Phase 22.1 issue tracker
+
+19 December 2026 · P22-01 · Reviewed main at 356da62 · **NOT READY**
+
+All 13 open parent findings were located. Seven High P0 findings block exposure, four Medium P1 findings gate their workflows and two Medium P2 findings depend on advertised scope. No Critical parent was recorded. Zero closures in this review. F04 and F06 retain local acceptance and stay outside this count. W005 and W021 belong to host review. No Phase 19 approval inferred.
+
+The [Phase 21 register](FINAL_KNOWN_ISSUES.md) supplies the original wording and closure evidence. The [Phase 15 tasks](FINAL_FIX_TASKS.md) supply dependencies, owners and detailed criteria. See the [initial audit](FINAL_AUDIT_REPORT.md), [commercial decision](COMMERCIAL_RELEASE_REPORT.md), [security review](SECURITY_AUDIT.md), [performance results](PERFORMANCE_REPORT.md) and [pilot register](pilot/FINDINGS.md). Evidence below is historical or static inspection. Root causes describe observed coverage gaps where operational causes remain unknown.
+
+## Proposed work order
+
+1. **F05** · Tenant access, trading, corrections, POS, identity
+2. **F07** · Books, purchasing, payments, POS and returns
+3. **F11** · Inventory API, exports and reporting
+4. **F01** · Passenger, deployment, public CMS and recovery
+5. **F03** · Export, media and disaster recovery
+6. **F02** · Billing, payments, WooCommerce and courier
+7. **F09** · Reports, suppliers and inventory
+8. **F10** · Scheduled jobs, audit and analytics
+9. **F13** · Localization, POS and printing
+10. **F14** · Public, tenant and platform UI
+11. **F08** · Sales and fulfillment
+12. **F12** · HR, CRM and optional industry modules
+13. **F15** · Release governance and pilot
+
+Start with F05 warehouse authorization, then F07 posting integrity, then return to F05 MFA before performance work. Collect external prerequisites early. F01 must precede hosted F03 and F02 verification. F15 remains last regardless of priority. Work one bounded change at a time and attach regression results before closing any item. Separate authorization is required for deployment and pilot activity.
+
+## Evidence and acceptance
+
+### F05 · High P0 · Open
+
+**Original finding** — Branch membership alone does not establish warehouse separation. Privileged MFA, revocation and cache behavior require acceptance
+
+- Affected modules — Tenant access, trading, corrections, POS, identity
+- Root cause or evidence gap — BranchAccess models branch assignments. Trading and correction selectors restrict branches without a per-warehouse staff grant.
+- Required fix — Start P16-08 with explicit assignments, deny unassigned access, define owner and legacy migration rules and check both transfer ends. Enforce at reads and writes including imports, exports, dashboards and deferred work. Then cover privileged TOTP enrollment, protected secrets, hashed single-use recovery, replay, alternate login and audited reset.
+- Owner — Security
+- Dependencies and remaining blockers — Role matrix and approved access policies. Security lead completes P16-08, user and warehouse matrix, proxy/session checks and independent review
+- Acceptance criteria — Test revocation across endpoints, exports, print and background jobs, branch and warehouse assignments, operator MFA and session expiry. Provide separate print authority where required. Apply private no-store to sensitive responses including ledger HTML and API. Verify cache and back-navigation behavior through staging proxy.
+- Test evidence — Tenant tests cover branch changes and revocation. P16-01 added no-store. Same-branch isolation, MFA and hosted cache acceptance remain outstanding.
+
+### F07 · High P0 · Open
+
+**Original finding** — Purchase discounts, input VAT, tender separation, landed costs, partial returns and recurring expense approvals need finance acceptance
+
+- Affected modules — Books, purchasing, payments, POS and returns
+- Root cause or evidence gap — Variance review covers one control. Independent expectations for taxes, costs and tender postings lack approval.
+- Required fix — Agree decimal fixtures. Trace atomic postings to journals, stock, cash, allocations and subledgers. Exercise period locks, reversals and concurrent retries before sign-off.
+- Owner — Finance and POS
+- Dependencies and remaining blockers — Finance-approved posting and tax rules. Accountant verifies approved fixtures and signed scope, including any exclusions. Existing variance approval alone is insufficient
+- Acceptance criteria — Demonstrate independent variance resolution with a signed immutable history. Reconcile purchase discounts, input and output VAT, landed cost, partial returns and distinct tender accounts to finance-approved fixtures. Confirm recurring expense approval before posting. Obtain independent sign-off or formally exclude unsupported workflows.
+- Test evidence — P16-02 ran 31 tests. Phase 17 simulated six business cycles. Neither establishes statutory treatment.
+
+### F11 · High P0 · Open
+
+**Original finding** — No approved capacity or external API credential lifecycle. Large exports and legacy unpaged inventory responses can consume memory
+
+- Affected modules — Inventory API, exports and reporting
+- Root cause or evidence gap — Legacy response shape permits unbounded results. Hosted capacity and external client identity controls lack evidence.
+- Required fix — Baseline latency and memory, bound reads and exports, document client revocation and repeat comparable 10, 50 and 100 session runs.
+- Owner — API and database
+- Dependencies and remaining blockers — API consumers and agreed latency targets. Database and API owners verify agreed latency, memory, worker limits, concurrent posting, access revocation and client authentication
+- Acceptance criteria — Document bounded ledger pagination. With 31 rows and size 25 return 25 and 6 distinct rows in stable order. Keep authorized full exports separate. Measure memory and concurrent posting during reports. Reduce lock duration without exposing stale permissions. Verify API schema, authentication and private response headers.
+- Test evidence — P16-03 split 31 ledger rows into 25 and 6. Phase 21 local 100-session p95 was 11841.2 ms. No hosted threshold accepted.
+
+### F01 · High P0 · Blocked
+
+**Original finding** — No verified production hosting, proxy, recovery communications, canonical offers or qualified legal review
+
+- Affected modules — Passenger, deployment, public CMS and recovery
+- Root cause or evidence gap — Local deployment checks cannot validate host routing, message delivery or professional approval.
+- Required fix — Collect host approval and configuration, rehearse deployment and obtain owner and legal sign-off.
+- Owner — Release engineering and operations
+- Dependencies and remaining blockers — Written staging authorization and approved host. Operations and release owner demonstrate a controlled staging installation, schedules, alerts, policies, support contacts and publication approvals
+- Acceptance criteria — Rehearse Python Passenger, PostgreSQL verify-full, static and private aliases, proxy source trust, HSTS decisions, secret rotation and all scheduled commands. Record missed-run recovery, email and SMS receipts. Require approved plans, localized legal policy and support contacts before enrollment. No real customers during rehearsal.
+- Test evidence — Recovery verified Passenger, redirects and eight cron commands locally. W005 and W021 remain.
+
+### F03 · High P0 · Blocked
+
+**Original finding** — Workspace export is incomplete. Database-only recovery omits matched private media
+
+- Affected modules — Export, media and disaster recovery
+- Root cause or evidence gap — Partial workspace export and database restore do not establish a common recovery point for files and records.
+- Required fix — Map tenant assets, enforce export scope and rehearse coordinated recovery against agreed loss and time limits.
+- Owner — Data operations
+- Dependencies and remaining blockers — 01, retention and recovery objectives. Recovery owner proves authorized tenant portability, encrypted off-host restore, matching files, cutoff reconciliation and recovery targets
+- Acceptance criteria — Inventory all tenant tables, media and exports. Prove scoped portable export under expiry policy and exclusion of a second tenant. Restore encrypted off-host database and matching private files, verify hashes, stock and journal totals, time recovery and demonstrate rollback without losing new postings.
+- Test evidence — Local restore and prior-code reads passed. No matched off-site media drill documented.
+
+### F02 · High P0 · Blocked
+
+**Original finding** — No real settlement or verified provider round trips. Native bKash and Nagad adapters absent
+
+- Affected modules — Billing, payments, WooCommerce and courier
+- Root cause or evidence gap — Sandbox flows and manual approval cannot verify merchant settlement or missing provider implementations.
+- Required fix — Limit offers to supported providers. Verify callbacks, replay, failures and reconciled results with approved credentials.
+- Owner — Payments and integrations
+- Dependencies and remaining blockers — 01, merchant agreements, test credentials. Integration owner verifies merchant identity, callbacks, statement reconciliation, WooCommerce conflicts and courier results for every included provider. Disable unsupported paths and remove claims
+- Acceptance criteria — Separate merchant and SaaS accounts. For each advertised provider demonstrate signed callbacks or verified status lookup, wrong amount rejection, retries, duplicate suppression and one settlement with statement reconciliation. Verify Woo product, variation, inventory conflict and order and courier sync with provider IDs. Keep unsupported adapters disabled and excluded from sales material.
+- Test evidence — Manual checkout, sandbox and integration suites exist. Live settlement evidence is absent.
+
+### F09 · Medium P1 · Open
+
+**Original finding** — Margin, due and expense views, supplier grouping, stock aging, dead stock and employee reports incomplete
+
+- Affected modules — Reports, suppliers and inventory
+- Root cause or evidence gap — Existing reports do not cover every requested breakdown or cutoff.
+- Required fix — Implement agreed views after F07 and check filters against source ledgers.
+- Owner — Reporting and inventory
+- Dependencies and remaining blockers — 07 for tax and cost definitions. Reporting lead checks dated calculations and filters against independent source records
+- Acceptance criteria — Reconcile filtered expense, margin and due cards, supplier group statements, employee sales, aging and dead stock against dated movements. Test damage and expiry reason reports with cutoff and role checks.
+- Test evidence — Reporting and simulation suites cover a subset. Missing views have no acceptance record.
+
+### F10 · Medium P1 · Open
+
+**Original finding** — Alert delivery, consistent audit outcomes and correlation, job recovery and analytics scale unverified
+
+- Affected modules — Scheduled jobs, audit and analytics
+- Root cause or evidence gap — Event coverage varies and churn lacks complete historical evidence.
+- Required fix — Standardize redacted audit events, exercise backlog recovery and measure dashboard queries.
+- Owner — Operations and platform
+- Dependencies and remaining blockers — Event retention and privacy rules. Operations tests alert routing, backlog recovery and data retention. Churn remains an estimate
+- Acceptance criteria — Capture actor, scope, object, result and request ID across representative successes and denials without secrets. Show failed-job health and alert recovery. Define churn cohort with historical suspension evidence or label the estimate. Load-test the platform summary.
+- Test evidence — Local log redaction and cron checks passed. External alerts and recovery under backlog remain unverified.
+
+### F13 · Medium P1 · Open
+
+**Original finding** — BDT and Asia/Dhaka scope, partial translated validation, no physical printer, scanner or full browser matrix approval
+
+- Affected modules — Localization, POS and printing
+- Root cause or evidence gap — Local Chrome cannot establish physical output or the supported device matrix.
+- Required fix — Publish supported scope, finish validation translations and record device results.
+- Owner — QA and localization
+- Dependencies and remaining blockers — Device list and supported locales. QA records supported languages, devices, label scans and receipt output on actual hardware
+- Acceptance criteria — Rehearse POS, validation, receipt and report flows in both languages on Chrome, Edge, Firefox and physical phones. Check keyboard focus, scanner, A4, 58 mm and 80 mm printouts and barcode readability. Document currency and timezone restrictions.
+- Test evidence — Recovery passed 23 Chrome workflows. Physical printing and scanning remain pending.
+
+### F14 · Medium P1 · Open
+
+**Original finding** — All conditional controls and mutations have not been exhaustively exercised
+
+- Affected modules — Public, tenant and platform UI
+- Root cause or evidence gap — Selected journeys omit combinations of grant, state and device.
+- Required fix — Build a role and state inventory, assert database effects and record negative paths.
+- Owner — QA and product
+- Dependencies and remaining blockers — 05 and representative fixture matrix. QA verifies role, data-state and device matrix with database and audit evidence
+- Acceptance criteria — Record every menu, button, POST form, JS action, filter, destructive confirmation and conditional state by role. Exercise maintenance, disabled controls, CSRF rejection, stale submissions, onboarding handoffs, price visibility, pagination, empty and populated states. Reconcile each mutation with database and audit evidence.
+- Test evidence — Chrome evidence is selective. No exhaustive control matrix found.
+
+### F08 · Medium P2 · Open
+
+**Original finding** — Invoicing is not proof of shipment. Packing, dispatch, fees and tracking are incomplete
+
+- Affected modules — Sales and fulfillment
+- Root cause or evidence gap — Invoice linkage tracks billing only.
+- Required fix — Confirm scope, then model authorized shipment transitions and fees or remove fulfillment claims.
+- Owner — Sales operations
+- Dependencies and remaining blockers — 02 for remote tracking. Sales owner verifies dispatch through cancellation and fee reconciliation or excludes fulfillment
+- Acceptance criteria — Demonstrate address, packing, dispatch, failure, cancellation, tracking and reconciled fees. A saved cart linked to an invoice alone must never mark a shipment delivered.
+- Test evidence — The invoiced label was corrected. No complete delivery reconciliation recorded.
+
+### F12 · Medium P2 · Open
+
+**Original finding** — Employee profiles, targets, attendance and segmentation incomplete. Manufacturing and payroll not accepted
+
+- Affected modules — HR, CRM and optional industry modules
+- Root cause or evidence gap — Commission accrual covers only part of employee operations.
+- Required fix — Agree scope and validate retained features independently. Record signed exclusions.
+- Owner — Product and HR
+- Dependencies and remaining blockers — Signed industry scope and finance review. Product and finance owners define supported scope and verify or explicitly exclude extensions
+- Acceptance criteria — Separate commissioned member accruals from employee payouts. Verify targets, attendance and customer segmentation if offered. Explicitly defer optional payroll and manufacturing or demonstrate independently reconciled fixtures before advertising.
+- Test evidence — No accepted payroll or manufacturing fixture set located.
+
+### F15 · High P0 · Blocked
+
+**Original finding** — No independent release signatures or real pilot acceptance
+
+- Affected modules — Release governance and pilot
+- Root cause or evidence gap — No independent approvals or real customer trading record.
+- Required fix — After applicable gates, seek separate approval for 2–5 businesses. Collect daily reconciliations, incidents and exit decisions privately.
+- Owner — Release owner
+- Dependencies and remaining blockers — 01–14 closed or explicitly excluded from signed scope. Release owner resolves dependencies, obtains distinct pilot authorization and documents customer trading, incidents, reconciliation, exit review and independent approval
+- Acceptance criteria — Re-run full regression and release checks on the exact candidate, archive evidence and obtain independent security, accounting and operations approval. Seek separate written approval before controlled pilot. Require pilot incident and reconciliation review before wider release.
+- Test evidence — Pilot materials exist. Simulations carry no customer acceptance.
+
+## Next verification
+
+P16-08 under F05 needs a documented mapping for owners, existing staff and transfer authority. Use two businesses, two branches and two warehouses in one branch. Check allowed and denied list, detail, stock availability, checkout, purchase, return, count, adjustment and transfer paths. Repeat after grant revocation for HTML, APIs, reports, print, exports and queued jobs. Confirm denied writes leave balances, journals and stock unchanged. Preserve subscription and branch checks. See apps/tenants/models.py, apps/trading/views.py, apps/trading/services.py, apps/corrections/services.py and tests/test_tenants.py.
+
+PostgreSQL remains the repository baseline. The Phase 22 brief also mentions MySQL. No MySQL compatibility is assumed or verified. Resolve that discrepancy before changing database scope.

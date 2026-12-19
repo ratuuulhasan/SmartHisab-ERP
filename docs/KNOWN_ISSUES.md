@@ -1,5 +1,7 @@
 # Open issues
 
+P22-01 · [Phase 22 inventory](PHASE_22_ISSUE_TRACKER.md) retains all 13 open findings. F01, F02, F03 and F15 require external evidence for closure. No change to severity or release decision.
+
 P21-R01 · 2026-12-19 · The local migration timeout cleared after starting the existing demo cluster. F05 remains High P0. Branch-scoped warehouse lists in apps/trading/views.py and lookups in apps/trading/services.py and apps/corrections/services.py cannot enforce distinct staff assignments within one branch. Existing tenant and branch regression results do not certify that separation. All 13 parent findings remain open.
 
 P21-01 · See [the 1.0.0-rc.3 issue summary](FINAL_KNOWN_ISSUES.md) for the current severity, limitations and acceptance evidence. Historical entries below remain for traceability.

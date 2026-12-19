@@ -1,5 +1,7 @@
 # Phase 18 performance report
 
+P22-01 · [F11](PHASE_22_ISSUE_TRACKER.md) remains open. No benchmark or optimization in this planning step. Capture a fresh controlled baseline before changes.
+
 Phase 21 follow-up · See [the separate rerun](COMMERCIAL_RELEASE_REPORT.md) before using this historical baseline. All 800 requests succeeded but p95 at 100 sessions reached 11841.2 ms. F11 remains open.
 
 14 December 2026 · P18-01 · Local PostgreSQL only · Base 835438b

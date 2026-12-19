@@ -1,4 +1,10 @@
-# Engineering handover · Phase 21 · 2026-12-19
+# Engineering handover · Phase 22.1 · 2026-12-19
+
+P22-01 · Documentation only at 356da62. Reconciled 13 Phase 21 findings to the 15 original audit tasks excluding locally accepted F04 and F06. [Tracker](PHASE_22_ISSUE_TRACKER.md) records priorities, blockers and proposed tests. [Interim report](PHASE_22_FINAL_REPORT.md) records scope. No new runtime tests or migrations. Previous recovery results below remain historical.
+
+Stop after 22.1. On authorization resume P16-08 under F05. Confirm mapping for existing users, owner access and source versus destination authority before implementing explicit warehouse grants. Keep PostgreSQL. No hosted deployment, customer contact or release.
+
+## Phase 21 history
 
 ## P21-R01 recovery
 
