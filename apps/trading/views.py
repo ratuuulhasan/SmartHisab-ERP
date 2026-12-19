@@ -16,7 +16,7 @@ from apps.catalogue.models import PriceGroup, Variant
 from apps.subscriptions.policy import policy
 from django.core.exceptions import PermissionDenied
 from config.api_errors import error_response
-from apps.tenants.models import AccessEvent, Warehouse
+from apps.tenants.models import AccessEvent
 from . import services
 from .models import Balance, Contact, Document, JournalTransfer, Movement
 
@@ -84,7 +84,7 @@ def contact(request, business, branch, pk=None):
 
 def branch_documents(ctx):
     # Purchasing can read allocations against its open items; general accounting vouchers use books permissions.
-    return Document.objects.filter(business=ctx.business, branch=ctx.branch).exclude(memo__isnull=False,contact__isnull=True)
+    return ctx.documents(Document.objects.all()).exclude(memo__isnull=False,contact__isnull=True)
 
 
 @login_required
@@ -92,7 +92,7 @@ def workspace(request, business, branch):
     ctx = services.scope(request.user, request.session, business, branch)
     docs = branch_documents(ctx)
     contacts = Contact.objects.filter(business=ctx.business).order_by("name")
-    balances = Balance.objects.filter(business=ctx.business, warehouse__branch=ctx.branch).select_related("warehouse","variant")
+    balances = Balance.objects.filter(business=ctx.business, warehouse__in=ctx.locations()).select_related("warehouse","variant")
     return render(request, "trading/workspace.html", {"ctx":ctx, "contacts":contacts, "balances": balances,
                   "docs":docs.select_related("contact").order_by("-pk"), "edit":ctx.allows("contact.edit"),
                   "actions":[(op,services.LABELS[op]) for op, grant in services.GRANTS.items() if ctx.allows(grant)]})
@@ -122,7 +122,7 @@ def ledger(request, business, branch, pk):
 @login_required
 def stock_card(request, business, branch, pk):
     ctx = services.scope(request.user, request.session, business, branch)
-    balance = get_object_or_404(Balance, business=ctx.business, warehouse__branch=ctx.branch, pk=pk)
+    balance = get_object_or_404(Balance, business=ctx.business, warehouse__in=ctx.locations(), pk=pk)
     rows = Movement.objects.filter(business=ctx.business, warehouse=balance.warehouse, variant=balance.variant)
     return render(request, "trading/stock.html", {"ctx":ctx, "balance":balance,
                   "rows":rows.select_related("document").order_by("document__date","pk")})
@@ -148,7 +148,7 @@ def choices(ctx, operation):
     kinds = {"receive":["order"], "payment":["receive","opening_ap"],
              "reverse":["receive","payment","opening","opening_ar","opening_ap"]}
     return {"contacts":Contact.objects.filter(business=ctx.business, **({"customer":True} if operation=="opening_ar" else {"supplier":True})),
-            "warehouses":Warehouse.objects.filter(business=ctx.business, branch=ctx.branch),
+            "warehouses":ctx.locations(),
             "sources":docs.filter(operation__in=kinds.get(operation, [])).order_by("-pk"),
             "variants":Variant.objects.filter(business=ctx.business, product__active=True, product__kind__in=["simple","variable"]).select_related("product__unit")}
 

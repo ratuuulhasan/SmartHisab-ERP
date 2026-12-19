@@ -1,5 +1,7 @@
 # Relational design
 
+P22-02 · WarehouseAccess references BranchAccess and Warehouse. PostgreSQL composite foreign keys enforce matching business and branch for both references. The unique assignment and warehouse pair is backfilled once for existing locations. See [warehouse access](WAREHOUSE_ACCESS.md).
+
 Trading 0005 adds trade_branch_date_idx on trading_document (business_id, branch_id, date, id) using PostgreSQL concurrent index creation. No business rows change.
 
 Tenants 0004 appends pos.print once to existing roles with pos.sell. New sellers need an explicit grant. Schema rollback retains the JSON grant, which older code ignores. If reapplying this migration, recheck all role restrictions before allowing access.

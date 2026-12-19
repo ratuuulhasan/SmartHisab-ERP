@@ -1,5 +1,7 @@
 # Security boundaries
 
+P22-02 · Use TenantContext.locations() and documents() for row scope after membership, operation and subscription checks. Use require_full_branch() where partial aggregates would misstate branch-wide results. Recheck linked objects and idempotent retries. [Warehouse matrix](WAREHOUSE_ACCESS.md).
+
 P21-01 · See [security handling](SECURITY_POLICY.md) and [support escalation](SUPPORT_POLICY.md). Both documents require operator approval before publication.
 
 P18-01 · Production warnings and errors use allowlisted JSON on stderr. Configure restricted alert collection and redact proxy paths, callbacks and private credentials outside Django. See [audit](SECURITY_AUDIT.md).

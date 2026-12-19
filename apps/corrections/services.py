@@ -15,7 +15,7 @@ from apps.pos.pricing import price_cart, validated
 from apps.pos.services import snapshot
 from apps.subscriptions.policy import require_access
 from apps.tenants.context import resolve
-from apps.tenants.models import AccessEvent, Warehouse
+from apps.tenants.models import AccessEvent
 from apps.trading.models import Document, Movement, PostingEvent
 from apps.trading.services import KeyConflict, money
 from . import returns, stock
@@ -36,20 +36,25 @@ def scope(user,session,business,branch,write=False):
 
 
 def visible(ctx):
-    return Request.objects.filter(Q(warehouse__branch=ctx.branch)|Q(destination__branch=ctx.branch),business=ctx.business)
+    allowed = ctx.locations(across=True)
+    return Request.objects.filter(
+        Q(warehouse__branch=ctx.branch) | Q(destination__branch=ctx.branch),
+        Q(destination__isnull=True) | Q(destination__in=allowed),
+        business=ctx.business, warehouse__in=allowed,
+    )
 
 
 def count_sheet(ctx,user,warehouse_id):
     if not ctx.allows(GRANTS["create"]):
         raise PermissionDenied
-    warehouse = get_object_or_404(Warehouse,business=ctx.business,branch=ctx.branch,pk=warehouse_id)
+    warehouse = get_object_or_404(ctx.locations(),pk=warehouse_id)
     last = Movement.objects.filter(business=ctx.business,warehouse=warehouse).order_by("-pk").values_list("pk",flat=True).first() or 0
     return signing.dumps([ctx.business.pk,ctx.branch.pk,user.pk,warehouse.pk,last],salt="physical-count")
 
 
 def propose(ctx,user,data):
     kind = data["kind"]
-    warehouse = get_object_or_404(Warehouse,business=ctx.business,branch=ctx.branch,pk=data["warehouse"])
+    warehouse = get_object_or_404(ctx.locations(),pk=data["warehouse"])
     source = destination = None
     if kind=="count":
         try:
@@ -73,7 +78,7 @@ def propose(ctx,user,data):
             raise ValidationError("Replacement prices have changed.")
         replacement["expected"] = str(total)
     if kind=="transfer":
-        destination = get_object_or_404(Warehouse,business=ctx.business,branch__in=ctx.branches(),pk=data["destination"])
+        destination = get_object_or_404(ctx.locations(across=True),pk=data["destination"])
         if destination==warehouse:
             raise ValidationError("Choose a different destination.")
     if kind not in RETURNS:
@@ -157,6 +162,7 @@ def _command(user,session,business,branch,name,raw,pk):
     if prior:
         if prior.digest!=digest:
             raise KeyConflict("Command key already used.")
+        get_object_or_404(visible(ctx), pk=prior.request_id)
         if name=="cancel" and prior.request.creator_id!=user.pk and not ctx.allows("correct.approve"):
             raise PermissionDenied
         return prior

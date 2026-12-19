@@ -14,6 +14,7 @@ from apps.catalogue.imports import HEADERS
 from apps.catalogue.models import Variant
 from apps.pos import services as pos
 from apps.subscriptions.models import Account
+from tests.warehouse_fixtures import assign_existing
 from apps.tenants.models import Branch, BranchAccess, Membership, Role
 from tests.test_accounting import book
 from tests.test_corrections import approved, manager, step
@@ -110,7 +111,7 @@ def test_export_scope_formats_and_inert_cells(client,shop):
     reader = User.objects.create_user("report-reader@example.invalid")
     role = Role.objects.create(business=shop[1],name="Read only",grants=["books.view"])
     member = Membership.objects.create(business=shop[1],user=reader,role=role)
-    BranchAccess.objects.create(business=shop[1],branch=shop[2],membership=member)
+    assign_existing(BranchAccess.objects.create(business=shop[1],branch=shop[2],membership=member))
     login(client,shop,reader)
     assert client.get(base+"ledger/").status_code==200
     for fmt in ("csv","xlsx","pdf","print"):

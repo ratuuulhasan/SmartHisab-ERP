@@ -15,6 +15,7 @@ from django.test import Client
 from apps.authentication.models import User
 from apps.catalogue.models import Product, Variant
 from apps.pos.services import post
+from tests.warehouse_fixtures import assign_existing
 from apps.tenants.models import Role, Membership, BranchAccess
 from tests.test_industry import till
 from tests.test_pos import context, sale
@@ -65,7 +66,7 @@ def test_local_capacity(shop):
     for i in range(100):
         u = User.objects.create_user(f"staff{i}@example.invalid")
         m = Membership.objects.create(business=business,user=u,role=role)
-        BranchAccess.objects.create(business=business,membership=m,branch=branch)
+        assign_existing(BranchAccess.objects.create(business=business,membership=m,branch=branch))
         client = Client()
         login(client,shop,u)
         users.append(client)

@@ -1,4 +1,16 @@
-# Engineering handover · Phase 22.1 · 2026-12-19
+# Engineering handover · Phase 22.2 · 2026-12-19
+
+## P22-02 / P16-08
+
+Started at clean 8b2b4d2. See [warehouse rules, operating steps and commands](WAREHOUSE_ACCESS.md). The tenants app owns assignment persistence, membership edits and scope queries. Updated trading, POS, corrections, accounting, industry, engagement, integrations, workspace navigation and owner configuration export. Updated regression fixtures for explicit grants, including separate reviewer access to both transfer endpoints.
+
+The first audit run reported 227 passes and two failures. The messaging scope was too broad in its warehouse requirements and a serial transfer reviewer lacked the new destination. Separated message reconciliation from full-branch feeds and explicitly assigned the reviewer. Additional checkout history, count, adjustment and warranty checks were added. Final local checks passed 231 PostgreSQL tests in 244.79 seconds, including the 22 focused tests also run separately, and 23 Chrome workflows. Upgrade inherited the legacy location. Restored stock and journal checks, eight cron commands, prior-code reads, log redaction, Passenger, static assets and HTTPS redirects passed in disposable environments. Deployment warnings W005 and W021 remain.
+
+Backed up the loopback demo outside Git and checked the dump index before applying tenants.0005. One expected location assignment matched. Migration check and Django check passed. Local Django launched with manage.py runserver 127.0.0.1:8000 --noreload. Public home returned 200, app, platform and member form redirected to login and anonymous warehouse API returned 403. No live deployment.
+
+Stop after 22.2. F05 stays open for MFA, hosted session and cache checks and independent review. Proposed next task is F07 finance fixture approval and posting review, subject to user direction. Keep release and pilot on hold.
+
+## Phase 22.1 history
 
 P22-01 · Documentation only at 356da62. Reconciled 13 Phase 21 findings to the 15 original audit tasks excluding locally accepted F04 and F06. [Tracker](PHASE_22_ISSUE_TRACKER.md) records priorities, blockers and proposed tests. [Interim report](PHASE_22_FINAL_REPORT.md) records scope. No new runtime tests or migrations. Previous recovery results below remain historical.
 

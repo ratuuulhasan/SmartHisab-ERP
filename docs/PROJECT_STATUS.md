@@ -1,5 +1,7 @@
 # Project status · 2026-12-19
 
+P22-02 · Phase 22.2 complete locally. **NOT READY**. [Warehouse controls](WAREHOUSE_ACCESS.md) and migration tenants.0005 applied to the local demo. Final local checks passed 231 PostgreSQL tests in 244.79 seconds, including the 22 focused tests also run separately, and 23 Chrome workflows. [Handover](HANDOVER.md) records initial failures and fixes. All 13 parent findings remain open, including F05 MFA and hosted verification. Stop pending further instruction.
+
 P22-01 · Phase 22.1 inventory complete. **NOT READY**. [Resolution plan](PHASE_22_ISSUE_TRACKER.md) covers 13 open findings, including seven P0 gates. No application or migration changes. Staging blocked and real pilot pending. Await next instruction for P16-08.
 
 P21-R01 · Recovery verified at 5f06285. **NOT READY**. The stopped loopback demo is available again. No migration or application repair was needed. 223 tests passed in 283.79 seconds and 23 Chrome workflows passed. Restore, eight cron commands, prior-code rollback reads, Passenger, HTTPS redirect, static assets and log redaction passed locally. Deployment warnings security.W005 and security.W021 remain pending domain review. See [handover](HANDOVER.md). P21-02 remains blocked by 13 findings including seven P0 gates. Next action is owner agreement on P16-08 before changing warehouse permissions.

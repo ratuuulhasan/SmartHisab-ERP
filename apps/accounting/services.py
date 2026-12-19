@@ -32,6 +32,8 @@ def scope(user, session, business, branch, op=None, *, lock=False, export=False)
     if export and not ctx.allows("books.export"):
         raise PermissionDenied
     require_access(ctx.business,"accounting","export" if export else "write" if op else "read")
+    if op:
+        ctx.require_full_branch()
     if op in SETUP and not ctx.owner:
         raise PermissionDenied
     if op and op not in SETUP and not ctx.allows("books.bank" if op=="reconcile" else "books.post"):

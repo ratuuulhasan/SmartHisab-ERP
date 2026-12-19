@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from django.core.exceptions import PermissionDenied
+from django.db.models import F, Q
 from django.shortcuts import get_object_or_404
 from .models import AccessEvent, Branch, Business, Membership, Warehouse
 from apps.subscriptions.policy import require_access
@@ -33,11 +34,45 @@ class TenantContext:
             rows = rows.filter(branchaccess__membership=self.membership, branchaccess__business=self.business)
         return rows.order_by("name", "pk")
 
+    def locations(self, *, across=False):
+        """Row scope only. Callers still enforce their operation and subscription."""
+        rows = Warehouse.objects.filter(business=self.business)
+        if not across:
+            rows = rows.filter(branch=self.branch)
+        if not self.owner:
+            rows = rows.filter(
+                warehouseaccess__business=self.business,
+                warehouseaccess__assignment__membership=self.membership,
+                warehouseaccess__assignment__business=self.business,
+                warehouseaccess__assignment__membership__active=True,
+                warehouseaccess__assignment__branch_id=F("branch_id"),
+            )
+        return rows
+
+    def documents(self, rows):
+        rows = rows.filter(business=self.business, branch=self.branch)
+        if self.owner:
+            return rows
+        visible = self.locations()
+        return rows.filter(
+            Q(warehouse__isnull=True) | Q(warehouse__in=visible),
+            Q(source__warehouse__isnull=True) | Q(source__warehouse__in=visible),
+        )
+
+    def full_branch(self):
+        return self.owner or not Warehouse.objects.filter(
+            business=self.business, branch=self.branch).exclude(pk__in=self.locations()).exists()
+
+    def require_full_branch(self):
+        """A partial branch snapshot must never stand in for complete books or stock feeds."""
+        if not self.full_branch():
+            raise PermissionDenied
+
     def warehouses(self):
         require_access(self.business, "warehouse")
         if not self.allows("warehouse.view"):
             raise PermissionDenied
-        return Warehouse.objects.filter(business=self.business, branch=self.branch).order_by("name", "pk")
+        return self.locations().order_by("name", "pk")
 
 
 def resolve(user, session, *, lock=False):

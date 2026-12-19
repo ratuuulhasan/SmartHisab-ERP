@@ -1,5 +1,7 @@
 # API contract
 
+P22-02 · `/api/v1/warehouses/` lists only assigned locations in the active branch for staff with the listing grant. Operational commands require their own grant and scoped object lookup, including replay. Hidden locations and references return 404. Whole-branch financial operations require all warehouse assignments and may return 403. Owner workspace export includes `warehouse_access` with `assignment__membership_id`, `branch_id` and `warehouse_id`. See [scope rules](WAREHOUSE_ACCESS.md).
+
 P18-01 · GET /api/v1/books/{business}/{branch}/reports/inventory/?page=1 opts into the same 25-row page metadata and errors as ledger. Results sort by warehouse then SKU. Inventory clients omitting page retain the earlier full response. Use paging for interactive screens. Exports still require separate permission.
 
 P16-06 · Successful checkout and collection return can_print and a navigation url. Without receipt access the URL leads to the POS station showing the posted invoice number. Re-check permission on every receipt request. Invoicing a saved order makes no shipping assertion.

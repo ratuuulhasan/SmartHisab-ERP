@@ -1,5 +1,7 @@
 # Phase 18 security and reliability audit
 
+P22-02 · The [warehouse matrix](WAREHOUSE_ACCESS.md) supersedes the branch-only observation below. Tests cover hidden references, grant revocation in an existing session, payment and receipt access, POS retry, transfers, correction requests, warranty records and queued publication. See [results](HANDOVER.md). Privileged MFA, proxy behavior and independent review remain open.
+
 P22-01 · [F05 plan](PHASE_22_ISSUE_TRACKER.md) retains warehouse, revocation, MFA and proxy checks. Static review confirmed branch-scoped warehouse selection. No runtime security retest or closure in 22.1.
 
 14 December 2026 · P18-01 · Base 835438b · **NOT READY for commercial release**

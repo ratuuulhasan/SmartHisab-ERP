@@ -30,9 +30,17 @@ def scope(user, session, business, branch, mode="write", *, lock=False):
     return ctx
 
 
+def branch_scope(user, session, business, branch, mode="write", *, lock=False):
+    """Branch-wide feeds, mappings and settlement jobs cannot use partial stock."""
+    ctx = scope(user, session, business, branch, mode, lock=lock)
+    ctx.require_full_branch()
+    return ctx
+
+
 @transaction.atomic
 def connect(ctx, provider):
-    scope(ctx.membership.user, {"business": ctx.business.pk, "branch": ctx.branch.pk}, ctx.business.pk, ctx.branch.pk)
+    ctx = branch_scope(ctx.membership.user, {"business": ctx.business.pk, "branch": ctx.branch.pk},
+                       ctx.business.pk, ctx.branch.pk, lock=True)
     if provider not in CONNECTION_TYPES:
         raise ValidationError("Unknown provider")
     return Connection.objects.get_or_create(branch=ctx.branch, provider=provider,
@@ -49,12 +57,13 @@ def enqueue(connection, actor, key, operation, payload):
 
 def receipt_for(ctx, pk):
     return get_object_or_404(Receipt.objects.select_related("document"), pk=pk, business=ctx.business,
-                             document__branch=ctx.branch, document__business=ctx.business)
+                             document__branch=ctx.branch, document__warehouse__in=ctx.locations(), document__business=ctx.business)
 
 
 @transaction.atomic
 def submit(ctx, op, target, key, remote=""):
-    scope(ctx.membership.user, {"business": ctx.business.pk, "branch": ctx.branch.pk}, ctx.business.pk, ctx.branch.pk)
+    ctx = branch_scope(ctx.membership.user, {"business": ctx.business.pk, "branch": ctx.branch.pk},
+                       ctx.business.pk, ctx.branch.pk, lock=True)
     connection = get_object_or_404(Connection, branch=ctx.branch, provider=OPERATIONS[op], enabled=True)
     payload = {"id": target}
     if op == "publish":
@@ -96,6 +105,7 @@ def reconcile_message(ctx, target, reference, accepted):
 def publish(ctx, connection, target):
     ctx = scope(ctx.membership.user, {"business": ctx.business.pk, "branch": ctx.branch.pk},
                 ctx.business.pk, ctx.branch.pk)
+    ctx.require_full_branch()
     connection = get_object_or_404(Connection, pk=connection.pk, branch=ctx.branch, provider="woo", enabled=True)
     product = get_object_or_404(Product, business=ctx.business, pk=target)
     rows = list(variants(ctx).filter(product=product))
@@ -179,7 +189,7 @@ def import_order(connection, data):
 def execute(job):
     c = get_object_or_404(Connection.objects.select_related("branch"), pk=job.connection_id, enabled=True)
     p, op = job.payload, job.operation
-    ctx = scope(job.actor, {"business": c.branch.business_id, "branch": c.branch_id}, c.branch.business_id, c.branch_id)
+    ctx = branch_scope(job.actor, {"business": c.branch.business_id, "branch": c.branch_id}, c.branch.business_id, c.branch_id)
     if op != "reconcile" and {"order": "woo", "settlement": "payment", **OPERATIONS}.get(op) != c.provider:
         raise PermissionDenied
     if op == "publish":

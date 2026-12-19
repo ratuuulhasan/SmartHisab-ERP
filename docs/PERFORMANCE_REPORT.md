@@ -1,5 +1,7 @@
 # Phase 18 performance report
 
+P22-02 · Warehouse authorization adds scoped subqueries and a post-read grant check. No new capacity benchmark in 22.2. F11 remains open. Remeasure partial and full grant sets on representative data before any performance claim.
+
 P22-01 · [F11](PHASE_22_ISSUE_TRACKER.md) remains open. No benchmark or optimization in this planning step. Capture a fresh controlled baseline before changes.
 
 Phase 21 follow-up · See [the separate rerun](COMMERCIAL_RELEASE_REPORT.md) before using this historical baseline. All 800 requests succeeded but p95 at 100 sessions reached 11841.2 ms. F11 remains open.

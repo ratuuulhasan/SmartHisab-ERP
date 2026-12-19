@@ -331,6 +331,8 @@ def export(request, pk):
             "warehouses": list(business.warehouse_set.values("id", "name", "branch_id")),
             "roles": list(business.role_set.values("id", "name", "grants")),
             "memberships": list(business.membership_set.values("id", "user__email", "active", "role_id")),
+            "warehouse_access": list(business.warehouseaccess_set.values(
+                "assignment__membership_id", "branch_id", "warehouse_id")),
             "branch_access": list(business.branchaccess_set.values("membership_id", "branch_id"))}
     response = JsonResponse(data)
     response["Content-Disposition"] = f'attachment; filename="workspace-{pk}.json"'

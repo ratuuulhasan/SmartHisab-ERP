@@ -1,10 +1,12 @@
-# Phase 22.1 issue tracker
+# Phase 22 issue tracker
+
+P22-02 · [Warehouse access](WAREHOUSE_ACCESS.md) implemented and tested locally from 8b2b4d2. F05 remains High P0. All 13 parent findings remain open.
 
 19 December 2026 · P22-01 · Reviewed main at 356da62 · **NOT READY**
 
 All 13 open parent findings were located. Seven High P0 findings block exposure, four Medium P1 findings gate their workflows and two Medium P2 findings depend on advertised scope. No Critical parent was recorded. Zero closures in this review. F04 and F06 retain local acceptance and stay outside this count. W005 and W021 belong to host review. No Phase 19 approval inferred.
 
-The [Phase 21 register](FINAL_KNOWN_ISSUES.md) supplies the original wording and closure evidence. The [Phase 15 tasks](FINAL_FIX_TASKS.md) supply dependencies, owners and detailed criteria. See the [initial audit](FINAL_AUDIT_REPORT.md), [commercial decision](COMMERCIAL_RELEASE_REPORT.md), [security review](SECURITY_AUDIT.md), [performance results](PERFORMANCE_REPORT.md) and [pilot register](pilot/FINDINGS.md). Evidence below is historical or static inspection. Root causes describe observed coverage gaps where operational causes remain unknown.
+The [Phase 21 register](FINAL_KNOWN_ISSUES.md) supplies the original wording and closure evidence. The [Phase 15 tasks](FINAL_FIX_TASKS.md) supply dependencies, owners and detailed criteria. See the [initial audit](FINAL_AUDIT_REPORT.md), [commercial decision](COMMERCIAL_RELEASE_REPORT.md), [security review](SECURITY_AUDIT.md), [performance results](PERFORMANCE_REPORT.md) and [pilot register](pilot/FINDINGS.md). Evidence is from earlier phases unless marked P22-02. Root causes describe observed coverage gaps where operational causes remain unknown.
 
 ## Proposed work order
 
@@ -22,7 +24,7 @@ The [Phase 21 register](FINAL_KNOWN_ISSUES.md) supplies the original wording and
 12. **F12** · HR, CRM and optional industry modules
 13. **F15** · Release governance and pilot
 
-Start with F05 warehouse authorization, then F07 posting integrity, then return to F05 MFA before performance work. Collect external prerequisites early. F01 must precede hosted F03 and F02 verification. F15 remains last regardless of priority. Work one bounded change at a time and attach regression results before closing any item. Separate authorization is required for deployment and pilot activity.
+Warehouse remediation has local evidence. Proposed next work is F07 posting integrity and F05 MFA subject to further instruction. Collect external prerequisites early. F01 must precede hosted F03 and F02 verification. F15 remains last regardless of priority. Work one bounded change at a time and attach regression results before closing any item. Separate authorization is required for deployment and pilot activity.
 
 ## Evidence and acceptance
 
@@ -31,12 +33,12 @@ Start with F05 warehouse authorization, then F07 posting integrity, then return 
 **Original finding** — Branch membership alone does not establish warehouse separation. Privileged MFA, revocation and cache behavior require acceptance
 
 - Affected modules — Tenant access, trading, corrections, POS, identity
-- Root cause or evidence gap — BranchAccess models branch assignments. Trading and correction selectors restrict branches without a per-warehouse staff grant.
+- Root cause or evidence gap — The original branch-only design omitted staff warehouse assignments. P22-02 adds scoped assignments and checks on linked records.
 - Required fix — Start P16-08 with explicit assignments, deny unassigned access, define owner and legacy migration rules and check both transfer ends. Enforce at reads and writes including imports, exports, dashboards and deferred work. Then cover privileged TOTP enrollment, protected secrets, hashed single-use recovery, replay, alternate login and audited reset.
 - Owner — Security
 - Dependencies and remaining blockers — Role matrix and approved access policies. Security lead completes P16-08, user and warehouse matrix, proxy/session checks and independent review
 - Acceptance criteria — Test revocation across endpoints, exports, print and background jobs, branch and warehouse assignments, operator MFA and session expiry. Provide separate print authority where required. Apply private no-store to sensitive responses including ledger HTML and API. Verify cache and back-navigation behavior through staging proxy.
-- Test evidence — Tenant tests cover branch changes and revocation. P16-01 added no-store. Same-branch isolation, MFA and hosted cache acceptance remain outstanding.
+- Test evidence — P22-02 · P16-08 passed locally. Final local checks passed 231 PostgreSQL tests in 244.79 seconds, including the 22 focused tests also run separately, and 23 Chrome workflows. See [handover](HANDOVER.md) and tests/test_warehouse_access.py. Privileged MFA, hosted session and cache checks and independent review remain open.
 
 ### F07 · High P0 · Open
 
@@ -182,8 +184,8 @@ Start with F05 warehouse authorization, then F07 posting integrity, then return 
 - Acceptance criteria — Re-run full regression and release checks on the exact candidate, archive evidence and obtain independent security, accounting and operations approval. Seek separate written approval before controlled pilot. Require pilot incident and reconciliation review before wider release.
 - Test evidence — Pilot materials exist. Simulations carry no customer acceptance.
 
-## Next verification
+## Warehouse verification
 
-P16-08 under F05 needs a documented mapping for owners, existing staff and transfer authority. Use two businesses, two branches and two warehouses in one branch. Check allowed and denied list, detail, stock availability, checkout, purchase, return, count, adjustment and transfer paths. Repeat after grant revocation for HTML, APIs, reports, print, exports and queued jobs. Confirm denied writes leave balances, journals and stock unchanged. Preserve subscription and branch checks. See apps/tenants/models.py, apps/trading/views.py, apps/trading/services.py, apps/corrections/services.py and tests/test_tenants.py.
+P16-08 now follows the owner-approved [warehouse matrix](WAREHOUSE_ACCESS.md). Rehearse on authorized staging before release. Use two businesses, two branches and two warehouses in one branch. Check allowed and denied list, detail, stock availability, checkout, purchase, return, count, adjustment and transfer paths. Repeat after grant revocation for HTML, APIs, reports, print, exports and queued jobs. Confirm denied writes leave balances, journals and stock unchanged. Preserve subscription and branch checks. See apps/tenants/models.py, apps/trading/views.py, apps/trading/services.py, apps/corrections/services.py and tests/test_tenants.py.
 
 PostgreSQL remains the repository baseline. The Phase 22 brief also mentions MySQL. No MySQL compatibility is assumed or verified. Resolve that discrepancy before changing database scope.

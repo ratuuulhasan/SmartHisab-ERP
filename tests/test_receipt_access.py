@@ -2,6 +2,7 @@ import pytest
 
 from apps.authentication.models import User
 from apps.pos.operations import operate
+from tests.warehouse_fixtures import assign_existing
 from apps.tenants.models import BranchAccess, Membership, Role
 from tests.test_pos import context, counter, sale
 from tests.test_reporting import login
@@ -16,7 +17,7 @@ def test_sale_without_print_and_immediate_revocation(client, shop, counter):
     user = User.objects.create_user("staff@example.invalid")
     role = Role.objects.create(business=business, name="Staff", grants=["pos.sell"])
     member = Membership.objects.create(business=business, user=user, role=role)
-    BranchAccess.objects.create(business=business, membership=member, branch=branch)
+    assign_existing(BranchAccess.objects.create(business=business, membership=member, branch=branch))
     register = operate(*ctx, "register", {"name":"Second","warehouse":warehouse.pk,"prefix":"NEW"})
     shift = operate(user,*ctx[1:], "open", {"register":register.pk,"opening":"0"})
     draft = operate(user,*ctx[1:], "save", {"kind":"order","label":"Pickup",

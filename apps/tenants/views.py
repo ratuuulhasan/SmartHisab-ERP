@@ -37,7 +37,8 @@ def home(request):
             data["engagement_read"] = ctx.branch and bool(available(ctx))
             from apps.industry.policy import visible, can_setup
             data["industry_read"] = ctx.branch and (can_setup(ctx) or bool(visible(ctx)))
-            data["integration_read"] = ctx.branch and ctx.allows("integrations.manage") and terms.permits("integrations", "read")
+            data["full_branch"] = ctx.branch and ctx.full_branch()
+            data["integration_read"] = data["full_branch"] and ctx.allows("integrations.manage") and terms.permits("integrations", "read")
             data["catalogue_read"] = terms.permits("catalogue") and ctx.allows("product.view")
             data["pos_read"] = ctx.branch and terms.permits("pos") and ctx.allows("pos.sell")
             data["pos_review"] = ctx.branch and terms.permits("pos") and ctx.allows(Grant.POS_REVIEW)
@@ -103,6 +104,8 @@ def manage(request, action, target=None):
             member = get_object_or_404(ctx.business.membership_set.exclude(user_id=ctx.business.owner_id), pk=target)
             initial = {"email": member.user.email, "role": member.role_id, "active": member.active}
             if policy(ctx.business).permits("branch"):
+                initial["warehouses"] = ctx.locations(across=True).filter(
+                    warehouseaccess__assignment__membership=member).values_list("pk", flat=True)
                 initial["branches"] = member.branchaccess_set.values_list("branch_id", flat=True)
     elif action in ("branch", "warehouse"):
         operation = "edit" if target else "create"
@@ -111,7 +114,7 @@ def manage(request, action, target=None):
         if action == "warehouse" and not ctx.branch:
             raise Http404
         if target:
-            rows = ctx.branches() if action == "branch" else ctx.business.warehouse_set.filter(branch=ctx.branch)
+            rows = ctx.branches() if action == "branch" else ctx.locations()
             initial["name"] = get_object_or_404(rows, pk=target).name
     else:
         raise Http404

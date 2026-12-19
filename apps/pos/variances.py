@@ -19,7 +19,7 @@ class ReviewForm(forms.Form):
 
 
 def differences(ctx):
-    return Shift.objects.filter(business=ctx.business, register__warehouse__branch=ctx.branch,
+    return Shift.objects.filter(business=ctx.business, register__warehouse__in=ctx.locations(),
                                 closed__isnull=False).exclude(counted=F("expected"))
 
 

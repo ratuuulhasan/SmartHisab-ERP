@@ -2,7 +2,7 @@ from django.contrib.auth.decorators import login_required
 from django import forms
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.paginator import Paginator
-from django.db.models import Sum
+from django.db.models import Q, Sum
 from django.utils import timezone
 from datetime import timedelta
 from django.shortcuts import get_object_or_404, redirect, render
@@ -77,7 +77,7 @@ def workspace(request, business, branch, op=None):
         raise PermissionDenied
     data = {"ctx":ctx,"form":form,"title":LABELS.get(op),"actions":[(a,LABELS[a]) for a in actions]}
     if TRACE in features:
-        rows = Trace.objects.filter(document__branch=ctx.branch).select_related("identity__variant","document__warehouse")
+        rows = Trace.objects.filter(document__branch=ctx.branch, document__warehouse__in=ctx.locations()).select_related("identity__variant","document__warehouse")
         data["expiry"] = rows.filter(identity__expiry__lte=timezone.localdate()+timedelta(days=30)).values(
             "document__warehouse__name","identity__code","identity__variant__sku","identity__expiry"
         ).annotate(remaining=Sum("delta")).filter(remaining__gt=0).order_by("identity__expiry","identity__code")[:100]
@@ -86,12 +86,12 @@ def workspace(request, business, branch, op=None):
         data["traces"] = Paginator(rows.order_by("-pk"), 50).get_page(request.GET.get("page"))
         data["rules"] = Tracking.objects.filter(variant__business=ctx.business).select_related("variant").order_by("variant_id")[:100]
     if SERVICE in features:
-        data["cases"] = ServiceCase.objects.filter(branch=ctx.branch).prefetch_related("caseevent_set").order_by("-pk")[:50]
+        data["cases"] = ServiceCase.objects.filter(branch=ctx.branch, sale__warehouse__in=ctx.locations()).prefetch_related("caseevent_set").order_by("-pk")[:50]
     if DINING in features:
         data["tables"] = DiningTable.objects.filter(branch=ctx.branch).order_by("name")
         data["can_print"] = (ctx.allows("pos.sell") and ctx.allows("pos.print")
                              and policy(ctx.business).permits("pos"))
-        data["tickets"] = Ticket.objects.filter(table__branch=ctx.branch).select_related("table", "invoice").order_by("-pk")[:50]
+        data["tickets"] = Ticket.objects.filter(Q(invoice__isnull=True) | Q(invoice__warehouse__in=ctx.locations()), table__branch=ctx.branch).select_related("table", "invoice").order_by("-pk")[:50]
     return render(request, "industry/workspace.html", data)
 
 
@@ -99,7 +99,7 @@ def workspace(request, business, branch, op=None):
 def kitchen(request, business, branch, pk):
     ctx = scope(request.user, request.session, business, branch)
     access(ctx, DINING)
-    ticket = get_object_or_404(Ticket, pk=pk, table__branch=ctx.branch)
+    ticket = get_object_or_404(Ticket.objects.filter(Q(invoice__isnull=True) | Q(invoice__warehouse__in=ctx.locations())), pk=pk, table__branch=ctx.branch)
     return render(request, "industry/kitchen.html", {"ticket":ticket, "lines":ticket.ticketline_set.select_related("variant__product").order_by("pk")})
 
 

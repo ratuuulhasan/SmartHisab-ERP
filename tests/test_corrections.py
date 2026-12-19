@@ -14,6 +14,7 @@ from apps.corrections.services import command as correct
 from apps.corrections.returns import store_balance
 from apps.pos import services as pos
 from apps.pos.operations import operate
+from tests.warehouse_fixtures import assign_existing, assign
 from apps.tenants.models import Branch, BranchAccess, Membership, Role, Warehouse
 from apps.trading.models import Balance, Document, JournalTransfer, Movement, PostingEvent
 from apps.trading.services import KeyConflict, account_due
@@ -29,7 +30,7 @@ def manager(shop):
     actor = User.objects.create_user("review@example.invalid")
     role = Role.objects.create(business=b,name="Stock supervisor",grants=["correct.approve","correct.post"])
     member = Membership.objects.create(business=b,user=actor,role=role)
-    BranchAccess.objects.create(business=b,branch=br,membership=member)
+    assign_existing(BranchAccess.objects.create(business=b,branch=br,membership=member))
     return actor
 
 
@@ -141,6 +142,7 @@ def test_transfer_custody_and_recall(shop,counter,manager):
     _,a,b = counter
     br = Branch.objects.create(business=shop[1],name="Destination")
     dest = Warehouse.objects.create(business=shop[1],branch=br,name="Annex")
+    assign(Membership.objects.get(user=manager, business=shop[1]), dest)
     req = approved(shop,manager,"transfer",[line(a,2),line(b,1)],destination=dest.pk)
     out = step(shop,"dispatch",req).document
     assert out.total==13 and out.journal.filter(credit__name="Stock").count()==2
@@ -279,6 +281,7 @@ def test_count_sheet_staleness_scope_and_cancelled_entitlement(shop,counter,mana
 def test_receipt_and_recall_race_preserves_value(shop,counter,manager):
     _,a,_ = counter
     dest = Warehouse.objects.create(business=shop[1],branch=shop[2],name="Second room")
+    assign(Membership.objects.get(user=manager, business=shop[1]), dest)
     req=approved(shop,manager,"transfer",[line(a,2)],destination=dest.pk)
     step(shop,"dispatch",req)
     barrier=Barrier(2)

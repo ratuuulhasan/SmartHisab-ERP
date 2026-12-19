@@ -29,7 +29,10 @@ def setup(client, configured_trial):
 def test_scoped_lists_role_and_documents(client, setup):
     shop, other, a, b, foreign, member = setup
     for branch in (a, b, foreign):
-        Warehouse.objects.create(branch=branch, business=branch.business, name=f"Depot {branch.pk}")
+        depot = Warehouse.objects.create(branch=branch, business=branch.business, name=f"Depot {branch.pk}")
+        if branch == a:
+            from tests.warehouse_fixtures import assign
+            assign(member, depot)
     assert client.get("/api/v1/branches/").json()["results"] == [{"id": a.pk, "name": a.name}]
     assert [w["branch_id"] for w in client.get("/api/v1/warehouses/").json()["results"]] == [a.pk]
     assert client.get("/manage/role/").status_code == 403

@@ -1,5 +1,7 @@
 # Upgrade and rollback guide
 
+Phase 22.2 adds tenants.0005_warehouse_access. Back up first and pause writers. Follow the [warehouse migration and rollback procedure](WAREHOUSE_ACCESS.md) before switching versions. Older binaries ignore location grants. Do not reopen staff access on those binaries.
+
 Use this procedure only with authorization for the named environment. A source archive is not a backup. Rehearse the exact upgrade path on an isolated copy before a change window.
 
 ## Preflight

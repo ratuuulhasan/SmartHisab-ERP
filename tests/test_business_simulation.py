@@ -96,7 +96,9 @@ def setup(client, b, sector):
                                      "correct.request","correct.post"])]:
         employee = User.objects.create_user(f"{name}-{sector}@example.invalid", PASSWORD)
         role = change("role", name=name, grants=grants)
-        change("member", email=employee.email, role=role, active=True, branches=[br])
+        change("member", email=employee.email, role=role, active=True,
+               branches=[br, annex] if name == "review" else [br],
+               warehouses=[w, dest] if name == "review" else [w])
         staff.append(employee)
 
     login(client, (owner,b,br))

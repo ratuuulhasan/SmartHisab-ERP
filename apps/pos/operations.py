@@ -6,7 +6,6 @@ from django.utils import timezone
 from rest_framework import serializers
 
 from apps.catalogue.models import Product
-from apps.tenants.models import Warehouse
 from .models import ProductTax, Register, SavedCart, Shift
 from .pricing import Cart, currency, price_cart, validated
 from .services import audit, own_shifts, scope, shift_cash, snapshot
@@ -48,7 +47,7 @@ def operate(user,session,business,branch,op,raw):
     form = {"register":NewRegister,"tax":TaxRule,"open":OpenShift,"close":CloseShift,"save":SaveCart}[op]
     data = validated(form,raw)
     if op == "register":
-        warehouse = get_object_or_404(Warehouse,business=ctx.business,branch=ctx.branch,pk=data["warehouse"])
+        warehouse = get_object_or_404(ctx.locations(),pk=data["warehouse"])
         if Register.objects.filter(warehouse=warehouse,name=data["name"]).exists():
             raise ValidationError("Register already exists at this warehouse.")
         row = Register.objects.create(business=ctx.business,warehouse=warehouse,name=data["name"],prefix=data["prefix"])
@@ -57,7 +56,7 @@ def operate(user,session,business,branch,op,raw):
         row,_ = ProductTax.objects.update_or_create(business=ctx.business,product=product,
                                                    defaults={"rate":data["rate"],"inclusive":data["inclusive"]})
     elif op == "open":
-        register = get_object_or_404(Register,business=ctx.business,warehouse__branch=ctx.branch,pk=data["register"])
+        register = get_object_or_404(Register,business=ctx.business,warehouse__in=ctx.locations(),pk=data["register"])
         if Shift.objects.filter(business=ctx.business,cashier=user,closed=None).exists() or Shift.objects.filter(register=register,closed=None).exists():
             raise ValidationError("Cashier or register already has an open shift.")
         row = Shift.objects.create(business=ctx.business,cashier=user,register=register,opening=data["opening"])

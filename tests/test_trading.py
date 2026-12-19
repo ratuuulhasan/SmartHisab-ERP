@@ -12,6 +12,7 @@ from django.utils import timezone
 
 from apps.authentication.models import User
 from apps.catalogue.models import Product, Unit, Variant
+from tests.warehouse_fixtures import assign_existing
 from apps.tenants.models import AccessEvent, Branch, BranchAccess, Membership, Role, Warehouse
 from apps.tenants.services import open_business
 from apps.trading import services
@@ -206,7 +207,7 @@ def test_grants_and_branch_visibility(shop, client):
     worker = User.objects.create_user("stockviewer@example.invalid")
     role = Role.objects.create(business=b,name="Stock reader",grants=["trade.view"])
     member = Membership.objects.create(business=b,user=worker,role=role)
-    BranchAccess.objects.create(business=b,branch=br,membership=member)
+    assign_existing(BranchAccess.objects.create(business=b,branch=br,membership=member))
     client.force_login(worker)
     session = client.session
     session.update({"business":b.pk,"branch":br.pk})

@@ -4,6 +4,7 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 
 |ID|State|Deliverable|
 |---|---|---|
+|P22-02|completed|Phase 22.2 warehouse grant migration, owner UI, scoped operations and regression suite. See WAREHOUSE_ACCESS.md and HANDOVER.md. Parent F05 open.|
 |P22-01|completed|Phase 22.1 inventory and resolution plan. Verify original wording, severity and dependencies against both registers. See PHASE_22_ISSUE_TRACKER.md.|
 |P21-R01|completed|Recover Phase 21 state, verify rc.3 archive, demo migration plan and disposable PostgreSQL and Chrome checks. See HANDOVER.md. Release approval remains blocked.|
 |P21-01|completed|Internal 1.0.0-rc.3 commercial review and operating documentation. See COMMERCIAL_RELEASE_REPORT.md.|
@@ -12,7 +13,7 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 |P20-02|blocked|Real-customer pilot requires the entry evidence in pilot/ACCEPTANCE.md, closure of critical and high security risks and separate written authorization. No customers enrolled.|
 |P18-01|completed|Local hardening, PostgreSQL regression, Chrome, deployment checks and 10/50/100 session measurements. Hosted release remains blocked under F01–F15.|
 |P17-01|completed|Six isolated operating cycles, independent control totals, access denials and Chrome evidence. See BUSINESS_SIMULATION_REPORT.md. Hosted release gates remain open.|
-|P16-08|pending|F05 warehouse access matrix and revocation regression. Confirm existing grant mapping and transfer authority.|
+|P16-08|completed|Local warehouse matrix and revocation checks delivered under P22-02. Hosted checks remain under F05.|
 |P16-07|completed|Label estimated churn and explain missing suspension history. P15-F10 remains open.|
 |P16-06|completed|Separate POS receipt permission and distinguish invoicing from delivery. P15-F05 and P15-F08 remain open.|
 |P16-05|completed|Owner-approved customer group pricing through POS and returns. P15-F06 locally verified.|

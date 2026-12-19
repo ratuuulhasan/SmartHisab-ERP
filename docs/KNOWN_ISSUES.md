@@ -1,5 +1,7 @@
 # Open issues
 
+P22-02 · F05 warehouse controls now have [local regression evidence](HANDOVER.md). Privileged MFA, independent verification and hosted proxy/session tests remain open. Removing a warehouse while a shift is open also removes the cashier’s close access. Plan reassignment and supervised reconciliation. Earlier descriptions of branch-only access refer to the pre-migration build.
+
 P22-01 · [Phase 22 inventory](PHASE_22_ISSUE_TRACKER.md) retains all 13 open findings. F01, F02, F03 and F15 require external evidence for closure. No change to severity or release decision.
 
 P21-R01 · 2026-12-19 · The local migration timeout cleared after starting the existing demo cluster. F05 remains High P0. Branch-scoped warehouse lists in apps/trading/views.py and lookups in apps/trading/services.py and apps/corrections/services.py cannot enforce distinct staff assignments within one branch. Existing tenant and branch regression results do not certify that separation. All 13 parent findings remain open.

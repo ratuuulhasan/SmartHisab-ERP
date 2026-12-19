@@ -12,6 +12,7 @@ from apps.catalogue.imports import read_rows
 from apps.catalogue.models import ProductImage
 from apps.catalogue.services import image_bytes
 from apps.integrations.models import Job, Mapping
+from tests.warehouse_fixtures import assign_existing
 from apps.tenants.models import Branch, BranchAccess, Membership, Role
 from apps.authentication.models import User
 from tests.test_catalogue import shops, create
@@ -86,7 +87,7 @@ def test_mapping_revocation_and_branch_scope(shop, client):
     member = Membership.objects.create(user=user, business=shop[1], role=role)
     other = Branch.objects.create(business=shop[1], name="Second")
     for branch in (shop[2], other):
-        BranchAccess.objects.create(business=shop[1], membership=member, branch=branch)
+        assign_existing(BranchAccess.objects.create(business=shop[1], membership=member, branch=branch))
     client.force_login(user)
     client.post("/switch/business/", {"id":shop[1].pk})
     assert client.post("/switch/branch/", {"business":shop[1].pk, "id":other.pk}).status_code == 302

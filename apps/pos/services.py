@@ -35,7 +35,7 @@ def audit(ctx, user, action, pk):
 
 
 def own_shifts(ctx, user):
-    return Shift.objects.filter(business=ctx.business, cashier=user, register__warehouse__branch=ctx.branch)
+    return Shift.objects.filter(business=ctx.business, cashier=user, register__warehouse__in=ctx.locations())
 
 
 def outstanding(receipt):
@@ -116,7 +116,7 @@ def _post(ctx,user,op,raw, *, exchange_credit=Decimal(0)):
     if prior:
         if prior.digest != digest or prior.operation != op:
             raise KeyConflict("Key already identifies another request.")
-        return prior.receipt
+        return get_object_or_404(ctx.documents(Document.objects.all()), pk=prior.pk).receipt
     shift = get_object_or_404(own_shifts(ctx,user).select_for_update(),pk=data["shift"],closed=None)
     source = draft = None
     rows = []
@@ -130,7 +130,7 @@ def _post(ctx,user,op,raw, *, exchange_credit=Decimal(0)):
             raise ValidationError("Prices changed. Review the refreshed total.")
     else:
         visible = Receipt.objects.all() if ctx.owner else Receipt.objects.filter(document__actor=user)
-        original = get_object_or_404(visible,business=ctx.business,document__branch=ctx.branch,
+        original = get_object_or_404(visible,business=ctx.business,document__in=ctx.documents(Document.objects.all()),
                                      document__operation="sale",document_id=data["invoice"])
         customer,source = original.document.contact, original.document
         total = money(data["cash"] + data["bank"])

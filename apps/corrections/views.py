@@ -14,7 +14,6 @@ from rest_framework.response import Response
 
 from apps.catalogue.models import Variant
 from apps.pos.services import outstanding, own_shifts
-from apps.tenants.models import Warehouse
 from apps.trading.models import Document
 from apps.trading.services import KeyConflict, account_due
 from config.api_errors import error_response
@@ -67,7 +66,7 @@ def create(request,business,branch,kind):
         raise PermissionDenied
     error = None
     key = request.POST.get("key") or uuid4()
-    locations = Warehouse.objects.filter(business=ctx.business,branch=ctx.branch)
+    locations = ctx.locations()
     token = None
     if kind=="count":
         warehouse = request.POST.get("warehouse") or request.GET.get("warehouse")
@@ -86,8 +85,8 @@ def create(request,business,branch,kind):
     variants = Variant.objects.filter(business=ctx.business).select_related("product").order_by("sku")
     return render(request,"corrections/form.html",{"ctx":ctx,"kind":kind,"label":KINDS[kind],"key":key,"error":error,
         "locations":locations,"token":token,
-        "destinations":Warehouse.objects.filter(business=ctx.business,branch__in=ctx.branches()).select_related("branch"),
-        "sources":Document.objects.filter(business=ctx.business,branch=ctx.branch,operation="receive" if kind=="purchase_return" else "sale").exclude(followups__operation="reverse").order_by("-pk"),
+        "destinations":ctx.locations(across=True).select_related("branch"),
+        "sources":Document.objects.filter(business=ctx.business,branch=ctx.branch,warehouse__in=ctx.locations(),operation="receive" if kind=="purchase_return" else "sale").exclude(followups__operation="reverse").order_by("-pk"),
         "variants":variants,"is_return":kind in RETURNS,"is_sale":kind in {"sale_return","exchange"}})
 
 
@@ -163,7 +162,7 @@ def sheet(request,business,branch,pk):
 @api_view(["GET"])
 def eligible(request,business,branch,pk):
     ctx = scope(request.user,request.session,business,branch)
-    source = get_object_or_404(Document.objects.filter(operation__in=["sale","receive"]).exclude(followups__operation="reverse"),
+    source = get_object_or_404(Document.objects.filter(warehouse__in=ctx.locations(),operation__in=["sale","receive"]).exclude(followups__operation="reverse"),
                                business=ctx.business,branch=ctx.branch,pk=pk)
     used = dict(source.return_allocations.values_list("variant_id").annotate(total=Sum("qty")))
     if source.operation=="sale":

@@ -1,5 +1,7 @@
 # Posting and commercial rules
 
+P22-02 · Owners retain all their business locations. Existing staff inherit the locations in assigned branches as of migration. Future staff and locations require explicit selection. Transfer actors need both locations on every transition. [Detailed rules](WAREHOUSE_ACCESS.md).
+
 P16-05 · Only a business owner with writable purchasing and catalogue access can assign or clear a customer price group in contact editing. An omitted field preserves the assignment. Staff with POS access select a customer, never a group or price. Eligible rules match business, variant, branch or global scope, assigned group or general audience, active dates and quantity. Prefer explicit branch, then group, then highest qualifying quantity, latest start and highest ID. Fall back to retail. Apply promotions and discounts before enforcing the minimum. Checkout recalculates and checks the expected total. Returns use the posted sale allocation even after reassignment.
 
 P16-04 · One newly posted POS sale consumes one usage unit for the active business term, including a restaurant or replacement sale posted through POS. A return does not refund usage. Holds, quotes, payment collections, retries and failed transactions consume none. Existing meter records remain intact. No retroactive billing for sales before this change. Unlimited plans track activity without a quota.

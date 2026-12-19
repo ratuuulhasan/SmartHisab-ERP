@@ -16,6 +16,7 @@ from apps.pos.operations import operate
 from apps.subscriptions.models import Account
 from apps.trading.models import ControlAccount, Document
 from apps.authentication.models import User
+from tests.warehouse_fixtures import assign_existing
 from apps.tenants.models import Branch, BranchAccess, Membership, Role
 from apps.trading.services import KeyConflict, account_due
 from tests.test_corrections import approved, manager, step
@@ -172,7 +173,7 @@ def test_view_scope_entitlements_and_cross_period_reversal(shop,client):
     reader = User.objects.create_user("reader@example.invalid")
     role = Role.objects.create(business=business,name="Book reader",grants=["books.view","trade.view"])
     member = Membership.objects.create(user=reader,business=business,role=role)
-    BranchAccess.objects.create(business=business,branch=branch,membership=member)
+    assign_existing(BranchAccess.objects.create(business=business,branch=branch,membership=member))
     other = Branch.objects.create(business=business,name="Other shop")
     client.force_login(reader)
     session = client.session

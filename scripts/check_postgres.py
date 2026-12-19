@@ -36,6 +36,9 @@ def main():
                 f"CREATE ROLE phase_one LOGIN CREATEDB PASSWORD '{password}';", text=True)
             run("createdb", "-O", "phase_one", "phase_one")
             env.update(PGDATABASE="phase_one", PGUSER="phase_one", PGPASSWORD=password)
+            if "--warehouse" in sys.argv:
+                run(sys.executable, "-m", "pytest", "-q", "tests/test_warehouse_access.py", "tests/test_tenants.py")
+                return
             if "--performance" in sys.argv:
                 run(sys.executable, "-m", "pytest", "-qs", "tests/performance_local.py")
                 return
@@ -93,6 +96,11 @@ def main():
                 "v=Variant.objects.get(sku='UPGRADE'); b=v.business; branch=Branch.objects.get(business=b)\n"
                 "with transaction.atomic():\n"
                 "    w=Warehouse.objects.create(business=b, branch=branch, name='Prior stockroom')\n"
+                "    from apps.tenants.models import BranchAccess, Membership\n"
+                "    from apps.authentication.models import User\n"
+                "    worker=User.objects.create_user('legacy-worker@example.invalid')\n"
+                "    member=Membership.objects.create(user=worker,business=b)\n"
+                "    BranchAccess.objects.create(business=b,branch=branch,membership=member)\n"
                 "    d=Document.objects.create(business=b, branch=branch, warehouse=w, actor=b.owner, "
                 "key=uuid4(), digest='a'*64, operation='opening', date=timezone.localdate(), total=12)\n"
                 "    Balance.objects.create(business=b,warehouse=w,variant=v,qty=3,value=12)\n"
@@ -131,6 +139,10 @@ def main():
                 "from apps.pos.models import Receipt\n"
                 "from apps.trading.models import Balance\n"
                 "from apps.corrections.models import Request\n"
+                "from apps.tenants.models import WarehouseAccess\n"
+                "grant=WarehouseAccess.objects.get()\n"
+                "assert grant.warehouse.name=='Prior stockroom' and grant.assignment.membership.user.email=='legacy-worker@example.invalid'\n"
+                "print('PASS existing branch assignment inherited prior warehouse')\n"
                 "from apps.tenants.models import Role\n"
                 "assert Role.objects.filter(name='Legacy cashier',grants=['pos.sell','pos.print']).count()==2\n"
                 "assert Role.objects.filter(name='Legacy accountant',grants=['books.view']).count()==2\n"

@@ -15,7 +15,7 @@ from apps.catalogue.models import Variant
 from apps.accounting.calendar import require_open
 from apps.subscriptions.policy import require_access
 from apps.tenants.context import resolve
-from apps.tenants.models import AccessEvent, Warehouse
+from apps.tenants.models import AccessEvent
 from .models import ControlAccount, Balance, Contact, Document, JournalTransfer, Movement, OrderLine, PostingEvent
 
 GRANTS = {"order": "purchase.order", "receive": "purchase.receive", "payment": "purchase.pay",
@@ -195,15 +195,15 @@ def _post(user, session, business, branch, operation, raw):
     if prior:
         if prior.digest != digest:
             raise KeyConflict("Posting key already used for a different command.")
-        return prior
+        return get_object_or_404(ctx.documents(Document.objects.all()), pk=prior.pk)
     source = warehouse = contact = None
     if "source" in data:
-        source = get_object_or_404(Document.objects.select_for_update(), business=ctx.business, branch=ctx.branch, pk=data["source"])
+        source = get_object_or_404(ctx.documents(Document.objects.all()).select_for_update(of=('self',)), pk=data["source"])
         if source.date > data["date"] or source.followups.filter(operation="reverse").exists():
             raise ValidationError("Invalid source date or reversed document.")
         warehouse, contact = source.warehouse, source.contact
     if "warehouse" in data:
-        warehouse = get_object_or_404(Warehouse, business=ctx.business, branch=ctx.branch, pk=data["warehouse"])
+        warehouse = get_object_or_404(ctx.locations(), pk=data["warehouse"])
     if "contact" in data:
         contact = get_object_or_404(Contact, business=ctx.business, pk=data["contact"],
                                     **({"customer": True} if operation == "opening_ar" else {"supplier": True}))

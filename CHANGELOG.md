@@ -1,5 +1,7 @@
 # Changelog
 
+2026-12-19 · P22-02 added owner-managed warehouse access, one-time legacy grant migration, two-ended transfer authorization and revocation tests. Review [upgrade instructions](docs/UPGRADE_GUIDE.md) before changing versions.
+
 2026-12-19 · P22-01 mapped all 13 remaining Phase 21 findings to acceptance criteria and proposed remediation order. Documentation only.
 
 2026-12-19 · P21-R01 verified the Phase 21 snapshot and local migration state after restarting the stopped demo PostgreSQL cluster. Recorded regression evidence and outstanding warehouse access work. No application, migration or release change.

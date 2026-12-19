@@ -2,6 +2,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.core.paginator import Paginator
 from django.http import Http404
+from apps.trading.models import Document
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.cache import never_cache
@@ -40,7 +41,7 @@ def home(request,business,branch):
         table("Follow-ups",["Lead","Due","Note","Completed"],FollowUp.objects.filter(**where).order_by("done","due","pk").values_list("lead__name","due","note","done"))
         data["profiles"] = Paginator(Profile.objects.filter(**where).select_related("contact","group").order_by("pk"),25).get_page(request.GET.get("profiles"))
     if "redeem" in actions:
-        rows = Benefit.objects.filter(**where,profile__isnull=False).order_by("-pk").values_list(
+        rows = Benefit.objects.filter(**where,document__in=ctx.documents(Document.objects.all()),profile__isnull=False).order_by("-pk").values_list(
             "document_id","profile__contact__name","kind","points","value")
         table("Customer reward ledger",["Document","Customer","Event","Points","BDT"],rows)
         if request.GET.get("wallet"):
@@ -56,7 +57,7 @@ def home(request,business,branch):
               "code","group__name","starts","ends","percent","active"))
     if "commission" in actions:
         table("Commission rules",["Employee","Percent"],CommissionRule.objects.filter(**where).order_by("pk").values_list("member__user__email","percent"))
-        table("Commission ledger",["Document","Employee","Net basis","Commission"],Benefit.objects.filter(**where,member__isnull=False).order_by("-pk").values_list(
+        table("Commission ledger",["Document","Employee","Net basis","Commission"],Benefit.objects.filter(**where,document__in=ctx.documents(Document.objects.all()),member__isnull=False).order_by("-pk").values_list(
               "document_id","member__user__email","basis","value"))
     if "schedule" in actions:
         table("Notification history",["ID","Template","Due","Status","Attempts"],Delivery.objects.filter(**where).order_by("-pk").values_list(

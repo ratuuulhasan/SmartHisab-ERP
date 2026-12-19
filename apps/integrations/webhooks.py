@@ -15,7 +15,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 from .adapters import Conflict
 from .models import Connection
-from .services import enqueue, scope
+from .services import enqueue, branch_scope
 
 
 def verify(provider, headers, body, secret):
@@ -78,7 +78,7 @@ def receive(request, provider, ident):
             raise RequestDataTooBig
         if not verify(provider, request.headers, body, secret.encode()):
             raise PermissionDenied
-        scope(c.operator, {"business": c.branch.business_id, "branch": c.branch_id}, c.branch.business_id, c.branch_id)
+        branch_scope(c.operator, {"business": c.branch.business_id, "branch": c.branch_id}, c.branch.business_id, c.branch_id)
         data = json.loads(body)
         if provider == "woo":
             payload = order(data)

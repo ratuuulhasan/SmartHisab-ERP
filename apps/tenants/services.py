@@ -5,7 +5,7 @@ from django.shortcuts import get_object_or_404
 from apps.authentication.models import User
 from apps.subscriptions.policy import onboard, check_mutation, policy
 from .context import resolve
-from .models import AccessEvent, Branch, BranchAccess, Business, Grant, Membership, Role, Warehouse
+from .models import AccessEvent, Branch, BranchAccess, Business, Grant, Membership, Role, Warehouse, WarehouseAccess
 
 
 def save_record(record):
@@ -63,9 +63,25 @@ def _change_record(ctx, action, values, target):
             raise PermissionDenied
         member, _ = Membership.objects.update_or_create(business=ctx.business, user=account,
                                                        defaults={"role": role, "active": values["active"]})
+        selected = {w.pk for w in values.get("warehouses", ())}
+        can_assign = manage_branches and policy(ctx.business).permits("warehouse")
+        if selected and not can_assign:
+            raise PermissionDenied
         if manage_branches:
-            BranchAccess.objects.filter(business=ctx.business, membership=member).delete()
-            BranchAccess.objects.bulk_create([BranchAccess(business=ctx.business, membership=member, branch=b) for b in allowed])
+            assignments = BranchAccess.objects.filter(business=ctx.business, membership=member)
+            assignments.exclude(branch_id__in=requested).delete()
+            by_branch = {b.pk: assignments.get_or_create(
+                business=ctx.business, membership=member, branch=b)[0] for b in allowed}
+            if can_assign:
+                locations = list(ctx.locations(across=True).filter(pk__in=selected, branch_id__in=requested))
+                if len(locations) != len(selected):
+                    raise ValidationError("Select warehouses only in the assigned branches.")
+                grants = WarehouseAccess.objects.filter(business=ctx.business, assignment__in=assignments)
+                grants.exclude(warehouse_id__in=selected).delete()
+                WarehouseAccess.objects.bulk_create([
+                    WarehouseAccess(business=ctx.business, branch_id=w.branch_id,
+                                    assignment=by_branch[w.branch_id], warehouse=w)
+                    for w in locations], ignore_conflicts=True)
         return member
 
     operation = "edit" if target else "create"
@@ -77,7 +93,7 @@ def _change_record(ctx, action, values, target):
     else:
         if ctx.branch is None:
             raise ValidationError("Select a branch first.")
-        rows = Warehouse.objects.filter(business=ctx.business, branch=ctx.branch)
+        rows = ctx.locations()
         record = get_object_or_404(rows, pk=target) if target else Warehouse(business=ctx.business, branch=ctx.branch)
     record.name = values["name"]
     save_record(record)

@@ -13,9 +13,8 @@ from rest_framework.response import Response
 
 from apps.catalogue.models import Product
 from apps.catalogue.selectors import selling_price, variants
-from apps.tenants.models import Warehouse
 from apps.subscriptions.policy import policy
-from apps.trading.models import Contact
+from apps.trading.models import Contact, Document
 from apps.trading.services import KeyConflict
 from config.api_errors import error_response
 from .models import Receipt, Register, SavedCart
@@ -29,15 +28,17 @@ def station(request,business,branch):
     ctx = scope(request.user,request.session,business,branch)
     shifts = own_shifts(ctx,request.user)
     active = shifts.filter(closed=None).first()
-    drafts = SavedCart.objects.filter(business=ctx.business,branch=ctx.branch,cashier=request.user)
-    receipts = Receipt.objects.filter(business=ctx.business,document__branch=ctx.branch)
+    drafts = SavedCart.objects.filter(
+        Q(invoice__isnull=True) | Q(invoice__in=ctx.documents(Document.objects.all())),
+        business=ctx.business, branch=ctx.branch, cashier=request.user)
+    receipts = Receipt.objects.filter(business=ctx.business,document__in=ctx.documents(Document.objects.all()))
     if not ctx.owner:
         receipts = receipts.filter(document__actor=request.user)
     return render(request,"pos/station.html",{"ctx":ctx,"shift":active,"expected":shift_cash(active) if active else None,
         "last":shifts.exclude(closed=None).order_by("-closed").first(), "setup":ctx.allows("pos.setup"),
         "rewards":policy(ctx.business).permits("rewards","write"),
-        "can_print":ctx.allows("pos.print"), "discounts":ctx.allows("pos.discount"), "registers":Register.objects.filter(business=ctx.business,warehouse__branch=ctx.branch),
-        "warehouses":Warehouse.objects.filter(business=ctx.business,branch=ctx.branch),
+        "can_print":ctx.allows("pos.print"), "discounts":ctx.allows("pos.discount"), "registers":Register.objects.filter(business=ctx.business,warehouse__in=ctx.locations()),
+        "warehouses":ctx.locations(),
         "customers":Contact.objects.filter(business=ctx.business,customer=True).order_by("name"),
         "products":Product.objects.filter(business=ctx.business,active=True).order_by("name") if ctx.allows("pos.setup") else [],
         "drafts":Paginator(drafts.order_by("-pk"),25).get_page(request.GET.get("draft_page")),
@@ -108,7 +109,7 @@ def receipt(request,business,branch,pk,paper):
         raise PermissionDenied
     if paper not in {"58mm","80mm","a4"}:
         raise Http404
-    rows = Receipt.objects.filter(business=ctx.business,document__branch=ctx.branch)
+    rows = Receipt.objects.filter(business=ctx.business,document__in=ctx.documents(Document.objects.all()))
     if not ctx.owner:
         rows = rows.filter(document__actor=request.user)
     row = get_object_or_404(rows,document_id=pk)

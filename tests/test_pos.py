@@ -14,6 +14,7 @@ from apps.catalogue.models import Attribute, Component, Option, PriceRule, Produ
 from apps.pos.models import Receipt, SavedCart
 from apps.pos.operations import operate
 from apps.pos.services import outstanding, post, shift_cash
+from tests.warehouse_fixtures import assign_existing
 from apps.tenants.models import Branch, BranchAccess, Membership, Role
 from apps.trading.models import Balance, Document, Movement, PostingEvent
 from apps.trading.services import KeyConflict, credit_available
@@ -177,7 +178,7 @@ def test_credit_price_scope_and_stock_checks(shop,counter,client):
     user = User.objects.create_user("seller@example.invalid")
     role = Role.objects.create(business=shop[1],name="Seller",grants=["pos.sell"])
     member = Membership.objects.create(business=shop[1],user=user,role=role)
-    BranchAccess.objects.create(business=shop[1],membership=member,branch=shop[2])
+    assign_existing(BranchAccess.objects.create(business=shop[1],membership=member,branch=shop[2]))
     client.force_login(user)
     session = client.session
     session.update(ctx[1])
@@ -224,7 +225,7 @@ def test_last_units_concurrent_checkouts(shop,counter,same_key):
     other = User.objects.create_user("second@example.invalid")
     role = Role.objects.create(business=shop[1],name="Till staff",grants=["pos.sell"])
     membership = Membership.objects.create(business=shop[1],user=other,role=role)
-    BranchAccess.objects.create(business=shop[1],membership=membership,branch=shop[2])
+    assign_existing(BranchAccess.objects.create(business=shop[1],membership=membership,branch=shop[2]))
     ctx = context(shop)
     register = operate(*ctx,"register",{"name":"Second","warehouse":shop[3].pk})
     second = operate(other,*ctx[1:],"open",{"register":register.pk,"opening":"0"})

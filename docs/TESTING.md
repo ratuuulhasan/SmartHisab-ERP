@@ -1,5 +1,7 @@
 # Verification strategy
 
+P22-02 · Run `python scripts/check_postgres.py --warehouse` on a configured development machine. The full audit also tests upgrade inheritance. See [warehouse checks](WAREHOUSE_ACCESS.md).
+
 P21-01 · [Final local verification](COMMERCIAL_RELEASE_REPORT.md) covers PostgreSQL, deployment, migration, restore, Chrome and dependency checks. Preserve the distinction between synthetic acceptance and real customer operation.
 
 P20-01 · See [pilot cases PT01–PT09](PILOT_TEST_PLAN.md) and [daily reconciliation](pilot/DAILY_CLOSE.md). A synthetic regression, browser run or historical simulation cannot count as customer acceptance.

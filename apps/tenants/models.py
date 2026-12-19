@@ -103,6 +103,15 @@ class BranchAccess(Owned):
         constraints = [models.UniqueConstraint(fields=["membership", "branch"], name="branch_access_once")]
 
 
+class WarehouseAccess(Owned):
+    assignment = models.ForeignKey(BranchAccess, on_delete=models.CASCADE)
+    warehouse = models.ForeignKey(Warehouse, on_delete=models.CASCADE)
+    branch = models.ForeignKey(Branch, on_delete=models.CASCADE)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["assignment", "warehouse"], name="warehouse_access_once")]
+
+
 class AccessEvent(models.Model):
     business = models.ForeignKey(Business, on_delete=models.PROTECT)
     actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)

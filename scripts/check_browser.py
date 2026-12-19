@@ -43,7 +43,10 @@ def main():
         reviewer = User.objects.create_user("reviewer@example.invalid", password)
         role = Role.objects.create(business=first,name="Returns supervisor",grants=["correct.approve","correct.post"])
         member = Membership.objects.create(business=first,user=reviewer,role=role)
-        BranchAccess.objects.create(business=first,membership=member,branch=branch)
+        from apps.tenants.models import WarehouseAccess
+        assignment = BranchAccess.objects.create(business=first,membership=member,branch=branch)
+        WarehouseAccess.objects.create(business=first, branch=branch, assignment=assignment,
+                                       warehouse=Warehouse.objects.get(branch=branch))
         other = open_business(User.objects.create_user("other@example.invalid"), "Private shop")
         from django.conf import settings
         from apps.signup.models import Offer

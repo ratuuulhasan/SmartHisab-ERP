@@ -55,7 +55,11 @@ def report(ctx,kind,start,end,*,all_branches=False,account="",contact=None,lazy_
         raise ValidationError("Unknown chart account.")
     docs = Document.objects.filter(business=ctx.business,date__lte=end,postingevent__isnull=False)
     if not all_branches:
-        docs = docs.filter(branch=ctx.branch)
+        if kind in ("inventory", "dashboard"):
+            docs = ctx.documents(docs)
+        else:
+            ctx.require_full_branch()
+            docs = docs.filter(branch=ctx.branch)
     if kind=="inventory":
         items = stock_items(docs)
         return [{"title":"Stock by item","headings":["Warehouse","SKU","Product","Quantity","Stock value"],

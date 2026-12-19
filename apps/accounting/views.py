@@ -70,6 +70,8 @@ def results(ctx,kind,query,*,lazy_rows=False):
         filters.branch_label = ctx.branch.name
     if args.get("all_branches"):
         filters.branch_label = ui("All branches")
+    if not ctx.full_branch():
+        filters.branch_label += f" ({ui('Assigned warehouses only')})"
     return filters,report(ctx,kind,lazy_rows=lazy_rows,**args)
 
 
@@ -103,9 +105,12 @@ def report_snapshot(view):
                     cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
             ctx = services.scope(request.user, request.session, business, branch)
             allowed = set(ctx.branches().values_list("pk", flat=True))
+            locations = set(ctx.locations(across=True).values_list("pk", flat=True)) if not ctx.owner else set()
             response = view(request, business, branch, kind, ctx)
         # A membership, branch grant or subscription may have changed while reading.
         fresh = services.scope(request.user, request.session, business, branch)
+        if locations and not locations.issubset(fresh.locations(across=True).values_list("pk", flat=True)):
+            raise PermissionDenied
         if (ctx.owner != fresh.owner or not allowed.issubset(fresh.branches().values_list("pk", flat=True))
                 or (request.GET.get("selected_branch") and not policy(fresh.business).permits("branch")
                     and request.GET["selected_branch"] != str(branch))):
@@ -134,7 +139,11 @@ def books(request,business,branch,kind,ctx):
             if available:
                 query[key] = page.number + (1 if direction=="next" else -1)
                 t[direction] = query.urlencode()
-    return render(request,"accounting/books.html",{"ctx":ctx,"reports":REPORTS,"actions":actions,"title":REPORTS[kind],
+    reports = REPORTS
+    if not ctx.full_branch():
+        actions = {}
+        reports = {name: REPORTS[name] for name in ("dashboard", "inventory")}
+    return render(request,"accounting/books.html",{"ctx":ctx,"reports":reports,"actions":actions,"title":REPORTS[kind],
         "kind":kind,"series":series,"export_formats":("csv","xlsx","pdf","print"),"can_export":ctx.allows("books.export") and policy(ctx.business).permits("accounting","export"),
         "filters":filters,"tables":tables,"periods":Period.objects.filter(business=ctx.business).order_by("-start") if ctx.owner else []})
 

@@ -114,6 +114,8 @@ def test_serial_transfer_and_reversal(shop, manager):
     otherdoc = trade(shop,"opening",warehouse=shop[3].pk,lines=[line(other,1,3)],tracking="B|SN3|1")
     trade(shop,"reverse",source=otherdoc.pk)
     dest = Warehouse.objects.create(branch=shop[2],business=shop[1],name="Second")
+    from tests.warehouse_fixtures import assign
+    assign(shop[1].membership_set.get(user=manager), dest)
     req = approved(shop,manager,"transfer",[line(v,1)],destination=dest.pk,tracking="A|SN1|1")
     step(shop,"dispatch",req)
     unit = Identity.objects.get(code="SN1")

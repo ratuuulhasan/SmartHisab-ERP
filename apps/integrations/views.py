@@ -11,7 +11,7 @@ from django.utils import timezone
 from apps.tenants.models import AccessEvent
 from .adapters import Conflict
 from .models import Connection, Job, Mapping, MockObject
-from .services import CONNECTION_TYPES, OPERATIONS, connect, enqueue, reconcile_message, scope, submit
+from .services import CONNECTION_TYPES, OPERATIONS, connect, enqueue, reconcile_message, branch_scope, submit
 
 
 class Action(forms.Form):
@@ -33,7 +33,7 @@ def revision(payload):
 def mapping_detail(request, business, branch, pk):
     write = request.method == "POST"
     with transaction.atomic():
-        ctx = scope(request.user, request.session, business, branch, "write" if write else "read", lock=write)
+        ctx = branch_scope(request.user, request.session, business, branch, "write" if write else "read", lock=write)
         rows = Mapping.objects.select_for_update() if write else Mapping.objects.all()
         row = get_object_or_404(rows, pk=pk, connection__branch=ctx.branch)
         remote = MockObject.objects.select_for_update().filter(connection=row.connection, kind=row.kind,
@@ -54,14 +54,14 @@ def mapping_detail(request, business, branch, pk):
 @require_http_methods(["GET", "POST"])
 def workspace(request, business, branch):
     write = request.method == "POST"
-    ctx = scope(request.user, request.session, business, branch, "write" if write else "read")
+    ctx = branch_scope(request.user, request.session, business, branch, "write" if write else "read")
     form = Action(request.POST if write else None, initial={"key": uuid4()})
     if write and form.is_valid():
         data = form.cleaned_data
         op, provider = data["action"], data["provider"]
         try:
             with transaction.atomic():
-                ctx = scope(request.user, request.session, business, branch, lock=True)
+                ctx = branch_scope(request.user, request.session, business, branch, lock=True)
                 if op == "connect":
                     connect(ctx, provider)
                 elif op in ("disable", "enable"):

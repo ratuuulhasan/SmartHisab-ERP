@@ -77,7 +77,7 @@ def set_rule(ctx, data):
 def case_action(ctx, op, data):
     if op == "case":
         sale = get_object_or_404(Trace, identity__business=ctx.business, identity__unique_unit=True,
-            identity__code=data["identifier"].upper(), document__branch=ctx.branch, document__operation="sale",
+            identity__code=data["identifier"].upper(), document__branch=ctx.branch, document__warehouse__in=ctx.locations(), document__operation="sale",
             document_id=data["sale"])
         latest = Trace.objects.filter(identity=sale.identity).order_by("-pk").first()
         if latest != sale or (data["kind"] == "warranty" and (not sale.warranty_until or sale.warranty_until < timezone.localdate())):
@@ -87,7 +87,7 @@ def case_action(ctx, op, data):
         case = ServiceCase.objects.create(branch=ctx.branch, sale=sale.document, identity=sale.identity,
                                           kind=data["kind"], problem=data["note"])
     else:
-        case = get_object_or_404(ServiceCase, branch=ctx.branch, pk=data["case"])
+        case = get_object_or_404(ServiceCase, branch=ctx.branch, sale__warehouse__in=ctx.locations(), pk=data["case"])
         if data["state"] not in {"open": ("assessed", "declined"), "assessed": ("repairing", "ready", "declined"),
                                  "repairing": ("ready",), "ready": ("closed",), "declined": ("closed",)}.get(case.state, ()):
             raise ValidationError("Invalid service transition.")
@@ -159,6 +159,12 @@ def command(user, session, business, branch, op, raw):
     if previous:
         if previous.actor_id != user.pk or previous.digest != digest:
             raise KeyConflict("Request key already used.")
+        if op in ("case", "progress"):
+            get_object_or_404(ServiceCase, branch=ctx.branch, pk=previous.target,
+                              sale__warehouse__in=ctx.locations())
+        if op == "bill":
+            get_object_or_404(Ticket, table__branch=ctx.branch, pk=previous.target,
+                              invoice__warehouse__in=ctx.locations())
         return previous
     if op == "setup":
         row = configure(ctx, data)
