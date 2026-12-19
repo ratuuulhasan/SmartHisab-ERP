@@ -1,4 +1,6 @@
-# Project status · 2026-12-14
+# Project status · 2026-12-19
+
+P21-R01 · Recovery verified at 5f06285. **NOT READY**. The stopped loopback demo is available again. No migration or application repair was needed. 223 tests passed in 283.79 seconds and 23 Chrome workflows passed. Restore, eight cron commands, prior-code rollback reads, Passenger, HTTPS redirect, static assets and log redaction passed locally. Deployment warnings security.W005 and security.W021 remain pending domain review. See [handover](HANDOVER.md). P21-02 remains blocked by 13 findings including seven P0 gates. Next action is owner agreement on P16-08 before changing warehouse permissions.
 
 P21-01 · 2026-12-14 · **NOT READY**. [Commercial release review](COMMERCIAL_RELEASE_REPORT.md) prepared for internal package 1.0.0-rc.3. Local regression passed 223 PostgreSQL tests and 23 Chrome workflows. Deployment checks retain W005 and W021. No application or schema change. [Thirteen parent findings](FINAL_KNOWN_ISSUES.md) remain open, seven at P0. No professional legal approval or real pilot acceptance was documented. Next P16-08 under F05. No tag, public release or deployment.
 

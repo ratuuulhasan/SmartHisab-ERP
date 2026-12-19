@@ -1,5 +1,7 @@
 # Decision record
 
+P21-R01 · Preserve the original rc.3 evaluation archive at 5f06285. Recovery evidence belongs in follow-up documentation. Keep existing permissions unchanged until the warehouse matrix is agreed.
+
 P21-01 · Use 1.0.0-rc.3 as the next internal source package identifier after rc.2. Keep the commercial gate closed. A routine documentation commit does not create a version tag. Keep customer evidence, keys, approvals and deployment settings outside the archive.
 
 P20-01 · Propose a staged, single-branch shadow pilot starting with one business, at most three sequentially, with five reviewed trading days per business. These are proposals pending approval. Keep completed forms private and issue funds, stock and official receipts once through the agreed system.

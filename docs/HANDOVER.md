@@ -1,4 +1,16 @@
-# Engineering handover · Phase 21 · 2026-12-14
+# Engineering handover · Phase 21 · 2026-12-19
+
+## P21-R01 recovery
+
+Local main and GitHub main matched 5f06285 at intake. Both diffs and the untracked list were empty. Only Markdown changed since d65ce49. The rc.3 ZIP matched its SHA-256 companion, commit comment and 411 tracked paths. CRC validation passed. Keep it tied to 5f06285. This recovery changes six continuity files only. No release tag or deployment.
+
+The first migration plan timed out while the existing demo cluster was stopped. Started it on 127.0.0.1 port 59233 using its existing data directory. With the local demo environment and virtual environment loaded, `python manage.py migrate --plan` showed no pending operations, `python manage.py makemigrations --check --dry-run` found no model drift and both `python manage.py check` and `python -m pip check` passed. No reset or reseed.
+
+Repeat with `python scripts/check_postgres.py --audit --rollback` and `python scripts/check_browser.py` with CHROME_BIN set to installed Chrome. 223 tests passed in 283.79 seconds and 23 Chrome workflows passed. Restore, eight cron commands, prior-code rollback reads, Passenger, HTTPS redirect, static assets and log redaction passed locally. Deployment warnings security.W005 and security.W021 remain pending domain review. These checks use disposable PostgreSQL databases.
+
+The marker scan in apps, config, scripts, tests and templates found inherited model classes, exception types and a provider protocol declaration. No interrupted implementation surfaced. Trading warehouse choices and posting still use business and branch scope. Correction transfers select destinations from accessible branches. Confirm owner rights, legacy assignments, unassigned staff and transfer authority under P16-08. Then test same-branch restrictions and revocation in views, APIs, exports and queued jobs before reassessment.
+
+## Previous assessment
 
 P21-01 · 2026-12-14 · **NOT READY**. [Commercial release review](COMMERCIAL_RELEASE_REPORT.md) prepared for internal package 1.0.0-rc.3. Local regression passed 223 PostgreSQL tests and 23 Chrome workflows. Deployment checks retain W005 and W021. No application or schema change. [Thirteen parent findings](FINAL_KNOWN_ISSUES.md) remain open, seven at P0. No professional legal approval or real pilot acceptance was documented. Next P16-08 under F05. No tag, public release or deployment.
 

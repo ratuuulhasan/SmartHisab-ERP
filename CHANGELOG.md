@@ -1,5 +1,7 @@
 # Changelog
 
+2026-12-19 · P21-R01 verified the Phase 21 snapshot and local migration state after restarting the stopped demo PostgreSQL cluster. Recorded regression evidence and outstanding warehouse access work. No application, migration or release change.
+
 2026-12-14 · P21-01 prepared 1.0.0-rc.3 internal evaluation documents, operating manuals, release assessment and outstanding issue list. No code, schema, authorization or deployment changes.
 
 2026-12-14 · P20-01 added the controlled pilot plan, Bengali user guides, daily reconciliation, support and incident procedures, blank forms and a findings register. No real pilot started.
