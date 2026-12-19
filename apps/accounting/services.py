@@ -1,4 +1,6 @@
 import calendar
+from dataclasses import dataclass
+from functools import cached_property
 from collections.abc import Mapping
 import hashlib
 import json
@@ -12,8 +14,8 @@ from django.shortcuts import get_object_or_404
 from django.utils import timezone
 
 from apps.pos.services import outstanding
-from apps.subscriptions.policy import require_access
-from apps.tenants.context import resolve
+from apps.subscriptions.policy import Policy, require_access
+from apps.tenants.context import TenantContext, resolve
 from apps.tenants.models import AccessEvent
 from apps.trading.models import ControlAccount, Document, JournalTransfer, PostingEvent
 from apps.trading.services import ACCOUNTS, KeyConflict, account_due, check_allocation_date
@@ -25,19 +27,38 @@ from .models import AccountDetail, BankMatch, FiscalYear, Memo, Period, Statemen
 SETUP = {"year","lock","close","account","archive"}
 
 
-def scope(user, session, business, branch, op=None, *, lock=False, export=False):
+@dataclass(frozen=True)
+class ReportContext(TenantContext):
+    """Cache only within a single report read. Revalidation gets a new context."""
+    subscription: Policy
+
+    @cached_property
+    def visible_branches(self):
+        return {b.pk: b for b in self.branches()}
+
+    @cached_property
+    def complete(self):
+        return super().full_branch()
+
+    def full_branch(self):
+        return self.complete
+
+
+def scope(user, session, business, branch, op=None, *, lock=False, export=False, snapshot=False):
     ctx = resolve(user, session, lock=lock)
     if ctx.business.pk!=business or not ctx.branch or ctx.branch.pk!=branch or not ctx.allows("books.view"):
         raise PermissionDenied
     if export and not ctx.allows("books.export"):
         raise PermissionDenied
-    require_access(ctx.business,"accounting","export" if export else "write" if op else "read")
+    subscription = require_access(ctx.business,"accounting","export" if export else "write" if op else "read")
     if op:
         ctx.require_full_branch()
     if op in SETUP and not ctx.owner:
         raise PermissionDenied
     if op and op not in SETUP and not ctx.allows("books.bank" if op=="reconcile" else "books.post"):
         raise PermissionDenied
+    if snapshot:
+        return ReportContext(ctx.membership, ctx.branch, subscription)
     return ctx
 
 

@@ -50,8 +50,17 @@ def main():
             if "--warehouse" in sys.argv:
                 run(sys.executable, "-m", "pytest", "-q", "tests/test_warehouse_access.py", "tests/test_tenants.py")
                 return
-            if "--performance" in sys.argv:
-                run(sys.executable, "-m", "pytest", "-qs", "tests/performance_local.py")
+            if "--report-checks" in sys.argv:
+                run(sys.executable, "-m", "pytest", "-q", "tests/test_pos.py", "tests/test_reporting.py",
+                    "tests/test_phase18.py", "tests/test_phase15_audit.py", "tests/test_contracts.py",
+                    "tests/test_subscriptions.py", "tests/test_warehouse_access.py")
+                return
+            if "--hot-paths" in sys.argv:
+                run(sys.executable, "-m", "pytest", "-qs", "tests/performance_local.py::test_hot_paths")
+                return
+            if "--performance" in sys.argv or "--repeat-ten" in sys.argv:
+                env["PERF_REPEAT_TEN"] = "1" if "--repeat-ten" in sys.argv else "0"
+                run(sys.executable, "-m", "pytest", "-qs", "tests/performance_local.py::test_local_capacity")
                 return
             if "--simulation" in sys.argv:
                 run(sys.executable, "-m", "pytest", "-qs", "tests/test_business_simulation.py")

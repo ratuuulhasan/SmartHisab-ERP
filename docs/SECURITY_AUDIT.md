@@ -1,5 +1,7 @@
 # Phase 18 security and reliability audit
 
+P22-05 · Revalidate scoped grants and subscription policy before sending completed exports. Close temporary responses on denied access. Verify OS temporary directory isolation, quotas, cleanup and private file delivery before deployment. Session authentication remains required. No external token lifecycle added.
+
 P22-04 · Local PostgreSQL regressions cover malformed and unsealed journals, duplicate and incorrect reversals, closed periods and invalid bank references. [Scope](ACCOUNTING_CONTROLS.md). Independent audit remains pending.
 
 P22-03 · Supersedes the privileged MFA gap in the historical table for local execution. [Second-factor controls](MFA.md) protect both password entry points, reject stale sessions on elevation and serialize counter and recovery consumption. Two concurrent submissions of the same recovery code produced one 200 and one 403. Final local checks passed 240 PostgreSQL tests in 246.90 seconds, 16 focused checks also run separately and 24 Chrome workflows. No hosted or independent acceptance.

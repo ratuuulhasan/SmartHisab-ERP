@@ -1,5 +1,7 @@
 # Phase 22 issue tracker
 
+P22-05 · F11 High P0 remains open. [Performance measurements](PERFORMANCE_REPORT.md) compare 68ead02 to local changes. No approval for hosting, deployment or external clients. PostgreSQL passed 261 tests in 283.35s, including 56 focused checks also run separately. Chrome passed 24 workflows. Restore, prior-code reads, eight cron commands, Passenger import, HTTPS redirect, static assets and log redaction passed locally. No migration drift. HSTS warnings W005 and W021 await domain review.
+
 P22-04 · [Accounting controls](ACCOUNTING_CONTROLS.md) verified locally. PostgreSQL passed 254 tests in 325.02s, including 24 focused tests also run separately. Chrome passed 24 workflows. Restore, prior-code reads, eight cron commands, Passenger, static assets, HTTPS redirect and log redaction passed locally. No migration drift. Deployment warnings W005 and W021 await domain review. F07 High P0 remains open for finance rules and independent sign-off. All 13 parent items remain open.
 
 P22-03 · F05 MFA implemented and tested locally. [Enrollment and recovery](MFA.md). All 13 parent items remain open.
@@ -10,7 +12,7 @@ P22-02 · [Warehouse access](WAREHOUSE_ACCESS.md) implemented and tested locally
 
 All 13 open parent findings were located. Seven High P0 findings block exposure, four Medium P1 findings gate their workflows and two Medium P2 findings depend on advertised scope. No Critical parent was recorded. Zero closures in this review. F04 and F06 retain local acceptance and stay outside this count. W005 and W021 belong to host review. No Phase 19 approval inferred.
 
-The [Phase 21 register](FINAL_KNOWN_ISSUES.md) supplies the original wording and closure evidence. The [Phase 15 tasks](FINAL_FIX_TASKS.md) supply dependencies, owners and detailed criteria. See the [initial audit](FINAL_AUDIT_REPORT.md), [commercial decision](COMMERCIAL_RELEASE_REPORT.md), [security review](SECURITY_AUDIT.md), [performance results](PERFORMANCE_REPORT.md) and [pilot register](pilot/FINDINGS.md). Evidence is from earlier phases unless marked P22-02 or P22-03. Root causes describe observed coverage gaps where operational causes remain unknown.
+The [Phase 21 register](FINAL_KNOWN_ISSUES.md) supplies the original wording and closure evidence. The [Phase 15 tasks](FINAL_FIX_TASKS.md) supply dependencies, owners and detailed criteria. See the [initial audit](FINAL_AUDIT_REPORT.md), [commercial decision](COMMERCIAL_RELEASE_REPORT.md), [security review](SECURITY_AUDIT.md), [performance results](PERFORMANCE_REPORT.md) and [pilot register](pilot/FINDINGS.md). Evidence is from earlier phases unless marked with a Phase 22 task ID. Root causes describe observed coverage gaps where operational causes remain unknown.
 
 ## Proposed work order
 
@@ -28,7 +30,7 @@ The [Phase 21 register](FINAL_KNOWN_ISSUES.md) supplies the original wording and
 12. **F12** · HR, CRM and optional industry modules
 13. **F15** · Release governance and pilot
 
-Warehouse and MFA remediation have local evidence. Proposed next work is F07 posting integrity subject to further instruction. Collect external prerequisites early. F01 must precede hosted F03 and F02 verification. F15 remains last regardless of priority. Work one bounded change at a time and attach regression results before closing any item. Separate authorization is required for deployment and pilot activity.
+Warehouse, MFA, posting controls and performance have local evidence. F11 needs agreed budgets and authorized staging. Stop at Phase 22.5. Collect external prerequisites early. F01 must precede hosted F03 and F02 verification. F15 remains last regardless of priority. Work one bounded change at a time and attach regression results before closing any item. Separate authorization is required for deployment and pilot activity.
 
 ## Evidence and acceptance
 
@@ -69,6 +71,8 @@ Warehouse and MFA remediation have local evidence. Proposed next work is F07 pos
 - Dependencies and remaining blockers — API consumers and agreed latency targets. Database and API owners verify agreed latency, memory, worker limits, concurrent posting, access revocation and client authentication
 - Acceptance criteria — Document bounded ledger pagination. With 31 rows and size 25 return 25 and 6 distinct rows in stable order. Keep authorized full exports separate. Measure memory and concurrent posting during reports. Reduce lock duration without exposing stale permissions. Verify API schema, authentication and private response headers.
 - Test evidence — P16-03 split 31 ledger rows into 25 and 6. Phase 21 local 100-session p95 was 11841.2 ms. No hosted threshold accepted.
+- P22-05 · 800 requests per build with zero errors. SQL/request 20.2 → 15.6. At 100 sessions p95 9122.0 → 8312.4 ms. At ten sessions the first pass regressed and repeat measurements overlapped. 40-line preview 170 → 12 SQL statements. Concurrent post during a one-second export pause 1093.65 → 42.15 ms. CSV writer peak traced bytes 21,412,194 → 674,925. Tested access revocation, full exports, contract routing, private headers and ledger paging.
+- Remaining work · Agree hosted limits and external API credential lifecycle. Validate temporary storage, large PDF and print workloads, concurrent checkout under load and partial warehouse assignments on authorized staging.
 
 ### F01 · High P0 · Blocked
 

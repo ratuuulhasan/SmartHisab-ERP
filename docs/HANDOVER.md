@@ -1,4 +1,26 @@
-# Engineering handover · Phase 22.4 · 2026-12-19
+# Engineering handover · Phase 22.5 · 2026-12-19
+
+## P22-05 · F11 performance
+
+Started from clean main at 68ead02. Reviewed AGENTS, issue tracker, status, backlog, handover, prior performance measurements and the books API contract. Changed cart pricing and variant selection, subscription lookup, report context, filters, snapshot handling, download writers, legacy JSON generation, the local benchmark runner, regression tests and operating documentation. No schema or dependency change. No data reset or deployment. The localhost demo passed Django and migration checks. Reloaded the loopback server and verified public home, authenticated entry points and denial of anonymous warehouse access.
+
+P22-05 · [Performance](PERFORMANCE_REPORT.md) measured locally from 68ead02. Average SQL per request fell from 20.2 to 15.6. With ten active slots and 100 queued or active sessions, p95 fell from 9122.0 to 8312.4 ms. Ten-session results varied. F11 High P0 remains open. Initial profiling fixture hit a duplicate combination constraint before measurement. Recreated distinct synthetic products in the test fixture and reran the baseline before editing application code. 800 successful requests per build and 300 additional ten-session requests. The 40-line preview went from 170 queries to 12. The one-line median increased from 24.93 to 28.83 ms. Compare [all samples, memory definitions and limitations](PERFORMANCE_REPORT.md) before sizing any host.
+
+Run from the activated project environment on a private workstation with PostgreSQL tools and Chrome. Run each benchmark separately. Baseline supplemental probes use an archive of 68ead02 with the updated harness files only.
+
+```powershell
+python scripts/check_postgres.py --performance
+python scripts/check_postgres.py --repeat-ten
+python scripts/check_postgres.py --hot-paths
+python scripts/check_postgres.py --report-checks
+python scripts/check_postgres.py --audit --rollback
+$env:CHROME_BIN="C:\Program Files\Google\Chrome\Application\chrome.exe"
+python scripts/check_browser.py
+```
+
+PostgreSQL passed 261 tests in 283.35s, including 56 focused checks also run separately. Chrome passed 24 workflows. Restore, prior-code reads, eight cron commands, Passenger import, HTTPS redirect, static assets and log redaction passed locally. No migration drift. HSTS warnings W005 and W021 await domain review. Focused cases overlap the full suite. Full export authorization is rechecked after generation. Regression tests include revocation of export, warehouse and subscription access before delivery, concurrent posting, mixed tiers and tax, and forced temporary file rollover.
+
+Next task P22-05H requires operator and API-owner agreement on latency, memory, worker and temporary storage budgets, client credential lifecycle, representative datasets and authorization for staging. Include large PDF and print exports and concurrent posting. No load testing of shared infrastructure. Stop at Phase 22.5. **NOT READY**.
 
 ## P22-04 · Interrupted session recovery
 

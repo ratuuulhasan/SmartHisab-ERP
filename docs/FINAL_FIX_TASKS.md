@@ -1,5 +1,7 @@
 # Phase 15 remediation register
 
+P22-05 · [Performance](PERFORMANCE_REPORT.md) measured locally from 68ead02. Average SQL per request fell from 20.2 to 15.6. With ten active slots and 100 queued or active sessions, p95 fell from 9122.0 to 8312.4 ms. Ten-session results varied. F11 High P0 remains open.
+
 P21-01 · No additional closure. See [current release blockers](FINAL_KNOWN_ISSUES.md). F04 and F06 remain locally accepted.
 
 P18-01 · F05 and F11 remain open. See [security acceptance](SECURITY_AUDIT.md) and [performance evidence](PERFORMANCE_REPORT.md). Confirm warehouse grants, operator MFA, hosted proxy policy, authenticated external client lifecycle, unpaged memory and load budgets.

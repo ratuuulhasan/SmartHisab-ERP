@@ -34,13 +34,15 @@ def login(client,shop,user=None):
 
 @pytest.mark.django_db(transaction=True)
 @pytest.mark.parametrize("revoke", [False, True])
-def test_ledger_snapshot_allows_concurrent_post_and_rechecks_access(client, shop, monkeypatch, revoke):
+@pytest.mark.parametrize("export", [False, True])
+def test_ledger_snapshot_allows_concurrent_post_and_rechecks_access(client, shop, monkeypatch, revoke, export):
     from concurrent.futures import ThreadPoolExecutor
     from threading import Event
     from django.db import connections
     from apps.accounting import views
 
-    path = "/api/v1" + login(client, shop) + "ledger/"
+    base = login(client, shop) + "ledger/"
+    path = base + "export/csv/" if export else "/api/v1" + base
     entered, resume = Event(), Event()
     original = views.results
 
@@ -68,6 +70,10 @@ def test_ledger_snapshot_allows_concurrent_post_and_rechecks_access(client, shop
         response = future.result(timeout=10)
     if revoke:
         assert response.status_code == 404
+    elif export:
+        assert response.status_code == 200
+        assert b"Opening equity" not in response.content
+        assert b"Opening equity" in client.get(path).content
     else:
         assert response.json()["count"] == 0
         assert client.get(path).json()["count"] == 1
@@ -90,6 +96,74 @@ def test_dashboard_reconciles_returns_dates_and_inventory(client,shop,counter,ma
     assert data["Closing stock value"]==sum(row[-1] for row in inventory)
     before = timezone.localdate()-timedelta(days=1)
     assert client.get(base+"dashboard/",{"start":before,"end":before}).context["tables"][1]["rows"]==[]
+
+
+@pytest.mark.django_db(transaction=True)
+@pytest.mark.parametrize("revoke", ["warehouse", "export", "subscription"])
+def test_recheck_spooled_download_before_release(client, shop, monkeypatch, revoke):
+    from concurrent.futures import ThreadPoolExecutor
+    from django.db import connections
+    from apps.accounting import exports
+    from apps.tenants.models import AccessEvent, WarehouseAccess
+
+    _, business, branch, warehouse, *_ = shop
+    user = User.objects.create_user("exporter@example.invalid")
+    role = Role.objects.create(business=business, name="Export", grants=["books.view", "books.export"])
+    member = Membership.objects.create(business=business, user=user, role=role)
+    assignment = BranchAccess.objects.create(business=business, branch=branch, membership=member)
+    assign_existing(assignment)
+    base = login(client, shop, user)
+    command(shop, "opening", warehouse=warehouse.pk, lines=[line(shop[5][0], 1, 5)])
+    download = exports.download
+    files = []
+
+    def change_access():
+        try:
+            if revoke == "warehouse":
+                WarehouseAccess.objects.filter(assignment=assignment, warehouse=warehouse).delete()
+            elif revoke == "export":
+                Role.objects.filter(pk=role.pk).update(grants=["books.view"])
+            else:
+                Account.objects.filter(business=business).update(cancelled=True)
+        finally:
+            connections.close_all()
+
+    def intercept(*args):
+        response = download(*args)
+        files.append(response.file_to_stream)
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            pool.submit(change_access).result(timeout=10)
+        return response
+
+    monkeypatch.setattr(exports, "BUFFER_LIMIT", 16)
+    monkeypatch.setattr(exports, "download", intercept)
+    assert client.get(base+"inventory/export/csv/").status_code == 403
+    assert len(files) == 1 and files[0].closed
+    assert not AccessEvent.objects.filter(actor=user, action="export.inventory.csv").exists()
+
+
+def test_spooled_inventory_and_downloads_preserve_full_rows(client, shop, monkeypatch):
+    import json
+    from apps.accounting import exports
+
+    base = login(client, shop) + "inventory/"
+    command(shop, "opening", warehouse=shop[3].pk, lines=[line(v, 2, 3) for v in shop[5]])
+    url = "/api/v1" + base
+    expected = client.get(url, {"page":1}).json()["tables"]
+    monkeypatch.setattr(exports, "BUFFER_LIMIT", 16)
+
+    def streamed(path):
+        response = client.get(path)
+        assert response.streaming and "private" in response["Cache-Control"]
+        assert "no-store" in response["Cache-Control"]
+        return b"".join(response.streaming_content)
+
+    assert json.loads(streamed(url)) == {"currency":"BDT", "tables":expected}
+    csv_rows = list(csv.reader(StringIO(streamed(base+"export/csv/").decode("utf-8-sig"))))
+    assert csv_rows[-2:] == expected[0]["rows"]
+    wb = load_workbook(BytesIO(streamed(base+"export/xlsx/")), read_only=True)
+    assert [row[1] for row in list(wb.active.values)[-2:]] == ["A", "B"]
+    wb.close()
 
 
 def test_export_scope_formats_and_inert_cells(client,shop):

@@ -1,5 +1,7 @@
 # Decision record
 
+P22-05 · Batch POS lookups within a cart and filter price thresholds per line. Share report choices only inside one snapshot. Recheck fresh access after generation. Hold the export business lock only for final checks and audit. Preserve the legacy inventory JSON shape using a temporary file above 512 KiB. See [measurements](PERFORMANCE_REPORT.md).
+
 P22-04 · Validate new documents at posting and require the event by commit. Preserve existing data. Require complete locked fiscal coverage for year closure and reject backdated reallocations before an item’s latest reversal. [Rationale and examples](ACCOUNTING_CONTROLS.md).
 
 P22-03 · Require MFA for both staff and superusers because staff may receive privileged support access. An active membership policy applies at account sign-in, before selecting a business. Existing factors stay enabled. Use server-held challenges, keyed per-enrollment secrets, PostgreSQL locks and one-use recovery. Host-assisted recovery requires verified identity and forced replacement. [Rationale and procedures](MFA.md).

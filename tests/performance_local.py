@@ -100,7 +100,8 @@ def test_local_capacity(shop):
     for name in paths:
         result = request(users[0],name)
         assert result[2] == 200,result
-    for n in (10,50,100):
+    waves = (10, 10, 10) if os.environ.get("PERF_REPEAT_TEN") == "1" else (10, 50, 100)
+    for n in waves:
         barrier = Barrier(n,timeout=120)
         def worker(index):
             try:
@@ -123,3 +124,68 @@ def test_local_capacity(shop):
         summary["routes"] = {p:summarize([r for r in rows if r[0]==p]) for p in paths}
         print("LOAD",json.dumps(summary),flush=True)
         assert not summary["errors"]
+
+
+@pytest.mark.django_db(transaction=True)
+def test_hot_paths(shop, client, monkeypatch):
+    from decimal import Decimal
+    import tracemalloc
+    from threading import Event
+    from django.test.utils import CaptureQueriesContext
+    from apps.accounting import views, exports
+    from tests.test_accounting import book
+
+    assert connection.settings_dict["HOST"] == "127.0.0.1" and connection.settings_dict["NAME"] == "test_phase_one"
+    _, business, branch, _, contact, variants = shop
+    base = login(client, shop)
+    url = f"/api/v1/pos/{business.pk}/{branch.pk}/preview/"
+    items = [Variant.objects.create(business=business, product=Product.objects.create(
+             business=business, unit=variants[0].product.unit, name=f"Test {i}", kind="simple"),
+             sku=f"T{i}", barcode=f"X{i}", retail=10) for i in range(40)]
+    for size in (1, 40):
+        times = []
+        for _ in range(6):
+            payload = {"customer": contact.pk, "lines": [line(v, 1+i%4) for i,v in enumerate(items[:size])]}
+            with CaptureQueriesContext(connection) as capture:
+                start = time.perf_counter()
+                response = client.post(url, payload, content_type="application/json")
+                elapsed = time.perf_counter()-start
+            assert response.status_code == 200 and Decimal(response.json()["total"]) == (10 if size==1 else 1000)
+            times.append(elapsed*1000)
+        print("CART", size, len(capture), round(statistics.median(times[1:]),2), flush=True)
+
+    entered, resume = Event(), Event()
+    original = views.results
+    def delayed(*args, **kwargs):
+        entered.set()
+        assert resume.wait(15)
+        return original(*args, **kwargs)
+    def download():
+        try:
+            return client.get(base + "ledger/export/csv/")
+        finally:
+            connections.close_all()
+    with monkeypatch.context() as patch, ThreadPoolExecutor(max_workers=1) as pool:
+        patch.setattr(views, "results", delayed)
+        future = pool.submit(download)
+        assert entered.wait(10)
+        from threading import Timer
+        timer = Timer(1, resume.set)
+        timer.start()
+        start = time.perf_counter()
+        try:
+            book(shop, "journal", debit="Bank", credit="Opening equity", amount=2)
+            print("POST_MS", round((time.perf_counter()-start)*1000,2), flush=True)
+        finally:
+            timer.join()
+        assert future.result(timeout=10).status_code == 200
+
+    tracemalloc.start()
+    try:
+        tables = [{"title":"Ledger","headings":["Reason","ID"],"rows":(("x"*150, i) for i in range(30000))}]
+        response = exports.download("csv","ledger","Ledger",[],tables)
+        length = sum(map(len,response.streaming_content)) if response.streaming else len(response.content)
+        response.close()
+        print("CSV_BYTES_PEAK", length, tracemalloc.get_traced_memory()[1], flush=True)
+    finally:
+        tracemalloc.stop()

@@ -1,5 +1,7 @@
 # API contract
 
+P22-05 · Books report responses are private and no-store. The legacy inventory route still returns complete JSON when page is absent. Use page=1 and follow next for bounded responses. Large bodies may be sent from a temporary file. Export is separately authorized and rechecked before release. See [performance evidence](PERFORMANCE_REPORT.md).
+
 P22-03 · POST /api/v1/auth/login/ returns 200 for ordinary password sign-in or 202 with mfa_required and a browser URL. A 202 grants no account access. Keep the server session and read the refreshed CSRF cookie. If already enrolled, POST a JSON object containing a string code to /api/v1/auth/mfa/ with X-CSRFToken. Success returns 200 with id and recovered. Refresh cookies after login. A 403 rejects verification, 409 requires interactive pairing in the same browser session and 429 means throttled. Never send codes in URLs. See [MFA](MFA.md) and [OpenAPI](openapi.json).
 
 P22-02 · `/api/v1/warehouses/` lists only assigned locations in the active branch for staff with the listing grant. Operational commands require their own grant and scoped object lookup, including replay. Hidden locations and references return 404. Whole-branch financial operations require all warehouse assignments and may return 403. Owner workspace export includes `warehouse_access` with `assignment__membership_id`, `branch_id` and `warehouse_id`. See [scope rules](WAREHOUSE_ACCESS.md).

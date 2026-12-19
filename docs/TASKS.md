@@ -4,6 +4,8 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 
 |ID|State|Deliverable|
 |---|---|---|
+|P22-05|completed|Measure baseline and updated local workload, batch pricing, reduce report queries and export contention, spool large responses and verify access. See PERFORMANCE_REPORT.md.|
+|P22-05H|blocked|F11 needs operator-approved latency, memory, worker and temp storage limits, external client lifecycle and authorized representative hosted tests. See KNOWN_ISSUES.md.|
 |P22-04|completed|Recover and verify local posting, allocation, reversal, reconciliation and calendar controls. See ACCOUNTING_CONTROLS.md.|
 |P22-04F|blocked|F07 requires independent finance sign-off on examples, scope and exclusions after P22-04. See KNOWN_ISSUES.md.|
 |P22-03|completed|Local MFA enrollment, staff enforcement, session API, policy, audited recovery and tests. See MFA.md. F05 hosted checks pending.|

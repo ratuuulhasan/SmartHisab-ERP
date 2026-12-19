@@ -1,13 +1,13 @@
 from decimal import Decimal
 
 from django.core.exceptions import PermissionDenied, ValidationError
+from django.http import Http404
 from django.shortcuts import get_object_or_404
 from rest_framework import serializers
 
 from apps.catalogue.selectors import selling_price, variants
 from apps.trading.models import Contact
 from apps.trading.services import money
-from .models import ProductTax
 from apps.onboarding.models import Progress
 
 
@@ -82,14 +82,24 @@ def price_cart(ctx, data):
     rows = []
     subtotal = Decimal(0)
     default_tax = Progress.objects.filter(business=ctx.business).only("rate", "inclusive").first()
+    # Fetch eligible tiers once, then apply each line's own quantity.
+    quantities = {item["variant"]: item["qty"] for item in data["lines"]}
+    items = variants(ctx, group=customer.price_group if customer else None,
+                     quantity=max(quantities.values())).filter(
+        product__active=True, pk__in=quantities).select_related("product__producttax")
+    by_id = {v.pk: v for v in items}
+    if len(by_id) != len(quantities):
+        raise Http404
     for item in data["lines"]:
-        v = get_object_or_404(variants(ctx, group=customer.price_group if customer else None, quantity=item["qty"]), product__active=True, pk=item["variant"])
-        price = selling_price(v)
+        v = by_id[item["variant"]]
+        price = selling_price(v, quantity=item["qty"])
         gross = money(price * item["qty"])
         base = gross - item["discount"]
         if base < 0:
             raise ValidationError("Line discount exceeds the extended price.")
-        tax = ProductTax.objects.filter(business=ctx.business, product=v.product).first() or default_tax
+        tax = getattr(v.product, "producttax", None)
+        if not tax or tax.business_id != ctx.business.pk:
+            tax = default_tax
         rows.append({"variant":v.pk, "sku":v.sku, "name":v.product.name, "kind":v.product.kind,
                      "options": {s.option.attribute.name:s.option.name for s in v.attributes},
                      "qty":item["qty"], "price":price, "gross":gross, "discount":item["discount"],

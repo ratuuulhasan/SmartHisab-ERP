@@ -1,4 +1,61 @@
-# Phase 18 performance report
+# SmartHisab ERP performance report
+
+## P22-05 · 19 December 2026 · F11 High P0 open
+
+Compared baseline 68ead02 with the Phase 22.5 working tree on the same machine. No live endpoint, shared hosting or customer dataset. Run `python scripts/check_postgres.py --performance` once per build using the same harness. For the baseline use a separate archive of 68ead02 with just the current scripts/check_postgres.py and tests/performance_local.py copied in for supplemental probes. Each run creates an isolated PostgreSQL cluster. No other benchmark or regression suite ran concurrently with the load tests.
+
+Each of 100 synthetic staff accounts has all existing warehouses in the same branch. The workload uses 75 posted sales, 50 additional variants and one warm-up per endpoint. Five synchronized waves rotate through lookup, one-line preview, dashboard HTML, ledger page 2 and inventory page 2. There are ten active client slots. Timings include waiting and connection close. The 100-user run is a queueing test with ten slots. CPU and lifetime peak working set describe the Python process only. Excludes PostgreSQL resources, browser rendering, remote network and Passenger.
+
+| Build | Sessions | Requests | Errors | Median ms | p95 ms | SQL/request | Requests/s | Elapsed s | CPU s | Peak MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Before | 10 | 50 | 0 | 686.7 | 748.7 | 20.2 | 13.44 | 3.72 | 5.03 | 148.6 |
+| After | 10 | 50 | 0 | 784.5 | 905.1 | 15.6 | 11.57 | 4.32 | 5.53 | 142.3 |
+| Before | 50 | 250 | 0 | 2723.1 | 4685.3 | 20.2 | 10.94 | 22.84 | 30.75 | 148.6 |
+| After | 50 | 250 | 0 | 2722.8 | 4545.3 | 15.6 | 11.09 | 22.54 | 31.25 | 142.3 |
+| Before | 100 | 500 | 0 | 5273.3 | 9122 | 20.2 | 10.73 | 46.58 | 63.19 | 148.6 |
+| After | 100 | 500 | 0 | 4693.4 | 8312.4 | 15.6 | 11.61 | 43.08 | 61.3 | 142.3 |
+
+| Route at 100 sessions | SQL before | SQL after | p95 before ms | p95 after ms |
+|---|---:|---:|---:|---:|
+| lookup | 11 | 10 | 9122 | 8196.1 |
+| preview | 14 | 12 | 8977.3 | 8433.7 |
+| dashboard | 27 | 21 | 9051.1 | 8129.4 |
+| ledger | 26 | 18 | 9154.1 | 8297.3 |
+| inventory | 23 | 17 | 9279.6 | 8772.5 |
+
+Average SQL fell 22.8%. The 100-session p95 fell 8.9% and the 50-session p95 fell 3.0%. At ten sessions p95 rose 20.9%. Single-run results include host variation. No approved service threshold exists.
+
+Because the first ten-session run slowed down, we ran `python scripts/check_postgres.py --repeat-ten` on an archive of 68ead02 and then on the working tree. Same harness and ten active slots, three groups per build with 50 requests per group. All 300 returned HTTP 200. The median of the three p95 values moved from 871.5 to 807.6 ms. The ranges overlap, so a repeatable improvement at low concurrency remains uncertain.
+
+| Group | Before p95 ms | After p95 ms |
+|---|---:|---:|
+| 1 | 882.2 | 807.6 |
+| 2 | 831.2 | 881.3 |
+| 3 | 871.5 | 804.8 |
+
+### Focused probes
+
+Run `python scripts/check_postgres.py --hot-paths`. The first fixture reused a product combination and PostgreSQL refused the setup. The corrected fixture creates distinct products on both builds. Baseline application code was unchanged.
+
+| Probe | Before | After |
+|---|---:|---:|
+| One-line preview, SQL / median ms | 14 / 24.93 | 12 / 28.83 |
+| 40-line preview, SQL / median ms | 170 / 333.31 | 12 / 30.27 |
+| Journal post during a deliberately paused ledger CSV export, ms | 1093.65 | 42.15 |
+| CSV writer peak traced Python bytes for 30,000 synthetic rows | 21,412,194 | 674,925 |
+| CSV output bytes | 4,728,924 | 4,728,924 |
+
+Preview medians use five requests after warm-up, the last request supplies SQL counts. Quantities repeat 1–4 at 10 BDT. Both builds returned 10 and 1,000 BDT for the respective carts. One-line preview latency rose by 3.90 ms. Mixed-quantity pricing now loads the scoped variants, candidate rules and attributes in batches, joining tax to the product. Each line still selects its own threshold. No cross-request price or permission cache.
+
+The contention probe delays report calculation by one second while a separate connection posts a journal. The sample demonstrates removal of a lock wait under this condition. Exports materialize in a read-only repeatable snapshot. The business lock covers final authorization and audit. Membership, ownership, branch, warehouse, export grant and subscription are checked again before release. The test suite also checks 31 ledger entries across pages of 25 and 6, full authorized exports and running totals.
+
+The CSV probe measures serialization with tracemalloc, excluding database setup, OS file cache and browser memory. Ledger and inventory exports iterate querysets in chunks of 256. CSV, XLSX and legacy inventory JSON spill to private temporary files above 512 KiB. Legacy JSON still sends every row. Use the page parameter to bound the client response. Filter validation avoids reading every contact for API and export requests.
+
+### Limits and follow-up
+
+F11 remains open. Agree latency and resource budgets with the operator, test realistic sizes and partial grants, measure sustained writes, check private temporary storage and simultaneous downloads under Passenger, and verify external client authentication and revocation before release. PDF, print and some aggregate reports still scale in memory with selection size. The observations above do not certify a host or a number of paying customers.
+
+## Historical measurements
 
 P22-04 · Seal validation reads journal and movement rows under the tenant lock. Reversal validation also groups source and reversing legs. No new throughput or hosting measurements. Recheck contention before release.
 

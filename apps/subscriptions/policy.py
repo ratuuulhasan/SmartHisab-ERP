@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
-from django.db.models import Sum
+from django.db.models import Exists, Sum
 from django.utils import timezone
 
 from apps.tenants.models import Branch, Business, Membership, Warehouse
@@ -32,11 +32,16 @@ class Policy:
 
 def policy(business, at=None):
     at = at or timezone.now()
-    if Account.objects.filter(business=business, cancelled=True).exists():
+    cancelled = Account.objects.filter(business=business, cancelled=True)
+    # Read cancellation and current coverage at the same statement snapshot.
+    term = (Coverage.objects.filter(business=business, starts__lte=at)
+            .annotate(account_cancelled=Exists(cancelled))
+            .select_related("edition__package").order_by("-starts", "-pk").first()) if business.active else None
+    is_cancelled = term.account_cancelled if term is not None else cancelled.exists()
+    if is_cancelled:
         return Policy("cancelled", None)
     if not business.active:
         return Policy("suspended", None)
-    term = Coverage.objects.filter(business=business, starts__lte=at).select_related("edition__package").order_by("-starts", "-pk").first()
     return term_policy(term, at)
 
 

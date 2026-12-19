@@ -1,5 +1,7 @@
 # Open issues
 
+P22-05 · F11 High P0 remains open. [Local benchmarks](PERFORMANCE_REPORT.md) exclude hosted network, TLS, sustained checkout writes and partial grants under load. Full legacy JSON still requires client memory and disk space. PDF, print and aggregate reports can still materialize large datasets. Agree capacity targets, external API credential lifecycle and authorized hosting tests before closure.
+
 P22-04 · F07 High P0 remains open. [Local checks](ACCOUNTING_CONTROLS.md) cover selected postings. Historical records need independent review. Supplier discounts, input VAT, distinct tender ledgers and recurring expense approval require signed rules and fixtures or explicit exclusions. No release approval.
 
 P22-03 · F05 MFA local regression passed. Initial pairing relies on existing password control. Supervise privileged rollout and verify identity independently. Physical authenticator apps, host clocks, reset operator procedures, proxies and session handling require staging acceptance. Key loss invalidates authenticators and recovery digests. Follow [MFA recovery](MFA.md).

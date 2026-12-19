@@ -1,5 +1,7 @@
 # SmartHisab ERP commercial release checklist · 2026-12-19
 
+- [ ] P22-05 · F11 requires agreed service budgets, private temporary file and worker limits, external client authentication review, representative large reports, concurrent writes and hosted verification. See [local measurements](PERFORMANCE_REPORT.md).
+
 - [ ] P22-04 · F07 High P0. Obtain independent sign-off on [posting examples and outstanding scope](ACCOUNTING_CONTROLS.md), verify upgrade preflight and reconcile historical balances on an authorized copy.
 
 P22-03 · Confirm [MFA](MFA.md) key custody, pre-upgrade backup, synchronized clocks, privileged pairing, physical devices, proxy handling, recovery identity review, old session rejection and access after restore on the approved host. Hosted evidence pending. **NOT READY**.

@@ -1,17 +1,20 @@
 from django import forms
 from dataclasses import replace
 from functools import wraps
+from contextlib import nullcontext
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import connection, transaction
 from django.core.paginator import Paginator
 from django.views.decorators.cache import never_cache
 from django.http import Http404
+from django.db.models import QuerySet
 from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
+from rest_framework.renderers import JSONRenderer
 
 from apps.trading.models import Contact
 from apps.trading.services import KeyConflict
@@ -23,7 +26,6 @@ from .models import Period
 from .reports import REPORTS, report
 from . import exports
 from .templatetags.books_ui import ui
-from apps.subscriptions.policy import policy
 from apps.tenants.models import AccessEvent
 
 
@@ -36,16 +38,24 @@ class Filters(forms.Form):
     all_branches = forms.BooleanField(required=False)
 
 
-def results(ctx,kind,query,*,lazy_rows=False):
+def results(ctx,kind,query,*,lazy_rows=False, interactive=True, download=False):
     today = timezone.localdate()
     values = {"start":today.replace(month=1,day=1),"end":today,**{k:query[k] for k in query}}
     filters = Filters(values)
-    branches = ctx.branches() if policy(ctx.business).permits("branch") else ctx.branches().filter(pk=ctx.branch.pk)
-    filters.fields["selected_branch"].choices = [("",ui("Active branch")),*branches.values_list("pk","name")]
-    if kind=="ledger":
+    branches = ctx.visible_branches if ctx.subscription.permits("branch") else {ctx.branch.pk: ctx.branch}
+    filters.fields["selected_branch"].choices = [("",ui("Active branch")),
+                                                  *((b.pk,b.name) for b in branches.values())]
+    if kind=="ledger" and (interactive or values.get("account")):
         filters.fields["account"].choices = [("",ui("All accounts")),*((n,n) for n in chart(ctx.business))]
     if kind in ("parties","ledger"):
-        filters.fields["contact"].choices = [("",ui("All contacts")),*Contact.objects.filter(business=ctx.business).values_list("id","name")]
+        contacts = Contact.objects.filter(business=ctx.business)
+        if not interactive:
+            key = values.get("contact", "")
+            if key and (not key.isascii() or not key.isdecimal() or len(key)>19 or int(key)>=2**63):
+                contacts = contacts.none()
+            else:
+                contacts = contacts.filter(pk=key) if key else contacts.none()
+        filters.fields["contact"].choices = [("",ui("All contacts")),*contacts.values_list("id","name")]
     if not ctx.owner and not query.get("all_branches"):
         filters.fields.pop("all_branches")
     if kind!="ledger":
@@ -66,11 +76,11 @@ def results(ctx,kind,query,*,lazy_rows=False):
         if args.get("all_branches"):
             filters.add_error("selected_branch","Select one branch or all branches.")
             return filters,[]
-        ctx = replace(ctx,branch=branches.get(pk=selected))
+        ctx = replace(ctx,branch=branches[selected])
         filters.branch_label = ctx.branch.name
     if args.get("all_branches"):
         filters.branch_label = ui("All branches")
-    if not ctx.full_branch():
+    if (interactive or download) and not ctx.full_branch():
         filters.branch_label += f" ({ui('Assigned warehouses only')})"
     return filters,report(ctx,kind,lazy_rows=lazy_rows,**args)
 
@@ -95,26 +105,38 @@ def action(request,business,branch,op):
 
 
 def report_snapshot(view):
-    """Materialize an internally consistent read without blocking business writes."""
+    """Finish all reads under one snapshot, then check grants again before release."""
     @wraps(view)
-    def read(request, business, branch, kind):
+    def read(request, business, branch, kind, fmt=None):
+        exporting = fmt is not None
+        args = (request.user, request.session, business, branch)
         outermost = connection.get_autocommit()
         with transaction.atomic():
             if outermost:
                 with connection.cursor() as cursor:
                     cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
-            ctx = services.scope(request.user, request.session, business, branch)
-            allowed = set(ctx.branches().values_list("pk", flat=True))
+            ctx = services.scope(*args, export=exporting, snapshot=True)
+            allowed = ctx.visible_branches.keys()
             locations = set(ctx.locations(across=True).values_list("pk", flat=True)) if not ctx.owner else set()
-            response = view(request, business, branch, kind, ctx)
-        # A membership, branch grant or subscription may have changed while reading.
-        fresh = services.scope(request.user, request.session, business, branch)
-        if locations and not locations.issubset(fresh.locations(across=True).values_list("pk", flat=True)):
-            raise PermissionDenied
-        if (ctx.owner != fresh.owner or not allowed.issubset(fresh.branches().values_list("pk", flat=True))
-                or (request.GET.get("selected_branch") and not policy(fresh.business).permits("branch")
-                    and request.GET["selected_branch"] != str(branch))):
-            raise PermissionDenied
+            response = view(request, business, branch, kind, ctx, fmt) if exporting else view(
+                request, business, branch, kind, ctx)
+        try:
+            # Export serialization and report SQL never hold the business write lock.
+            with transaction.atomic() if exporting else nullcontext():
+                fresh = services.scope(*args, export=exporting, lock=exporting, snapshot=True)
+                if locations and not locations.issubset(fresh.locations(across=True).values_list("pk", flat=True)):
+                    raise PermissionDenied
+                if (ctx.owner != fresh.owner or not allowed <= fresh.visible_branches.keys()
+                        or (request.GET.get("selected_branch") and not fresh.subscription.permits("branch")
+                            and request.GET["selected_branch"] != str(branch))):
+                    raise PermissionDenied
+                if exporting and response.status_code == 200:
+                    AccessEvent.objects.create(business=fresh.business, actor=request.user,
+                                               action=f"export.{kind}.{fmt}", target_id=branch)
+        except Exception:
+            if response.streaming:
+                response.close()
+            raise
         return response
     return read
 
@@ -144,25 +166,26 @@ def books(request,business,branch,kind,ctx):
         actions = {}
         reports = {name: REPORTS[name] for name in ("dashboard", "inventory")}
     return render(request,"accounting/books.html",{"ctx":ctx,"reports":reports,"actions":actions,"title":REPORTS[kind],
-        "kind":kind,"series":series,"export_formats":("csv","xlsx","pdf","print"),"can_export":ctx.allows("books.export") and policy(ctx.business).permits("accounting","export"),
+        "kind":kind,"series":series,"export_formats":("csv","xlsx","pdf","print"),"can_export":ctx.allows("books.export") and ctx.subscription.permits("accounting","export"),
         "filters":filters,"tables":tables,"periods":Period.objects.filter(business=ctx.business).order_by("-start") if ctx.owner else []})
 
 
 @login_required
 @never_cache
 @require_http_methods(["GET"])
-def export_report(request,business,branch,kind,fmt):
+@report_snapshot
+def export_report(request,business,branch,kind,ctx,fmt):
     if kind not in REPORTS or fmt not in {*exports.MIME,"print"}:
         raise Http404
-    with transaction.atomic():
-        ctx = services.scope(request.user,request.session,business,branch,export=True,lock=True)
-        filters,tables = results(ctx,kind,request.GET)
-        if filters.errors:
-            return render(request,"accounting/export_error.html",{"filters":filters},status=400)
-        scope = [ctx.business.name,filters.branch_label,filters.cleaned_data["start"],filters.cleaned_data["end"],"BDT"]
-        AccessEvent.objects.create(business=ctx.business,actor=request.user,action=f"export.{kind}.{fmt}",target_id=branch)
+    filters,tables = results(ctx,kind,request.GET,lazy_rows=True,interactive=False,download=True)
+    if filters.errors:
+        return render(request,"accounting/export_error.html",{"filters":filters},status=400)
+    scope = [ctx.business.name,filters.branch_label,filters.cleaned_data["start"],filters.cleaned_data["end"],"BDT"]
     if fmt=="print":
         return render(request,"accounting/print.html",{"title":REPORTS[kind],"scope":scope,"tables":tables})
+    for table in tables:
+        if isinstance(table["rows"], QuerySet):
+            table["rows"] = table["rows"].iterator(chunk_size=256)
     return exports.download(fmt,kind,ui(REPORTS[kind]),scope,tables)
 
 
@@ -175,12 +198,13 @@ def api_action(request,business,branch,op):
     return Response({"id":obj.pk,"action":op})
 
 
+@never_cache
 @api_view(["GET"])
 @report_snapshot
 def api_report(request,business,branch,kind,ctx):
     if kind not in REPORTS:
         raise Http404
-    form,tables = results(ctx,kind,request.query_params,lazy_rows=True)
+    form,tables = results(ctx,kind,request.query_params,lazy_rows=True,interactive=False)
     if form.errors:
         return error_response("invalid_input","Invalid report filters.",400,form.errors)
     payload = {"currency": "BDT", "tables": []}
@@ -196,6 +220,21 @@ def api_report(request,business,branch,kind,ctx):
         payload.update(count=paginator.count, page=page.number, page_size=paginator.per_page,
                        next=page.next_page_number() if page.has_next() else None,
                        previous=page.previous_page_number() if page.has_previous() else None)
+    elif kind == "inventory":
+        # Legacy clients expect the full JSON object. Serialize bounded batches
+        # within the snapshot, without retaining the queryset or a second copy.
+        table = tables[0]
+        renderer = JSONRenderer()
+        def write_inventory(stream):
+            stream.write(b'{"currency":"BDT","tables":[{')
+            stream.write(b'"title":' + renderer.render(table["title"]))
+            stream.write(b',"headings":' + renderer.render(table["headings"]) + b',"rows":[')
+            for index, row in enumerate(table["rows"].iterator(chunk_size=256)):
+                if index:
+                    stream.write(b",")
+                stream.write(renderer.render([str(v) for v in row]))
+            stream.write(b"]}]}")
+        return exports.buffered_response("application/json", write_inventory)
     for table in tables:
         payload["tables"].append({**table, "rows": [[str(v) for v in row] for row in table["rows"]]})
     return Response(payload)

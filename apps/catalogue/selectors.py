@@ -48,8 +48,11 @@ def variants(ctx, group=None, quantity=Decimal(1), at=None):
         Prefetch("selections", queryset=options, to_attr="attributes"))
 
 
-def selling_price(variant):
-    best = max(variant.applicable_rules, default=None,
+def selling_price(variant, *, quantity=None):
+    rules = variant.applicable_rules
+    if quantity is not None:
+        rules = (rule for rule in rules if rule.min_quantity <= quantity)
+    best = max(rules, default=None,
                key=lambda r: (r.branch_id is not None, r.group_id is not None, r.min_quantity, r.starts, r.pk))
     return best.amount if best else variant.retail
 

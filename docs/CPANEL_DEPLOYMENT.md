@@ -1,5 +1,7 @@
 # Install SmartHisab ERP on Python-enabled cPanel
 
+P22-05 · Verify private OS temporary storage outside public paths, account isolation, free space, quotas and automatic cleanup. Large inventory JSON and CSV/XLSX exports use temporary files above 512 KiB. Allow for multiple simultaneous exports and spreadsheet working files. Check Passenger file response delivery, disconnect cleanup, PDF memory and worker timeouts on authorized staging.
+
 P22-03 · Configure the private [MFA master key](MFA.md) for Passenger, CLI and cron before upgrade. Preserve a separate protected copy. Synchronize system time, restart all workers and supervise privileged enrollment before opening access.
 
 P21-01 · Apply [production gates](PRODUCTION_DEPLOYMENT_CHECKLIST.md) and the [upgrade procedure](UPGRADE_GUIDE.md) before any approved change. Historical directory examples below must be replaced with the actual authorized release path.

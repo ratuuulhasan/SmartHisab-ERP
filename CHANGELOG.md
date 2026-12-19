@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-19 · P22-05
+
+Batch POS pricing and taxes. Reduce repeated subscription and filter queries. Move report generation outside the business write lock and reauthorize exports before release. Spool large CSV, XLSX and legacy inventory JSON responses. [Local before and after results](docs/PERFORMANCE_REPORT.md). No migration.
+
 ## 2026-12-19 · P22-04
 
 Guard new postings and reversals in PostgreSQL, require complete locked years, reject premature reallocation after reversals and validate bank references. Added [accounting regression and upgrade checks](docs/ACCOUNTING_CONTROLS.md). F07 remains open.

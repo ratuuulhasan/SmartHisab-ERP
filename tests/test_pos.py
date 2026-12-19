@@ -43,6 +43,26 @@ def sale(shift,v,**kw):
             "cash":"10","expected":"10",**kw}
 
 
+def test_cart_fetches_tiers_once_without_sharing_quantities_or_tax(shop, counter, django_assert_num_queries):
+    from apps.pos.pricing import Cart, price_cart, validated
+    from apps.pos.services import scope
+
+    _, a, b = counter
+    for item in (a, b):
+        PriceRule.objects.create(business=shop[1], variant=item, branch=shop[2],
+                                 min_quantity=2, amount=7, starts=timezone.localdate())
+    operate(*context(shop), "tax", {"product":a.product_id, "rate":"10"})
+    ctx = scope(*context(shop))
+    cart = validated(Cart, {"lines":[line(a, 1), line(b, 2)]})
+    with django_assert_num_queries(4):
+        _, rows, total = price_cart(ctx, cart)
+    assert [(row["price"], row["tax"]) for row in rows] == [(10, 1), (7, 0)]
+    assert total == 25
+    Product.objects.filter(pk=b.product_id).update(active=False)
+    with pytest.raises(Http404):
+        price_cart(ctx, cart)
+
+
 def test_sale_replay_posted_invariants_and_collection(shop,counter):
     shift,a,b = counter
     ctx = context(shop)
