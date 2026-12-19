@@ -1,6 +1,7 @@
 from xml.etree import ElementTree
 
 import pytest
+from tests.mfa_fixtures import verified_session
 from django.test import Client
 
 from apps.authentication.models import User
@@ -66,7 +67,7 @@ def test_private_default_and_csrf(client):
                      client.get("/api/v1/auth/me/"), Client().get("/accounts/login/")):
         assert {"private", "no-store"} <= set(response["Cache-Control"].split(", "))
     strict = Client(enforce_csrf_checks=True)
-    strict.force_login(admin)
+    verified_session(strict, admin)
     assert "noindex" in strict.get("/platform/")["X-Robots-Tag"]
     assert strict.post("/platform/analytics/refund/", {}).status_code == 403
 

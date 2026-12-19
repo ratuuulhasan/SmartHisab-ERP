@@ -1,5 +1,7 @@
 # Install SmartHisab ERP on Python-enabled cPanel
 
+P22-03 · Configure the private [MFA master key](MFA.md) for Passenger, CLI and cron before upgrade. Preserve a separate protected copy. Synchronize system time, restart all workers and supervise privileged enrollment before opening access.
+
 P21-01 · Apply [production gates](PRODUCTION_DEPLOYMENT_CHECKLIST.md) and the [upgrade procedure](UPGRADE_GUIDE.md) before any approved change. Historical directory examples below must be replaced with the actual authorized release path.
 
 Phase 18 · Allow PostgreSQL migration 0005 to run outside a wrapping transaction. Check pg_index.indisvalid for trade_branch_date_idx after interruption before retrying. Budget database slots across Passenger and cron. Production logs use sanitized JSON stderr instead of Django admin email. Verify host forwarding and independent redaction of access logs before opening traffic.

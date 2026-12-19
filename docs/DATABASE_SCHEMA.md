@@ -1,5 +1,7 @@
 # Relational design
 
+P22-03 · authentication.0002_mfa creates Factor (one per user, nonce, last accepted counter, recovery digests and expiring reset state), FactorPolicy (one per business) and FactorEvent (protected user, action, timestamp and optional operator and case reference). Verify and consume under user then factor row locks.
+
 P22-02 · WarehouseAccess references BranchAccess and Warehouse. PostgreSQL composite foreign keys enforce matching business and branch for both references. The unique assignment and warehouse pair is backfilled once for existing locations. See [warehouse access](WAREHOUSE_ACCESS.md).
 
 Trading 0005 adds trade_branch_date_idx on trading_document (business_id, branch_id, date, id) using PostgreSQL concurrent index creation. No business rows change.

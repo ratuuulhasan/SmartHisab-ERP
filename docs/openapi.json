@@ -2777,12 +2777,9 @@
     "/auth/login/": {
       "post": {
         "summary": "Sign in",
-        "security": [
-          {
-            "csrf": []
-          }
-        ],
+        "security": [{"csrf": []}],
         "responses": {
+          "202": {"description": "MFA challenge pending. Refresh the CSRF token and complete verification in this session."},
           "200": {
             "description": "Success",
             "content": {
@@ -2830,6 +2827,22 @@
               }
             }
           }
+        }
+      }
+    },
+    "/auth/mfa/": {
+      "post": {
+        "summary": "Complete a pending sign-in with a TOTP or single-use recovery code",
+        "security": [{"session": [], "csrf": []}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {
+          "type": "object", "required": ["code"],
+          "properties": {"code": {"type": "string", "writeOnly": true, "maxLength": 64}}
+        }}}},
+        "responses": {
+          "200": {"description": "Verified session, account id and recovery flag"},
+          "403": {"description": "Invalid or expired challenge, invalid code or CSRF rejection"},
+          "409": {"description": "Complete enrollment using the browser in this session"},
+          "429": {"description": "Too many attempts"}
         }
       }
     },

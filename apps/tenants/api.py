@@ -41,6 +41,9 @@ def sign_in(request):
     user = authenticate(request, username=values["email"], password=values["password"])
     if user is None:
         return error_response("invalid_credentials", "Invalid credentials.", 403)
+    from apps.authentication.mfa import begin
+    if begin(request, user, "/app/"):
+        return Response({"code": "mfa_required", "url": "/accounts/mfa/verify/"}, status=202)
     login(request, user)
     return Response({"id": user.pk})
 

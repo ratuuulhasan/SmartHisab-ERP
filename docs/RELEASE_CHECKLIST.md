@@ -1,5 +1,7 @@
 # SmartHisab ERP commercial release checklist · 2026-12-19
 
+P22-03 · Confirm [MFA](MFA.md) key custody, pre-upgrade backup, synchronized clocks, privileged pairing, physical devices, proxy handling, recovery identity review, old session rejection and access after restore on the approved host. Hosted evidence pending. **NOT READY**.
+
 P22-02 · Check the [warehouse migration](WAREHOUSE_ACCESS.md), reconcile assignment counts and exercise grant withdrawal on the candidate host. Block old unrestricted binaries. F05 remains open for MFA, hosted session and cache behavior and independent review. Staging blocked and pilot pending.
 
 P22-01 · **NOT READY**. [13 open findings](PHASE_22_ISSUE_TRACKER.md). Staging blocked pending authorized infrastructure. Customer pilot pending. No gate closed.

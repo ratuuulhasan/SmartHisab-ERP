@@ -5,6 +5,7 @@ from threading import Barrier
 from uuid import uuid4
 
 import pytest
+from tests.mfa_fixtures import verified_session
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.management import call_command
 from django.db import close_old_connections, connection, connections
@@ -206,7 +207,7 @@ def test_platform_access_business_status_and_trial(client):
     admin, user, shop, edition = make_shop()
     select(client, user, shop)
     assert client.post(f"/platform/business/{shop.pk}/suspend/").status_code == 403
-    client.force_login(admin)
+    verified_session(client, admin)
     assert client.get("/platform/").status_code == 200
     assert client.get(f"/platform/business/{shop.pk}/").status_code == 200
     for action, state in [("suspend", "suspended"), ("activate", "trial"), ("cancel", "cancelled")]:

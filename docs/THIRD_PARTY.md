@@ -1,5 +1,7 @@
 # Dependency inventory
 
+P22-03 · 2026-12-19 · [PyOTP upstream](https://github.com/pyauth/pyotp) supports Python 3.10+ for this release. PyPI JSON reported no listed vulnerabilities or withdrawn artifacts for 2.12.5 at review. Verified the Windows development install against wheel SHA-256 c1048a63b47a22bf59baa322f7799f0cac8fcf509d411fd1ca92dce0b087c827. Preserve the [MIT notice](licenses/PyOTP-2.12.5.txt) in commercial distributions. No additional runtime dependency. Recheck before redistribution.
+
 P21-01 · 2026-12-14 · Matched 23 inventory pins and all 22 applicable installed versions. PyPI reported zero listed advisories and zero yanked releases for the pins. The QA npm lock audit and the three direct browser asset advisory checks returned no findings. Four local asset digests matched. Preserve notices and obtain independent distribution review.
 
 P18-01 · 2026-12-14 · No new dependencies. PyPI release JSON reported zero listed vulnerabilities across 23 pins. pip check, npm QA audit, direct npm advisory checks and local browser asset hashes passed. See [limits](SECURITY_AUDIT.md).
@@ -58,6 +60,7 @@ Reviewed on 2026-12-05 using installed distribution metadata, package license fi
 |[colorama 0.4.6](https://pypi.org/project/colorama/0.4.6/)|Windows qrcode dependency and test output|BSD-3-Clause|
 |[Pillow 13.0.0](https://pypi.org/project/Pillow/13.0.0/)|Image decoding and sanitization|MIT-CMU, retain bundled library notices|
 |[python-barcode 0.16.1](https://pypi.org/project/python-barcode/0.16.1/)|Code 128 labels|MIT|
+|[pyotp 2.12.5](https://pypi.org/project/pyotp/2.12.5/)|Authenticator verification and provisioning URI|MIT|
 |[qrcode 8.2](https://pypi.org/project/qrcode/8.2/)|QR labels|BSD-3-Clause|
 |[openpyxl 3.1.5](https://pypi.org/project/openpyxl/3.1.5/)|Excel previews and templates|MIT|
 |[et-xmlfile 2.0.0](https://pypi.org/project/et-xmlfile/2.0.0/)|Excel XML writer|MIT|

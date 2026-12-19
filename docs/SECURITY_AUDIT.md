@@ -1,5 +1,7 @@
 # Phase 18 security and reliability audit
 
+P22-03 · Supersedes the privileged MFA gap in the historical table for local execution. [Second-factor controls](MFA.md) protect both password entry points, reject stale sessions on elevation and serialize counter and recovery consumption. Two concurrent submissions of the same recovery code produced one 200 and one 403. Final local checks passed 240 PostgreSQL tests in 246.90 seconds, 16 focused checks also run separately and 24 Chrome workflows. No hosted or independent acceptance.
+
 P22-02 · The [warehouse matrix](WAREHOUSE_ACCESS.md) supersedes the branch-only observation below. Tests cover hidden references, grant revocation in an existing session, payment and receipt access, POS retry, transfers, correction requests, warranty records and queued publication. See [results](HANDOVER.md). Privileged MFA, proxy behavior and independent review remain open.
 
 P22-01 · [F05 plan](PHASE_22_ISSUE_TRACKER.md) retains warehouse, revocation, MFA and proxy checks. Static review confirmed branch-scoped warehouse selection. No runtime security retest or closure in 22.1.

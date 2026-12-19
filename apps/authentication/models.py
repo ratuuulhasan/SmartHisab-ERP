@@ -43,3 +43,25 @@ class AuthAttempt(models.Model):
     key = models.CharField(max_length=64, primary_key=True)
     expires = models.DateTimeField(db_index=True)
     count = models.PositiveIntegerField(default=0)
+
+
+class Factor(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE, primary_key=True)
+    nonce = models.UUIDField()
+    last_step = models.BigIntegerField()
+    recovery = models.JSONField(default=list)
+    reset_digest = models.CharField(max_length=64, blank=True)
+    reset_until = models.DateTimeField(null=True)
+
+
+class FactorPolicy(models.Model):
+    business = models.OneToOneField("tenants.Business", primary_key=True, on_delete=models.CASCADE)
+    required = models.BooleanField(default=False)
+
+
+class FactorEvent(models.Model):
+    user = models.ForeignKey(User, on_delete=models.PROTECT)
+    action = models.CharField(max_length=40)
+    occurred_at = models.DateTimeField(auto_now_add=True)
+    ticket = models.CharField(max_length=80, blank=True)
+    operator = models.CharField(max_length=120, blank=True)

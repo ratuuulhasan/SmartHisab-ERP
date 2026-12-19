@@ -17,7 +17,7 @@ def main():
             sock.bind(("127.0.0.1", 0))
             port = str(sock.getsockname()[1])
         env = dict(os.environ, PGHOST="127.0.0.1", PGPORT=port, PGUSER="cluster_owner",
-                   PGDATABASE="postgres", PGPASSWORD=secrets.token_urlsafe(36),
+                   PGDATABASE="postgres", MFA_MASTER_KEY=secrets.token_urlsafe(64), PGPASSWORD=secrets.token_urlsafe(36),
                    DJANGO_SETTINGS_MODULE="config.settings.development")
 
         def run(*args, **kwargs):
@@ -36,6 +36,9 @@ def main():
                 f"CREATE ROLE phase_one LOGIN CREATEDB PASSWORD '{password}';", text=True)
             run("createdb", "-O", "phase_one", "phase_one")
             env.update(PGDATABASE="phase_one", PGUSER="phase_one", PGPASSWORD=password)
+            if "--mfa" in sys.argv:
+                run(sys.executable, "-m", "pytest", "-q", "tests/test_mfa.py", "tests/test_identity.py", "tests/test_contracts.py")
+                return
             if "--warehouse" in sys.argv:
                 run(sys.executable, "-m", "pytest", "-q", "tests/test_warehouse_access.py", "tests/test_tenants.py")
                 return

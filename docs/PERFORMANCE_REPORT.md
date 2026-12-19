@@ -1,5 +1,7 @@
 # Phase 18 performance report
 
+P22-03 · Authenticated requests now check the factor and applicable membership policy. MFA verification takes short user and factor row locks. The concurrency test verifies single consumption only. No new throughput or hosting measurement. F11 remains open.
+
 P22-02 · Warehouse authorization adds scoped subqueries and a post-read grant check. No new capacity benchmark in 22.2. F11 remains open. Remeasure partial and full grant sets on representative data before any performance claim.
 
 P22-01 · [F11](PHASE_22_ISSUE_TRACKER.md) remains open. No benchmark or optimization in this planning step. Capture a fresh controlled baseline before changes.

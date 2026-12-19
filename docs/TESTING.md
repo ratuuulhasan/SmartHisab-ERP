@@ -1,5 +1,7 @@
 # Verification strategy
 
+P22-03 · Run `python scripts/check_postgres.py --mfa` for MFA, identity and API contract tests. The isolated launcher supplies a private random test key. Direct pytest runs also need MFA_MASTER_KEY. Chrome now exercises operator enrollment. See [MFA](MFA.md).
+
 P22-02 · Run `python scripts/check_postgres.py --warehouse` on a configured development machine. The full audit also tests upgrade inheritance. See [warehouse checks](WAREHOUSE_ACCESS.md).
 
 P21-01 · [Final local verification](COMMERCIAL_RELEASE_REPORT.md) covers PostgreSQL, deployment, migration, restore, Chrome and dependency checks. Preserve the distinction between synthetic acceptance and real customer operation.

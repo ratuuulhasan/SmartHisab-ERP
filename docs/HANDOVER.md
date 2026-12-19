@@ -1,4 +1,16 @@
-# Engineering handover · Phase 22.2 · 2026-12-19
+# Engineering handover · Phase 22.3 · 2026-12-19
+
+## P22-03 · F05 MFA
+
+Started at clean a0bc1b3. Changes cover authentication models, account pages, middleware, session API, settings, migration, CLI, dependency notices, OpenAPI, tests, browser harness and manuals. [MFA guide](MFA.md) includes activation, recovery, deployment and rollback. Keep MFA_MASTER_KEY stable and separate from the database and Django secret. Staff and superusers must enroll on next sign-in. No account was pre-enrolled in the demo.
+
+The first Chrome run stopped at enrollment because no-referrer caused a null origin on POST. Same-origin preserved CSRF validation. The first full run had 236 passes and two failures. The entry-point test now verifies forced pairing on promotion. The API challenge uses a DRF POST endpoint matching the OpenAPI contract. Final local checks passed 240 PostgreSQL tests in 246.90 seconds, 16 focused checks also run separately and 24 Chrome workflows. The focused test count overlaps the full suite. The Chrome run exercised a synthetic administrator with a generated TOTP. Physical phones and external recovery operations remain untested.
+
+Repeat in the configured environment with python scripts/check_postgres.py --mfa, python scripts/check_postgres.py --audit --rollback and python scripts/check_browser.py. Dependency and Django checks passed. The local PostgreSQL demo dump index was checked before applying authentication.0002_mfa. The development server restarted on 127.0.0.1 port 8000 with a new private demo-only key in the existing local settings outside Git. Home returned 200. Anonymous MFA, app and platform requests redirected to sign-in. No live deployment.
+
+Stop after 22.3. F05 remains open pending hosted cache and session tests, rollout and independent review. Next proposed work is F07 finance fixture agreement and posting controls, subject to instruction.
+
+## Phase 22.2 history
 
 ## P22-02 / P16-08
 

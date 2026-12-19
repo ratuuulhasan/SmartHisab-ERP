@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
 
 import pytest
+from tests.mfa_fixtures import verified_session
 from django.db.models import Sum
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
@@ -91,7 +92,7 @@ def test_navigation(shop, counter):
     crawl(bn, "visitor-bn", ["/", "/signup/", "/accounts/login/", "/accounts/reset/",
                              "/demo/request/", "/contact/sales/"])
     admin = Client()
-    admin.force_login(User.objects.create_superuser("audit@example.invalid", "fixture-only"))
+    verified_session(admin, User.objects.create_superuser("audit@example.invalid", "fixture-only"))
     crawl(admin, "operator", ["/platform/"])
     owner = Client()
     owner.force_login(user)

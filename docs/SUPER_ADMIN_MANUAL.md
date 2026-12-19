@@ -1,5 +1,7 @@
 # Super Admin manual
 
+Staff and Super Admin users must [enroll an authenticator](MFA.md). Complete setup under supervision before opening the host. Keep recovery codes offline. Support requests never require a password or a QR screenshot.
+
 Platform administration is separate from shop ownership. Use a named active superuser only in the authorized environment. For first setup use the interactive createsuperuser command in the [installation guide](INSTALLATION_GUIDE.md). Never distribute shared credentials.
 
 ## Open the operator portal

@@ -1,6 +1,7 @@
 from io import BytesIO
 
 import pytest
+from tests.mfa_fixtures import verified_session
 from django.core.exceptions import PermissionDenied
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import Client
@@ -18,7 +19,7 @@ pytestmark = pytest.mark.django_db
 
 @pytest.fixture
 def editor(client):
-    client.force_login(User.objects.create_superuser("editor@example.invalid", "cms-fixture-only"))
+    verified_session(client, User.objects.create_superuser("editor@example.invalid", "cms-fixture-only"))
     return client
 
 
@@ -42,7 +43,7 @@ def test_platform_gate_and_revocation(client):
     assert client.get(url).status_code == 302
     actor = User.objects.create_user("shop@example.invalid", is_staff=True)
     open_business(actor, "Customer business")
-    client.force_login(actor)
+    verified_session(client, actor)
     assert client.get("/platform/website/").status_code == 403
     act(client, url, 0, expected=403)
     actor.is_superuser = True
@@ -60,7 +61,7 @@ def test_editor_and_stale_writes(editor):
     assert editor.get(edit("page", "unknown")).status_code == 404
     assert editor.get(url).status_code == 200
     csrf = Client(enforce_csrf_checks=True)
-    csrf.force_login(User.objects.get(is_superuser=True))
+    verified_session(csrf, User.objects.get(is_superuser=True))
     act(csrf, url, 0, expected=403)
     act(editor, url, 0, title="Private draft", body="One", description='A "quote"')
     assert b"Private draft" in editor.get(url).content

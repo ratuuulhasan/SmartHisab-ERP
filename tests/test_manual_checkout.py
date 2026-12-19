@@ -4,6 +4,7 @@ from io import BytesIO
 from uuid import uuid4
 
 import pytest
+from tests.mfa_fixtures import verified_session
 from PIL import Image
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -57,7 +58,7 @@ def test_statement_review_and_documents(client):
     user.is_superuser = True
     with pytest.raises(PermissionDenied):
         billing.review(user, payment.pk, True, "Self")
-    client.force_login(admin)
+    verified_session(client, admin)
     response = client.get(image)
     assert response.content.startswith(b"\x89PNG") and "no-store" in response["Cache-Control"]
     for _ in range(2):

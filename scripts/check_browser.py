@@ -65,7 +65,7 @@ def main():
             try:
                 subprocess.run(["node", ROOT / "scripts/browser_smoke.mjs"], check=True, timeout=90,
                                env=dict(os.environ, BASE_URL=f"http://127.0.0.1:{server.server_port}",
-                                        PROFILE=str(Path(work) / "chrome"), TEST_PASSWORD=password,
+                                        MFA_TEST_PYTHON=sys.executable, PROFILE=str(Path(work) / "chrome"), TEST_PASSWORD=password,
                                         TEST_MAIL=str(settings.EMAIL_FILE_PATH),
                                         OWN_BUSINESS=str(first.pk), FOREIGN_BUSINESS=str(other.pk)))
             finally:

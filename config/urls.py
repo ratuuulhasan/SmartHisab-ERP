@@ -1,6 +1,7 @@
 from django.contrib.auth import views as auth
 from django.urls import include, path
 
+from apps.authentication import factor_views
 from apps.authentication.views import Login, Reset
 from apps.signup.views import register
 from apps.onboarding.views import wizard
@@ -30,6 +31,9 @@ urlpatterns = [
         path("", views.home, name="home"),
         path("setup/<int:business>/", wizard, name="setup"),
     ], "workspace"))),
+    path("accounts/mfa/", factor_views.security, name="security"),
+    path("accounts/mfa/verify/", factor_views.verify, name="mfa-verify"),
+    path("api/v1/auth/mfa/", factor_views.verify_api),
     path("accounts/login/", Login.as_view(), name="login"),
     path("accounts/logout/", auth.LogoutView.as_view(), name="logout"),
     path("accounts/register/", register, name="register"),

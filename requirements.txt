@@ -8,6 +8,7 @@ typing_extensions==4.15.0; python_version < "3.13"
 Pillow==13.0.0
 python-barcode==0.16.1
 qrcode==8.2
+pyotp==2.12.5
 colorama==0.4.6; sys_platform == "win32"
 openpyxl==3.1.5
 et-xmlfile==2.0.0

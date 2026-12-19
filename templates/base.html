@@ -3,7 +3,7 @@
 <title>{% block title %}{{ "Workspace"|ui }}{% endblock %} · SmartHisab ERP</title><link rel="stylesheet" href="{% static 'app.css' %}"><script defer src="{% static 'preferences.js' %}"></script></head>
 <body style="--primary:{{ branding.color|default:'#B51030' }}"><a class="skip" href="#main">{{ "Skip to content"|ui }}</a>
 <header>{% block navigation %}<a href="{% if user.is_authenticated %}{% url 'workspace:home' %}{% else %}{% url 'public:home' %}{% endif %}">{{ branding.name|default:"SmartHisab ERP" }}</a>{% if user.is_superuser %}<a href="{% url 'platform:dashboard' %}">{{ "Platform"|ui }}</a>{% endif %}{% endblock %}
-{% if user.is_authenticated %}<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>{{ "Sign out"|ui }}</button></form>{% endif %}
+{% if user.is_authenticated %}<a href="{% url 'security' %}">{% if language == 'bn' %}নিরাপত্তা{% else %}Security{% endif %}</a><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>{{ "Sign out"|ui }}</button></form>{% endif %}
 <form method="post" action="{% url 'set_language' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
 <label for="language">{{ "Language"|ui }}</label><select name="language" id="language"><option value="en" lang="en" {% if language == 'en' %}selected{% endif %}>English</option><option value="bn" lang="bn" {% if language == 'bn' %}selected{% endif %}>বাংলা</option></select><button>{{ "Apply"|ui }}</button></form>
 <button type="button" id="theme" hidden aria-pressed="false">{{ "Dark theme"|ui }}</button></header>

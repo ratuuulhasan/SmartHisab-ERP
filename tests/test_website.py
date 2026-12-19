@@ -1,6 +1,7 @@
 from datetime import timedelta
 
 import pytest
+import pyotp
 from django.urls import reverse
 from django.utils.html import escape
 from django.utils import timezone
@@ -57,6 +58,11 @@ def test_entry_points(client):
     assert client.get(reverse("platform:dashboard")).status_code == 403
     user.is_staff = user.is_superuser = True
     user.save()
+    assert client.get("/platform/").url == "/accounts/login/"
+    response = client.post("/accounts/login/", {"username": user.email, "password": "Sample-only-446"})
+    assert response.url == "/accounts/mfa/verify/"
+    setup = client.get(response.url)
+    assert client.post(response.url, {"code": pyotp.TOTP(setup.context["secret"]).now()}).context["codes"]
     assert b'aria-label="Platform"' in client.get("/platform/").content
 
 

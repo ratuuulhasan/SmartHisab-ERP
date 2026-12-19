@@ -9,6 +9,7 @@ import json
 import time
 
 import pytest
+from tests.mfa_fixtures import verified_session
 from django.core.management import call_command
 from django.db import connections
 from django.utils import timezone
@@ -76,7 +77,7 @@ def test_signed_wakeup_and_no_activation(client, sandbox):
     item.refresh_from_db()
     assert item.state == "matched" and item.tries == 1
     assert relay(client, item.reference) == 202 and not reconciliation.reconcile_one()
-    client.force_login(admin)
+    verified_session(client, admin)
     assert b"matched" in client.get("/platform/sandbox/").content
     invoice.refresh_from_db()
     assert invoice.status == "open" and not Payment.objects.exists() and not Coverage.objects.filter(kind="paid").exists()
@@ -114,7 +115,7 @@ def test_ipn_checksum_risk_and_operator_retry(client, sandbox):
     assert SandboxAttempt.objects.get().state == "review"
     retry = f"/platform/sandbox/retry/{item.pk}/"
     assert client.post(retry).status_code == 403
-    client.force_login(admin)
+    verified_session(client, admin)
     assert client.post(retry).status_code == 302
     transport.return_value = {"element": [dict(fields, risk_level="0")]}
     reconciliation.reconcile_one()

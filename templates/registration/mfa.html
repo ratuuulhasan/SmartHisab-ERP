@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}SmartHisab · MFA{% endblock %}
+{% block content %}
+<h1>{% if bn %}দুই ধাপে যাচাই{% else %}Two-step verification{% endif %}</h1>
+{% if invalid %}<p role="alert">{% if bn %}যাচাই হয়নি। নতুন কোড বা সঠিক পাসওয়ার্ড দিন।{% else %}Verification failed. Check your password or use a fresh code.{% endif %}</p>{% endif %}
+{% if codes %}
+<section>
+<h2>{% if bn %}রিকভারি কোড সংরক্ষণ করুন{% else %}Save your recovery codes{% endif %}</h2>
+<p>{% if bn %}এগুলো শুধু একবার দেখানো হবে। নিরাপদে অফলাইনে রাখুন। প্রতিটি কোড একবার ব্যবহার করা যায়।{% else %}These appear once. Store them offline. Each works once after your password.{% endif %}</p>
+<ul id="recovery">{% for item in codes %}<li><code style="overflow-wrap:anywhere">{{ item }}</code></li>{% endfor %}</ul>
+<a id="mfa-continue" href="{{ destination }}">{% if bn %}চালিয়ে যান{% else %}Continue{% endif %}</a>
+</section>
+{% elif manage %}
+<section>
+<p>{% if enabled %}{% if bn %}চালু। অবশিষ্ট রিকভারি কোড{% else %}Enabled. Remaining recovery codes{% endif %} {{ count }}{% elif bn %}চালু করতে পাসওয়ার্ড দিন।{% else %}Enter your password to set up your authenticator.{% endif %}</p>
+<form method="post">{% csrf_token %}
+<label>{% if bn %}বর্তমান পাসওয়ার্ড{% else %}Current password{% endif %}<input name="password" type="password" autocomplete="current-password" required></label>
+<button name="action" value="setup">{% if enabled %}{% if bn %}নতুন ডিভাইস ও কোড সেট করুন{% else %}Replace authenticator and codes{% endif %}{% elif bn %}চালু করুন{% else %}Set up MFA{% endif %}</button>
+</form></section>
+{% if business %}
+<section><h2>{{ business.name }}</h2>
+<form method="post">{% csrf_token %}
+<input type="hidden" name="business" value="{{ business.pk }}">
+<label><input type="checkbox" name="required" value="yes" {% if required %}checked{% endif %}>
+{% if bn %}সক্রিয় সদস্যদের সব লগইনে দুই ধাপে যাচাই বাধ্যতামূলক করুন{% else %}Require MFA at every sign-in for all active members, across their account{% endif %}</label>
+<label>{% if bn %}বর্তমান পাসওয়ার্ড{% else %}Current password{% endif %}<input name="password" type="password" autocomplete="current-password" required></label>
+<button name="action" value="policy">{% if bn %}সংরক্ষণ করুন{% else %}Save policy{% endif %}</button>
+</form></section>
+{% endif %}
+{% else %}
+<section>
+{% if setup %}
+<p>{% if bn %}Authenticator অ্যাপে QR স্ক্যান করুন অথবা নিচের গোপন কী লিখুন। কাউকে দেবেন না।{% else %}Scan with your authenticator app or enter this private setup key. Never share it.{% endif %}</p>
+<img alt="Authenticator QR" width="260" style="max-width:100%;height:auto" src="data:image/png;base64,{{ qr }}">
+<p><code id="setup-key" style="overflow-wrap:anywhere">{{ secret }}</code></p>
+{% endif %}
+<form method="post">{% csrf_token %}
+<label for="factor-code">{% if bn %}অ্যাপের ৬ সংখ্যার কোড{% if verify %} অথবা রিকভারি কোড{% endif %}{% else %}Six-digit authenticator code{% if verify %} or recovery code{% endif %}{% endif %}</label>
+<input id="factor-code" name="code" autocomplete="one-time-code" maxlength="64" required {% if setup %}inputmode="numeric"{% endif %}>
+{% if verify %}<label><input type="checkbox" name="replace" value="yes">{% if bn %}যাচাইয়ের পর হারানো ডিভাইস বদলাব{% else %}Replace my authenticator after verification{% endif %}</label>{% endif %}
+<button>{% if bn %}যাচাই করুন{% else %}Verify{% endif %}</button>
+</form>
+<a href="{% url 'login' %}">{% if bn %}আবার লগইন করুন{% else %}Start sign-in again{% endif %}</a>
+</section>
+{% endif %}
+{% endblock %}

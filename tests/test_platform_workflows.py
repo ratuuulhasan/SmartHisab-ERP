@@ -3,6 +3,7 @@ from decimal import Decimal
 from uuid import uuid4
 
 import pytest
+from tests.mfa_fixtures import verified_session
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError, connection, transaction
 from django.urls import reverse
@@ -21,7 +22,7 @@ pytestmark = pytest.mark.django_db
 def test_operator_and_owner_portal_journey(client):
     operator = User.objects.create_superuser("ops@example.org", "test-fixture")
     owner = User.objects.create_user("owner@example.org")
-    client.force_login(operator)
+    verified_session(client, operator)
     plan = {"name": "Retail", "features": Feature.values, "currency": "BDT", "trial_days": 3,
             "grace_days": 1, "price_1": "111.25", "branches": 1, "expired_read": "on"}
     assert client.post("/platform/configure/plan/", plan).status_code == 302
@@ -51,7 +52,7 @@ def test_operator_and_owner_portal_journey(client):
     proof = Payment.objects.get()
     assert proof.method == "bank"
     assert client.post(base+f"withdraw/{inv.pk}/", {"confirm": "on"}).status_code == 200
-    client.force_login(operator)
+    verified_session(client, operator)
     assert client.post(f"/platform/verify/{proof.pk}/", {"decision": "approve", "reason": "Statement 123"}).status_code == 302
     assert b"190" in client.get("/platform/").content
     assert Invoice.objects.get().status == "paid"
@@ -82,18 +83,18 @@ def test_support_scope_grant_expiry_and_revocation(client, configured_trial):
     assert client.get(summary).status_code == 404
     assert client.get(base).status_code == 403
     assert client.get(f"/billing/{other.pk}/tickets/{ticket.pk}/").status_code == 404
-    client.force_login(staff)
+    verified_session(client, staff)
     assert client.get("/platform/").status_code == 403
     assert client.get(summary).status_code == 200
     assert Event.objects.filter(actor=staff, action="support.read_summary", business=shop).count() == 1
-    client.force_login(operator)
+    verified_session(client, operator)
     assert client.post(f"/platform/ticket/{ticket.pk}/", {"body": "Verified the request"}).status_code == 302
     assert ticket.reply_set.count() == 2
     client.force_login(owner)
     client.post("/switch/business/", {"id": shop.pk})
     assert client.post(base+f"tickets/{ticket.pk}/", {"close": "1"}).status_code == 302
     assert client.post(base+f"revoke/{grant.pk}/").status_code == 302
-    client.force_login(staff)
+    verified_session(client, staff)
     assert client.get(summary).status_code == 404
     SupportGrant.objects.filter(pk=grant.pk).update(revoked=False, ends=timezone.now()-timedelta(seconds=1))
     assert client.get(summary).status_code == 404

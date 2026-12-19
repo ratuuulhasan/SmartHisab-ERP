@@ -1,4 +1,5 @@
 import pytest
+from tests.mfa_fixtures import verified_session
 from django.db import IntegrityError, connection, transaction
 
 from apps.authentication.models import User
@@ -85,7 +86,7 @@ def test_existing_session_revoked_immediately(client, setup, revoke):
 
 def test_platform_superuser_needs_membership(client, setup):
     admin = User.objects.create_superuser("platform@example.com", "test-secret")
-    client.force_login(admin)
+    verified_session(client, admin)
     assert client.get("/api/v1/businesses/").json()["count"] == 0
     assert client.post("/switch/business/", {"id": setup[0].pk}).status_code == 404
 

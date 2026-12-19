@@ -45,6 +45,7 @@ def main():
     assert "noindex" in response["X-Robots-Tag"]
     assert b"https://audit.invalid/sitemap.xml" in client.get("/robots.txt", secure=True).content
     for override, expected in [
+        ({"MFA_MASTER_KEY":""}, "Configure a strong independent MFA_MASTER_KEY"),
         ({"DJANGO_SETTINGS_MODULE":"config.settings.development"}, "Passenger requires production settings"),
         ({"DJANGO_ALLOWED_HOSTS":"*"}, "explicit host names"),
         ({"DJANGO_PRIVATE_MEDIA_ROOT":str(settings.STATIC_ROOT)}, "must be separate"),

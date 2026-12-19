@@ -1,6 +1,7 @@
 import os
 from pathlib import Path
 
+MFA_MASTER_KEY = os.environ.get('MFA_MASTER_KEY', '')
 BASE_DIR = Path(__file__).resolve().parents[2]
 SUBSCRIPTION_SANDBOX_BUSINESS = os.getenv("SUBSCRIPTION_SANDBOX_BUSINESS", "")
 SUBSCRIPTION_SANDBOX_ORIGIN = os.getenv("SUBSCRIPTION_SANDBOX_ORIGIN", "")
@@ -30,7 +31,7 @@ MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware", "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware", "django.middleware.csrf.CsrfViewMiddleware",
-    "django.contrib.auth.middleware.AuthenticationMiddleware", "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware", "apps.authentication.mfa.enforce", "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"

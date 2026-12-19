@@ -7,6 +7,7 @@ from unittest.mock import patch
 from uuid import uuid4
 
 import pytest
+from tests.mfa_fixtures import verified_session
 from PIL import Image
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -48,7 +49,7 @@ def test_private_ticket_roundtrip(client):
     select(client, user, other)
     assert client.get(link).status_code == 403
     assert client.get(link.replace(base, f"/billing/{other.pk}/")).status_code == 404
-    client.force_login(admin)
+    verified_session(client, admin)
     assert b"Private case" in client.get("/platform/support/?priority=urgent").content
     assert b"Private case" not in client.get("/platform/support/?category=technical").content
     assert client.get(link.replace(base+"tickets/", "/platform/ticket/")).status_code == 200
@@ -90,7 +91,7 @@ def test_revenue_net_recurring_and_refund_limits(client):
     billing.review(admin, submit("failed").pk, False, "No match")
     receipt = submit("success")
     billing.review(admin, receipt.pk, True, "Matched")
-    client.force_login(admin)
+    verified_session(client, admin)
     values = dict(payment=receipt.pk, reference="REF-32", amount="10.00", confirmed="on")
     for _ in range(2):
         assert client.post("/platform/analytics/refund/", values).status_code == 302

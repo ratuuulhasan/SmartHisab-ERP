@@ -2,6 +2,8 @@ from django.core.exceptions import ImproperlyConfigured
 from .base import *
 
 SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
+if len(MFA_MASTER_KEY) < 50 or len(set(MFA_MASTER_KEY)) < 16 or MFA_MASTER_KEY == SECRET_KEY:
+    raise ImproperlyConfigured("Configure a strong independent MFA_MASTER_KEY.")
 ALLOWED_HOSTS = [h.strip() for h in os.environ["DJANGO_ALLOWED_HOSTS"].split(",") if h.strip()]
 if (len(SECRET_KEY) < 50 or len(set(SECRET_KEY)) < 5 or SECRET_KEY.startswith("django-insecure-")
         or not ALLOWED_HOSTS or any("*" in host or host.startswith(".") or "/" in host for host in ALLOWED_HOSTS)):

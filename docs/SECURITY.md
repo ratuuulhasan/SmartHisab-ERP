@@ -1,5 +1,7 @@
 # Security boundaries
 
+P22-03 · [MFA security and key custody](MFA.md) covers staff, superusers, enrolled users and active member policies. Share verification between browser and API. Never log pairing secrets or codes.
+
 P22-02 · Use TenantContext.locations() and documents() for row scope after membership, operation and subscription checks. Use require_full_branch() where partial aggregates would misstate branch-wide results. Recheck linked objects and idempotent retries. [Warehouse matrix](WAREHOUSE_ACCESS.md).
 
 P21-01 · See [security handling](SECURITY_POLICY.md) and [support escalation](SUPPORT_POLICY.md). Both documents require operator approval before publication.

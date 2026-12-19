@@ -4,6 +4,7 @@ import re
 from threading import Barrier
 
 import pytest
+from tests.mfa_fixtures import verified_session
 from django.core import mail
 from django.core.management import call_command
 from django.db import connections
@@ -57,9 +58,9 @@ def test_visibility_and_operator_control(client, listing):
     url = f"/platform/offers/{listing.edition_id}/"
     page = client.get("/pricing/").content
     assert all(p in page for p in [b"Retail edition", b"155.25", b"395.00", b"1300.00"])
-    client.force_login(User.objects.create_user("staff@example.invalid", is_staff=True))
+    verified_session(client, User.objects.create_user("staff@example.invalid", is_staff=True))
     assert client.post(url).status_code == 403
-    client.force_login(User.objects.get(is_superuser=True))
+    verified_session(client, User.objects.get(is_superuser=True))
     assert client.get("/platform/offers/").status_code == 200
     assert client.get(url).status_code == 200
     assert client.post(url, {"prefix": "NEW", "branch": "Shop", "warehouse": "Store"}).status_code == 302

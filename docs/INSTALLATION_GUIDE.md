@@ -1,5 +1,7 @@
 # Install 1.0.0-rc.3 for evaluation
 
+For a Phase 22.3 or later checkout, also configure [MFA_MASTER_KEY](MFA.md) before running Django, install the updated requirements and apply authentication.0002_mfa. The historical rc.3 package predates MFA.
+
 Use a private, isolated environment with synthetic records. A shared host needs separate authorization. Never point tests at a customer database.
 
 ## Verify the package

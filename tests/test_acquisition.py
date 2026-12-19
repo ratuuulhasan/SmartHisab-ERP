@@ -3,6 +3,7 @@ import re
 from uuid import uuid4
 
 import pytest
+from tests.mfa_fixtures import verified_session
 from django.core import mail
 from django.core.management import call_command
 from django.db import IntegrityError, transaction
@@ -78,7 +79,7 @@ def test_expiry_cleanup_and_abuse(client):
 
 def test_demo_denies_signed_in_and_maintenance(client):
     admin = User.objects.create_superuser("operator@example.invalid", PASSWORD)
-    client.force_login(admin)
+    verified_session(client, admin)
     assert client.post(DEMO, {"action": "start", "sector": "wholesale"}).status_code == 403
     client.logout()
     PlatformSettings.objects.create(pk=1, maintenance=True)
@@ -99,10 +100,10 @@ def test_inquiry_consent_status_and_operator_guard(client):
     assert not lead.referral and not lead.campaign and "sales_inquiry" not in client.session
     detail = f"{SALES}leads/{lead.pk}/"
     assert b"Private inquiry" not in client.get(url).content
-    client.force_login(User.objects.create_user("staff@example.invalid", is_staff=True))
+    verified_session(client, User.objects.create_user("staff@example.invalid", is_staff=True))
     for path in (SALES, detail):
         assert client.get(path).status_code == client.post(path, {}).status_code == 403
-    client.force_login(User.objects.create_superuser("admin@example.invalid", PASSWORD))
+    verified_session(client, User.objects.create_superuser("admin@example.invalid", PASSWORD))
     data = {"status": "qualified", "note": "Follow up tomorrow", "version": "0"}
     assert client.post(detail, data).status_code == 302
     assert client.post(detail, data).status_code == 200
@@ -116,7 +117,7 @@ def test_inquiry_consent_status_and_operator_guard(client):
 def test_verified_conversion_and_renewal_deduplication(client, listing):
     admin = User.objects.get(is_superuser=True)
     ops = Client()
-    ops.force_login(admin)
+    verified_session(ops, admin)
     assert ops.post(SALES, {"code": "partner", "label": "Channel"}).status_code == 302
     code = Referral.objects.get()
     assert code.code == "PARTNER"

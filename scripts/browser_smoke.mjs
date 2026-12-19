@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 import { once } from 'node:events';
 import { createRequire } from 'node:module';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -399,6 +399,14 @@ try {
     await evaluate("document.querySelector('header form').requestSubmit()");
     await waitFor("Boolean(document.querySelector('#id_password'))");
     await evaluate(`document.querySelector('#id_username').value='publisher@example.invalid';document.querySelector('#id_password').value=${JSON.stringify(TEST_PASSWORD)};document.querySelector('#id_password').form.requestSubmit()`);
+    await waitFor("Boolean(document.querySelector('#setup-key'))");
+    const setup = await evaluate("document.querySelector('#setup-key').textContent");
+    const otp = execFileSync(process.env.MFA_TEST_PYTHON, ['-c',
+        'import sys,pyotp; print(pyotp.TOTP(sys.stdin.read()).now())'], {input:setup, encoding:'utf8'}).trim();
+    await evaluate(`document.querySelector('#factor-code').value=${JSON.stringify(otp)};document.querySelector('#factor-code').form.requestSubmit()`);
+    await waitFor("document.querySelectorAll('#recovery code').length === 8");
+    await evaluate("document.querySelector('#mfa-continue').click()");
+    console.log('PASS Chrome privileged MFA enrollment and recovery display');
     await waitFor("Boolean(document.querySelector('a[href=\"/platform/\"]'))");
     await evaluate("document.querySelector('a[href=\"/platform/\"]').click()");
     await waitFor("Boolean(document.querySelector('a[href=\"/platform/website/\"]'))");
