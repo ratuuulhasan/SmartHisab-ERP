@@ -1,5 +1,7 @@
 # Phase 18 performance report
 
+P22-04 · Seal validation reads journal and movement rows under the tenant lock. Reversal validation also groups source and reversing legs. No new throughput or hosting measurements. Recheck contention before release.
+
 P22-03 · Authenticated requests now check the factor and applicable membership policy. MFA verification takes short user and factor row locks. The concurrency test verifies single consumption only. No new throughput or hosting measurement. F11 remains open.
 
 P22-02 · Warehouse authorization adds scoped subqueries and a post-read grant check. No new capacity benchmark in 22.2. F11 remains open. Remeasure partial and full grant sets on representative data before any performance claim.

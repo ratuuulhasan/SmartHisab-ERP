@@ -4,6 +4,8 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 
 |ID|State|Deliverable|
 |---|---|---|
+|P22-04|completed|Recover and verify local posting, allocation, reversal, reconciliation and calendar controls. See ACCOUNTING_CONTROLS.md.|
+|P22-04F|blocked|F07 requires independent finance sign-off on examples, scope and exclusions after P22-04. See KNOWN_ISSUES.md.|
 |P22-03|completed|Local MFA enrollment, staff enforcement, session API, policy, audited recovery and tests. See MFA.md. F05 hosted checks pending.|
 |P22-02|completed|Phase 22.2 warehouse grant migration, owner UI, scoped operations and regression suite. See WAREHOUSE_ACCESS.md and HANDOVER.md. Parent F05 open.|
 |P22-01|completed|Phase 22.1 inventory and resolution plan. Verify original wording, severity and dependencies against both registers. See PHASE_22_ISSUE_TRACKER.md.|

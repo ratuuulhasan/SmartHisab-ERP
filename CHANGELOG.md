@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-19 · P22-04
+
+Guard new postings and reversals in PostgreSQL, require complete locked years, reject premature reallocation after reversals and validate bank references. Added [accounting regression and upgrade checks](docs/ACCOUNTING_CONTROLS.md). F07 remains open.
+
 2026-12-19 · P22-03 added [MFA](docs/MFA.md), privileged sign-in enforcement, business policy and one-use recovery. Configure an independent MFA_MASTER_KEY, install PyOTP and apply authentication.0002_mfa before restart.
 
 2026-12-19 · P22-02 added owner-managed warehouse access, one-time legacy grant migration, two-ended transfer authorization and revocation tests. Review [upgrade instructions](docs/UPGRADE_GUIDE.md) before changing versions.

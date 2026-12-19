@@ -36,6 +36,14 @@ def main():
                 f"CREATE ROLE phase_one LOGIN CREATEDB PASSWORD '{password}';", text=True)
             run("createdb", "-O", "phase_one", "phase_one")
             env.update(PGDATABASE="phase_one", PGUSER="phase_one", PGPASSWORD=password)
+            if "--accounting" in sys.argv:
+                # Exercise the reversible guards only on this disposable database.
+                for target in ("0003", "0002", "0003"):
+                    run(sys.executable, "manage.py", "migrate", "accounting", target, "--noinput")
+                print("PASS accounting 0003 migration round trip", flush=True)
+                run(sys.executable, "-m", "pytest", "-q", "tests/test_accounting_controls.py",
+                    "tests/test_accounting.py", "tests/test_variance_review.py")
+                return
             if "--mfa" in sys.argv:
                 run(sys.executable, "-m", "pytest", "-q", "tests/test_mfa.py", "tests/test_identity.py", "tests/test_contracts.py")
                 return

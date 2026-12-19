@@ -1,5 +1,7 @@
 # Relational design
 
+P22-04 · PostgreSQL accounting.0003_posting_controls adds a partial unique index on reversal sources, calendar and seal validation, and a deferred posting-event requirement. See [upgrade checks](ACCOUNTING_CONTROLS.md).
+
 P22-03 · authentication.0002_mfa creates Factor (one per user, nonce, last accepted counter, recovery digests and expiring reset state), FactorPolicy (one per business) and FactorEvent (protected user, action, timestamp and optional operator and case reference). Verify and consume under user then factor row locks.
 
 P22-02 · WarehouseAccess references BranchAccess and Warehouse. PostgreSQL composite foreign keys enforce matching business and branch for both references. The unique assignment and warehouse pair is backfilled once for existing locations. See [warehouse access](WAREHOUSE_ACCESS.md).

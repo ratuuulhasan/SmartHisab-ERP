@@ -1,5 +1,7 @@
 # Decision record
 
+P22-04 · Validate new documents at posting and require the event by commit. Preserve existing data. Require complete locked fiscal coverage for year closure and reject backdated reallocations before an item’s latest reversal. [Rationale and examples](ACCOUNTING_CONTROLS.md).
+
 P22-03 · Require MFA for both staff and superusers because staff may receive privileged support access. An active membership policy applies at account sign-in, before selecting a business. Existing factors stay enabled. Use server-held challenges, keyed per-enrollment secrets, PostgreSQL locks and one-use recovery. Host-assisted recovery requires verified identity and forced replacement. [Rationale and procedures](MFA.md).
 
 P22-02 · Owner confirmed one-time inheritance for existing branch assignments, all locations for business owners, explicit future grants and both ends of every transfer. Limit financial statements and branch-wide feeds to full warehouse coverage to prevent misleading partial results. Keep product definitions shared. [Matrix](WAREHOUSE_ACCESS.md).

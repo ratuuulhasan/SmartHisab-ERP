@@ -16,7 +16,7 @@ from apps.subscriptions.policy import require_access
 from apps.tenants.context import resolve
 from apps.tenants.models import AccessEvent
 from apps.trading.models import ControlAccount, Document, JournalTransfer, PostingEvent
-from apps.trading.services import ACCOUNTS, KeyConflict, account_due
+from apps.trading.services import ACCOUNTS, KeyConflict, account_due, check_allocation_date
 from .calendar import require_open
 from .chart import CODES
 from .forms import FORMS, POSTS, form_for
@@ -73,12 +73,19 @@ def configure(ctx, op, data):
         period = Period.objects.get(business=business,pk=data["target"])
         if period.end>timezone.localdate():
             raise ValidationError("An unfinished period cannot be locked.")
+        if period.locked:
+            return period
         period.locked = True
         period.save(update_fields=["locked"])
         return period
     year = FiscalYear.objects.get(business=business,pk=data["target"])
-    if year.periods.filter(locked=False).exists():
-        raise ValidationError("Lock every period before closing the year.")
+    next_day = year.start.toordinal()
+    for period in year.periods.order_by("start"):
+        if not period.locked or period.start.toordinal() != next_day or period.end < period.start:
+            raise ValidationError("Lock every period and check fiscal calendar coverage before closing.")
+        next_day = period.end.toordinal() + 1
+    if next_day != year.end.toordinal() + 1:
+        raise ValidationError("Locked periods must cover the full fiscal year.")
     year.closed = True
     year.save(update_fields=["closed"])
     return year
@@ -112,6 +119,8 @@ def reconcile(ctx,user,data,digest):
             pair_id,day,value = int(pair_id),date.fromisoformat(day),Decimal(raw)
         except (ValueError,InvalidOperation) as exc:
             raise ValidationError("Invalid bank statement line.") from exc
+        if not 0 < pair_id < 2**63:
+            raise ValidationError("Invalid bank journal reference.")
         pair = bank_pairs(ctx).filter(pk=pair_id,document__date__lte=end,bankmatch__isnull=True).first()
         if (not pair or not value.is_finite() or value!=(pair.amount if pair.debit.name=="Bank" else -pair.amount)
                 or not start<=day<=end or not 1<=len(reference)<=120):
@@ -139,6 +148,7 @@ def journal(ctx,user,op,d,digest):
         if source.date>d["date"] or source.followups.filter(operation="reverse").exists():
             raise ValidationError("Source has been reversed or has a later posting date.")
     if op in ("book_pay","book_collect"):
+        check_allocation_date(source, d["date"])
         due = outstanding(source.receipt) if source.operation=="sale" else account_due(source)
         if not contact or d["amount"]>due or source.followups.filter(date__gt=d["date"]).exists():
             raise ValidationError("Invalid payment date or amount for this open item.")

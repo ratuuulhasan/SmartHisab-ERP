@@ -1,5 +1,7 @@
 # Phase 22 issue tracker
 
+P22-04 · [Accounting controls](ACCOUNTING_CONTROLS.md) verified locally. PostgreSQL passed 254 tests in 325.02s, including 24 focused tests also run separately. Chrome passed 24 workflows. Restore, prior-code reads, eight cron commands, Passenger, static assets, HTTPS redirect and log redaction passed locally. No migration drift. Deployment warnings W005 and W021 await domain review. F07 High P0 remains open for finance rules and independent sign-off. All 13 parent items remain open.
+
 P22-03 · F05 MFA implemented and tested locally. [Enrollment and recovery](MFA.md). All 13 parent items remain open.
 
 P22-02 · [Warehouse access](WAREHOUSE_ACCESS.md) implemented and tested locally from 8b2b4d2. F05 remains High P0. All 13 parent findings remain open.
@@ -54,6 +56,7 @@ Warehouse and MFA remediation have local evidence. Proposed next work is F07 pos
 - Dependencies and remaining blockers — Finance-approved posting and tax rules. Accountant verifies approved fixtures and signed scope, including any exclusions. Existing variance approval alone is insufficient
 - Acceptance criteria — Demonstrate independent variance resolution with a signed immutable history. Reconcile purchase discounts, input and output VAT, landed cost, partial returns and distinct tender accounts to finance-approved fixtures. Confirm recurring expense approval before posting. Obtain independent sign-off or formally exclude unsupported workflows.
 - Test evidence — P16-02 ran 31 tests. Phase 17 simulated six business cycles. Neither establishes statutory treatment.
+- P22-04 · [Accounting controls](ACCOUNTING_CONTROLS.md) verified locally. PostgreSQL passed 254 tests in 325.02s, including 24 focused tests also run separately. Chrome passed 24 workflows. Restore, prior-code reads, eight cron commands, Passenger, static assets, HTTPS redirect and log redaction passed locally. No migration drift. Deployment warnings W005 and W021 await domain review. F07 High P0 remains open for finance rules and independent sign-off.
 
 ### F11 · High P0 · Open
 

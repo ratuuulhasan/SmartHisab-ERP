@@ -1,4 +1,21 @@
-# Engineering handover · Phase 22.3 · 2026-12-19
+# Engineering handover · Phase 22.4 · 2026-12-19
+
+## P22-04 · Interrupted session recovery
+
+Started at e47dbdb. The working tree held the accounting runner option and an untracked regression file. No corresponding service repair or migration existed. The baseline reproduced eight missing rejections with ten passes. Three subsequent failures compared list and tuple shapes. Corrected expected containers while retaining the monetary values. Extended the original tests and runner.
+
+Updated accounting calendar and services, trading allocations and accounting.0003_posting_controls. [Controls, migration and independent calculations](ACCOUNTING_CONTROLS.md) detail seal checks, locked coverage, reversal integrity, day cutoffs and bank reconciliation. The demo had zero duplicate reversals and zero unsealed documents. Before applying 0003 we saved before-accounting-20261219192056.dump outside Git and verified its archive listing. Local migrate --check and Django check passed. A read-only check of six demo documents found zero stock discrepancies or missing positive non-order journals. The restarted loopback server returned the home page, directed anonymous workspace and operator access to login and rejected anonymous warehouse API access with 403.
+
+Run from the activated environment with PostgreSQL tools and Chrome available.
+
+```powershell
+python scripts/check_postgres.py --accounting
+python scripts/check_postgres.py --audit --rollback
+$env:CHROME_BIN="C:\Program Files\Google\Chrome\Application\chrome.exe"
+python scripts/check_browser.py
+```
+
+PostgreSQL passed 254 tests in 325.02s, including 24 focused tests also run separately. Chrome passed 24 workflows. Restore, prior-code reads, eight cron commands, Passenger, static assets, HTTPS redirect and log redaction passed locally. No migration drift. Deployment warnings W005 and W021 await domain review. Focused cases overlap the full suite. The disposable database migrated 0003 → 0002 → 0003. The local demo stayed on 0003. No deployment. Next action is P22-04F, independent finance review of the documented fixtures and outstanding scope. Stop at 22.4. **NOT READY**.
 
 ## P22-03 · F05 MFA
 

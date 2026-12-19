@@ -1,5 +1,7 @@
 # Upgrade and rollback guide
 
+P22-04 · Run [accounting preflight and rollback checks](ACCOUNTING_CONTROLS.md) before applying accounting.0003.
+
 P22-03 · [MFA upgrade and recovery](MFA.md) requires PyOTP, an independent MFA_MASTER_KEY, authentication.0002_mfa and a coordinated restart. Keep older password-only workers offline. Confirm privileged enrollment, session invalidation and emergency procedures before opening access.
 
 Phase 22.2 adds tenants.0005_warehouse_access. Back up first and pause writers. Follow the [warehouse migration and rollback procedure](WAREHOUSE_ACCESS.md) before switching versions. Older binaries ignore location grants. Do not reopen staff access on those binaries.

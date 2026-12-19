@@ -104,6 +104,12 @@ def validated(operation, raw):
     return data
 
 
+def check_allocation_date(source, day):
+    # Current due includes reversals. A later reversal cannot finance an earlier payment.
+    if source.followups.filter(followups__operation="reverse", followups__date__gt=day).exists():
+        raise ValidationError("Payment date precedes an allocation reversal.")
+
+
 def account_due(doc):
     """Receipt/opening payable less active payments applied to that exact document."""
     if doc.followups.filter(operation="reverse").exists():
@@ -218,6 +224,8 @@ def _post(user, session, business, branch, operation, raw):
         if freight and not subtotal:
             raise ValidationError("Freight requires a positive merchandise subtotal.")
         total = money(subtotal + freight)
+    if operation == "payment":
+        check_allocation_date(source, data["date"])
     if operation == "payment" and (source.operation not in {"receive","opening_ap"} or total > account_due(source)):
         raise ValidationError("Payment exceeds the eligible supplier due.")
     if operation=="payment" and data["account"]=="Supplier credit":

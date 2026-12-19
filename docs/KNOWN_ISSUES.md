@@ -1,5 +1,7 @@
 # Open issues
 
+P22-04 · F07 High P0 remains open. [Local checks](ACCOUNTING_CONTROLS.md) cover selected postings. Historical records need independent review. Supplier discounts, input VAT, distinct tender ledgers and recurring expense approval require signed rules and fixtures or explicit exclusions. No release approval.
+
 P22-03 · F05 MFA local regression passed. Initial pairing relies on existing password control. Supervise privileged rollout and verify identity independently. Physical authenticator apps, host clocks, reset operator procedures, proxies and session handling require staging acceptance. Key loss invalidates authenticators and recovery digests. Follow [MFA recovery](MFA.md).
 
 P22-02 · F05 warehouse controls now have [local regression evidence](HANDOVER.md). Privileged MFA, independent verification and hosted proxy/session tests remain open. Removing a warehouse while a shift is open also removes the cashier’s close access. Plan reassignment and supervised reconciliation. Earlier descriptions of branch-only access refer to the pre-migration build.

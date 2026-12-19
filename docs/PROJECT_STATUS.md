@@ -1,5 +1,7 @@
 # Project status · 2026-12-19
 
+P22-04 · [Accounting controls](ACCOUNTING_CONTROLS.md) verified locally. PostgreSQL passed 254 tests in 325.02s, including 24 focused tests also run separately. Chrome passed 24 workflows. Restore, prior-code reads, eight cron commands, Passenger, static assets, HTTPS redirect and log redaction passed locally. No migration drift. Deployment warnings W005 and W021 await domain review. F07 High P0 remains open for finance rules and independent sign-off. Demo migrated through accounting.0003. **NOT READY**. Stop at 22.4 pending P22-04F.
+
 P22-03 · Phase 22.3 complete locally. **NOT READY**. [MFA](MFA.md) enabled for staff, superusers and enrolled or policy-bound accounts. Local demo migrated through authentication.0002_mfa. Final local checks passed 240 PostgreSQL tests in 246.90 seconds, 16 focused checks also run separately and 24 Chrome workflows. F05 remains open for hosted proxy, session and independent acceptance. See [handover](HANDOVER.md). Stop until the next instruction.
 
 P22-02 · Phase 22.2 complete locally. **NOT READY**. [Warehouse controls](WAREHOUSE_ACCESS.md) and migration tenants.0005 applied to the local demo. Final local checks passed 231 PostgreSQL tests in 244.79 seconds, including the 22 focused tests also run separately, and 23 Chrome workflows. [Handover](HANDOVER.md) records initial failures and fixes. All 13 parent findings remain open, including F05 MFA and hosted verification. Stop pending further instruction.
