@@ -1,5 +1,9 @@
 # Phase 18 security and reliability audit
 
+## Subsequent local controls
+
+[Phase 22.6 evidence](PHASE_22_6_EVIDENCE.md) covers trusted peers, enrollment approval, restricted provider simulations, export boundaries and operation permissions. Original audit remains historical. Independent hosted review is outstanding.
+
 P22-05 · Revalidate scoped grants and subscription policy before sending completed exports. Close temporary responses on denied access. Verify OS temporary directory isolation, quotas, cleanup and private file delivery before deployment. Session authentication remains required. No external token lifecycle added.
 
 P22-04 · Local PostgreSQL regressions cover malformed and unsealed journals, duplicate and incorrect reversals, closed periods and invalid bank references. [Scope](ACCOUNTING_CONTROLS.md). Independent audit remains pending.

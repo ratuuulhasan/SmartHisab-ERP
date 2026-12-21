@@ -8,9 +8,10 @@ from apps.trading.models import Document, JournalTransfer, Movement
 from .chart import TENDER, chart
 from .models import BankMatch, FiscalYear, Statement
 from .dashboard import activity, stock_items
+from .operations_reports import TITLES, operational_tables
 
 ZERO = Decimal("0.00")
-REPORTS = {"dashboard":"Business dashboard","inventory":"Stock by item","trial":"Trial balance","profit":"Profit and loss","balance":"Balance sheet","cash":"Cash flow",
+REPORTS = {**TITLES, "dashboard":"Business dashboard","inventory":"Stock by item","trial":"Trial balance","profit":"Profit and loss","balance":"Balance sheet","cash":"Cash flow",
            "ledger":"General ledger","parties":"Customer and supplier subledgers","tax":"Output tax",
            "bank":"Bank reconciliation","chart":"Chart of accounts","stock":"Inventory reconciliation"}
 
@@ -50,7 +51,7 @@ def report(ctx,kind,start,end,*,all_branches=False,account="",contact=None,lazy_
         raise PermissionDenied
     if kind not in REPORTS or start>end:
         raise ValidationError("Invalid report or date range.")
-    chart_rows = chart(ctx.business) if account or kind not in ("inventory","ledger","parties") else {}
+    chart_rows = chart(ctx.business) if account or kind not in (*TITLES,"inventory","ledger","parties") else {}
     if account and account not in chart_rows:
         raise ValidationError("Unknown chart account.")
     docs = Document.objects.filter(business=ctx.business,date__lte=end,postingevent__isnull=False)
@@ -68,6 +69,11 @@ def report(ctx,kind,start,end,*,all_branches=False,account="",contact=None,lazy_
     if contact:
         docs = docs.filter(contact_id=contact)
         pairs = pairs.filter(document__contact_id=contact)
+    if kind in TITLES:
+        from apps.subscriptions.policy import policy
+        show_commissions = (kind == "employees" and ctx.allows("commissions.manage")
+                            and policy(ctx.business).permits("commissions"))
+        return operational_tables(kind, docs, pairs, start, end, table, show_commissions)
     def grouped(query):
         return query.values_list("debit__name","credit__name").annotate(value=Sum("amount")).order_by()
     def turnover(query):
@@ -106,7 +112,13 @@ def report(ctx,kind,start,end,*,all_branches=False,account="",contact=None,lazy_
         profit = -sum((net(current[n]) for n in names if chart_rows[n]["kind"] in ("income","expense")),ZERO)
         return [table("Summary",["Metric","BDT"],[
             ("Net sales",sum((r[1] for r in days),ZERO)),("Net purchases",sum((r[2] for r in days),ZERO)),
-            ("Net profit",profit),("Closing stock value",balances.get("Stock",ZERO))]),
+            ("Net profit",profit),
+            ("Gross margin", -net(current["Sales"]) - net(current["Cost of goods sold"])),
+            ("Expenses excluding cost of goods", sum((net(current[n]) for n in names
+                if chart_rows[n]["kind"] == "expense" and n != "Cost of goods sold"), ZERO)),
+            ("Customer due", balances.get("Receivables", ZERO)),
+            ("Supplier due", -balances.get("Payables", ZERO)),
+            ("Closing stock value",balances.get("Stock",ZERO))]),
             table("Sales and purchases",["Date","Net sales","Net purchases"],days)]
     if kind=="trial":
         rows = [(n,net(opening[n]),*current[n],max(balances[n],ZERO),max(-balances[n],ZERO)) for n in names]

@@ -24,10 +24,12 @@ from .models import Balance, Contact, Document, JournalTransfer, Movement
 class ContactForm(forms.ModelForm):
     class Meta:
         model = Contact
-        fields = ["name","customer","supplier","credit_limit","price_group"]
+        fields = ["name","customer","supplier","supplier_group","credit_limit","price_group"]
 
     def __init__(self, ctx, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        if self.is_bound and "supplier_group" not in self.data:
+            self.fields.pop("supplier_group")
         allowed = ctx.owner and policy(ctx.business).permits("catalogue", "write")
         if self.is_bound and "price_group" in self.data and not allowed:
             raise PermissionDenied
@@ -38,6 +40,8 @@ class ContactForm(forms.ModelForm):
 
     def clean(self):
         data = super().clean()
+        if data.get("supplier_group") and not data.get("supplier"):
+            self.add_error("supplier_group", "Choose supplier before setting a supplier group.")
         if data.get("price_group") and not data.get("customer"):
             self.add_error("price_group", "Only customers can receive group pricing.")
         return data

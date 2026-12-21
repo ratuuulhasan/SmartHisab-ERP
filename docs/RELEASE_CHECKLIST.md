@@ -1,4 +1,12 @@
-# SmartHisab ERP commercial release checklist · 2026-12-19
+# SmartHisab ERP commercial release checklist · 2026-12-21
+
+**NOT READY** · 21 December 2026 · P22-06 · [Evidence and remaining gates](PHASE_22_6_EVIDENCE.md). F08 resolved by approved scope. Eight partial findings (F05, F07, F11, F09, F10, F13, F14, F12) and four externally blocked (F01, F03, F02, F15) leave 12 unresolved including all seven P0.
+
+- [ ] Obtain signed security, accounting, operations, legal and hosting acceptance.
+- [ ] Verify recovery cutoff, providers, monitoring, entitlement matrix, retained workflows and approved capacity.
+- [ ] Record authorized customer pilot and independent decision before release.
+
+## Prior checklist
 
 - [ ] P22-05 · F11 requires agreed service budgets, private temporary file and worker limits, external client authentication review, representative large reports, concurrent writes and hosted verification. See [local measurements](PERFORMANCE_REPORT.md).
 

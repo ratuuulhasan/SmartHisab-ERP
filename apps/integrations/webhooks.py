@@ -65,6 +65,9 @@ def order(data):
 @csrf_exempt
 @require_POST
 def receive(request, provider, ident):
+    from django.conf import settings
+    if not settings.ENABLE_PROVIDER_SIMULATIONS:
+        return JsonResponse({"error": "disabled"}, status=404)
     c = get_object_or_404(Connection.objects.select_related("branch", "operator"), public_id=ident,
                           provider=provider, enabled=True, provider__in=["woo", "payment"])
     secret = os.environ.get("INTEGRATION_WEBHOOK_" + c.public_id.hex.upper())

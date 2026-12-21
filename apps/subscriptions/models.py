@@ -9,6 +9,9 @@ from apps.tenants.models import Business
 
 
 class Feature(models.TextChoices):
+    WORKFORCE = "workforce", "Staff, targets and attendance"
+    PAYROLL = "payroll", "Monthly payroll"
+    MANUFACTURING = "manufacturing", "Single warehouse production"
     TRACE = "trace_stock", "Batch and unit traceability"
     SERVICE = "service_desk", "Warranty and repair service"
     DINING = "restaurant", "Dining room and kitchen"

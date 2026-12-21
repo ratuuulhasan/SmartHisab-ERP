@@ -10,6 +10,9 @@ if (len(SECRET_KEY) < 50 or len(set(SECRET_KEY)) < 5 or SECRET_KEY.startswith("d
     raise ImproperlyConfigured("Configure a strong secret and explicit host names.")
 PUBLIC_ORIGIN = "https://" + ALLOWED_HOSTS[0]
 REQUIRE_VERIFIED_TRIAL = True
+ENABLE_PROVIDER_SIMULATIONS = False
+REQUIRE_ENROLLMENT_APPROVAL = True
+ENROLLMENT_APPROVAL = os.environ.get("DJANGO_ENROLLMENT_APPROVAL", "").strip()
 DATABASES = {"default": postgres("verify-full")}
 if not all(os.environ.get(key, "").strip() for key in ("PGDATABASE", "PGUSER", "PGPASSWORD", "PGHOST",
                                                       "EMAIL_HOST", "DEFAULT_FROM_EMAIL")):
@@ -44,6 +47,14 @@ STORAGES = {
                     "OPTIONS": {"file_permissions_mode": 0o644, "directory_permissions_mode": 0o755}},
 }
 if os.environ.get("DJANGO_TRUST_PROXY_HTTPS") == "1":
+    from ipaddress import ip_address
+    try:
+        TRUSTED_PROXY_IPS = {str(ip_address(ip.strip())) for ip in
+                             os.environ.get("DJANGO_TRUSTED_PROXY_IPS", "").split(",") if ip.strip()}
+    except ValueError as exc:
+        raise ImproperlyConfigured("Invalid trusted proxy IP address.") from exc
+    if not TRUSTED_PROXY_IPS:
+        raise ImproperlyConfigured("List trusted proxy IP addresses before trusting forwarded HTTPS.")
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 DEBUG = False
 SECURE_SSL_REDIRECT = True
@@ -64,10 +75,10 @@ LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
     "formatters": {"safe": {"()": "config.safe_logging.EventFormatter"}},
-    "handlers": {"safe": {"class": "logging.StreamHandler", "formatter": "safe", "level": "WARNING"}},
+    "handlers": {"safe": {"class": "logging.StreamHandler", "formatter": "safe", "level": "INFO"}},
     "root": {"handlers": ["safe"], "level": "WARNING"},
     "loggers": {
         name: {"handlers": ["safe"], "level": "WARNING", "propagate": False}
         for name in ("django", "django.server")
-    },
+    } | {"smarthisab.operations": {"handlers": ["safe"], "level": "INFO", "propagate": False}},
 }

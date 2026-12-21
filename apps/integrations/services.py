@@ -1,5 +1,6 @@
 from datetime import timedelta
 from uuid import uuid4
+from django.conf import settings
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.db.models import Sum
@@ -41,6 +42,8 @@ def branch_scope(user, session, business, branch, mode="write", *, lock=False):
 def connect(ctx, provider):
     ctx = branch_scope(ctx.membership.user, {"business": ctx.business.pk, "branch": ctx.branch.pk},
                        ctx.business.pk, ctx.branch.pk, lock=True)
+    if not settings.ENABLE_PROVIDER_SIMULATIONS and provider != "messaging":
+        raise Http404
     if provider not in CONNECTION_TYPES:
         raise ValidationError("Unknown provider")
     return Connection.objects.get_or_create(branch=ctx.branch, provider=provider,
@@ -48,6 +51,8 @@ def connect(ctx, provider):
 
 
 def enqueue(connection, actor, key, operation, payload):
+    if not settings.ENABLE_PROVIDER_SIMULATIONS:
+        raise Http404
     job, created = Job.objects.get_or_create(connection=connection, key=key,
         defaults={"actor": actor, "operation": operation, "payload": payload})
     if not created and (job.operation != operation or job.payload != payload):
@@ -149,6 +154,8 @@ def publish(ctx, connection, target):
 
 
 def queue_refresh():
+    if not settings.ENABLE_PROVIDER_SIMULATIONS:
+        return
     """A cron tick refreshes previously published products once per five-minute interval."""
     slot = int(timezone.now().timestamp()) // 300
     rows = Mapping.objects.filter(kind="product", connection__provider="woo", connection__enabled=True)
@@ -187,6 +194,8 @@ def import_order(connection, data):
 
 
 def execute(job):
+    if not settings.ENABLE_PROVIDER_SIMULATIONS:
+        raise Http404
     c = get_object_or_404(Connection.objects.select_related("branch"), pk=job.connection_id, enabled=True)
     p, op = job.payload, job.operation
     ctx = branch_scope(job.actor, {"business": c.branch.business_id, "branch": c.branch_id}, c.branch.business_id, c.branch_id)
@@ -246,6 +255,8 @@ def execute(job):
 
 
 def run_one():
+    if not settings.ENABLE_PROVIDER_SIMULATIONS:
+        return False
     now = timezone.now()
     with transaction.atomic():
         # Lock one connection and retain FIFO order even during a retry delay.

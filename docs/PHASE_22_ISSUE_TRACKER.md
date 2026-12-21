@@ -1,5 +1,13 @@
 # Phase 22 issue tracker
 
+**NOT READY** · 21 December 2026 · P22-06 · [Evidence and remaining gates](PHASE_22_6_EVIDENCE.md). F08 resolved by approved scope. Eight partial findings (F05, F07, F11, F09, F10, F13, F14, F12) and four externally blocked (F01, F03, F02, F15) leave 12 unresolved including all seven P0.
+
+PostgreSQL audit with rollback passed 275 tests in 715.95 s. No migration drift. Eight cron commands, prior-code reads, restored private JPEG hash and dashboard, Passenger import, HTTPS redirect, static files, invalid configuration rejection and log redaction passed locally. Deployment warnings security.W005 and security.W021 remain. Chrome passed 25 checks on retry after the original 90-second timeout and a Windows profile cleanup error.
+
+Current status is in each heading and the linked evidence. Earlier observations below record the initial gap and prior runs.
+
+## Historical checkpoints
+
 P22-05 · F11 High P0 remains open. [Performance measurements](PERFORMANCE_REPORT.md) compare 68ead02 to local changes. No approval for hosting, deployment or external clients. PostgreSQL passed 261 tests in 283.35s, including 56 focused checks also run separately. Chrome passed 24 workflows. Restore, prior-code reads, eight cron commands, Passenger import, HTTPS redirect, static assets and log redaction passed locally. No migration drift. HSTS warnings W005 and W021 await domain review.
 
 P22-04 · [Accounting controls](ACCOUNTING_CONTROLS.md) verified locally. PostgreSQL passed 254 tests in 325.02s, including 24 focused tests also run separately. Chrome passed 24 workflows. Restore, prior-code reads, eight cron commands, Passenger, static assets, HTTPS redirect and log redaction passed locally. No migration drift. Deployment warnings W005 and W021 await domain review. F07 High P0 remains open for finance rules and independent sign-off. All 13 parent items remain open.
@@ -30,11 +38,11 @@ The [Phase 21 register](FINAL_KNOWN_ISSUES.md) supplies the original wording and
 12. **F12** · HR, CRM and optional industry modules
 13. **F15** · Release governance and pilot
 
-Warehouse, MFA, posting controls and performance have local evidence. F11 needs agreed budgets and authorized staging. Stop at Phase 22.5. Collect external prerequisites early. F01 must precede hosted F03 and F02 verification. F15 remains last regardless of priority. Work one bounded change at a time and attach regression results before closing any item. Separate authorization is required for deployment and pilot activity.
+Warehouse, MFA, posting controls and performance have local evidence. F11 needs agreed budgets and authorized staging. Hold at Phase 22.6. Collect external prerequisites early. F01 must precede hosted F03 and F02 verification. F15 remains last regardless of priority. Work one bounded change at a time and attach regression results before closing any item. Separate authorization is required for deployment and pilot activity.
 
 ## Evidence and acceptance
 
-### F05 · High P0 · Open
+### F05 · High P0 · Partial
 
 **Original finding** — Branch membership alone does not establish warehouse separation. Privileged MFA, revocation and cache behavior require acceptance
 
@@ -47,7 +55,7 @@ Warehouse, MFA, posting controls and performance have local evidence. F11 needs 
 - Acceptance criteria — Test revocation across endpoints, exports, print and background jobs, branch and warehouse assignments, operator MFA and session expiry. Provide separate print authority where required. Apply private no-store to sensitive responses including ledger HTML and API. Verify cache and back-navigation behavior through staging proxy.
 - Test evidence — P22-02 · P16-08 passed locally. Final local checks passed 231 PostgreSQL tests in 244.79 seconds, including the 22 focused tests also run separately, and 23 Chrome workflows. See [handover](HANDOVER.md) and tests/test_warehouse_access.py. Privileged MFA was pending at P22-02. Hosted session and cache checks and independent review remain open.
 
-### F07 · High P0 · Open
+### F07 · High P0 · Partial
 
 **Original finding** — Purchase discounts, input VAT, tender separation, landed costs, partial returns and recurring expense approvals need finance acceptance
 
@@ -60,7 +68,7 @@ Warehouse, MFA, posting controls and performance have local evidence. F11 needs 
 - Test evidence — P16-02 ran 31 tests. Phase 17 simulated six business cycles. Neither establishes statutory treatment.
 - P22-04 · [Accounting controls](ACCOUNTING_CONTROLS.md) verified locally. PostgreSQL passed 254 tests in 325.02s, including 24 focused tests also run separately. Chrome passed 24 workflows. Restore, prior-code reads, eight cron commands, Passenger, static assets, HTTPS redirect and log redaction passed locally. No migration drift. Deployment warnings W005 and W021 await domain review. F07 High P0 remains open for finance rules and independent sign-off.
 
-### F11 · High P0 · Open
+### F11 · High P0 · Partial
 
 **Original finding** — No approved capacity or external API credential lifecycle. Large exports and legacy unpaged inventory responses can consume memory
 
@@ -110,7 +118,7 @@ Warehouse, MFA, posting controls and performance have local evidence. F11 needs 
 - Acceptance criteria — Separate merchant and SaaS accounts. For each advertised provider demonstrate signed callbacks or verified status lookup, wrong amount rejection, retries, duplicate suppression and one settlement with statement reconciliation. Verify Woo product, variation, inventory conflict and order and courier sync with provider IDs. Keep unsupported adapters disabled and excluded from sales material.
 - Test evidence — Manual checkout, sandbox and integration suites exist. Live settlement evidence is absent.
 
-### F09 · Medium P1 · Open
+### F09 · Medium P1 · Partial
 
 **Original finding** — Margin, due and expense views, supplier grouping, stock aging, dead stock and employee reports incomplete
 
@@ -122,7 +130,7 @@ Warehouse, MFA, posting controls and performance have local evidence. F11 needs 
 - Acceptance criteria — Reconcile filtered expense, margin and due cards, supplier group statements, employee sales, aging and dead stock against dated movements. Test damage and expiry reason reports with cutoff and role checks.
 - Test evidence — Reporting and simulation suites cover a subset. Missing views have no acceptance record.
 
-### F10 · Medium P1 · Open
+### F10 · Medium P1 · Partial
 
 **Original finding** — Alert delivery, consistent audit outcomes and correlation, job recovery and analytics scale unverified
 
@@ -134,7 +142,7 @@ Warehouse, MFA, posting controls and performance have local evidence. F11 needs 
 - Acceptance criteria — Capture actor, scope, object, result and request ID across representative successes and denials without secrets. Show failed-job health and alert recovery. Define churn cohort with historical suspension evidence or label the estimate. Load-test the platform summary.
 - Test evidence — Local log redaction and cron checks passed. External alerts and recovery under backlog remain unverified.
 
-### F13 · Medium P1 · Open
+### F13 · Medium P1 · Partial
 
 **Original finding** — BDT and Asia/Dhaka scope, partial translated validation, no physical printer, scanner or full browser matrix approval
 
@@ -146,7 +154,7 @@ Warehouse, MFA, posting controls and performance have local evidence. F11 needs 
 - Acceptance criteria — Rehearse POS, validation, receipt and report flows in both languages on Chrome, Edge, Firefox and physical phones. Check keyboard focus, scanner, A4, 58 mm and 80 mm printouts and barcode readability. Document currency and timezone restrictions.
 - Test evidence — Recovery passed 23 Chrome workflows. Physical printing and scanning remain pending.
 
-### F14 · Medium P1 · Open
+### F14 · Medium P1 · Partial
 
 **Original finding** — All conditional controls and mutations have not been exhaustively exercised
 
@@ -158,19 +166,19 @@ Warehouse, MFA, posting controls and performance have local evidence. F11 needs 
 - Acceptance criteria — Record every menu, button, POST form, JS action, filter, destructive confirmation and conditional state by role. Exercise maintenance, disabled controls, CSRF rejection, stale submissions, onboarding handoffs, price visibility, pagination, empty and populated states. Reconcile each mutation with database and audit evidence.
 - Test evidence — Chrome evidence is selective. No exhaustive control matrix found.
 
-### F08 · Medium P2 · Open
+### F08 · Medium P2 · Resolved by scope
 
 **Original finding** — Invoicing is not proof of shipment. Packing, dispatch, fees and tracking are incomplete
 
 - Affected modules — Sales and fulfillment
 - Root cause or evidence gap — Invoice linkage tracks billing only.
-- Required fix — Confirm scope, then model authorized shipment transitions and fees or remove fulfillment claims.
+- Scope decision — Owner retained orders and invoices and excluded shipment and delivery. The following shipment criteria apply only if scope reopens.
 - Owner — Sales operations
 - Dependencies and remaining blockers — 02 for remote tracking. Sales owner verifies dispatch through cancellation and fee reconciliation or excludes fulfillment
 - Acceptance criteria — Demonstrate address, packing, dispatch, failure, cancellation, tracking and reconciled fees. A saved cart linked to an invoice alone must never mark a shipment delivered.
-- Test evidence — The invoiced label was corrected. No complete delivery reconciliation recorded.
+- Test evidence — Invoiced label and production simulation gate. No delivery claim or live dispatch.
 
-### F12 · Medium P2 · Open
+### F12 · Medium P2 · Partial
 
 **Original finding** — Employee profiles, targets, attendance and segmentation incomplete. Manufacturing and payroll not accepted
 
@@ -180,7 +188,7 @@ Warehouse, MFA, posting controls and performance have local evidence. F11 needs 
 - Owner — Product and HR
 - Dependencies and remaining blockers — Signed industry scope and finance review. Product and finance owners define supported scope and verify or explicitly exclude extensions
 - Acceptance criteria — Separate commissioned member accruals from employee payouts. Verify targets, attendance and customer segmentation if offered. Explicitly defer optional payroll and manufacturing or demonstrate independently reconciled fixtures before advertising.
-- Test evidence — No accepted payroll or manufacturing fixture set located.
+- Test evidence — tests/test_staff_production.py exercises local payroll and stock reconciliation. Independent acceptance remains pending.
 
 ### F15 · High P0 · Blocked
 

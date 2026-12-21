@@ -1,4 +1,12 @@
-# Project status · 2026-12-19
+# Project status · 2026-12-21
+
+**NOT READY** · 21 December 2026 · P22-06 · [Evidence and remaining gates](PHASE_22_6_EVIDENCE.md). F08 resolved by approved scope. Eight partial findings (F05, F07, F11, F09, F10, F13, F14, F12) and four externally blocked (F01, F03, F02, F15) leave 12 unresolved including all seven P0.
+
+PostgreSQL audit with rollback passed 275 tests in 715.95 s. No migration drift. Eight cron commands, prior-code reads, restored private JPEG hash and dashboard, Passenger import, HTTPS redirect, static files, invalid configuration rejection and log redaction passed locally. Deployment warnings security.W005 and security.W021 remain. Chrome passed 25 checks on retry after the original 90-second timeout and a Windows profile cleanup error.
+
+Current P22-06 remains in progress. Local F12 work and demo migration through trading.0006 and industry.0004 verified. No failed tests in the final runs. No external approvals inferred. Next P22-06A requires authorized staging for independent F05 isolation, session revocation and cache tests. Stop at 22.6.
+
+## Prior checkpoints
 
 P22-05 · [Performance](PERFORMANCE_REPORT.md) measured locally from 68ead02. Average SQL per request fell from 20.2 to 15.6. With ten active slots and 100 queued or active sessions, p95 fell from 9122.0 to 8312.4 ms. Ten-session results varied. F11 High P0 remains open. PostgreSQL passed 261 tests in 283.35s, including 56 focused checks also run separately. Chrome passed 24 workflows. Restore, prior-code reads, eight cron commands, Passenger import, HTTPS redirect, static assets and log redaction passed locally. No migration drift. HSTS warnings W005 and W021 await domain review. No migration. All 13 parent findings remain open, including seven P0. **NOT READY**. Stop at 22.5 pending P22-05H.
 

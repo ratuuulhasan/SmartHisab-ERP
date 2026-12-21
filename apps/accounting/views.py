@@ -130,6 +130,10 @@ def report_snapshot(view):
                         or (request.GET.get("selected_branch") and not fresh.subscription.permits("branch")
                             and request.GET["selected_branch"] != str(branch))):
                     raise PermissionDenied
+                if (kind == "employees" and ctx.allows("commissions.manage")
+                        and ctx.subscription.permits("commissions")
+                        and not (fresh.allows("commissions.manage") and fresh.subscription.permits("commissions"))):
+                    raise PermissionDenied
                 if exporting and response.status_code == 200:
                     AccessEvent.objects.create(business=fresh.business, actor=request.user,
                                                action=f"export.{kind}.{fmt}", target_id=branch)

@@ -1,5 +1,9 @@
 # Install SmartHisab ERP on Python-enabled cPanel
 
+## P22-06 production gates
+
+Follow [Phase 22.6 evidence](PHASE_22_6_EVIDENCE.md) for proxy validation, enrollment review, restricted provider behavior, job health and recovery. Set DJANGO_TRUSTED_PROXY_IPS to the actual comma-separated immediate peer IPs whenever DJANGO_TRUST_PROXY_HTTPS=1. Missing or invalid lists block startup. Leave DJANGO_ENROLLMENT_APPROVAL unset pending qualified approval. Schedule `python manage.py job_health --minutes 30` and route nonzero results to an operator.
+
 P22-05 · Verify private OS temporary storage outside public paths, account isolation, free space, quotas and automatic cleanup. Large inventory JSON and CSV/XLSX exports use temporary files above 512 KiB. Allow for multiple simultaneous exports and spreadsheet working files. Check Passenger file response delivery, disconnect cleanup, PDF memory and worker timeouts on authorized staging.
 
 P22-03 · Configure the private [MFA master key](MFA.md) for Passenger, CLI and cron before upgrade. Preserve a separate protected copy. Synchronize system time, restart all workers and supervise privileged enrollment before opening access.

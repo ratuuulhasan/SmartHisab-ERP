@@ -1,5 +1,9 @@
 # Upgrade and rollback guide
 
+## P22-06 prerequisites
+
+Read [Phase 22.6 evidence](PHASE_22_6_EVIDENCE.md) before upgrading. Review proxy allowlist, enrollment approval, new features, reserved account codes and names. Practice the three migrations and matched backup rollback before any live change.
+
 P22-04 · Run [accounting preflight and rollback checks](ACCOUNTING_CONTROLS.md) before applying accounting.0003.
 
 P22-03 · [MFA upgrade and recovery](MFA.md) requires PyOTP, an independent MFA_MASTER_KEY, authentication.0002_mfa and a coordinated restart. Keep older password-only workers offline. Confirm privileged enrollment, session invalidation and emergency procedures before opening access.

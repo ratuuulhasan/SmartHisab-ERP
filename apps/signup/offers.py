@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils import timezone
@@ -36,7 +37,8 @@ def comparison():
         cards.append({
             "offer": offer, "edition": edition, "eligible": can_start(edition),
             "prices": sorted(edition.price_set.all(), key=lambda p: (p.currency, p.months)),
-            "features": [label for key, label in Feature.choices if key in edition.features],
+            "features": [label for key, label in Feature.choices if key in edition.features
+                         and (key != "integrations" or settings.ENABLE_PROVIDER_SIMULATIONS)],
             "limits": [("POS sales per term" if key == "usage_units" else key.replace("_", " ").capitalize(), edition.limits.get(key)) for key in RESOURCES],
         })
     return cards

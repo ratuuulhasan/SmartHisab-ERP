@@ -17,6 +17,7 @@ def main():
     assert settings.DATABASES["default"]["OPTIONS"]["sslmode"] == "verify-full"
     assert settings.SESSION_COOKIE_SECURE and settings.CSRF_COOKIE_SECURE
     assert settings.REQUIRE_VERIFIED_TRIAL and settings.EMAIL_USE_TLS
+    assert settings.REQUIRE_ENROLLMENT_APPROVAL and not settings.ENABLE_PROVIDER_SIMULATIONS
     assert settings.SESSION_COOKIE_HTTPONLY and settings.SESSION_COOKIE_SAMESITE == "Lax"
     for name in ("django.request", "django.security.csrf", "django.server"):
         logger = logging.getLogger(name)
@@ -45,6 +46,7 @@ def main():
     assert "noindex" in response["X-Robots-Tag"]
     assert b"https://audit.invalid/sitemap.xml" in client.get("/robots.txt", secure=True).content
     for override, expected in [
+        ({"DJANGO_TRUST_PROXY_HTTPS":"1","DJANGO_TRUSTED_PROXY_IPS":""}, "List trusted proxy IP"),
         ({"MFA_MASTER_KEY":""}, "Configure a strong independent MFA_MASTER_KEY"),
         ({"DJANGO_SETTINGS_MODULE":"config.settings.development"}, "Passenger requires production settings"),
         ({"DJANGO_ALLOWED_HOSTS":"*"}, "explicit host names"),

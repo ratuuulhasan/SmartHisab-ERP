@@ -12,6 +12,7 @@ from apps.subscriptions.models import PlatformSettings
 from apps.subscriptions.policy import trial_available
 from apps.signup.models import Offer
 from apps.signup.offers import comparison
+from apps.signup.readiness import approved
 from . import content, seo
 from .catalog import LEGAL
 from .forms import accent
@@ -88,6 +89,8 @@ def page_context(request, key="home", industry=None, feature=None, post=None):
             "entry__slug", "data__title", "data__description", "data__category")
         articles = Paginator(listing, 10).get_page(request.GET.get("page"))
     cards_for_sale = comparison() if key in ("pricing", "trial", "home") else []
+    if django_settings.REQUIRE_ENROLLMENT_APPROVAL and not approved():
+        cards_for_sale = []
     program = Offer.objects.exists() or django_settings.REQUIRE_VERIFIED_TRIAL
     if program:
         days = 0

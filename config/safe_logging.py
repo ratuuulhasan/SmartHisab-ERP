@@ -13,6 +13,17 @@ class EventFormatter(logging.Formatter):
         view = getattr(match, "view_name", None)
         if view and re.fullmatch(r"[\w.:_-]{1,128}", view):
             event["view"] = view
+        identifier = getattr(request, "audit_id", "")
+        if re.fullmatch(r"[0-9a-f]{32}", identifier):
+            event["request_id"] = identifier
+            actor = getattr(request, "_cached_user", None)
+            if actor is not None and actor.is_authenticated:
+                event["actor_id"] = actor.pk
+            route = getattr(match, "kwargs", {})
+            for key in ("business","branch","pk","target"):
+                if isinstance(route.get(key), int):
+                    event[key] = route[key]
+            event["method"] = request.method if request.method in {"POST","PUT","PATCH","DELETE","GET"} else "other"
         code = getattr(record, "status_code", None)
         if isinstance(code, int):
             event["status"] = code

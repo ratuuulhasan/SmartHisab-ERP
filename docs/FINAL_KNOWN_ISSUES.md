@@ -1,5 +1,9 @@
 # Final known issues for 1.0.0-rc.3
 
+**NOT READY** · 21 December 2026 · P22-06 · [Evidence and remaining gates](PHASE_22_6_EVIDENCE.md). F08 resolved by approved scope. Eight partial findings (F05, F07, F11, F09, F10, F13, F14, F12) and four externally blocked (F01, F03, F02, F15) leave 12 unresolved including all seven P0.
+
+## Original 13 findings
+
 14 December 2026 · Internal assessment · Baseline ca4a576
 
 The [remediation register](FINAL_FIX_TASKS.md) defines the full acceptance criteria. Thirteen parent findings remain open. Seven are High priority P0 gates. A missing external record means verification is pending. It does not establish that the control failed or passed.

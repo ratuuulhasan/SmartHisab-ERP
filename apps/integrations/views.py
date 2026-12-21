@@ -2,6 +2,8 @@ import hashlib
 import json
 from uuid import uuid4
 from django import forms
+from django.conf import settings
+from django.http import Http404
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.db import transaction
@@ -31,6 +33,8 @@ def revision(payload):
 @login_required
 @require_http_methods(["GET", "POST"])
 def mapping_detail(request, business, branch, pk):
+    if not settings.ENABLE_PROVIDER_SIMULATIONS:
+        raise Http404
     write = request.method == "POST"
     with transaction.atomic():
         ctx = branch_scope(request.user, request.session, business, branch, "write" if write else "read", lock=write)
@@ -56,6 +60,12 @@ def workspace(request, business, branch):
     write = request.method == "POST"
     ctx = branch_scope(request.user, request.session, business, branch, "write" if write else "read")
     form = Action(request.POST if write else None, initial={"key": uuid4()})
+    if not settings.ENABLE_PROVIDER_SIMULATIONS:
+        form.fields["provider"].choices = [("messaging", "messaging")]
+        form.fields["action"].choices = [(v,v) for v in (
+            "connect", "enable", "disable", "message-accepted", "message-failed")]
+        form.fields["remote"].label = "Message evidence reference"
+        form.fields["target"].help_text = "Uncertain delivery ID"
     if write and form.is_valid():
         data = form.cleaned_data
         op, provider = data["action"], data["provider"]
@@ -93,6 +103,9 @@ def workspace(request, business, branch):
             form.add_error(None, exc if isinstance(exc, ValidationError) else str(exc))
         else:
             return redirect("integrations", business, branch)
+    if not settings.ENABLE_PROVIDER_SIMULATIONS:
+        return render(request, "integrations/workspace.html", {"form": form, "messages_only": True,
+            "connections": Connection.objects.filter(branch=ctx.branch, provider="messaging")})
     return render(request, "integrations/workspace.html", {"form": form, "connections": Connection.objects.filter(branch=ctx.branch),
         "jobs": Job.objects.filter(connection__branch=ctx.branch).select_related("connection").order_by("-pk")[:50],
         "mappings": Mapping.objects.filter(connection__branch=ctx.branch).order_by("-pk")[:50]})

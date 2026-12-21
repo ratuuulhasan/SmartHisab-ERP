@@ -24,11 +24,14 @@ def link(model, **kwargs):
 class Contact(NamedRecord):
     customer = models.BooleanField(default=False)
     supplier = models.BooleanField(default=False)
+    supplier_group = models.CharField(max_length=80, blank=True, default="", db_default="")
     credit_limit = amount()
     price_group = link("catalogue.PriceGroup", null=True, blank=True)
 
     class Meta(NamedRecord.Meta):
         constraints = [*NamedRecord.Meta.constraints,
+                       models.CheckConstraint(condition=Q(supplier=True) | Q(supplier_group=""),
+                                              name="supplier_group_requires_supplier"),
                        models.CheckConstraint(condition=Q(customer=True) | Q(price_group__isnull=True),
                                               name="customer_pricing_only"),
                        models.CheckConstraint(condition=Q(customer=True) | Q(supplier=True), name="contact_has_role"),

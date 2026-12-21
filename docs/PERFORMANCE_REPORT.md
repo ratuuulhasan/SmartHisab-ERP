@@ -1,5 +1,9 @@
 # SmartHisab ERP performance report
 
+## Subsequent 22.6 sample
+
+The focused synthetic 501-business operator summary used 10 queries and 41.4 ms in one run. See [Phase 22.6 evidence](PHASE_22_6_EVIDENCE.md). This sample does not establish host capacity or replace the 22.5 workload measurements.
+
 ## P22-05 · 19 December 2026 · F11 High P0 open
 
 Compared baseline 68ead02 with the Phase 22.5 working tree on the same machine. No live endpoint, shared hosting or customer dataset. Run `python scripts/check_postgres.py --performance` once per build using the same harness. For the baseline use a separate archive of 68ead02 with just the current scripts/check_postgres.py and tests/performance_local.py copied in for supplemental probes. Each run creates an isolated PostgreSQL cluster. No other benchmark or regression suite ran concurrently with the load tests.

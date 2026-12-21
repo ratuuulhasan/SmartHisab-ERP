@@ -1,5 +1,9 @@
 # Decision record
 
+## P22-06 · 21 December 2026
+
+Owner retains orders and invoices and excludes shipment and delivery for this release. F12 retains employee profiles, attendance, targets, segmentation, payroll and production. Use separate commission, monthly salary plus allowance less deductions, two distinct cash or bank reviewers and single-warehouse weighted-average BOM conversion. Record deductions as a liability pending finance review. Existing plans receive no implicit new entitlements. See [Phase 22.6 evidence](PHASE_22_6_EVIDENCE.md).
+
 P22-05 · Batch POS lookups within a cart and filter price thresholds per line. Share report choices only inside one snapshot. Recheck fresh access after generation. Hold the export business lock only for final checks and audit. Preserve the legacy inventory JSON shape using a temporary file above 512 KiB. See [measurements](PERFORMANCE_REPORT.md).
 
 P22-04 · Validate new documents at posting and require the event by commit. Preserve existing data. Require complete locked fiscal coverage for year closure and reject backdated reallocations before an item’s latest reversal. [Rationale and examples](ACCOUNTING_CONTROLS.md).

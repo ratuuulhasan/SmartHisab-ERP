@@ -24,7 +24,8 @@ GRANTS = {"order": "purchase.order", "receive": "purchase.receive", "payment": "
 LABELS = {"order": "Purchase order", "receive": "Receive goods", "payment": "Supplier payment",
           "opening": "Opening stock", "opening_ap": "Opening supplier due",
           "opening_ar": "Opening customer due", "reverse": "Reverse posting"}
-ACCOUNTS = {"Stock": "asset", "Cash": "asset", "Bank": "asset", "Receivables": "asset",
+ACCOUNTS = {"Payroll expense":"expense", "Payroll deductions payable":"liability",
+            "Production clearing":"asset", "Stock": "asset", "Cash": "asset", "Bank": "asset", "Receivables": "asset",
             "Payables": "liability", "Opening equity": "equity", "Sales": "income",
             "Output tax": "liability", "Cost of goods sold": "expense",
             "Return clearing": "asset", "Store credit": "liability", "Supplier credit": "asset",

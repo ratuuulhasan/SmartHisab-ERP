@@ -1,0 +1,1360 @@
+Source,Line,Kind,Source fragment
+templates/accounting/books.html,3,nav,"<nav aria-label=""{{ 'Financial statements'|ui }}"">"
+templates/accounting/books.html,3,a,"<a {% if key == kind %}aria-current=""page""{% endif %} href=""{% url 'books' ctx.business.pk ctx.branch.pk key %}{% querystring page_0=None page_1=None %}"">"
+templates/accounting/books.html,4,form,"<form method=""get"" class=""filters"">"
+templates/accounting/books.html,4,button,<button>
+templates/accounting/books.html,5,if,{% if can_export and tables %}
+templates/accounting/books.html,5,nav,"<nav aria-label=""{{ 'Export'|ui }}"">"
+templates/accounting/books.html,5,a,"<a href=""{% url 'books-export' ctx.business.pk ctx.branch.pk kind fmt %}{% querystring %}"">"
+templates/accounting/books.html,5,if,"{% if fmt == ""print"" %}"
+templates/accounting/books.html,5,else,{% else %}
+templates/accounting/books.html,7,if,"{% if kind == ""dashboard"" and forloop.first %}"
+templates/accounting/books.html,8,else,{% else %}
+templates/accounting/books.html,8,if,"{% if kind == ""dashboard"" and series %}"
+templates/accounting/books.html,10,empty,{% empty %}
+templates/accounting/books.html,11,if,{% if table.page.paginator.num_pages > 1 %}
+templates/accounting/books.html,11,nav,<nav>
+templates/accounting/books.html,11,if,{% if table.previous %}
+templates/accounting/books.html,11,a,"<a href=""?{{ table.previous }}"">"
+templates/accounting/books.html,11,if,{% if table.next %}
+templates/accounting/books.html,11,a,"<a href=""?{{ table.next }}"">"
+templates/accounting/books.html,12,if,{% if actions %}
+templates/accounting/books.html,12,nav,<nav>
+templates/accounting/books.html,12,a,"<a href=""{% url 'book-action' ctx.business.pk ctx.branch.pk key %}"">"
+templates/accounting/books.html,13,if,{% if periods %}
+templates/accounting/books.html,13,if,{% if p.locked %}
+templates/accounting/books.html,13,else,{% else %}
+templates/accounting/books.html,13,if,{% if p.year.closed %}
+templates/accounting/form.html,2,a,"<a href=""{% url 'books' ctx.business.pk ctx.branch.pk 'trial' %}"">"
+templates/accounting/form.html,4,form,"<form method=""post"">"
+templates/accounting/form.html,4,bound-form,{{ form.as_p }}
+templates/accounting/form.html,5,if,{% if confirm_final %}
+templates/accounting/form.html,5,input,"<input type=""checkbox"" required>"
+templates/accounting/form.html,6,button,"<button type=""submit"">"
+templates/accounting/print.html,1,button,"<button type=""button"" class=""print-control"" data-print>"
+templates/accounting/print.html,2,empty,{% empty %}
+templates/base.html,4,a,"<a class=""skip"" href=""#main"">"
+templates/base.html,5,a,"<a href=""{% if user.is_authenticated %}{% url 'workspace:home' %}{% else %}{% url 'public:home' %}{% endif %}"">"
+templates/base.html,5,if,{% if user.is_superuser %}
+templates/base.html,5,a,"<a href=""{% url 'platform:dashboard' %}"">"
+templates/base.html,6,if,{% if user.is_authenticated %}
+templates/base.html,6,a,"<a href=""{% url 'security' %}"">"
+templates/base.html,6,if,{% if language == 'bn' %}
+templates/base.html,6,else,{% else %}
+templates/base.html,6,form,"<form method=""post"" action=""{% url 'logout' %}"">"
+templates/base.html,6,button,<button>
+templates/base.html,7,form,"<form method=""post"" action=""{% url 'set_language' %}"">"
+templates/base.html,7,input,"<input type=""hidden"" name=""next"" value=""{{ request.get_full_path }}"">"
+templates/base.html,8,select,"<select name=""language"" id=""language"">"
+templates/base.html,8,if,{% if language == 'en' %}
+templates/base.html,8,if,{% if language == 'bn' %}
+templates/base.html,8,button,<button>
+templates/base.html,9,button,"<button type=""button"" id=""theme"" hidden aria-pressed=""false"">"
+templates/base.html,10,if,{% if branding.maintenance %}
+templates/catalogue/detail.html,1,a,"<a href=""{% url 'catalogue' ctx.business.pk %}"">"
+templates/catalogue/detail.html,2,if,{% if product.brand %}
+templates/catalogue/detail.html,2,if,{% if product.category %}
+templates/catalogue/detail.html,2,if,{% if not product.active %}
+templates/catalogue/detail.html,3,if,{% if can_edit %}
+templates/catalogue/detail.html,3,nav,<nav>
+templates/catalogue/detail.html,3,a,"<a href=""{% url 'catalogue-edit' ctx.business.pk 'edit' product.pk %}"">"
+templates/catalogue/detail.html,4,if,{% if product.kind == 'variable' %}
+templates/catalogue/detail.html,4,a,"<a href=""{% url 'catalogue-edit' ctx.business.pk 'variant' product.pk %}"">"
+templates/catalogue/detail.html,5,a,"<a href=""{% url 'catalogue-edit' ctx.business.pk 'image' product.pk %}"">"
+templates/catalogue/detail.html,6,if,{% if can_edit %}
+templates/catalogue/detail.html,6,a,"<a href=""{% url 'catalogue-edit' ctx.business.pk 'remove-image' image.pk %}"">"
+templates/catalogue/detail.html,7,if,{% if can_cost %}
+templates/catalogue/detail.html,9,nav,<nav>
+templates/catalogue/detail.html,9,if,{% if can_edit %}
+templates/catalogue/detail.html,9,a,"<a href=""{% url 'catalogue-edit' ctx.business.pk 'edit-variant' v.pk %}"">"
+templates/catalogue/detail.html,10,if,{% if can_price %}
+templates/catalogue/detail.html,10,a,"<a href=""{% url 'catalogue-edit' ctx.business.pk 'price' v.pk %}"">"
+templates/catalogue/detail.html,11,if,{% if product.kind == 'combo' %}
+templates/catalogue/detail.html,11,if,{% if can_edit %}
+templates/catalogue/detail.html,11,a,"<a href=""{% url 'catalogue-edit' ctx.business.pk 'components' product.pk %}"">"
+templates/catalogue/detail.html,13,if,{% if can_price %}
+templates/catalogue/detail.html,13,if,{% if ctx.owner or r.branch_id %}
+templates/catalogue/detail.html,13,a,"<a href=""{% url 'catalogue-edit' ctx.business.pk 'edit-price' r.pk %}"">"
+templates/catalogue/detail.html,13,empty,{% empty %}
+templates/catalogue/form.html,1,a,"<a href=""{% url 'catalogue' ctx.business.pk %}"">"
+templates/catalogue/form.html,2,if,{% if ctx.branch %}
+templates/catalogue/form.html,2,form,"<form method=""post"" enctype=""multipart/form-data"">"
+templates/catalogue/form.html,3,input,"<input type=""hidden"" name=""branch_id"" value=""{{ ctx.branch.pk }}"">"
+templates/catalogue/form.html,3,bound-form,{{ form.as_p }}
+templates/catalogue/form.html,3,button,<button>
+templates/catalogue/import.html,2,a,"<a href=""{% url 'catalogue' ctx.business.pk %}"">"
+templates/catalogue/import.html,3,nav,<nav>
+templates/catalogue/import.html,3,a,"<a href=""{% url 'catalogue-template' ctx.business.pk 'csv' %}"">"
+templates/catalogue/import.html,3,a,"<a href=""{% url 'catalogue-template' ctx.business.pk 'xlsx' %}"">"
+templates/catalogue/import.html,4,if,"{% if lang == ""bn"" %}"
+templates/catalogue/import.html,4,else,{% else %}
+templates/catalogue/import.html,6,form,"<form method=""post"" enctype=""multipart/form-data"">"
+templates/catalogue/import.html,6,bound-form,{{ form.errors }}
+templates/catalogue/import.html,6,bound-form,{{ form.file }}
+templates/catalogue/import.html,6,button,<button>
+templates/catalogue/import.html,7,if,{% if results %}
+templates/catalogue/import.html,7,if,{% if not ctx.branch %}
+templates/catalogue/import.html,7,if,"{% if lang == ""bn"" %}"
+templates/catalogue/import.html,7,else,{% else %}
+templates/catalogue/import.html,7,if,{% if errors %}
+templates/catalogue/import.html,7,else,{% else %}
+templates/catalogue/import.html,8,if,"{% if b.state == ""ready"" and can_apply %}"
+templates/catalogue/import.html,8,form,"<form method=""post"">"
+templates/catalogue/import.html,8,button,"<button name=""batch"" value=""{{ b.pk }}"">"
+templates/catalogue/import.html,9,nav,<nav>
+templates/catalogue/import.html,9,if,{% if history.has_previous %}
+templates/catalogue/import.html,9,a,"<a href=""?page={{ history.previous_page_number }}"">"
+templates/catalogue/import.html,9,if,{% if history.has_next %}
+templates/catalogue/import.html,9,a,"<a href=""?page={{ history.next_page_number }}"">"
+templates/catalogue/labels.html,5,if,{% if layout == 'thermal' %}
+templates/catalogue/labels.html,5,else,{% else %}
+templates/catalogue/labels.html,6,a,"<a href=""{% url 'catalogue-labels' ctx.business.pk %}"">"
+templates/catalogue/labels.html,6,button,"<button type=""button"" onclick=""window.print()"">"
+templates/catalogue/list.html,2,a,"<a href=""{% url 'workspace:home' %}"">"
+templates/catalogue/list.html,2,if,{% if ctx.branch %}
+templates/catalogue/list.html,3,nav,<nav>
+templates/catalogue/list.html,3,if,{% if can_edit %}
+templates/catalogue/list.html,3,a,"<a href=""{% url 'catalogue-new' ctx.business.pk 'create' %}"">"
+templates/catalogue/list.html,4,a,"<a href=""{% url 'catalogue-setup' ctx.business.pk %}"">"
+templates/catalogue/list.html,5,if,{% if can_labels %}
+templates/catalogue/list.html,5,a,"<a href=""{% url 'catalogue-labels' ctx.business.pk %}"">"
+templates/catalogue/list.html,6,if,{% if can_import %}
+templates/catalogue/list.html,6,a,"<a href=""{% url 'catalogue-import' ctx.business.pk %}"">"
+templates/catalogue/list.html,7,form,"<form method=""get"" class=""filters"">"
+templates/catalogue/list.html,7,button,<button>
+templates/catalogue/list.html,9,a,"<a href=""{% url 'catalogue-detail' ctx.business.pk p.pk %}"">"
+templates/catalogue/list.html,9,if,{% if p.category %}
+templates/catalogue/list.html,9,if,{% if p.brand %}
+templates/catalogue/list.html,9,if,{% if not p.active %}
+templates/catalogue/list.html,11,empty,{% empty %}
+templates/catalogue/list.html,12,nav,<nav>
+templates/catalogue/list.html,12,if,{% if page.has_previous %}
+templates/catalogue/list.html,12,a,"<a href=""?{{ query }}&amp;page={{ page.previous_page_number }}"">"
+templates/catalogue/list.html,12,if,{% if page.has_next %}
+templates/catalogue/list.html,12,a,"<a href=""?{{ query }}&amp;page={{ page.next_page_number }}"">"
+templates/catalogue/setup.html,1,a,"<a href=""{% url 'catalogue' ctx.business.pk %}"">"
+templates/catalogue/setup.html,3,if,{% if key == 'group' %}
+templates/catalogue/setup.html,3,if,{% if can_price %}
+templates/catalogue/setup.html,3,a,"<a href=""{% url 'catalogue-new' ctx.business.pk key %}"">"
+templates/catalogue/setup.html,4,elif,{% elif can_edit %}
+templates/catalogue/setup.html,4,a,"<a href=""{% url 'catalogue-new' ctx.business.pk key %}"">"
+templates/catalogue/setup.html,5,if,{% if key == 'unit' %}
+templates/catalogue/setup.html,5,if,{% if r.root_id %}
+templates/catalogue/setup.html,5,empty,{% empty %}
+templates/catalogue/setup.html,6,form,"<form method=""get"">"
+templates/catalogue/setup.html,6,button,<button>
+templates/catalogue/setup.html,6,if,{% if converted != None %}
+templates/corrections/count_start.html,1,form,"<form method=""get"">"
+templates/corrections/count_start.html,2,select,"<select name=""warehouse"" required>"
+templates/corrections/count_start.html,3,button,<button>
+templates/corrections/detail.html,1,a,"<a href=""{% url 'corrections' ctx.business.pk ctx.branch.pk %}"">"
+templates/corrections/detail.html,2,if,{% if row.destination %}
+templates/corrections/detail.html,2,if,{% if row.source %}
+templates/corrections/detail.html,3,if,{% if l.book %}
+templates/corrections/detail.html,4,if,{% if row.payload.payout %}
+templates/corrections/detail.html,4,if,{% if row.payload.replacement %}
+templates/corrections/detail.html,5,if,{% if error %}
+templates/corrections/detail.html,6,if,{% if preview %}
+templates/corrections/detail.html,8,form,"<form method=""post"" action=""{% url 'correction-step' ctx.business.pk ctx.branch.pk row.pk step %}"">"
+templates/corrections/detail.html,8,input,"<input type=""hidden"" name=""key"" value=""{{ key }}"">"
+templates/corrections/detail.html,9,if,{% if step == 'post' and row.source %}
+templates/corrections/detail.html,9,select,"<select name=""shift"">"
+templates/corrections/detail.html,9,button,<button>
+templates/corrections/detail.html,10,if,{% if a.document %}
+templates/corrections/detail.html,11,if,{% if a.document.settlement %}
+templates/corrections/detail.html,14,if,{% if a.document.settlement.replacement_id %}
+templates/corrections/form.html,1,if,{% if error %}
+templates/corrections/form.html,2,form,"<form method=""post"">"
+templates/corrections/form.html,2,input,"<input type=""hidden"" name=""key"" value=""{{ key }}"">"
+templates/corrections/form.html,2,input,"<input name=""reason"" maxlength=""300"" required>"
+templates/corrections/form.html,3,if,{% if token %}
+templates/corrections/form.html,3,input,"<input type=""hidden"" name=""cutoff_token"" value=""{{ token }}"">"
+templates/corrections/form.html,4,if,{% if traced %}
+templates/corrections/form.html,4,if,{% if kind == 'exchange' %}
+templates/corrections/form.html,4,textarea,"<textarea name=""replacement_tracking"" maxlength=""16000"">"
+templates/corrections/form.html,5,select,"<select name=""warehouse"" required>"
+templates/corrections/form.html,6,if,{% if kind == 'transfer' %}
+templates/corrections/form.html,6,select,"<select name=""destination"" required>"
+templates/corrections/form.html,7,if,{% if is_return %}
+templates/corrections/form.html,7,select,"<select name=""source"" required>"
+templates/corrections/form.html,8,select,"<select name=""payout"">"
+templates/corrections/form.html,8,if,{% if is_sale %}
+templates/corrections/form.html,9,select,"<select name=""variant"" required>"
+templates/corrections/form.html,10,if,{% if kind == 'count' %}
+templates/corrections/form.html,10,elif,{% elif kind == 'adjust' %}
+templates/corrections/form.html,10,else,{% else %}
+templates/corrections/form.html,10,input,"<input name=""qty"" type=""number"" step="".000001"" required>"
+templates/corrections/form.html,11,if,{% if is_sale %}
+templates/corrections/form.html,11,select,"<select name=""disposition"">"
+templates/corrections/form.html,11,input,"<input name=""recoverable"" type=""number"" min=""0"" step="".01"">"
+templates/corrections/form.html,12,if,{% if kind == 'count' or kind == 'adjust' %}
+templates/corrections/form.html,12,input,"<input name=""unit_cost"" type=""number"" step="".000001"" min=""0"">"
+templates/corrections/form.html,13,button,"<button type=""button"" data-add>"
+templates/corrections/form.html,14,if,{% if is_return %}
+templates/corrections/form.html,14,button,"<button type=""button"" id=""eligible"" disabled data-url=""{% url 'return-eligible' ctx.business.pk ctx.branch.pk 0 %}"">"
+templates/corrections/form.html,15,if,{% if kind == 'count' %}
+templates/corrections/form.html,15,a,"<a href=""{% url 'correction-new' ctx.business.pk ctx.branch.pk kind %}"">"
+templates/corrections/form.html,16,if,{% if kind == 'exchange' %}
+templates/corrections/form.html,16,select,"<select name=""new_variant"">"
+templates/corrections/form.html,17,input,"<input name=""new_qty"" type=""number"" step="".000001"" min="".000001"" required>"
+templates/corrections/form.html,17,button,"<button type=""button"" data-add>"
+templates/corrections/form.html,18,input,"<input name=""cash"" type=""number"" step="".01"" min=""0"" value=""0"">"
+templates/corrections/form.html,18,input,"<input name=""bank"" type=""number"" step="".01"" min=""0"" value=""0"">"
+templates/corrections/form.html,19,button,<button>
+templates/corrections/index.html,3,nav,<nav>
+templates/corrections/index.html,3,a,"<a href=""{% url 'correction-new' ctx.business.pk ctx.branch.pk key %}"">"
+templates/corrections/index.html,4,a,"<a href=""{% url 'correction-detail' ctx.business.pk ctx.branch.pk a.request_id %}"">"
+templates/corrections/index.html,5,empty,{% empty %}
+templates/corrections/index.html,6,a,"<a href=""{% url 'correction-detail' ctx.business.pk ctx.branch.pk r.pk %}"">"
+templates/corrections/index.html,6,empty,{% empty %}
+templates/corrections/index.html,7,if,{% if rows.has_previous %}
+templates/corrections/index.html,7,a,"<a href=""?page={{ rows.previous_page_number }}"">"
+templates/corrections/index.html,7,if,{% if rows.has_next %}
+templates/corrections/index.html,7,a,"<a href=""?page={{ rows.next_page_number }}"">"
+templates/engagement/form.html,1,a,"<a href=""{% url 'crm' ctx.business.pk ctx.branch.pk %}"">"
+templates/engagement/form.html,1,form,"<form method=""post"">"
+templates/engagement/form.html,1,bound-form,{{ form.non_field_errors }}
+templates/engagement/form.html,1,if,{% if field.is_hidden %}
+templates/engagement/form.html,1,else,{% else %}
+templates/engagement/form.html,1,button,<button>
+templates/engagement/gift.html,1,a,"<a href=""{% url 'crm' ctx.business.pk ctx.branch.pk %}"">"
+templates/engagement/home.html,2,nav,<nav>
+templates/engagement/home.html,2,a,"<a href=""{% url 'crm-action' ctx.business.pk ctx.branch.pk op %}"">"
+templates/engagement/home.html,3,if,{% if profiles %}
+templates/engagement/home.html,3,a,"<a href=""{% url 'crm-action' ctx.business.pk ctx.branch.pk 'profile' %}?profile={{ p.pk }}"">"
+templates/engagement/home.html,3,if,{% if profiles.has_previous %}
+templates/engagement/home.html,3,a,"<a href=""?profiles={{ profiles.previous_page_number }}"">"
+templates/engagement/home.html,3,if,{% if profiles.has_next %}
+templates/engagement/home.html,3,a,"<a href=""?profiles={{ profiles.next_page_number }}"">"
+templates/engagement/home.html,4,if,{% if wallets %}
+templates/engagement/home.html,4,form,"<form method=""get"">"
+templates/engagement/home.html,4,select,"<select name=""wallet"">"
+templates/engagement/home.html,4,button,<button>
+templates/engagement/home.html,5,if,{% if wallet %}
+templates/engagement/home.html,6,if,{% if rule %}
+templates/engagement/home.html,7,if,{% if public_url %}
+templates/engagement/home.html,7,a,"<a href=""{{ public_url }}"">"
+templates/engagement/home.html,8,empty,{% empty %}
+templates/engagement/home.html,8,if,{% if page.has_previous %}
+templates/engagement/home.html,8,a,"<a href=""?{{ key }}={{ page.previous_page_number }}"">"
+templates/engagement/home.html,8,if,{% if page.has_next %}
+templates/engagement/home.html,8,a,"<a href=""?{{ key }}={{ page.next_page_number }}"">"
+templates/engagement/optout.html,1,if,{% if done %}
+templates/engagement/optout.html,1,else,{% else %}
+templates/engagement/optout.html,1,form,"<form method=""post"">"
+templates/engagement/optout.html,1,button,<button>
+templates/engagement/public.html,1,form,"<form method=""get"">"
+templates/engagement/public.html,1,select,"<select name=""category"">"
+templates/engagement/public.html,1,if,{% if c == selected %}
+templates/engagement/public.html,1,button,<button>
+templates/engagement/public.html,1,if,{% if prices %}
+templates/engagement/public.html,1,empty,{% empty %}
+templates/engagement/public.html,1,if,{% if page.has_previous %}
+templates/engagement/public.html,1,a,"<a href=""{% querystring page=page.previous_page_number %}"">"
+templates/engagement/public.html,1,if,{% if page.has_next %}
+templates/engagement/public.html,1,a,"<a href=""{% querystring page=page.next_page_number %}"">"
+templates/form.html,1,form,"<form method=""post"">"
+templates/form.html,2,input,"<input type=""hidden"" name=""business"" value=""{{ ctx.business.pk }}"">"
+templates/form.html,2,input,"<input type=""hidden"" name=""branch"" value=""{{ ctx.branch.pk }}"">"
+templates/form.html,3,bound-form,{{ form.as_p }}
+templates/form.html,3,button,<button>
+templates/industry/operations.html,5,nav,<nav>
+templates/industry/operations.html,5,a,"<a href=""{% url 'operations' ctx.business.pk ctx.branch.pk key %}"">"
+templates/industry/operations.html,6,if,"{% if op == ""segments"" %}"
+templates/industry/operations.html,7,form,"<form method=""get"">"
+templates/industry/operations.html,7,bound-form,{{ form.as_p }}
+templates/industry/operations.html,7,button,<button>
+templates/industry/operations.html,8,elif,{% elif can_write %}
+templates/industry/operations.html,9,if,"{% if op == ""review"" %}"
+templates/industry/operations.html,10,elif,"{% elif op == ""prepare"" %}"
+templates/industry/operations.html,11,elif,"{% elif op == ""produce"" %}"
+templates/industry/operations.html,12,form,"<form method=""post"">"
+templates/industry/operations.html,12,bound-form,{{ form.as_p }}
+templates/industry/operations.html,13,button,<button>
+templates/industry/operations.html,15,if,"{% if op == ""target"" %}"
+templates/industry/operations.html,15,form,"<form method=""get"">"
+templates/industry/operations.html,15,input,"<input type=""month"" name=""month"" required>"
+templates/industry/operations.html,15,button,<button>
+templates/industry/operations.html,18,empty,{% empty %}
+templates/industry/operations.html,19,if,{% if page.has_previous %}
+templates/industry/operations.html,19,a,"<a href=""{% querystring page=page.previous_page_number %}"">"
+templates/industry/operations.html,20,if,{% if page.has_next %}
+templates/industry/operations.html,20,a,"<a href=""{% querystring page=page.next_page_number %}"">"
+templates/industry/tracking.html,1,textarea,"<textarea name=""tracking"" id=""tracking"" maxlength=""16000"" rows=""2"">"
+templates/industry/workspace.html,3,nav,<nav>
+templates/industry/workspace.html,3,a,"<a href=""{% url 'industry-action' ctx.business.pk ctx.branch.pk op %}"">"
+templates/industry/workspace.html,4,if,{% if form %}
+templates/industry/workspace.html,4,form,"<form method=""post"">"
+templates/industry/workspace.html,4,bound-form,{{ form.as_p }}
+templates/industry/workspace.html,4,button,<button>
+templates/industry/workspace.html,5,if,{% if rules %}
+templates/industry/workspace.html,6,if,{% if expiry %}
+templates/industry/workspace.html,7,if,{% if traces != None %}
+templates/industry/workspace.html,7,form,"<form method=""get"">"
+templates/industry/workspace.html,7,input,"<input name=""code"" value=""{{ request.GET.code }}"">"
+templates/industry/workspace.html,7,button,<button>
+templates/industry/workspace.html,9,if,{% if traces.has_previous %}
+templates/industry/workspace.html,9,a,"<a href=""?page={{ traces.previous_page_number }}&amp;code={{ request.GET.code|urlencode }}"">"
+templates/industry/workspace.html,9,if,{% if traces.has_next %}
+templates/industry/workspace.html,9,a,"<a href=""?page={{ traces.next_page_number }}&amp;code={{ request.GET.code|urlencode }}"">"
+templates/industry/workspace.html,10,summary,<summary>
+templates/industry/workspace.html,12,a,"<a href=""{% url 'industry-kot' ctx.business.pk ctx.branch.pk t.pk %}"">"
+templates/industry/workspace.html,12,if,{% if t.invoice_id and can_print %}
+templates/industry/workspace.html,12,if,{% if ctx.owner or t.invoice.actor_id == request.user.pk %}
+templates/industry/workspace.html,12,a,"<a href=""{% url 'pos-receipt' ctx.business.pk ctx.branch.pk t.invoice_id '80mm' %}"">"
+templates/integrations/mapping.html,4,if,{% if remote %}
+templates/integrations/mapping.html,5,if,{% if can_accept %}
+templates/integrations/mapping.html,5,form,"<form method=""post"">"
+templates/integrations/mapping.html,5,input,"<input type=""hidden"" name=""revision"" value=""{{ digest }}"">"
+templates/integrations/mapping.html,7,button,<button>
+templates/integrations/workspace.html,3,if,{% if messages_only %}
+templates/integrations/workspace.html,3,else,{% else %}
+templates/integrations/workspace.html,5,form,"<form method=""post"">"
+templates/integrations/workspace.html,5,bound-form,{{ form.as_p }}
+templates/integrations/workspace.html,5,button,<button>
+templates/integrations/workspace.html,6,empty,{% empty %}
+templates/integrations/workspace.html,7,if,{% if not messages_only %}
+templates/integrations/workspace.html,7,empty,{% empty %}
+templates/integrations/workspace.html,8,a,"<a href=""mapping/{{ m.pk }}/"">"
+templates/integrations/workspace.html,8,empty,{% empty %}
+templates/onboarding/help.html,1,if,{% if step == 1 %}
+templates/onboarding/help.html,2,if,{% if bn %}
+templates/onboarding/help.html,2,else,{% else %}
+templates/onboarding/help.html,3,elif,{% elif step == 2 %}
+templates/onboarding/help.html,4,if,{% if bn %}
+templates/onboarding/help.html,4,else,{% else %}
+templates/onboarding/help.html,6,if,{% if bn %}
+templates/onboarding/help.html,6,else,{% else %}
+templates/onboarding/help.html,7,if,{% if bn %}
+templates/onboarding/help.html,7,else,{% else %}
+templates/onboarding/help.html,8,if,{% if bn %}
+templates/onboarding/help.html,8,else,{% else %}
+templates/onboarding/help.html,9,if,{% if bn %}
+templates/onboarding/help.html,9,else,{% else %}
+templates/onboarding/help.html,11,elif,{% elif step == 3 %}
+templates/onboarding/help.html,12,if,{% if bn %}
+templates/onboarding/help.html,12,else,{% else %}
+templates/onboarding/help.html,13,elif,{% elif step == 4 %}
+templates/onboarding/help.html,14,if,{% if bn %}
+templates/onboarding/help.html,14,else,{% else %}
+templates/onboarding/help.html,15,elif,{% elif step == 5 %}
+templates/onboarding/help.html,16,if,{% if bn %}
+templates/onboarding/help.html,16,else,{% else %}
+templates/onboarding/help.html,17,elif,{% elif step == 6 %}
+templates/onboarding/help.html,18,if,{% if bn %}
+templates/onboarding/help.html,18,else,{% else %}
+templates/onboarding/help.html,20,elif,{% elif step == 7 %}
+templates/onboarding/help.html,21,if,{% if bn %}
+templates/onboarding/help.html,21,else,{% else %}
+templates/onboarding/help.html,22,elif,{% elif step == 8 %}
+templates/onboarding/help.html,23,if,{% if bn %}
+templates/onboarding/help.html,23,else,{% else %}
+templates/onboarding/help.html,24,elif,{% elif step == 9 %}
+templates/onboarding/help.html,25,if,{% if bn %}
+templates/onboarding/help.html,25,else,{% else %}
+templates/onboarding/help.html,26,nav,<nav>
+templates/onboarding/help.html,26,a,"<a href=""{% url 'catalogue-new' ctx.business.pk 'create' %}"">"
+templates/onboarding/help.html,26,if,{% if bn %}
+templates/onboarding/help.html,26,else,{% else %}
+templates/onboarding/help.html,27,a,"<a href=""{% url 'catalogue-import' ctx.business.pk %}"">"
+templates/onboarding/help.html,27,if,{% if bn %}
+templates/onboarding/help.html,27,else,{% else %}
+templates/onboarding/help.html,28,elif,{% elif step == 10 %}
+templates/onboarding/help.html,29,if,{% if bn %}
+templates/onboarding/help.html,29,else,{% else %}
+templates/onboarding/help.html,30,if,{% if bn %}
+templates/onboarding/help.html,30,else,{% else %}
+templates/onboarding/help.html,31,a,"<a href=""{% url 'trade-post' ctx.business.pk ctx.branch.pk 'opening' %}"">"
+templates/onboarding/help.html,31,if,{% if bn %}
+templates/onboarding/help.html,31,else,{% else %}
+templates/onboarding/help.html,32,elif,{% elif step == 11 %}
+templates/onboarding/help.html,33,if,{% if bn %}
+templates/onboarding/help.html,33,else,{% else %}
+templates/onboarding/help.html,34,nav,<nav>
+templates/onboarding/help.html,34,a,"<a href=""{% url 'manage' 'role' %}"">"
+templates/onboarding/help.html,34,if,{% if bn %}
+templates/onboarding/help.html,34,else,{% else %}
+templates/onboarding/help.html,34,a,"<a href=""{% url 'manage' 'member' %}"">"
+templates/onboarding/help.html,34,if,{% if bn %}
+templates/onboarding/help.html,34,else,{% else %}
+templates/onboarding/help.html,35,elif,{% elif step == 12 %}
+templates/onboarding/help.html,36,if,{% if pos %}
+templates/onboarding/help.html,37,if,{% if bn %}
+templates/onboarding/help.html,37,else,{% else %}
+templates/onboarding/help.html,38,a,"<a href=""{% url 'pos' ctx.business.pk ctx.branch.pk %}"">"
+templates/onboarding/help.html,38,if,{% if bn %}
+templates/onboarding/help.html,38,else,{% else %}
+templates/onboarding/help.html,39,else,{% else %}
+templates/onboarding/help.html,39,if,{% if bn %}
+templates/onboarding/help.html,39,else,{% else %}
+templates/onboarding/token.html,2,input,"<input type=""hidden"" name=""version"" value=""{{ progress.version }}"">"
+templates/onboarding/token.html,3,input,"<input type=""hidden"" name=""step"" value=""{{ step }}"">"
+templates/onboarding/token.html,4,input,"<input type=""hidden"" name=""branch"" value=""{{ ctx.branch.pk|default:'' }}"">"
+templates/onboarding/wizard.html,5,if,{% if ctx.branch %}
+templates/onboarding/wizard.html,6,a,"<a href=""{% url 'workspace:home' %}"">"
+templates/onboarding/wizard.html,6,if,{% if bn %}
+templates/onboarding/wizard.html,6,else,{% else %}
+templates/onboarding/wizard.html,9,if,{% if error %}
+templates/onboarding/wizard.html,10,if,{% if bn %}
+templates/onboarding/wizard.html,10,else,{% else %}
+templates/onboarding/wizard.html,14,if,{% if switch %}
+templates/onboarding/wizard.html,15,if,{% if bn %}
+templates/onboarding/wizard.html,15,else,{% else %}
+templates/onboarding/wizard.html,16,form,"<form method=""post"">"
+templates/onboarding/wizard.html,17,button,"<button name=""action"" value=""resume"">"
+templates/onboarding/wizard.html,17,if,{% if bn %}
+templates/onboarding/wizard.html,17,else,{% else %}
+templates/onboarding/wizard.html,18,elif,{% elif step == 13 %}
+templates/onboarding/wizard.html,19,if,{% if bn %}
+templates/onboarding/wizard.html,19,else,{% else %}
+templates/onboarding/wizard.html,20,if,{% if bn %}
+templates/onboarding/wizard.html,20,else,{% else %}
+templates/onboarding/wizard.html,20,if,{% if bn %}
+templates/onboarding/wizard.html,20,else,{% else %}
+templates/onboarding/wizard.html,22,a,"<a href=""{% url 'workspace:home' %}"">"
+templates/onboarding/wizard.html,22,if,{% if bn %}
+templates/onboarding/wizard.html,22,else,{% else %}
+templates/onboarding/wizard.html,23,else,{% else %}
+templates/onboarding/wizard.html,24,if,{% if allowed %}
+templates/onboarding/wizard.html,26,else,{% else %}
+templates/onboarding/wizard.html,27,if,{% if bn %}
+templates/onboarding/wizard.html,27,else,{% else %}
+templates/onboarding/wizard.html,29,form,"<form method=""post"" id=""setup-step"">"
+templates/onboarding/wizard.html,30,if,{% if allowed %}
+templates/onboarding/wizard.html,30,bound-form,{{ form.as_p }}
+templates/onboarding/wizard.html,31,if,{% if ready %}
+templates/onboarding/wizard.html,31,button,"<button name=""action"" value=""save"">"
+templates/onboarding/wizard.html,32,if,{% if step == 12 %}
+templates/onboarding/wizard.html,32,if,{% if bn %}
+templates/onboarding/wizard.html,32,else,{% else %}
+templates/onboarding/wizard.html,33,else,{% else %}
+templates/onboarding/wizard.html,33,if,{% if bn %}
+templates/onboarding/wizard.html,33,else,{% else %}
+templates/onboarding/wizard.html,34,elif,{% elif step >= 9 %}
+templates/onboarding/wizard.html,34,if,{% if bn %}
+templates/onboarding/wizard.html,34,else,{% else %}
+templates/onboarding/wizard.html,34,a,"<a href=""{{ request.path }}"">"
+templates/onboarding/wizard.html,34,if,{% if bn %}
+templates/onboarding/wizard.html,34,else,{% else %}
+templates/onboarding/wizard.html,36,if,{% if optional %}
+templates/onboarding/wizard.html,36,button,"<button class=""later"" name=""action"" value=""skip"" formnovalidate>"
+templates/onboarding/wizard.html,36,if,{% if bn %}
+templates/onboarding/wizard.html,36,else,{% else %}
+templates/onboarding/wizard.html,38,if,{% if bn %}
+templates/onboarding/wizard.html,38,else,{% else %}
+templates/onboarding/wizard.html,42,if,{% if bn %}
+templates/onboarding/wizard.html,42,else,{% else %}
+templates/onboarding/wizard.html,45,if,{% if number == step %}
+templates/onboarding/wizard.html,46,if,{% if done %}
+templates/onboarding/wizard.html,46,if,{% if bn %}
+templates/onboarding/wizard.html,46,else,{% else %}
+templates/onboarding/wizard.html,46,elif,{% elif skipped %}
+templates/onboarding/wizard.html,46,if,{% if bn %}
+templates/onboarding/wizard.html,46,else,{% else %}
+templates/onboarding/wizard.html,47,if,{% if revisit and not switch %}
+templates/onboarding/wizard.html,48,form,"<form method=""post"">"
+templates/onboarding/wizard.html,48,input,"<input type=""hidden"" name=""target"" value=""{{ number }}"">"
+templates/onboarding/wizard.html,49,button,"<button name=""action"" value=""revisit"">"
+templates/onboarding/wizard.html,49,if,{% if bn %}
+templates/onboarding/wizard.html,49,else,{% else %}
+templates/pos/receipt.html,2,if,{% if paper == 'a4' %}
+templates/pos/receipt.html,2,else,{% else %}
+templates/pos/receipt.html,2,if,{% if paper == 'a4' %}
+templates/pos/receipt.html,2,elif,{% elif paper == '58mm' %}
+templates/pos/receipt.html,2,else,{% else %}
+templates/pos/receipt.html,3,nav,"<nav class=""print-controls"">"
+templates/pos/receipt.html,3,a,"<a href=""{% url 'pos' ctx.business.pk ctx.branch.pk %}"">"
+templates/pos/receipt.html,3,a,"<a href=""{% url 'pos-receipt' ctx.business.pk ctx.branch.pk doc.pk size %}"">"
+templates/pos/receipt.html,3,button,"<button onclick=""window.print()"">"
+templates/pos/receipt.html,4,if,{% if doc.operation == 'collection' %}
+templates/pos/receipt.html,4,else,{% else %}
+templates/pos/receipt.html,4,if,{% if doc.source_id %}
+templates/pos/receipt.html,5,if,{% if row.snapshot.customer %}
+templates/pos/receipt.html,6,if,{% if t.identity.expiry %}
+templates/pos/receipt.html,6,if,{% if t.warranty_until %}
+templates/pos/receipt.html,9,if,{% if row.credit %}
+templates/pos/receipt.html,9,if,{% if doc.operation == 'sale' %}
+templates/pos/receipt.html,10,if,{% if row.snapshot.notes %}
+templates/pos/station.html,5,button,"<button type=""button"" id=""fullscreen"">"
+templates/pos/station.html,6,button,"<button type=""button"" id=""retry"" hidden>"
+templates/pos/station.html,7,if,{% if setup %}
+templates/pos/station.html,7,summary,<summary>
+templates/pos/station.html,8,form,"<form data-action=""register"">"
+templates/pos/station.html,8,input,"<input name=""name"" required maxlength=""80"">"
+templates/pos/station.html,8,select,"<select name=""warehouse"" required>"
+templates/pos/station.html,8,input,"<input name=""prefix"" value=""INV"" required maxlength=""16"">"
+templates/pos/station.html,8,button,<button>
+templates/pos/station.html,9,form,"<form data-action=""tax"">"
+templates/pos/station.html,9,select,"<select name=""product"" required>"
+templates/pos/station.html,9,input,"<input name=""rate"" type=""number"" min=""0"" max=""100"" step="".001"" required>"
+templates/pos/station.html,9,input,"<input name=""inclusive"" type=""checkbox"" value=""true"">"
+templates/pos/station.html,9,button,<button>
+templates/pos/station.html,10,if,{% if shift %}
+templates/pos/station.html,10,summary,<summary>
+templates/pos/station.html,11,form,"<form data-action=""close"">"
+templates/pos/station.html,11,input,"<input type=""hidden"" name=""shift"" value=""{{ shift.pk }}"">"
+templates/pos/station.html,11,input,"<input type=""number"" name=""counted"" step="".01"" min=""0"" required>"
+templates/pos/station.html,11,button,<button>
+templates/pos/station.html,12,else,{% else %}
+templates/pos/station.html,12,form,"<form data-action=""open"">"
+templates/pos/station.html,12,select,"<select name=""register"" required>"
+templates/pos/station.html,12,input,"<input type=""number"" name=""opening"" step="".01"" min=""0"" required>"
+templates/pos/station.html,12,button,<button>
+templates/pos/station.html,13,if,{% if last %}
+templates/pos/station.html,14,if,{% if shift %}
+templates/pos/station.html,14,form,"<form id=""scan"">"
+templates/pos/station.html,14,input,"<input id=""search"" autocomplete=""off"" autofocus maxlength=""160"">"
+templates/pos/station.html,14,button,<button>
+templates/pos/station.html,15,select,"<select id=""customer"">"
+templates/pos/station.html,16,if,{% if discounts %}
+templates/pos/station.html,16,input,"<input id=""discount"" type=""number"" step="".01"" min=""0"" value=""0"">"
+templates/pos/station.html,17,if,{% if rewards %}
+templates/pos/station.html,17,input,"<input id=""promotion"" maxlength=""40"" autocomplete=""off"">"
+templates/pos/station.html,18,if,{% if traced %}
+templates/pos/station.html,19,input,"<input id=""notes"" maxlength=""500"">"
+templates/pos/station.html,20,input,"<input id=""cash"" type=""number"" min=""0"" step="".01"" value=""0"">"
+templates/pos/station.html,20,input,"<input id=""bank"" type=""number"" min=""0"" step="".01"" value=""0"">"
+templates/pos/station.html,21,input,"<input id=""credit"" type=""number"" min=""0"" step="".01"" value=""0"">"
+templates/pos/station.html,22,button,"<button id=""checkout"">"
+templates/pos/station.html,22,button,"<button id=""exact"">"
+templates/pos/station.html,23,summary,<summary>
+templates/pos/station.html,23,input,"<input id=""label"" maxlength=""100"">"
+templates/pos/station.html,23,select,"<select id=""kind"">"
+templates/pos/station.html,23,button,"<button id=""save"">"
+templates/pos/station.html,24,if,{% if d.invoice_id %}
+templates/pos/station.html,24,if,{% if can_print %}
+templates/pos/station.html,24,a,"<a href=""{% url 'pos-receipt' ctx.business.pk ctx.branch.pk d.invoice_id '80mm' %}"">"
+templates/pos/station.html,24,elif,{% elif shift %}
+templates/pos/station.html,24,button,"<button data-draft=""{{ d.pk }}"">"
+templates/pos/station.html,24,empty,{% empty %}
+templates/pos/station.html,25,if,{% if can_print %}
+templates/pos/station.html,25,a,"<a href=""{% url 'pos-receipt' ctx.business.pk ctx.branch.pk r.document_id '80mm' %}"">"
+templates/pos/station.html,25,else,{% else %}
+templates/pos/station.html,25,empty,{% empty %}
+templates/pos/station.html,26,nav,"<nav aria-label=""History pages"">"
+templates/pos/station.html,26,if,{% if drafts.has_previous %}
+templates/pos/station.html,26,a,"<a href=""?draft_page={{ drafts.previous_page_number }}&amp;invoice_page={{ receipts.number }}"">"
+templates/pos/station.html,26,if,{% if drafts.has_next %}
+templates/pos/station.html,26,a,"<a href=""?draft_page={{ drafts.next_page_number }}&amp;invoice_page={{ receipts.number }}"">"
+templates/pos/station.html,27,if,{% if receipts.has_previous %}
+templates/pos/station.html,27,a,"<a href=""?invoice_page={{ receipts.previous_page_number }}&amp;draft_page={{ drafts.number }}"">"
+templates/pos/station.html,27,if,{% if receipts.has_next %}
+templates/pos/station.html,27,a,"<a href=""?invoice_page={{ receipts.next_page_number }}&amp;draft_page={{ drafts.number }}"">"
+templates/pos/station.html,28,if,{% if shift %}
+templates/pos/station.html,28,summary,<summary>
+templates/pos/station.html,28,form,"<form data-action=""collect"">"
+templates/pos/station.html,28,input,"<input name=""invoice"" type=""number"" min=""1"" required>"
+templates/pos/station.html,28,input,"<input name=""cash"" type=""number"" step="".01"" min=""0"" value=""0"">"
+templates/pos/station.html,28,input,"<input name=""bank"" type=""number"" step="".01"" min=""0"" value=""0"">"
+templates/pos/station.html,28,button,<button>
+templates/pos/variances.html,4,nav,<nav>
+templates/pos/variances.html,4,a,"<a href=""{% url 'pos-variances' ctx.business.pk ctx.branch.pk %}"">"
+templates/pos/variances.html,5,a,"<a href=""{% url 'pos-variances' ctx.business.pk ctx.branch.pk %}?status=approved"">"
+templates/pos/variances.html,7,if,{% if row %}
+templates/pos/variances.html,12,if,{% if row.approval %}
+templates/pos/variances.html,13,else,{% else %}
+templates/pos/variances.html,13,form,"<form method=""post"">"
+templates/pos/variances.html,13,bound-form,{{ form.as_p }}
+templates/pos/variances.html,13,button,<button>
+templates/pos/variances.html,15,else,{% else %}
+templates/pos/variances.html,20,if,{% if history %}
+templates/pos/variances.html,21,elif,{% elif shift.cashier_id == user.pk %}
+templates/pos/variances.html,22,elif,{% elif writable %}
+templates/pos/variances.html,22,a,"<a href=""{% url 'pos-review' ctx.business.pk ctx.branch.pk shift.pk %}"">"
+templates/pos/variances.html,24,empty,{% empty %}
+templates/pos/variances.html,25,if,{% if rows.has_previous %}
+templates/pos/variances.html,25,a,"<a href=""{% querystring page=rows.previous_page_number %}"">"
+templates/pos/variances.html,26,if,{% if rows.has_next %}
+templates/pos/variances.html,26,a,"<a href=""{% querystring page=rows.next_page_number %}"">"
+templates/registration/login.html,1,if,{% if form %}
+templates/registration/login.html,1,form,"<form method=""post"">"
+templates/registration/login.html,1,bound-form,{{ form.as_p }}
+templates/registration/login.html,1,button,<button>
+templates/registration/login.html,1,else,{% else %}
+templates/registration/login.html,1,a,"<a href=""{% url 'password_reset' %}"">"
+templates/registration/login.html,1,a,"<a href=""{% url 'password_reset' %}"">"
+templates/registration/login.html,1,a,"<a href=""{% url 'register' %}"">"
+templates/registration/mfa.html,4,if,{% if bn %}
+templates/registration/mfa.html,4,else,{% else %}
+templates/registration/mfa.html,5,if,{% if invalid %}
+templates/registration/mfa.html,5,if,{% if bn %}
+templates/registration/mfa.html,5,else,{% else %}
+templates/registration/mfa.html,6,if,{% if codes %}
+templates/registration/mfa.html,8,if,{% if bn %}
+templates/registration/mfa.html,8,else,{% else %}
+templates/registration/mfa.html,9,if,{% if bn %}
+templates/registration/mfa.html,9,else,{% else %}
+templates/registration/mfa.html,11,a,"<a id=""mfa-continue"" href=""{{ destination }}"">"
+templates/registration/mfa.html,11,if,{% if bn %}
+templates/registration/mfa.html,11,else,{% else %}
+templates/registration/mfa.html,13,elif,{% elif manage %}
+templates/registration/mfa.html,15,if,{% if enabled %}
+templates/registration/mfa.html,15,if,{% if bn %}
+templates/registration/mfa.html,15,else,{% else %}
+templates/registration/mfa.html,15,elif,{% elif bn %}
+templates/registration/mfa.html,15,else,{% else %}
+templates/registration/mfa.html,16,form,"<form method=""post"">"
+templates/registration/mfa.html,17,if,{% if bn %}
+templates/registration/mfa.html,17,else,{% else %}
+templates/registration/mfa.html,17,input,"<input name=""password"" type=""password"" autocomplete=""current-password"" required>"
+templates/registration/mfa.html,18,button,"<button name=""action"" value=""setup"">"
+templates/registration/mfa.html,18,if,{% if enabled %}
+templates/registration/mfa.html,18,if,{% if bn %}
+templates/registration/mfa.html,18,else,{% else %}
+templates/registration/mfa.html,18,elif,{% elif bn %}
+templates/registration/mfa.html,18,else,{% else %}
+templates/registration/mfa.html,20,if,{% if business %}
+templates/registration/mfa.html,22,form,"<form method=""post"">"
+templates/registration/mfa.html,23,input,"<input type=""hidden"" name=""business"" value=""{{ business.pk }}"">"
+templates/registration/mfa.html,24,input,"<input type=""checkbox"" name=""required"" value=""yes"" {% if required %}checked{% endif %}>"
+templates/registration/mfa.html,25,if,{% if bn %}
+templates/registration/mfa.html,25,else,{% else %}
+templates/registration/mfa.html,26,if,{% if bn %}
+templates/registration/mfa.html,26,else,{% else %}
+templates/registration/mfa.html,26,input,"<input name=""password"" type=""password"" autocomplete=""current-password"" required>"
+templates/registration/mfa.html,27,button,"<button name=""action"" value=""policy"">"
+templates/registration/mfa.html,27,if,{% if bn %}
+templates/registration/mfa.html,27,else,{% else %}
+templates/registration/mfa.html,30,else,{% else %}
+templates/registration/mfa.html,32,if,{% if setup %}
+templates/registration/mfa.html,33,if,{% if bn %}
+templates/registration/mfa.html,33,else,{% else %}
+templates/registration/mfa.html,37,form,"<form method=""post"">"
+templates/registration/mfa.html,38,if,{% if bn %}
+templates/registration/mfa.html,38,if,{% if verify %}
+templates/registration/mfa.html,38,else,{% else %}
+templates/registration/mfa.html,38,if,{% if verify %}
+templates/registration/mfa.html,39,input,"<input id=""factor-code"" name=""code"" autocomplete=""one-time-code"" maxlength=""64"" required {% if setup %}inputmode=""numeric""{% endif %}>"
+templates/registration/mfa.html,40,if,{% if verify %}
+templates/registration/mfa.html,40,input,"<input type=""checkbox"" name=""replace"" value=""yes"">"
+templates/registration/mfa.html,40,if,{% if bn %}
+templates/registration/mfa.html,40,else,{% else %}
+templates/registration/mfa.html,41,button,<button>
+templates/registration/mfa.html,41,if,{% if bn %}
+templates/registration/mfa.html,41,else,{% else %}
+templates/registration/mfa.html,43,a,"<a href=""{% url 'login' %}"">"
+templates/registration/mfa.html,43,if,{% if bn %}
+templates/registration/mfa.html,43,else,{% else %}
+templates/registration/password_reset_complete.html,1,a,"<a href=""{% url 'login' %}"">"
+templates/registration/password_reset_confirm.html,1,if,{% if form %}
+templates/registration/password_reset_confirm.html,1,form,"<form method=""post"">"
+templates/registration/password_reset_confirm.html,1,bound-form,{{ form.as_p }}
+templates/registration/password_reset_confirm.html,1,button,<button>
+templates/registration/password_reset_confirm.html,1,else,{% else %}
+templates/registration/password_reset_confirm.html,1,a,"<a href=""{% url 'password_reset' %}"">"
+templates/registration/password_reset_done.html,1,a,"<a href=""{% url 'login' %}"">"
+templates/registration/password_reset_form.html,1,if,{% if form %}
+templates/registration/password_reset_form.html,1,form,"<form method=""post"">"
+templates/registration/password_reset_form.html,1,bound-form,{{ form.as_p }}
+templates/registration/password_reset_form.html,1,button,<button>
+templates/registration/password_reset_form.html,1,else,{% else %}
+templates/registration/password_reset_form.html,1,a,"<a href=""{% url 'password_reset' %}"">"
+templates/registration/register.html,1,if,{% if form %}
+templates/registration/register.html,1,form,"<form method=""post"">"
+templates/registration/register.html,1,bound-form,{{ form.as_p }}
+templates/registration/register.html,1,button,<button>
+templates/registration/register.html,1,else,{% else %}
+templates/registration/register.html,1,a,"<a href=""{% url 'password_reset' %}"">"
+templates/signup/demo.html,2,if,{% if bn %}
+templates/signup/demo.html,2,else,{% else %}
+templates/signup/demo.html,3,if,{% if user.is_authenticated %}
+templates/signup/demo.html,4,if,{% if bn %}
+templates/signup/demo.html,4,else,{% else %}
+templates/signup/demo.html,5,elif,{% elif store %}
+templates/signup/demo.html,6,if,{% if slug == store.sector %}
+templates/signup/demo.html,7,if,{% if bn %}
+templates/signup/demo.html,7,else,{% else %}
+templates/signup/demo.html,7,if,{% if bn %}
+templates/signup/demo.html,7,else,{% else %}
+templates/signup/demo.html,9,form,"<form method=""post"" action=""{% url 'public:demo-session' %}"">"
+templates/signup/demo.html,10,input,"<input type=""hidden"" name=""store"" value=""{{ store.pk }}"">"
+templates/signup/demo.html,10,input,"<input type=""hidden"" name=""version"" value=""{{ store.version }}"">"
+templates/signup/demo.html,11,input,"<input type=""hidden"" name=""item"" value=""{{ forloop.counter0 }}"">"
+templates/signup/demo.html,12,if,{% if bn %}
+templates/signup/demo.html,12,else,{% else %}
+templates/signup/demo.html,13,if,{% if product.left %}
+templates/signup/demo.html,13,if,{% if bn %}
+templates/signup/demo.html,13,else,{% else %}
+templates/signup/demo.html,13,input,"<input name=""quantity"" required type=""number"" min=""1"" max=""{{ product.left }}"" value=""1"">"
+templates/signup/demo.html,14,button,"<button class=""btn"" name=""action"" value=""sell"">"
+templates/signup/demo.html,14,if,{% if bn %}
+templates/signup/demo.html,14,else,{% else %}
+templates/signup/demo.html,16,form,"<form method=""post"" action=""{% url 'public:demo-session' %}"">"
+templates/signup/demo.html,17,input,"<input type=""hidden"" name=""store"" value=""{{ store.pk }}"">"
+templates/signup/demo.html,17,input,"<input type=""hidden"" name=""version"" value=""{{ store.version }}"">"
+templates/signup/demo.html,18,button,"<button name=""action"" value=""reset"">"
+templates/signup/demo.html,18,if,{% if bn %}
+templates/signup/demo.html,18,else,{% else %}
+templates/signup/demo.html,19,button,"<button name=""action"" value=""end"">"
+templates/signup/demo.html,19,if,{% if bn %}
+templates/signup/demo.html,19,else,{% else %}
+templates/signup/demo.html,20,else,{% else %}
+templates/signup/demo.html,21,if,{% if bn %}
+templates/signup/demo.html,21,else,{% else %}
+templates/signup/demo.html,22,form,"<form method=""post"" action=""{% url 'public:demo-session' %}"">"
+templates/signup/demo.html,23,if,{% if bn %}
+templates/signup/demo.html,23,else,{% else %}
+templates/signup/demo.html,24,select,"<select name=""sector"">"
+templates/signup/demo.html,25,button,"<button class=""btn"" name=""action"" value=""start"">"
+templates/signup/demo.html,25,if,{% if bn %}
+templates/signup/demo.html,25,else,{% else %}
+templates/signup/demo.html,27,a,"<a class=""more"" href=""{% url 'public:demo-request' %}"">"
+templates/signup/demo.html,27,if,{% if bn %}
+templates/signup/demo.html,27,else,{% else %}
+templates/signup/form.html,4,if,"{% if step == ""closed"" %}"
+templates/signup/form.html,5,if,{% if bn %}
+templates/signup/form.html,5,else,{% else %}
+templates/signup/form.html,6,a,"<a href=""{% url 'public:pricing' %}"">"
+templates/signup/form.html,7,elif,"{% elif step == ""done"" %}"
+templates/signup/form.html,8,if,{% if bn %}
+templates/signup/form.html,8,else,{% else %}
+templates/signup/form.html,9,if,{% if bn %}
+templates/signup/form.html,9,else,{% else %}
+templates/signup/form.html,10,a,"<a class=""btn"" href=""{% url 'login' %}"">"
+templates/signup/form.html,11,else,{% else %}
+templates/signup/form.html,12,if,"{% if step == ""start"" %}"
+templates/signup/form.html,15,if,{% if bn %}
+templates/signup/form.html,15,else,{% else %}
+templates/signup/form.html,16,a,"<a class=""more"" href=""{% url 'public:terms' %}"" target=""_blank"" rel=""noopener"">"
+templates/signup/form.html,16,if,{% if bn %}
+templates/signup/form.html,16,else,{% else %}
+templates/signup/form.html,17,else,{% else %}
+templates/signup/form.html,19,if,{% if bn %}
+templates/signup/form.html,19,else,{% else %}
+templates/signup/form.html,20,if,{% if bn %}
+templates/signup/form.html,20,else,{% else %}
+templates/signup/form.html,21,a,"<a class=""more"" href=""{% url 'public:signup' %}"">"
+templates/signup/form.html,21,if,{% if bn %}
+templates/signup/form.html,21,else,{% else %}
+templates/signup/form.html,23,form,"<form method=""post"">"
+templates/signup/form.html,23,bound-form,{{ form.as_p }}
+templates/signup/form.html,24,button,"<button class=""btn"">"
+templates/signup/form.html,24,if,"{% if step == ""start"" %}"
+templates/signup/form.html,24,if,{% if bn %}
+templates/signup/form.html,24,else,{% else %}
+templates/signup/form.html,24,else,{% else %}
+templates/signup/form.html,24,if,{% if bn %}
+templates/signup/form.html,24,else,{% else %}
+templates/signup/form.html,26,a,"<a class=""more"" href=""{% url 'login' %}"">"
+templates/signup/inquiry.html,2,if,{% if bn %}
+templates/signup/inquiry.html,2,else,{% else %}
+templates/signup/inquiry.html,3,if,{% if sent %}
+templates/signup/inquiry.html,4,if,{% if bn %}
+templates/signup/inquiry.html,4,else,{% else %}
+templates/signup/inquiry.html,5,if,{% if can_register and not user.is_authenticated %}
+templates/signup/inquiry.html,5,a,"<a class=""btn"" href=""{% url 'public:signup' %}"">"
+templates/signup/inquiry.html,6,else,{% else %}
+templates/signup/inquiry.html,6,a,"<a class=""btn"" href=""{% url 'public:pricing' %}"">"
+templates/signup/inquiry.html,7,else,{% else %}
+templates/signup/inquiry.html,8,if,{% if bn %}
+templates/signup/inquiry.html,8,else,{% else %}
+templates/signup/inquiry.html,9,form,"<form method=""post"">"
+templates/signup/inquiry.html,9,bound-form,{{ form.as_p }}
+templates/signup/inquiry.html,10,a,"<a href=""{% url 'public:privacy' %}"">"
+templates/signup/inquiry.html,10,if,{% if bn %}
+templates/signup/inquiry.html,10,else,{% else %}
+templates/signup/inquiry.html,11,button,"<button class=""btn"">"
+templates/signup/inquiry.html,11,if,{% if bn %}
+templates/signup/inquiry.html,11,else,{% else %}
+templates/signup/lead.html,2,a,"<a href=""{% url 'platform:sales' %}"">"
+templates/signup/lead.html,5,if,{% if lead.tracking_consent %}
+templates/signup/lead.html,6,if,{% if trial %}
+templates/signup/lead.html,6,if,{% if trial.converted %}
+templates/signup/lead.html,6,else,{% else %}
+templates/signup/lead.html,8,form,"<form method=""post"">"
+templates/signup/lead.html,8,bound-form,{{ form.as_p }}
+templates/signup/lead.html,8,button,<button>
+templates/signup/listings.html,5,if,{% if form %}
+templates/signup/listings.html,8,form,"<form method=""post"">"
+templates/signup/listings.html,8,bound-form,{{ form.as_p }}
+templates/signup/listings.html,8,button,<button>
+templates/signup/listings.html,9,else,{% else %}
+templates/signup/listings.html,12,a,"<a href=""{% url 'platform:configure' 'plan' %}"">"
+templates/signup/listings.html,15,if,{% if not row.sellable %}
+templates/signup/listings.html,15,elif,{% elif row.offer.visible %}
+templates/signup/listings.html,15,else,{% else %}
+templates/signup/listings.html,16,if,{% if row.sellable %}
+templates/signup/listings.html,16,a,"<a href=""{% url 'platform:offer' row.pk %}"">"
+templates/signup/listings.html,17,empty,{% empty %}
+templates/signup/pricing.html,2,if,{% if bn %}
+templates/signup/pricing.html,2,else,{% else %}
+templates/signup/pricing.html,9,if,{% if bn %}
+templates/signup/pricing.html,9,else,{% else %}
+templates/signup/pricing.html,9,if,{% if price.setup_fee %}
+templates/signup/pricing.html,9,if,{% if bn %}
+templates/signup/pricing.html,9,else,{% else %}
+templates/signup/pricing.html,12,if,{% if plan.eligible %}
+templates/signup/pricing.html,12,if,{% if bn %}
+templates/signup/pricing.html,12,else,{% else %}
+templates/signup/pricing.html,12,if,{% if bn %}
+templates/signup/pricing.html,12,else,{% else %}
+templates/signup/pricing.html,14,summary,<summary>
+templates/signup/pricing.html,14,if,{% if bn %}
+templates/signup/pricing.html,14,else,{% else %}
+templates/signup/pricing.html,16,if,{% if user.is_authenticated %}
+templates/signup/pricing.html,16,a,"<a class=""more"" href=""{% url 'workspace:home' %}"">"
+templates/signup/pricing.html,17,elif,{% elif plan.eligible and signup_open %}
+templates/signup/pricing.html,17,a,"<a class=""btn"" href=""{% url 'public:signup' %}?plan={{ plan.offer.pk }}"">"
+templates/signup/pricing.html,18,elif,{% elif plan.eligible %}
+templates/signup/pricing.html,18,if,{% if bn %}
+templates/signup/pricing.html,18,else,{% else %}
+templates/signup/pricing.html,19,else,{% else %}
+templates/signup/pricing.html,19,a,"<a href=""{% url 'public:contact' %}"" class=""more"">"
+templates/signup/pricing.html,21,empty,{% empty %}
+templates/signup/pricing.html,21,if,{% if bn %}
+templates/signup/pricing.html,21,else,{% else %}
+templates/signup/pricing.html,23,if,{% if plans %}
+templates/signup/pricing.html,23,if,{% if bn %}
+templates/signup/pricing.html,23,else,{% else %}
+templates/signup/sales.html,4,if,{% if totals.rate != None %}
+templates/signup/sales.html,4,else,{% else %}
+templates/signup/sales.html,7,if,{% if groups.has_previous %}
+templates/signup/sales.html,7,a,"<a href=""?group={{ groups.previous_page_number }}"">"
+templates/signup/sales.html,8,if,{% if groups.has_next %}
+templates/signup/sales.html,8,a,"<a href=""?group={{ groups.next_page_number }}"">"
+templates/signup/sales.html,9,nav,<nav>
+templates/signup/sales.html,9,a,"<a href=""?"">"
+templates/signup/sales.html,9,a,"<a href=""?status={{ key }}"">"
+templates/signup/sales.html,10,a,"<a href=""{% url 'platform:lead' lead.pk %}"">"
+templates/signup/sales.html,10,empty,{% empty %}
+templates/signup/sales.html,11,if,{% if leads.has_previous %}
+templates/signup/sales.html,11,a,"<a href=""?status={{ status }}&amp;page={{ leads.previous_page_number }}"">"
+templates/signup/sales.html,12,if,{% if leads.has_next %}
+templates/signup/sales.html,12,a,"<a href=""?status={{ status }}&amp;page={{ leads.next_page_number }}"">"
+templates/signup/sales.html,13,form,"<form method=""post"">"
+templates/signup/sales.html,13,bound-form,{{ form.as_p }}
+templates/signup/sales.html,13,button,<button>
+templates/signup/sales.html,15,if,{% if code.active %}
+templates/signup/sales.html,15,a,"<a href=""{% url 'public:signup' %}?ref={{ code.code }}"">"
+templates/signup/sales.html,15,a,"<a href=""{% url 'public:inquiry' %}?ref={{ code.code }}"">"
+templates/signup/sales.html,16,form,"<form method=""post"" action=""{% url 'platform:disable-code' code.pk %}"">"
+templates/signup/sales.html,16,button,<button>
+templates/signup/sales.html,17,else,{% else %}
+templates/signup/sales.html,18,if,{% if codes.has_previous %}
+templates/signup/sales.html,18,a,"<a href=""?codes={{ codes.previous_page_number }}"">"
+templates/signup/sales.html,19,if,{% if codes.has_next %}
+templates/signup/sales.html,19,a,"<a href=""?codes={{ codes.next_page_number }}"">"
+templates/subscriptions/account.html,1,a,"<a href=""{% url 'workspace:home' %}"">"
+templates/subscriptions/account.html,4,if,{% if export_allowed %}
+templates/subscriptions/account.html,4,a,"<a href=""{% url 'workspace-export' business.pk %}"">"
+templates/subscriptions/account.html,6,form,"<form method=""post"" action=""{% url 'billing-action' business.pk 'renew' %}"">"
+templates/subscriptions/account.html,6,button,<button>
+templates/subscriptions/account.html,8,nav,"<nav aria-label=""Invoice status"">"
+templates/subscriptions/account.html,8,a,"<a href=""?status=#history"">"
+templates/subscriptions/account.html,9,a,"<a href=""?status=open#history"">"
+templates/subscriptions/account.html,9,a,"<a href=""?status=paid#history"">"
+templates/subscriptions/account.html,9,a,"<a href=""?status=void#history"">"
+templates/subscriptions/account.html,11,if,{% if i.coverage %}
+templates/subscriptions/account.html,13,if,{% if i.setup_fee %}
+templates/subscriptions/account.html,14,a,"<a href=""{% url 'billing-document' business.pk i.pk 'invoice' %}"">"
+templates/subscriptions/account.html,15,if,{% if sandbox and i.status == 'open' and i.currency == 'BDT' %}
+templates/subscriptions/account.html,18,form,"<form method=""post"" action=""{% url 'sandbox-checkout' business.pk i.pk provider %}"">"
+templates/subscriptions/account.html,19,button,<button>
+templates/subscriptions/account.html,23,if,"{% if receipt.status == ""verified"" %}"
+templates/subscriptions/account.html,23,a,"<a href=""{% url 'billing-document' business.pk i.pk 'receipt' %}"">"
+templates/subscriptions/account.html,24,elif,"{% elif receipt.status == ""rejected"" %}"
+templates/subscriptions/account.html,25,if,"{% if i.status == ""open"" %}"
+templates/subscriptions/account.html,25,nav,<nav>
+templates/subscriptions/account.html,25,a,"<a href=""{% url 'billing-target' business.pk 'receipt' i.pk %}"">"
+templates/subscriptions/account.html,25,a,"<a href=""{% url 'billing-target' business.pk 'withdraw' i.pk %}"">"
+templates/subscriptions/account.html,25,empty,{% empty %}
+templates/subscriptions/account.html,26,if,{% if invoices.has_previous %}
+templates/subscriptions/account.html,26,a,"<a href=""?status={{ status }}&amp;page={{ invoices.previous_page_number }}#history"">"
+templates/subscriptions/account.html,27,if,{% if invoices.has_next %}
+templates/subscriptions/account.html,27,a,"<a href=""?status={{ status }}&amp;page={{ invoices.next_page_number }}#history"">"
+templates/subscriptions/account.html,29,a,"<a href=""{% url 'billing-action' business.pk 'cancellation' %}"">"
+templates/subscriptions/account.html,30,nav,<nav>
+templates/subscriptions/account.html,30,a,"<a href=""{% url 'public:help' %}"">"
+templates/subscriptions/account.html,30,a,"<a href=""{% url 'billing-action' business.pk 'ticket' %}"">"
+templates/subscriptions/account.html,30,a,"<a href=""{% url 'billing-action' business.pk 'grant' %}"">"
+templates/subscriptions/account.html,31,a,"<a href=""{% url 'billing-ticket' business.pk t.pk %}"">"
+templates/subscriptions/account.html,32,form,"<form method=""post"" action=""{% url 'support-revoke' business.pk g.pk %}"">"
+templates/subscriptions/account.html,32,button,<button>
+templates/subscriptions/analytics.html,8,if,{% if conversion.rate != None %}
+templates/subscriptions/analytics.html,12,if,{% if churn != None %}
+templates/subscriptions/analytics.html,19,empty,{% empty %}
+templates/subscriptions/analytics.html,22,empty,{% empty %}
+templates/subscriptions/analytics.html,24,empty,{% empty %}
+templates/subscriptions/analytics.html,25,if,{% if payments.has_previous %}
+templates/subscriptions/analytics.html,25,a,"<a href=""?page={{ payments.previous_page_number }}"">"
+templates/subscriptions/analytics.html,26,if,{% if payments.has_next %}
+templates/subscriptions/analytics.html,26,a,"<a href=""?page={{ payments.next_page_number }}"">"
+templates/subscriptions/analytics.html,29,a,"<a href=""{% url 'platform:refund' %}"">"
+templates/subscriptions/business.html,1,a,"<a href=""{% url 'platform:dashboard' %}"">"
+templates/subscriptions/business.html,2,if,{% if terms.term %}
+templates/subscriptions/business.html,3,form,"<form method=""post"" action=""{% url 'platform:business-action' business.pk 'trial' %}"">"
+templates/subscriptions/business.html,3,button,<button>
+templates/subscriptions/business.html,5,nav,<nav>
+templates/subscriptions/business.html,5,if,{% if business.active %}
+templates/subscriptions/business.html,5,form,"<form method=""post"" action=""{% url 'platform:business-action' business.pk 'suspend' %}"">"
+templates/subscriptions/business.html,5,button,<button>
+templates/subscriptions/business.html,5,else,{% else %}
+templates/subscriptions/business.html,5,form,"<form method=""post"" action=""{% url 'platform:business-action' business.pk 'activate' %}"">"
+templates/subscriptions/business.html,5,button,<button>
+templates/subscriptions/business.html,6,form,"<form method=""post"" action=""{% url 'platform:business-action' business.pk 'cancel' %}"">"
+templates/subscriptions/business.html,6,button,<button>
+templates/subscriptions/business.html,7,empty,{% empty %}
+templates/subscriptions/business.html,8,if,"{% if p.status == ""pending"" %}"
+templates/subscriptions/business.html,8,a,"<a href=""{% url 'platform:verify' p.pk %}"">"
+templates/subscriptions/business.html,8,empty,{% empty %}
+templates/subscriptions/details.html,2,if,{% if terms.term %}
+templates/subscriptions/details.html,3,if,{% if terms.term %}
+templates/subscriptions/details.html,5,if,"{% if terms.state == ""trial"" %}"
+templates/subscriptions/details.html,6,elif,"{% elif terms.state == ""grace"" %}"
+templates/subscriptions/details.html,7,elif,"{% elif terms.state == ""expired"" %}"
+templates/subscriptions/details.html,9,summary,<summary>
+templates/subscriptions/details.html,10,empty,{% empty %}
+templates/subscriptions/details.html,11,else,{% else %}
+templates/subscriptions/details.html,12,if,{% if upcoming %}
+templates/subscriptions/details.html,14,if,{% if account.renewal_price %}
+templates/subscriptions/details.html,15,if,{% if not account.renewal_price.edition.sellable %}
+templates/subscriptions/details.html,16,nav,<nav>
+templates/subscriptions/details.html,16,a,"<a href=""{% url 'billing-action' business.pk 'schedule' %}"">"
+templates/subscriptions/details.html,17,a,"<a href=""{% url 'billing-action' business.pk 'preferences' %}"">"
+templates/subscriptions/details.html,18,a,"<a href=""#history"">"
+templates/subscriptions/details.html,19,if,{% if notices %}
+templates/subscriptions/details.html,19,summary,<summary>
+templates/subscriptions/details.html,25,if,{% if last.ends and last.ends > now %}
+templates/subscriptions/details.html,25,else,{% else %}
+templates/subscriptions/details.html,29,if,{% if price.setup_fee %}
+templates/subscriptions/details.html,30,summary,<summary>
+templates/subscriptions/details.html,31,if,{% if changes %}
+templates/subscriptions/details.html,35,form,"<form method=""post"" action=""{% url 'billing-action' business.pk 'renew' %}"">"
+templates/subscriptions/details.html,36,input,"<input type=""hidden"" name=""price"" value=""{{ price.pk }}"">"
+templates/subscriptions/details.html,36,input,"<input type=""hidden"" name=""key"" value=""{{ key }}"">"
+templates/subscriptions/details.html,37,input,"<input name=""coupon"" maxlength=""50"">"
+templates/subscriptions/details.html,38,button,<button>
+templates/subscriptions/details.html,39,empty,{% empty %}
+templates/subscriptions/document.html,5,if,{% if payment %}
+templates/subscriptions/document.html,5,else,{% else %}
+templates/subscriptions/document.html,7,if,{% if invoice.billing_address %}
+templates/subscriptions/document.html,8,if,{% if invoice.change_kind %}
+templates/subscriptions/document.html,13,if,{% if payment %}
+templates/subscriptions/form.html,1,if,{% if portal %}
+templates/subscriptions/form.html,1,a,"<a href=""{% url 'platform:dashboard' %}"">"
+templates/subscriptions/form.html,2,form,"<form method=""post"" enctype=""multipart/form-data"">"
+templates/subscriptions/form.html,2,bound-form,{{ form.as_p }}
+templates/subscriptions/form.html,2,button,<button>
+templates/subscriptions/operator.html,3,nav,"<nav aria-label=""Platform"">"
+templates/subscriptions/operator.html,4,a,"<a href=""{% url 'platform:dashboard' %}"">"
+templates/subscriptions/operator.html,5,a,"<a href=""{% url 'platform:support' %}"">"
+templates/subscriptions/operator.html,6,a,"<a href=""{% url 'platform:analytics' %}"">"
+templates/subscriptions/operator.html,7,a,"<a href=""{% url 'platform:website' %}"">"
+templates/subscriptions/operator.html,8,a,"<a href=""{% url 'platform:offers' %}"">"
+templates/subscriptions/operator.html,9,a,"<a href=""{% url 'platform:sales' %}"">"
+templates/subscriptions/operator.html,10,a,"<a href=""{% url 'workspace:home' %}"">"
+templates/subscriptions/operator.html,11,a,"<a href=""{% url 'public:home' %}"">"
+templates/subscriptions/payment.html,2,a,"<a href=""{% url 'billing' invoice.business_id %}"">"
+templates/subscriptions/payment.html,6,bound-form,{{ form.non_field_errors }}
+templates/subscriptions/payment.html,7,if,{% if invoice.status != 'open' %}
+templates/subscriptions/payment.html,8,elif,{% elif pending %}
+templates/subscriptions/payment.html,9,elif,{% elif methods %}
+templates/subscriptions/payment.html,12,form,"<form method=""post"" enctype=""multipart/form-data"">"
+templates/subscriptions/payment.html,14,button,<button>
+templates/subscriptions/payment.html,15,else,{% else %}
+templates/subscriptions/platform.html,2,nav,<nav>
+templates/subscriptions/platform.html,2,a,"<a href=""{% url 'platform:configure' 'business' %}"">"
+templates/subscriptions/platform.html,3,a,"<a href=""{% url 'platform:sandbox' %}"">"
+templates/subscriptions/platform.html,4,a,"<a href=""{% url 'platform:configure' 'plan' %}"">"
+templates/subscriptions/platform.html,4,a,"<a href=""{% url 'platform:configure' 'coupon' %}"">"
+templates/subscriptions/platform.html,5,a,"<a href=""{% url 'platform:configure' 'announcement' %}"">"
+templates/subscriptions/platform.html,5,a,"<a href=""{% url 'platform:configure' 'settings' %}"">"
+templates/subscriptions/platform.html,7,empty,{% empty %}
+templates/subscriptions/platform.html,8,form,"<form method=""get"">"
+templates/subscriptions/platform.html,8,input,"<input id=""q"" name=""q"" value=""{{ search }}"">"
+templates/subscriptions/platform.html,8,button,<button>
+templates/subscriptions/platform.html,9,a,"<a href=""{% url 'platform:business' b.pk %}"">"
+templates/subscriptions/platform.html,9,empty,{% empty %}
+templates/subscriptions/platform.html,10,if,{% if businesses.has_previous %}
+templates/subscriptions/platform.html,10,a,"<a href=""?q={{ search|urlencode }}&amp;page={{ businesses.previous_page_number }}"">"
+templates/subscriptions/platform.html,11,if,{% if businesses.has_next %}
+templates/subscriptions/platform.html,11,a,"<a href=""?q={{ search|urlencode }}&amp;page={{ businesses.next_page_number }}"">"
+templates/subscriptions/platform.html,14,empty,{% empty %}
+templates/subscriptions/platform.html,15,empty,{% empty %}
+templates/subscriptions/platform.html,16,a,"<a href=""{% url 'platform:verify' p.pk %}"">"
+templates/subscriptions/platform.html,16,empty,{% empty %}
+templates/subscriptions/platform.html,17,a,"<a href=""{% url 'platform:ticket' t.pk %}"">"
+templates/subscriptions/platform.html,17,empty,{% empty %}
+templates/subscriptions/platform.html,18,empty,{% empty %}
+templates/subscriptions/queue.html,4,form,"<form method=""get"">"
+templates/subscriptions/queue.html,5,select,"<select name=""status"">"
+templates/subscriptions/queue.html,5,if,"{% if status == ""closed"" %}"
+templates/subscriptions/queue.html,5,if,"{% if status == ""all"" %}"
+templates/subscriptions/queue.html,6,select,"<select name=""category"">"
+templates/subscriptions/queue.html,6,if,{% if request.GET.category == key %}
+templates/subscriptions/queue.html,7,select,"<select name=""priority"">"
+templates/subscriptions/queue.html,7,if,{% if request.GET.priority == key %}
+templates/subscriptions/queue.html,8,button,<button>
+templates/subscriptions/queue.html,9,a,"<a href=""{% url 'platform:ticket' t.pk %}"">"
+templates/subscriptions/queue.html,11,empty,{% empty %}
+templates/subscriptions/queue.html,12,if,{% if rows.has_previous %}
+templates/subscriptions/queue.html,12,a,"<a href=""{% querystring page=rows.previous_page_number %}"">"
+templates/subscriptions/queue.html,13,if,{% if rows.has_next %}
+templates/subscriptions/queue.html,13,a,"<a href=""{% querystring page=rows.next_page_number %}"">"
+templates/subscriptions/review.html,6,if,{% if payment.evidence_hash %}
+templates/subscriptions/review.html,6,a,"<a href=""{% url 'platform:proof' payment.pk %}"" target=""_blank"" rel=""noopener"">"
+templates/subscriptions/review.html,7,if,"{% if payment.status == ""pending"" %}"
+templates/subscriptions/review.html,9,form,"<form method=""post"">"
+templates/subscriptions/review.html,9,bound-form,{{ form.as_p }}
+templates/subscriptions/review.html,9,button,<button>
+templates/subscriptions/sandbox.html,8,if,{% if row.state == 'review' or row.state == 'failed' or row.state == 'cancelled' %}
+templates/subscriptions/sandbox.html,9,form,"<form method=""post"" action=""{% url 'platform:sandbox-retry' row.pk %}"">"
+templates/subscriptions/sandbox.html,9,button,<button>
+templates/subscriptions/sandbox.html,11,empty,{% empty %}
+templates/subscriptions/sandbox.html,12,if,{% if page.has_previous %}
+templates/subscriptions/sandbox.html,12,a,"<a href=""?page={{ page.previous_page_number }}"">"
+templates/subscriptions/sandbox.html,13,if,{% if page.has_next %}
+templates/subscriptions/sandbox.html,13,a,"<a href=""?page={{ page.next_page_number }}"">"
+templates/subscriptions/ticket.html,3,if,{% if owner_pk %}
+templates/subscriptions/ticket.html,3,a,"<a href=""{% url 'billing' owner_pk %}"">"
+templates/subscriptions/ticket.html,3,else,{% else %}
+templates/subscriptions/ticket.html,3,a,"<a href=""{% url 'platform:support' %}"">"
+templates/subscriptions/ticket.html,8,if,{% if r.has_file %}
+templates/subscriptions/ticket.html,8,a,"<a href=""{% if owner_pk %}{% url 'billing-attachment' owner_pk ticket.pk r.pk %}{% else %}{% url 'platform:attachment' ticket.pk r.pk %}{% endif %}"">"
+templates/subscriptions/ticket.html,9,if,{% if ticket.closed %}
+templates/subscriptions/ticket.html,9,else,{% else %}
+templates/subscriptions/ticket.html,10,form,"<form method=""post"" enctype=""multipart/form-data"">"
+templates/subscriptions/ticket.html,10,bound-form,{{ form.as_p }}
+templates/subscriptions/ticket.html,10,button,<button>
+templates/subscriptions/ticket.html,11,form,"<form method=""post"">"
+templates/subscriptions/ticket.html,11,button,"<button name=""close"" value=""1"">"
+templates/subscriptions/usage.html,1,if,{% if usage %}
+templates/subscriptions/usage.html,2,if,"{% if resource == ""usage_units"" %}"
+templates/subscriptions/usage.html,2,else,{% else %}
+templates/trading/contact.html,2,form,"<form method=""post"">"
+templates/trading/contact.html,2,bound-form,{{ form.as_p }}
+templates/trading/contact.html,2,button,<button>
+templates/trading/detail.html,2,a,"<a href=""{% url 'trade' ctx.business.pk ctx.branch.pk %}"">"
+templates/trading/detail.html,4,if,{% if doc.landed %}
+templates/trading/detail.html,5,if,{% if due != None %}
+templates/trading/detail.html,6,if,{% if doc.source_id %}
+templates/trading/detail.html,6,a,"<a href=""{% url 'trade-doc' ctx.business.pk ctx.branch.pk doc.source_id %}"">"
+templates/trading/ledger.html,2,if,{% if party.supplier %}
+templates/trading/ledger.html,3,if,{% if party.customer %}
+templates/trading/ledger.html,4,if,{% if 'store' in credit %}
+templates/trading/ledger.html,5,if,{% if 'supplier' in credit %}
+templates/trading/ledger.html,7,a,"<a href=""{% url 'trade-doc' ctx.business.pk ctx.branch.pk pair.document.pk %}"">"
+templates/trading/ledger.html,7,empty,{% empty %}
+templates/trading/post.html,2,if,{% if error %}
+templates/trading/post.html,3,form,"<form method=""post"">"
+templates/trading/post.html,3,input,"<input type=""hidden"" name=""key"" value=""{{ key }}"">"
+templates/trading/post.html,4,if,{% if traced and op == 'opening' or traced and op == 'receive' %}
+templates/trading/post.html,5,input,"<input name=""date"" type=""date"" value=""{{ today }}"" required>"
+templates/trading/post.html,6,if,{% if 'warehouse' in fields %}
+templates/trading/post.html,6,select,"<select name=""warehouse"" required>"
+templates/trading/post.html,7,if,{% if 'contact' in fields %}
+templates/trading/post.html,7,select,"<select name=""contact"" required>"
+templates/trading/post.html,8,if,{% if 'source' in fields %}
+templates/trading/post.html,8,select,"<select name=""source"" required>"
+templates/trading/post.html,9,if,{% if 'amount' in fields %}
+templates/trading/post.html,9,input,"<input name=""amount"" type=""number"" min="".01"" step="".01"" required>"
+templates/trading/post.html,10,if,{% if 'account' in fields %}
+templates/trading/post.html,10,select,"<select name=""account"">"
+templates/trading/post.html,11,if,{% if 'lines' in fields %}
+templates/trading/post.html,11,select,"<select name=""variant"" required>"
+templates/trading/post.html,12,input,"<input name=""qty"" type=""number"" step="".000001"" min="".000001"" required>"
+templates/trading/post.html,13,if,{% if op != 'receive' %}
+templates/trading/post.html,13,input,"<input name=""unit_cost"" type=""number"" step="".000001"" min=""0"" required>"
+templates/trading/post.html,14,button,"<button type=""button"" id=""add-line"">"
+templates/trading/post.html,15,if,{% if op == 'receive' %}
+templates/trading/post.html,15,input,"<input name=""landed"" type=""number"" step="".01"" min=""0"" value=""0"">"
+templates/trading/post.html,16,button,"<button type=""submit"">"
+templates/trading/stock.html,5,a,"<a href=""{% url 'trade-doc' ctx.business.pk ctx.branch.pk row.document_id %}"">"
+templates/trading/workspace.html,3,nav,<nav>
+templates/trading/workspace.html,3,a,"<a href=""{% url 'trade-post' ctx.business.pk ctx.branch.pk op %}"">"
+templates/trading/workspace.html,5,a,"<a href=""{% url 'trade-stock' ctx.business.pk ctx.branch.pk row.pk %}"">"
+templates/trading/workspace.html,5,empty,{% empty %}
+templates/trading/workspace.html,6,if,{% if edit %}
+templates/trading/workspace.html,6,a,"<a href=""{% url 'trade-contact' ctx.business.pk ctx.branch.pk %}"">"
+templates/trading/workspace.html,7,a,"<a href=""{% url 'trade-ledger' ctx.business.pk ctx.branch.pk party.pk %}"">"
+templates/trading/workspace.html,8,if,{% if edit %}
+templates/trading/workspace.html,8,a,"<a href=""{% url 'trade-contact-edit' ctx.business.pk ctx.branch.pk party.pk %}"">"
+templates/trading/workspace.html,8,empty,{% empty %}
+templates/trading/workspace.html,9,a,"<a href=""{% url 'trade-doc' ctx.business.pk ctx.branch.pk doc.pk %}"">"
+templates/trading/workspace.html,9,empty,{% empty %}
+templates/website/action.html,1,if,{% if user.is_authenticated %}
+templates/website/action.html,2,a,"<a class=""btn"" href=""{% url 'workspace:home' %}"">"
+templates/website/action.html,3,elif,{% elif can_register %}
+templates/website/action.html,4,a,"<a class=""btn"" href=""{% url 'public:signup' %}"">"
+templates/website/action.html,5,elif,"{% elif days and key != ""trial"" %}"
+templates/website/action.html,6,a,"<a class=""btn"" href=""{% url 'public:trial' %}"">"
+templates/website/action.html,7,elif,"{% elif key == ""contact"" or program %}"
+templates/website/action.html,8,a,"<a class=""btn"" href=""{% url 'login' %}"">"
+templates/website/action.html,9,else,{% else %}
+templates/website/action.html,10,a,"<a class=""btn"" href=""{% url 'register' %}"">"
+templates/website/articles.html,1,nav,"<nav aria-label=""{{ labels.categories }}"">"
+templates/website/articles.html,2,a,"<a href=""{% url 'public:blog' %}"">"
+templates/website/articles.html,3,a,"<a class=""more"" href=""?category={{ group.slug }}"">"
+templates/website/articles.html,6,a,"<a href=""{% url 'public:post' article.entry__slug %}"">"
+templates/website/articles.html,9,if,{% if articles.has_previous %}
+templates/website/articles.html,9,a,"<a class=""more"" href=""?category={{ request.GET.category|urlencode }}&amp;page={{ articles.previous_page_number }}"">"
+templates/website/articles.html,10,if,{% if articles.has_next %}
+templates/website/articles.html,10,a,"<a class=""more"" href=""?category={{ request.GET.category|urlencode }}&amp;page={{ articles.next_page_number }}"">"
+templates/website/base.html,8,if,{% if seo %}
+templates/website/base.html,16,if,{% if seo.image %}
+templates/website/base.html,17,else,{% else %}
+templates/website/base.html,18,if,{% if favicon %}
+templates/website/base.html,25,if,"{% if key == ""home"" and seo %}"
+templates/website/base.html,26,if,"{% if key == ""home"" and seo %}"
+templates/website/base.html,27,a,"<a class=""skip"" href=""#main"">"
+templates/website/base.html,30,a,"<a class=""brand"" href=""{% url 'public:home' %}"">"
+templates/website/base.html,30,if,{% if logo %}
+templates/website/base.html,30,else,{% else %}
+templates/website/base.html,31,button,"<button id=""menu"" aria-expanded=""false"" aria-controls=""links"" hidden>"
+templates/website/base.html,32,nav,"<nav id=""links"" aria-label=""{{ labels.main }}"">"
+templates/website/base.html,34,a,"<a href=""{% url 'public:'|add:link.destination %}"">"
+templates/website/base.html,36,form,"<form action=""{% url 'set_language' %}"" method=""post"">"
+templates/website/base.html,37,input,"<input type=""hidden"" name=""next"" value=""{% if key == 'post' %}{% url 'public:blog' %}{% else %}{{ request.path }}{% endif %}"">"
+templates/website/base.html,38,button,"<button name=""language"" value=""{% if bn %}en{% else %}bn{% endif %}"">"
+templates/website/base.html,38,if,{% if bn %}
+templates/website/base.html,38,else,{% else %}
+templates/website/base.html,40,if,{% if user.is_authenticated %}
+templates/website/base.html,40,a,"<a class=""btn"" href=""{% url 'workspace:home' %}"">"
+templates/website/base.html,41,else,{% else %}
+templates/website/base.html,41,a,"<a class=""btn"" href=""{% url 'login' %}"">"
+templates/website/base.html,45,if,{% if announcement %}
+templates/website/base.html,46,if,{% if branding.maintenance and maintenance %}
+templates/website/base.html,47,elif,{% elif branding.maintenance %}
+templates/website/base.html,47,if,{% if bn %}
+templates/website/base.html,47,else,{% else %}
+templates/website/base.html,50,if,{% if not headings.footer.hidden %}
+templates/website/base.html,51,nav,"<nav aria-label=""{{ labels.information }}"">"
+templates/website/base.html,52,a,"<a href=""{% url 'public:'|add:link.destination %}"">"
+templates/website/base.html,53,a,"<a href=""{{ link.url }}"" rel=""noopener noreferrer"">"
+templates/website/edit.html,4,a,"<a href=""{% url 'platform:website' %}?language={{ locale }}"">"
+templates/website/edit.html,6,if,{% if error %}
+templates/website/edit.html,7,if,{% if approval %}
+templates/website/edit.html,10,form,"<form method=""post"" enctype=""multipart/form-data"" id=""editor"">"
+templates/website/edit.html,11,bound-form,{{ form.as_p }}
+templates/website/edit.html,12,button,"<button name=""action"" value=""save"">"
+templates/website/edit.html,14,if,{% if draft %}
+templates/website/edit.html,17,if,{% if draft.data.has_image %}
+templates/website/edit.html,19,form,"<form method=""post"">"
+templates/website/edit.html,19,input,"<input type=""hidden"" name=""version"" value=""{{ version }}"">"
+templates/website/edit.html,20,if,{% if approval %}
+templates/website/edit.html,20,input,"<input type=""checkbox"" name=""approved"" value=""yes"" required>"
+templates/website/edit.html,21,button,"<button name=""action"" value=""publish"">"
+templates/website/edit.html,22,button,"<button name=""action"" value=""discard"" formnovalidate>"
+templates/website/edit.html,25,if,{% if live %}
+templates/website/edit.html,28,if,{% if live.data.has_image %}
+templates/website/edit.html,29,summary,<summary>
+templates/website/edit.html,31,form,"<form method=""post"">"
+templates/website/edit.html,31,input,"<input type=""hidden"" name=""version"" value=""{{ version }}"">"
+templates/website/edit.html,32,button,"<button name=""action"" value=""withdraw"">"
+templates/website/edit.html,35,empty,{% empty %}
+templates/website/manage.html,5,nav,"<nav aria-label=""Content language"">"
+templates/website/manage.html,5,a,"<a href=""?language=en"">"
+templates/website/manage.html,5,a,"<a href=""?language=bn"">"
+templates/website/manage.html,9,form,"<form method=""get"" action=""{% url 'platform:website' %}"">"
+templates/website/manage.html,10,input,"<input type=""hidden"" name=""language"" value=""{{ locale }}"">"
+templates/website/manage.html,11,select,"<select name=""kind"">"
+templates/website/manage.html,12,input,"<input required name=""slug"" maxlength=""64"" pattern=""[a-z0-9_\-]+"">"
+templates/website/manage.html,13,button,<button>
+templates/website/manage.html,21,a,"<a href=""{% url 'platform:website-edit' locale key.0 key.1 %}"">"
+templates/website/manage.html,21,if,{% if item.title %}
+templates/website/manage.html,22,if,{% if item.published %}
+templates/website/manage.html,22,elif,{% elif not item.draft %}
+templates/website/manage.html,22,if,{% if item.draft %}
+templates/website/page.html,3,if,"{% if key == ""home"" %}"
+templates/website/page.html,10,a,"<a class=""btn outline"" href=""{% url 'public:demo' %}"">"
+templates/website/page.html,12,if,{% if hero.has_image %}
+templates/website/page.html,12,else,{% else %}
+templates/website/page.html,14,else,{% else %}
+templates/website/page.html,16,a,"<a class=""eyebrow"" href=""{% url 'public:home' %}"">"
+templates/website/page.html,17,if,{% if fragment %}
+templates/website/page.html,17,else,{% else %}
+templates/website/page.html,18,if,{% if legal and not item.revision %}
+templates/website/page.html,18,if,{% if bn %}
+templates/website/page.html,18,else,{% else %}
+templates/website/page.html,19,if,"{% if key == ""trial"" and program and can_register %}"
+templates/website/page.html,20,if,{% if bn %}
+templates/website/page.html,20,else,{% else %}
+templates/website/page.html,21,elif,"{% elif key == ""trial"" and not days %}"
+templates/website/page.html,22,elif,{% elif intro %}
+templates/website/page.html,23,if,"{% if key == ""contact"" %}"
+templates/website/page.html,23,a,"<a class=""more"" rel=""noopener noreferrer"" href=""{{ link.url }}"">"
+templates/website/page.html,24,if,"{% if key == ""blog"" %}"
+templates/website/page.html,25,if,"{% if key == ""post"" %}"
+templates/website/page.html,25,a,"<a class=""more"" href=""{% url 'public:blog' %}?category={{ item.category }}"">"
+templates/website/page.html,26,if,"{% if key == ""trial"" and days %}"
+templates/website/page.html,26,if,{% if bn %}
+templates/website/page.html,26,else,{% else %}
+templates/website/page.html,27,if,"{% if key == ""demo"" %}"
+templates/website/page.html,28,if,"{% if key == ""contact"" %}"
+templates/website/page.html,29,a,"<a class=""btn"" href=""{% url 'public:inquiry' %}"">"
+templates/website/page.html,29,if,{% if bn %}
+templates/website/page.html,29,else,{% else %}
+templates/website/page.html,30,a,"<a class=""btn outline"" href=""{% url 'public:inquiry' %}?quote=1"">"
+templates/website/page.html,30,if,{% if bn %}
+templates/website/page.html,30,else,{% else %}
+templates/website/page.html,32,if,"{% if steps or key == ""industry"" %}"
+templates/website/page.html,33,if,{% if bn %}
+templates/website/page.html,33,else,{% else %}
+templates/website/page.html,34,if,{% if steps %}
+templates/website/page.html,36,a,"<a class=""more"" href=""{% url 'public:features' %}"">"
+templates/website/page.html,37,else,{% else %}
+templates/website/page.html,38,nav,"<nav class=""related"" aria-label=""{{ labels.related_features }}"">"
+templates/website/page.html,39,a,"<a class=""more"" href=""{% url 'public:feature' slug %}"">"
+templates/website/page.html,41,a,"<a href=""{% url 'public:solutions' %}"">"
+templates/website/page.html,46,if,"{% if key == ""home"" %}"
+templates/website/page.html,48,if,{% if testimonial and not headings.testimonials.hidden %}
+templates/website/page.html,52,if,"{% if key == ""home"" and not headings.features.hidden or key == ""features"" or key == ""demo"" %}"
+templates/website/page.html,57,a,"<a href=""{% url 'public:feature' slug %}"">"
+templates/website/page.html,61,if,"{% if key == ""home"" and not headings.solutions.hidden or key == ""solutions"" %}"
+templates/website/page.html,65,a,"<a href=""{% url 'public:industry' slug %}"" hx-get=""{% url 'public:industry' slug %}"" hx-select=""#description"" hx-target=""#solution"" hx-swap=""innerHTML show:top"" hx-indicator=""#solution"">"
+templates/website/page.html,68,if,"{% if key == ""help"" or key == ""faq"" %}"
+templates/website/page.html,70,form,"<form method=""get"" role=""search"">"
+templates/website/page.html,71,if,{% if bn %}
+templates/website/page.html,71,else,{% else %}
+templates/website/page.html,72,input,"<input id=""help-search"" type=""search"" name=""q"" maxlength=""100"" value=""{{ search }}"">"
+templates/website/page.html,73,button,"<button type=""submit"">"
+templates/website/page.html,73,if,{% if bn %}
+templates/website/page.html,73,else,{% else %}
+templates/website/page.html,74,if,{% if guides %}
+templates/website/page.html,74,if,{% if bn %}
+templates/website/page.html,74,else,{% else %}
+templates/website/page.html,75,summary,<summary>
+templates/website/page.html,76,if,{% if guides.has_previous %}
+templates/website/page.html,76,a,"<a href=""?q={{ search|urlencode }}&amp;page={{ guides.previous_page_number }}"">"
+templates/website/page.html,76,if,{% if bn %}
+templates/website/page.html,76,else,{% else %}
+templates/website/page.html,77,if,{% if guides.has_next %}
+templates/website/page.html,77,a,"<a href=""?q={{ search|urlencode }}&amp;page={{ guides.next_page_number }}"">"
+templates/website/page.html,77,if,{% if bn %}
+templates/website/page.html,77,else,{% else %}
+templates/website/page.html,78,elif,{% elif not questions %}
+templates/website/page.html,78,if,{% if bn %}
+templates/website/page.html,78,else,{% else %}
+templates/website/page.html,81,if,"{% if key == ""home"" and not headings.faq.hidden or key == ""faq"" or key == ""help"" %}"
+templates/website/page.html,84,a,"<a class=""more"" href=""{% url 'public:contact' %}"">"
+templates/website/page.html,85,summary,<summary>
+templates/website/page.html,88,if,"{% if plans or key == ""pricing"" %}"
+templates/website/page.html,89,if,{% if not legal %}
+templates/website/page.html,91,if,"{% if key == ""home"" %}"
+templates/website/page.html,91,a,"<a class=""more"" href=""{% url 'public:pricing' %}"">"
+templates/website/preview.html,3,if,{% if bn %}
+templates/website/preview.html,3,else,{% else %}
+templates/website/preview.html,17,if,{% if bn %}
+templates/website/preview.html,17,else,{% else %}
+templates/workspace.html,3,if,{% if setup_step %}
+templates/workspace.html,5,if,"{% if language == ""bn"" %}"
+templates/workspace.html,5,else,{% else %}
+templates/workspace.html,6,a,"<a href=""{% url 'workspace:setup' ctx.business.pk %}"">"
+templates/workspace.html,7,if,{% if setup_step == 13 %}
+templates/workspace.html,7,if,"{% if language == ""bn"" %}"
+templates/workspace.html,7,else,{% else %}
+templates/workspace.html,8,elif,{% elif setup_step == 1 %}
+templates/workspace.html,8,if,"{% if language == ""bn"" %}"
+templates/workspace.html,8,else,{% else %}
+templates/workspace.html,9,else,{% else %}
+templates/workspace.html,9,if,"{% if language == ""bn"" %}"
+templates/workspace.html,9,else,{% else %}
+templates/workspace.html,12,if,{% if operations_links %}
+templates/workspace.html,12,nav,<nav>
+templates/workspace.html,12,a,"<a href=""{% url 'operations' ctx.business.pk ctx.branch.pk key %}"">"
+templates/workspace.html,13,if,{% if industry_read %}
+templates/workspace.html,13,nav,<nav>
+templates/workspace.html,13,a,"<a href=""{% url 'industry' ctx.business.pk ctx.branch.pk %}"">"
+templates/workspace.html,14,if,{% if integration_read %}
+templates/workspace.html,14,nav,<nav>
+templates/workspace.html,14,a,"<a href=""{% url 'integrations' ctx.business.pk ctx.branch.pk %}"">"
+templates/workspace.html,15,if,{% if books_read %}
+templates/workspace.html,15,nav,<nav>
+templates/workspace.html,15,a,"<a href=""{% url 'books' ctx.business.pk ctx.branch.pk 'dashboard' %}"">"
+templates/workspace.html,16,if,{% if engagement_read %}
+templates/workspace.html,16,nav,<nav>
+templates/workspace.html,16,a,"<a href=""{% url 'crm' ctx.business.pk ctx.branch.pk %}"">"
+templates/workspace.html,17,if,{% if ctx %}
+templates/workspace.html,17,else,{% else %}
+templates/workspace.html,18,if,{% if catalogue_read %}
+templates/workspace.html,18,nav,<nav>
+templates/workspace.html,18,a,"<a href=""{% url 'catalogue' ctx.business.pk %}"">"
+templates/workspace.html,19,if,{% if trading_read %}
+templates/workspace.html,19,nav,<nav>
+templates/workspace.html,19,a,"<a href=""{% url 'trade' ctx.business.pk ctx.branch.pk %}"">"
+templates/workspace.html,20,if,{% if pos_read %}
+templates/workspace.html,20,nav,<nav>
+templates/workspace.html,20,a,"<a href=""{% url 'pos' ctx.business.pk ctx.branch.pk %}"">"
+templates/workspace.html,21,if,{% if pos_review %}
+templates/workspace.html,21,nav,<nav>
+templates/workspace.html,21,a,"<a href=""{% url 'pos-variances' ctx.business.pk ctx.branch.pk %}"">"
+templates/workspace.html,21,if,"{% if request.LANGUAGE_CODE == ""bn"" %}"
+templates/workspace.html,21,else,{% else %}
+templates/workspace.html,22,if,{% if corrections_read %}
+templates/workspace.html,22,nav,<nav>
+templates/workspace.html,22,a,"<a href=""{% url 'corrections' ctx.business.pk ctx.branch.pk %}"">"
+templates/workspace.html,23,if,{% if books_read and full_branch %}
+templates/workspace.html,23,nav,<nav>
+templates/workspace.html,23,a,"<a href=""{% url 'books' ctx.business.pk ctx.branch.pk 'trial' %}"">"
+templates/workspace.html,24,form,"<form method=""post"" action=""{% url 'switch' 'business' %}"">"
+templates/workspace.html,25,select,"<select name=""id"" id=""business"" required>"
+templates/workspace.html,26,if,{% if m.business_id == ctx.business.pk %}
+templates/workspace.html,27,button,<button>
+templates/workspace.html,27,a,"<a href=""{% url 'business-create' %}"">"
+templates/workspace.html,28,a,"<a href=""{% url 'support-summary' grant.pk %}"">"
+templates/workspace.html,28,if,{% if ctx %}
+templates/workspace.html,28,if,{% if ctx.owner %}
+templates/workspace.html,28,a,"<a href=""{% url 'billing' ctx.business.pk %}"">"
+templates/workspace.html,28,if,{% if branch_read %}
+templates/workspace.html,28,form,"<form method=""post"" action=""{% url 'switch' 'branch' %}"">"
+templates/workspace.html,29,input,"<input type=""hidden"" name=""business"" value=""{{ ctx.business.pk }}"">"
+templates/workspace.html,29,select,"<select name=""id"" id=""branch"" required>"
+templates/workspace.html,30,if,{% if b.pk == ctx.branch.pk %}
+templates/workspace.html,30,button,<button>
+templates/workspace.html,31,if,{% if 'branch.create' in grants %}
+templates/workspace.html,31,a,"<a href=""{% url 'manage' 'branch' %}"">"
+templates/workspace.html,32,if,{% if ctx.branch and 'branch.edit' in grants %}
+templates/workspace.html,32,a,"<a href=""{% url 'edit' 'branch' ctx.branch.pk %}"">"
+templates/workspace.html,33,if,{% if ctx.branch and branch_read %}
+templates/workspace.html,33,if,{% if 'warehouse.view' in grants %}
+templates/workspace.html,33,if,{% if 'warehouse.edit' in grants %}
+templates/workspace.html,33,a,"<a href=""{% url 'edit' 'warehouse' w.pk %}"">"
+templates/workspace.html,33,empty,{% empty %}
+templates/workspace.html,34,if,{% if 'warehouse.create' in grants %}
+templates/workspace.html,34,a,"<a href=""{% url 'manage' 'warehouse' %}"">"
+templates/workspace.html,35,if,{% if ctx.owner and business_write %}
+templates/workspace.html,35,a,"<a href=""{% url 'manage' 'business' %}"">"
+templates/workspace.html,35,if,{% if ctx.owner and team_read %}
+templates/workspace.html,35,if,{% if team_write %}
+templates/workspace.html,35,nav,<nav>
+templates/workspace.html,35,a,"<a href=""{% url 'manage' 'role' %}"">"
+templates/workspace.html,35,a,"<a href=""{% url 'manage' 'member' %}"">"
+templates/workspace.html,36,a,"<a href=""{% url 'edit' 'role' r.pk %}"">"
+templates/workspace.html,36,empty,{% empty %}
+templates/workspace.html,37,if,{% if m.user_id == ctx.business.owner_id %}
+templates/workspace.html,37,else,{% else %}
+templates/workspace.html,37,a,"<a href=""{% url 'edit' 'member' m.pk %}"">"
+templates/workspace.html,37,if,{% if not m.active %}
+static/corrections.js,3,addEventListener,"addEventListener(""click"", () => {"
+static/corrections.js,7,createElement,"createElement(""button"");"
+static/corrections.js,18,addEventListener,"addEventListener(""click"", async () => {"
+static/corrections.js,24,fetch,"fetch(fill.dataset.url.replace(/0\/$/, source + ""/""));"
+static/pos.js,12,fetch,"fetch(base + path, data === undefined ? {} : {"
+static/pos.js,67,createElement,"createElement(""button"");"
+static/pos.js,68,addEventListener,"addEventListener(""click"",handler); return b;"
+static/pos.js,73,createElement,"createElement(""div"");"
+static/pos.js,75,createElement,"createElement(""strong"");"
+static/pos.js,79,createElement,"createElement(""label""), input = document.createElement(""input"");"
+static/pos.js,79,createElement,"createElement(""input"");"
+static/pos.js,86,createElement,"createElement(""output"");"
+static/pos.js,128,addEventListener,"addEventListener(""click"",action(() => deliver(JSON.parse(sessionStorage.getItem(pendingKey)))));"
+static/pos.js,129,addEventListener,"addEventListener(""click"",action(() => document.fullscreenElement ? document.exitFullscreen() : station.requestFullscreen()));"
+static/pos.js,131,addEventListener,"addEventListener(""submit"",action(async () => {"
+static/pos.js,138,addEventListener,"addEventListener(""input"",search);"
+static/pos.js,139,addEventListener,"addEventListener(""change"",search);"
+static/pos.js,140,addEventListener,"addEventListener(""submit"",event => {"
+static/pos.js,155,addEventListener,"addEventListener(""input"",preview);"
+static/pos.js,156,addEventListener,"addEventListener(""input"",settlement);"
+static/pos.js,158,addEventListener,"addEventListener(""click"",action(async () => {"
+static/pos.js,162,addEventListener,"addEventListener(""click"",action(async () => {"
+static/pos.js,165,addEventListener,"addEventListener(""click"",action(async () => {"
+static/pos.js,166,confirm,"confirm(tr(""Replace the current cart with this saved sale?""))) return;"
+static/pos.js,177,addEventListener,"addEventListener(""keydown"",event => {"
+static/preferences.js,14,addEventListener,"addEventListener(""click"", () => {"
+static/preferences.js,20,addEventListener,"addEventListener(""click"", () => window.print());"
+static/trade-lines.js,2,addEventListener,"addEventListener(""click"", () => {"
+static/trade-lines.js,6,createElement,"createElement(""button"");"
+static/trade-lines.js,9,addEventListener,"addEventListener(""click"", () => row.remove());"
+static/website.js,15,addEventListener,"addEventListener(""click"", () => setOpen(links.hidden));"
+static/website.js,16,addEventListener,"addEventListener(""keydown"", event => {"
+static/website.js,22,addEventListener,"addEventListener(""change"", syncMenu);"

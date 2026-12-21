@@ -4,6 +4,12 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 
 |ID|State|Deliverable|
 |---|---|---|
+|P22-06|in-progress|Recover local controls and retained F12 workflows, verify migrations and regressions. Track unresolved acceptance in PHASE_22_6_EVIDENCE.md.|
+|P22-06A|blocked|F05 first. Obtain authorized staging scope and independent revocation, isolation and cache evidence. Coordinate P22-04F and P22-05H before exposure.|
+|P22-06B|blocked|F01 hosting, qualified review and mail proof before matched F03 recovery and F02 provider acceptance. Require operator authorization.|
+|P22-06C|pending|Verify F09 report definitions, F10 alert delivery, F13 devices, F14 role and action matrix and F12 payroll and production reconciliation with reviewers.|
+|P22-06D|completed|F08 owner excludes shipment and delivery. Retain orders and invoicing only.|
+|P22-06E|blocked|F15 requires earlier gates, signatures and approved real pilot evidence.|
 |P22-05|completed|Measure baseline and updated local workload, batch pricing, reduce report queries and export contention, spool large responses and verify access. See PERFORMANCE_REPORT.md.|
 |P22-05H|blocked|F11 needs operator-approved latency, memory, worker and temp storage limits, external client lifecycle and authorized representative hosted tests. See KNOWN_ISSUES.md.|
 |P22-04|completed|Recover and verify local posting, allocation, reversal, reconciliation and calendar controls. See ACCOUNTING_CONTROLS.md.|

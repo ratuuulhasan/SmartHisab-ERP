@@ -1,3 +1,5 @@
+const labels = JSON.parse(document.getElementById("pos-labels").textContent);
+const tr = key => Object.prototype.hasOwnProperty.call(labels, key) ? labels[key] : key;
 const station = document.querySelector("#station");
 const el = id => document.getElementById(id);
 const base = station.dataset.api.replace(/items\/$/, "");
@@ -12,7 +14,7 @@ async function request(path, data) {
     });
     const reply = await response.json();
     if (!response.ok) {
-        const error = new Error(reply.fields && Object.keys(reply.fields).length ? JSON.stringify(reply.fields) : reply.detail || "Request failed");
+        const error = new Error(reply.fields && Object.keys(reply.fields).length ? JSON.stringify(reply.fields, (_, v) => typeof v === "string" ? tr(v) : v) : tr(reply.detail) || tr("Request failed"));
         error.definitive = response.status >= 400 && response.status < 500;
         throw error;
     }
@@ -22,7 +24,7 @@ function action(fn) {
     return async event => {
         event.preventDefault();
         if (working) return;
-        if (queuedScans) { show("Finishing barcode lookup…"); return; }
+        if (queuedScans) { show(tr("Finishing barcode lookup…")); return; }
         working = true;
         station.inert = true;
         try { show(""); await fn(event); }
@@ -40,14 +42,14 @@ function settlement() {
     if (!quote) { el("settlement").textContent = ""; return; }
     const cents = value => Math.round(Number(value || 0) * 100);
     const residual = cents(quote.total) - cents(el("cash").value) - cents(el("bank").value) - cents(el("credit").value);
-    el("settlement").textContent = residual < 0 ? "Change · " + (-residual / 100).toFixed(2) : "Due · " + (residual / 100).toFixed(2);
+    el("settlement").textContent = residual < 0 ? tr("Change") + " · " + (-residual / 100).toFixed(2) : tr("Due") + " · " + (residual / 100).toFixed(2);
 }
 async function preview() {
     const version = ++previewVersion;
     quote = null;
     for (const price of el("cart").querySelectorAll("output")) price.textContent = "";
     settlement();
-    el("total").textContent = cart.length ? "Calculating…" : "Total · 0.00 BDT";
+    el("total").textContent = cart.length ? tr("Calculating…") : tr("Total") + " · 0.00 BDT";
     if (!cart.length) return;
     try {
         const result = await request("preview/",body());
@@ -55,9 +57,9 @@ async function preview() {
         quote = result;
         for (const line of quote.lines) {
             const price = el("cart").querySelector('output[data-variant="'+line.variant+'"]');
-            if (price) price.textContent = "Unit price · " + line.price + " BDT";
+            if (price) price.textContent = tr("Unit price") + " · " + line.price + " BDT";
         }
-        el("total").textContent = "Total · " + quote.total + " BDT · Tax " + quote.tax;
+        el("total").textContent = tr("Total") + " · " + quote.total + " BDT · " + tr("Tax") + " " + quote.tax;
         settlement();
     } catch (error) { if (version === previewVersion) show(error.message); }
 }
@@ -72,15 +74,15 @@ function renderCart() {
         row.className = "pos-item";
         const name = document.createElement("strong");
         name.textContent = item.name + " · " + item.sku;
-        row.append(name,button("Remove",() => { cart = cart.filter(x => x !== item); renderCart(); }));
+        row.append(name,button(tr("Remove"),() => { cart = cart.filter(x => x !== item); renderCart(); }));
         function field(label, prop, step, min) {
             const wrapper = document.createElement("label"), input = document.createElement("input");
             wrapper.textContent = label; input.type = "number"; input.step = step; input.min = min;
             input.value = item[prop]; input.oninput = () => { item[prop] = input.value; preview(); };
             wrapper.append(input); row.append(wrapper);
         }
-        field("Quantity","qty",".000001",".000001");
-        if (station.dataset.discounts === "1") field("Line discount (BDT)","discount",".01","0");
+        field(tr("Quantity"),"qty",".000001",".000001");
+        if (station.dataset.discounts === "1") field(tr("Line discount (BDT)"),"discount",".01","0");
         const price = document.createElement("output");
         price.dataset.variant = item.variant;
         row.append(price);
@@ -119,7 +121,7 @@ async function deliver(record) {
     }
 }
 async function payment(path,data) {
-    if (sessionStorage.getItem(pendingKey)) throw new Error("Recover the pending payment before posting another.");
+    if (sessionStorage.getItem(pendingKey)) throw new Error(tr("Recover the pending payment before posting another."));
     return deliver({path,data:{...data,key:crypto.randomUUID(),shift:station.dataset.shift}});
 }
 el("retry").hidden = !sessionStorage.getItem(pendingKey);
@@ -143,7 +145,7 @@ if (el("scan")) {
         queuedScans++;
         scanQueue = scanQueue.then(async () => {
             const rows = await request("items/?customer="+encodeURIComponent(el("customer").value)+"&barcode="+encodeURIComponent(code));
-            if (!rows.length) throw new Error("Unknown barcode: " + code);
+            if (!rows.length) throw new Error(tr("Unknown barcode") + ": " + code);
             add(rows[0]);
         }).catch(error => show(error.message)).finally(() => {
             queuedScans--;
@@ -154,14 +156,14 @@ if (el("scan")) {
     for (const id of ["cash","bank","credit"]) el(id).addEventListener("input",settlement);
     el("exact").onclick = () => { if (quote) {el("credit").value="0"; el("bank").value="0"; el("cash").value=quote.total; settlement();} };
     el("checkout").addEventListener("click",action(async () => {
-        if (!quote) throw new Error("Review cart quantities and the calculated total.");
+        if (!quote) throw new Error(tr("Review cart quantities and the calculated total."));
         await payment("checkout/",{...body(),...saved,expected:quote.total,cash:el("cash").value || "0",bank:el("bank").value || "0",credit:el("credit").value || "0"});
     }));
     el("save").addEventListener("click",action(async () => {
         await request("save/",{cart:body(),...saved,label:el("label").value,kind:el("kind").value}); location.reload();
     }));
     for (const b of station.querySelectorAll("[data-draft]")) b.addEventListener("click",action(async () => {
-        if (cart.length && !confirm("Replace the current cart with this saved sale?")) return;
+        if (cart.length && !confirm(tr("Replace the current cart with this saved sale?"))) return;
         const d = await request("draft/"+b.dataset.draft+"/");
         saved = {draft:d.id,revision:d.revision};
         cart = d.cart.lines.map(item => ({...d.lines.find(x=>x.variant===item.variant),...item}));

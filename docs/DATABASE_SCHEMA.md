@@ -1,5 +1,9 @@
 # Relational design
 
+## P22-06 changes
+
+trading.0006 adds supplier grouping. industry.0003 adds Employee, Workday, SalesTarget, Payroll, Recipe and ProductionRun. industry.0004 protects branch relationships, immutable production records and payroll transitions. Review reserved codes and account names before migration. See [Phase 22.6 evidence](PHASE_22_6_EVIDENCE.md).
+
 P22-04 · PostgreSQL accounting.0003_posting_controls adds a partial unique index on reversal sources, calendar and seal validation, and a deferred posting-event requirement. See [upgrade checks](ACCOUNTING_CONTROLS.md).
 
 P22-03 · authentication.0002_mfa creates Factor (one per user, nonce, last accepted counter, recovery digests and expiring reset state), FactorPolicy (one per business) and FactorEvent (protected user, action, timestamp and optional operator and case reference). Verify and consume under user then factor row locks.

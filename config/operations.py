@@ -1,0 +1,21 @@
+"""Record route identifiers only. Never record submitted values or full URLs."""
+import logging
+from uuid import uuid4
+
+from django.conf import settings
+
+events = logging.getLogger("smarthisab.operations")
+
+
+def boundary(get_response):
+    def middleware(request):
+        if settings.SECURE_PROXY_SSL_HEADER and request.META.get("REMOTE_ADDR") not in settings.TRUSTED_PROXY_IPS:
+            request.META.pop("HTTP_X_FORWARDED_PROTO", None)
+        request.audit_id = uuid4().hex
+        response = get_response(request)
+        request.audit_id = response.get("X-Request-ID") or request.audit_id
+        response["X-Request-ID"] = request.audit_id
+        if request.method not in {"GET", "HEAD", "OPTIONS"} or response.status_code >= 400:
+            events.info("request", extra={"request": request, "status_code": response.status_code})
+        return response
+    return middleware

@@ -26,7 +26,12 @@ INSTALLED_APPS = [
     "apps.onboarding",
 ]
 REQUIRE_VERIFIED_TRIAL = False
+ENABLE_PROVIDER_SIMULATIONS = True
+REQUIRE_ENROLLMENT_APPROVAL = False
+ENROLLMENT_APPROVAL = ""
+TRUSTED_PROXY_IPS = set()
 MIDDLEWARE = [
+    "config.operations.boundary",
     "apps.website.seo.indexing_policy",
     "django.middleware.security.SecurityMiddleware", "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-21 · P22-06 · Unreleased
+
+Recovered workforce, attendance, sales targets, segments, dual payroll approval and single-warehouse production. Added supplier grouping and reports, scoped export, production enrollment and proxy gates, restricted simulated providers, queue monitoring, request correlation, bilingual POS improvements and control inventory. Orders and invoices retained with fulfillment excluded. See [evidence](docs/PHASE_22_6_EVIDENCE.md).
+
+PostgreSQL audit with rollback passed 275 tests in 715.95 s. No migration drift. Eight cron commands, prior-code reads, restored private JPEG hash and dashboard, Passenger import, HTTPS redirect, static files, invalid configuration rejection and log redaction passed locally. Deployment warnings security.W005 and security.W021 remain. Chrome passed 25 checks on retry after the original 90-second timeout and a Windows profile cleanup error. Twelve findings remain unresolved. No release approval.
+
 ## 2026-12-19 · P22-05
 
 Batch POS pricing and taxes. Reduce repeated subscription and filter queries. Move report generation outside the business write lock and reauthorize exports before release. Spool large CSV, XLSX and legacy inventory JSON responses. [Local before and after results](docs/PERFORMANCE_REPORT.md). No migration.

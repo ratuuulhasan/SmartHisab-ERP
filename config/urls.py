@@ -5,7 +5,7 @@ from apps.authentication import factor_views
 from apps.authentication.views import Login, Reset
 from apps.signup.views import register
 from apps.onboarding.views import wizard
-from apps.industry import views as industry
+from apps.industry import views as industry, operations_views
 from apps.integrations.views import mapping_detail, workspace as integrations
 from apps.integrations.webhooks import receive
 from apps.tenants import api, views
@@ -15,6 +15,7 @@ urlpatterns = [
     path("industry/<int:business>/<int:branch>/", industry.workspace, name="industry"),
     path("industry/<int:business>/<int:branch>/kot/<int:pk>/", industry.kitchen, name="industry-kot"),
     path("industry/<int:business>/<int:branch>/<str:op>/", industry.workspace, name="industry-action"),
+    path("operations/<int:business>/<int:branch>/<slug:op>/", operations_views.workspace, name="operations"),
     path("integrations/<int:business>/<int:branch>/mapping/<int:pk>/", mapping_detail, name="integration-mapping"),
     path("integrations/<int:business>/<int:branch>/", integrations, name="integrations"),
     path("api/v1/webhooks/<str:provider>/<uuid:ident>/", receive, name="integration-webhook"),

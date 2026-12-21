@@ -4,7 +4,7 @@ from uuid import uuid4
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.paginator import Paginator
-from django.db import transaction
+from django.db import connection, transaction
 from django.db.models import Prefetch, Sum, Q
 from django.http import Http404, HttpResponse, JsonResponse
 from django.views.decorators.cache import never_cache
@@ -323,18 +323,33 @@ def inspect(request, target):
 
 
 @login_required
+@never_cache
 def export(request, pk):
-    business = owner_business(request, pk)
-    require_access(business, mode="export")
-    audit(request.user, business, "workspace.export", pk)
-    data = {"business": business.name, "branches": list(business.branch_set.values("id", "name")),
-            "warehouses": list(business.warehouse_set.values("id", "name", "branch_id")),
-            "roles": list(business.role_set.values("id", "name", "grants")),
-            "memberships": list(business.membership_set.values("id", "user__email", "active", "role_id")),
-            "warehouse_access": list(business.warehouseaccess_set.values(
-                "assignment__membership_id", "branch_id", "warehouse_id")),
-            "branch_access": list(business.branchaccess_set.values("membership_id", "branch_id"))}
-    response = JsonResponse(data)
+    from .portability import download
+    outermost = connection.get_autocommit()
+    with transaction.atomic():
+        if outermost:
+            with connection.cursor() as cursor:
+                cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+        business = owner_business(request, pk)
+        require_access(business, mode="export")
+        data = {"business": business.name, "branches": list(business.branch_set.values("id", "name")),
+                "warehouses": list(business.warehouse_set.values("id", "name", "branch_id")),
+                "roles": list(business.role_set.values("id", "name", "grants")),
+                "memberships": list(business.membership_set.values("id", "user__email", "active", "role_id")),
+                "warehouse_access": list(business.warehouseaccess_set.values(
+                    "assignment__membership_id", "branch_id", "warehouse_id")),
+                "branch_access": list(business.branchaccess_set.values("membership_id", "branch_id"))}
+        response = download(business, data)
+    try:
+        with transaction.atomic():
+            billing.lock_business(pk)
+            business = owner_business(request, pk)
+            require_access(business, mode="export")
+            audit(request.user, business, "workspace.export", pk)
+    except Exception:
+        if response.streaming:
+            response.close()
+        raise
     response["Content-Disposition"] = f'attachment; filename="workspace-{pk}.json"'
-    response["Cache-Control"] = "private, no-store"
     return response

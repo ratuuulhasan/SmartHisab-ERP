@@ -1,5 +1,9 @@
 # Feature catalogue
 
+## 22.6 scope
+
+Orders and invoicing only for F08. Exclude shipping, delivery and provider simulation from production claims. New workforce, payroll, production, CRM segment and report workflows need independent acceptance. See [Phase 22.6 evidence](PHASE_22_6_EVIDENCE.md).
+
 P21-01 · This catalogue includes planned scope. Check the [release assessment](COMMERCIAL_RELEASE_REPORT.md) before making customer claims.
 
 P14-10 · Canonical URLs, Open Graph metadata, homepage WebSite microdata, robots.txt, bilingual sitemap and default noindex policy. Production member registration cannot start an unverified workspace trial. See [release gates](RELEASE_CHECKLIST.md).

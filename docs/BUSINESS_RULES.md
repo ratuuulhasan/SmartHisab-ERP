@@ -1,5 +1,9 @@
 # Posting and commercial rules
 
+## Payroll, production and reporting · P22-06
+
+[Phase 22.6 evidence](PHASE_22_6_EVIDENCE.md) defines posting day, segregation, material rounding, scope and report cutoffs. Fixture controls include gross 115, withheld 7, net 108 and expense 115, plus production value 10 with stock and ledger both 22. Shipment and delivery are excluded.
+
 P22-04 · [Accounting controls](ACCOUNTING_CONTROLS.md) define reversal dates, allocation cutoffs, reconciliation and year closure.
 
 P22-02 · Owners retain all their business locations. Existing staff inherit the locations in assigned branches as of migration. Future staff and locations require explicit selection. Transfer actors need both locations on every transition. [Detailed rules](WAREHOUSE_ACCESS.md).

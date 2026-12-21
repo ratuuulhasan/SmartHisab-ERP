@@ -1,5 +1,11 @@
 # Open issues
 
+**NOT READY** · 21 December 2026 · P22-06 · [Evidence and remaining gates](PHASE_22_6_EVIDENCE.md). F08 resolved by approved scope. Eight partial findings (F05, F07, F11, F09, F10, F13, F14, F12) and four externally blocked (F01, F03, F02, F15) leave 12 unresolved including all seven P0.
+
+Outstanding risks include unverified hosting and recovery, incomplete external provider and credential lifecycle, accounting policies and independent reconciliation, translations and devices, incomplete control coverage and pilot approval. Payroll deductions need settlement and correction rules. Production is restricted to untracked materials. New plans require explicit grants and features.
+
+## Earlier findings
+
 P22-05 · F11 High P0 remains open. [Local benchmarks](PERFORMANCE_REPORT.md) exclude hosted network, TLS, sustained checkout writes and partial grants under load. Full legacy JSON still requires client memory and disk space. PDF, print and aggregate reports can still materialize large datasets. Agree capacity targets, external API credential lifecycle and authorized hosting tests before closure.
 
 P22-04 · F07 High P0 remains open. [Local checks](ACCOUNTING_CONTROLS.md) cover selected postings. Historical records need independent review. Supplier discounts, input VAT, distinct tender ledgers and recurring expense approval require signed rules and fixtures or explicit exclusions. No release approval.

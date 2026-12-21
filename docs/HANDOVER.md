@@ -1,4 +1,20 @@
-# Engineering handover · Phase 22.5 · 2026-12-19
+# Engineering handover · Phase 22.6 · 2026-12-21
+
+**NOT READY** · 21 December 2026 · P22-06 · [Evidence and remaining gates](PHASE_22_6_EVIDENCE.md). F08 resolved by approved scope. Eight partial findings (F05, F07, F11, F09, F10, F13, F14, F12) and four externally blocked (F01, F03, F02, F15) leave 12 unresolved including all seven P0.
+
+PostgreSQL audit with rollback passed 275 tests in 715.95 s. No migration drift. Eight cron commands, prior-code reads, restored private JPEG hash and dashboard, Passenger import, HTTPS redirect, static files, invalid configuration rejection and log redaction passed locally. Deployment warnings security.W005 and security.W021 remain. Chrome passed 25 checks on retry after the original 90-second timeout and a Windows profile cleanup error.
+
+## P22-06 · Recovery at the 22.6 boundary
+
+Recovered uncommitted changes based on b8d4ea9. Read the [issue tracker](PHASE_22_ISSUE_TRACKER.md) and [operating notes](PHASE_22_6_EVIDENCE.md) before continuing. Changes span apps/accounting, industry, trading, tenants, subscriptions, signup, website, integrations and POS, production settings, middleware, workspace and receipt templates, scripts, migrations, tests, OpenAPI and documentation. No new package or production deployment.
+
+The local demo was backed up to before-operations-20261221100607.dump under the existing private demo directory. The dump index was readable. Applied trading.0006 and industry.0003–0004 without a reset. Django check and migrate --check passed. Loopback port 8000 served home, redirected /app/ and /platform/ to login and denied anonymous warehouse API access with 403. Existing plans retain their original feature set.
+
+Reproduce from the project virtual environment using `python scripts/check_postgres.py --audit --rollback`, then `python scripts/check_browser.py` with CHROME_BIN set. Use `python scripts/check_postgres.py --release-gates` for targeted checks. Keep customer and production databases out of these tests.
+
+Next P22-06A needs an authorized staging target with independent reviewers. Record isolation, revocation and cache evidence for F05, then follow the tracker. No approval to deploy, conduct a real pilot or start another phase.
+
+## Prior handover through 22.5
 
 ## P22-05 · F11 performance
 

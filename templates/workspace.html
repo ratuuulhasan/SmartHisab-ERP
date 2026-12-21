@@ -9,6 +9,7 @@
 {% else %}{% if language == "bn" %}আবার শুরু করুন{% else %}Resume setup{% endif %} · {{ setup_step }}/12{% endif %} →</a>
 </section>
 {% endif %}
+{% if operations_links %}<nav>{% for key,label in operations_links.items %}<a href="{% url 'operations' ctx.business.pk ctx.branch.pk key %}">{{ label|ui }}</a> {% endfor %}</nav>{% endif %}
 {% if industry_read %}<nav><a href="{% url 'industry' ctx.business.pk ctx.branch.pk %}">{{ "Industry operations"|ui }}</a></nav>{% endif %}
 {% if integration_read %}<nav><a href="{% url 'integrations' ctx.business.pk ctx.branch.pk %}">{{ "Integrations"|ui }}</a></nav>{% endif %}
 {% if books_read %}<nav><a href="{% url 'books' ctx.business.pk ctx.branch.pk 'dashboard' %}">{{ "Business dashboard"|ui }}</a></nav>{% endif %}

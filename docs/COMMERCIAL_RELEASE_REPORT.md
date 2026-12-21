@@ -1,5 +1,9 @@
 # SmartHisab ERP commercial release review
 
+**NOT READY** · 21 December 2026 · P22-06 · [Evidence and remaining gates](PHASE_22_6_EVIDENCE.md). F08 resolved by approved scope. Eight partial findings (F05, F07, F11, F09, F10, F13, F14, F12) and four externally blocked (F01, F03, F02, F15) leave 12 unresolved including all seven P0.
+
+## Historical decision
+
 14 December 2026 · Phase 21 · P21-01 · Target 1.0.0 · Internal package 1.0.0-rc.3
 
 ## Verdict — NOT READY

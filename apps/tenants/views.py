@@ -38,6 +38,9 @@ def home(request):
             from apps.industry.policy import visible, can_setup
             data["industry_read"] = ctx.branch and (can_setup(ctx) or bool(visible(ctx)))
             data["full_branch"] = ctx.branch and ctx.full_branch()
+            if ctx.branch:
+                from apps.industry.operations import available as operations_links
+                data["operations_links"] = operations_links(ctx, terms, complete=data["full_branch"])
             data["integration_read"] = data["full_branch"] and ctx.allows("integrations.manage") and terms.permits("integrations", "read")
             data["catalogue_read"] = terms.permits("catalogue") and ctx.allows("product.view")
             data["pos_read"] = ctx.branch and terms.permits("pos") and ctx.allows("pos.sell")

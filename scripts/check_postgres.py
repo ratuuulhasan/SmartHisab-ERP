@@ -50,6 +50,11 @@ def main():
             if "--warehouse" in sys.argv:
                 run(sys.executable, "-m", "pytest", "-q", "tests/test_warehouse_access.py", "tests/test_tenants.py")
                 return
+            if "--release-gates" in sys.argv:
+                run(sys.executable, "-m", "pytest", "-qs", "tests/test_release_gates.py", "tests/test_operational_reports.py", "tests/test_staff_production.py",
+                    "tests/test_reporting.py", "tests/test_subscriptions.py", "tests/test_signup.py",
+                    "tests/test_integrations.py", "tests/test_warehouse_access.py")
+                return
             if "--report-checks" in sys.argv:
                 run(sys.executable, "-m", "pytest", "-q", "tests/test_pos.py", "tests/test_reporting.py",
                     "tests/test_phase18.py", "tests/test_phase15_audit.py", "tests/test_contracts.py",
@@ -181,7 +186,7 @@ def main():
                 "print('PASS Financial reports read pre-accounting POS and stock entries without rewriting history')\n"
                 "from apps.catalogue.models import ProductImport\n"
                 "dashboard=dict(report(ctx,'dashboard',*args)[0]['rows'])\n"
-                "assert dashboard=={'Net sales':25,'Net purchases':0,'Net profit':21,'Closing stock value':8}\n"
+                "assert dashboard=={'Net sales':25,'Net purchases':0,'Net profit':21,'Closing stock value':8,'Gross margin':21,'Expenses excluding cost of goods':0,'Customer due':0,'Supplier due':0}\n"
                 "assert not ProductImport.objects.exists()\n"
                 "print('PASS Phase 08 migration preserves historical dashboard totals and starts with empty import history')\n"
                 "from apps.engagement.models import Benefit, Publication, Delivery\n"
@@ -197,6 +202,8 @@ def main():
             run(sys.executable, "manage.py", "check")
             run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")
             if "--audit" in sys.argv:
+                run(sys.executable, "manage.py", "shell", "-c",
+                    "from scripts.audit_restore import media_fixture; media_fixture(create=True)")
                 archive = Path(temp) / "upgrade.dump"
                 run("pg_dump", "-Fc", "-f", archive, "phase_one")
                 run("pg_restore", "--list", archive, stdout=subprocess.DEVNULL)

@@ -1,5 +1,9 @@
 # Phase gates
 
+## P22-06 boundary
+
+Local remediation and external acceptance are tracked separately in [Phase 22.6 evidence](PHASE_22_6_EVIDENCE.md). Hold at Phase 22.6 while the seven P0 gates remain open. Require separate deployment and pilot authorization.
+
 P21-01 · Commercial review recorded in [the release report](COMMERCIAL_RELEASE_REPORT.md). Preparation of an archive is independent of pilot, commercial or deployment authorization.
 
 P20-01 covers [controlled pilot preparation](PILOT_TEST_PLAN.md) only. Actual enrollment, execution, exit review and commercial approval have separate gates.

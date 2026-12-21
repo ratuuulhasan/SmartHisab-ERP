@@ -275,6 +275,13 @@ try {
     await waitFor("document.querySelector('[name=register]')?.options.length === 1");
     await evaluate("const open=document.querySelector('form[data-action=open]'); open.elements.opening.value='100'; open.requestSubmit()");
     await waitFor("Boolean(document.querySelector('#scan'))");
+    await evaluate("document.querySelector('#language').value='bn';document.querySelector('#language').form.requestSubmit()");
+    await waitFor("document.querySelector('#checkout')?.textContent.includes('বিক্রয় সম্পন্ন করুন')");
+    await evaluate("document.querySelector('#search').value='TEST-UNKNOWN';document.querySelector('#scan').requestSubmit()");
+    await waitFor("document.querySelector('#status')?.textContent.includes('অজানা বারকোড')");
+    await evaluate("document.querySelector('#language').value='en';document.querySelector('#language').form.requestSubmit()");
+    await waitFor("document.querySelector('#checkout')?.textContent.includes('Complete sale')");
+    console.log('PASS Chrome Bangla POS validation and English switch');
     await command('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true},sessionId);
     assert.ok(await evaluate("document.documentElement.scrollWidth <= 390 && getComputedStyle(document.querySelector('.pos-grid')).gridTemplateColumns.split(' ').length === 1"));
     await command('Emulation.clearDeviceMetricsOverride',{},sessionId);

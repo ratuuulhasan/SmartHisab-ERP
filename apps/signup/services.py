@@ -31,7 +31,8 @@ def digest(pk, channel, value):
 
 
 def available():
-    return not PlatformSettings.objects.filter(pk=1, maintenance=True).exists()
+    from .readiness import approved
+    return approved() and not PlatformSettings.objects.filter(pk=1, maintenance=True).exists()
 
 
 class DeliveryError(Exception):

@@ -13,9 +13,31 @@ from apps.tenants.context import resolve
 from apps.trading.models import Balance, Movement
 
 
+def media_fixture(create=False):
+    """Verify the actual PostgreSQL-backed private image storage on the disposable cluster."""
+    import hashlib
+    from io import BytesIO
+    from PIL import Image
+    from apps.catalogue.models import ProductImage
+
+    expected = "phase_one" if create else "phase_restore"
+    assert connection.settings_dict["NAME"] == expected and connection.settings_dict["HOST"] == "127.0.0.1"
+    item = Variant.objects.get(sku="UPGRADE")
+    out = BytesIO()
+    Image.new("RGB", (9, 7), "red").save(out, "JPEG")
+    if create:
+        ProductImage.objects.create(product_id=item.product_id, business_id=item.business_id,
+                                    jpeg=out.getvalue(), alt="Restore probe")
+    image = ProductImage.objects.get(product_id=item.product_id, business_id=item.business_id, alt="Restore probe")
+    assert hashlib.sha256(image.jpeg).digest() == hashlib.sha256(out.getvalue()).digest()
+    if not create:
+        print("PASS matched private JPEG hash after PostgreSQL restore")
+
+
 def verify():
     if connection.settings_dict["NAME"] != "phase_restore" or connection.settings_dict["HOST"] != "127.0.0.1":
         raise RuntimeError("Requires the isolated restore fixture")
+    media_fixture()
     from apps.accounting.reports import report
     receipt = Receipt.objects.select_related("document__actor").get(number="PRIOR-1")
     doc = receipt.document
@@ -26,7 +48,8 @@ def verify():
     assert (balance.qty, balance.value) == (2, 8)
     with CaptureQueriesContext(connection) as queries:
         totals = dict(report(ctx, "dashboard", doc.date, doc.date)[0]["rows"])
-    assert totals == {"Net sales":25, "Net purchases":0, "Net profit":21, "Closing stock value":8}
+    assert totals == {"Net sales":25, "Net purchases":0, "Net profit":21, "Closing stock value":8,
+                      "Gross margin":21, "Expenses excluding cost of goods":0, "Customer due":0, "Supplier due":0}
     print("PASS restored inventory and dashboard", totals, "queries", len(queries))
     seed = balance.variant
     Variant.objects.bulk_create([
