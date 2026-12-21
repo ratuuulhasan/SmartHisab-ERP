@@ -1,5 +1,9 @@
 # Changelog
 
+## AUTH-01 · Login policy
+
+Staff and platform administrators can choose MFA unless an active business policy requires it. Keep challenges for enrolled accounts. Require reauthentication on staff or superuser status changes. Existing privileged sessions sign in again after upgrade.
+
 ## UI-24 · Website identity
 
 Added an original crimson shopping bag S logo and favicon as public defaults with CMS override tests. Recorded outstanding usability and release decisions in docs/REMAINING_WORK.md.

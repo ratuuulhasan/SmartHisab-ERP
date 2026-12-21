@@ -1,5 +1,7 @@
 # Task backlog
 
+AUTH-01 · completed locally · Password login, optional enrollment, active policies and stale privilege session rejection verified. 27 PostgreSQL tests and 47 Chrome checkpoints passed.
+
 Allowed states are pending, in-progress, blocked and completed. Set blocked only with an issue and an unblock condition. Each row is a work package; split into smaller uniquely numbered tasks before implementation when needed. Within a phase task 002 depends on 001. Phase gates and required tests are in [ROADMAP.md](ROADMAP.md).
 
 |ID|State|Deliverable|

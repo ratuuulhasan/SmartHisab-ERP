@@ -1,5 +1,7 @@
 # Decision record
 
+AUTH-01 · Owner chose optional MFA for staff and platform administrators across environments, superseding P22-03 role enforcement. Existing device verification, business policy, rate limits, recovery and platform permissions remain in force. Old privileged sessions require fresh sign-in.
+
 UI-24 · Keep the brand name as live text beside an original scalable shopping bag S. Use a bundled SVG for public defaults only. Preserve platform logo and favicon precedence independently and keep existing CMS image upload restrictions.
 
 UI-23 · Use the existing expiring shoe demo for a self-directed first round. Keep expected values separate from the task prompts. Record only voluntary de-identified results. Leave private workflows and live pilot gates unchanged.

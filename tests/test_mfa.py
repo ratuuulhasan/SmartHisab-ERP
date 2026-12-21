@@ -22,8 +22,11 @@ PASSWORD = "Synthetic-test-only-MFA-822!"
 
 
 @pytest.fixture
-def admin():
-    return User.objects.create_superuser("root@example.invalid", PASSWORD)
+def admin(configured_trial):
+    # Exercise mandatory enrollment through a real tenant policy.
+    user = User.objects.create_superuser("root@example.invalid", PASSWORD)
+    FactorPolicy.objects.create(business=open_business(user, "Protected"), required=True)
+    return user
 
 
 def start(client, user):
@@ -103,7 +106,7 @@ def test_expiration_reset_and_rate_limits(client, admin):
     assert not Factor.objects.exists()
 
 
-def test_optional_setup_policy_scope_and_forced_staff(client, configured_trial):
+def test_optional_setup_policy_scope_and_unrelated_staff(client, configured_trial):
     owner = User.objects.create_user("owner@example.invalid", PASSWORD)
     member = User.objects.create_user("member@example.invalid", PASSWORD)
     business = open_business(owner, "One")
@@ -126,7 +129,7 @@ def test_optional_setup_policy_scope_and_forced_staff(client, configured_trial):
     active.post("/switch/business/", {"id": business.pk})
     assert active.post(SECURITY, data).status_code == 403
     staff = User.objects.create_user("operator@example.invalid", PASSWORD, is_staff=True)
-    assert start(Client(), staff).url == VERIFY
+    assert start(Client(), staff).url == "/app/"
 
 
 def test_replace_factor_invalidates_other_sessions_and_codes(client, admin):
@@ -213,4 +216,22 @@ def test_new_privilege_invalidates_password_only_session(client):
     User.objects.filter(pk=user.pk).update(is_staff=True, is_superuser=True)
     assert client.get("/platform/").url == LOGIN
     assert client.get(API+"me/").status_code == 403
-    assert start(client, user).url == VERIFY
+    assert start(client, user).url == "/app/"
+    assert client.get("/platform/").status_code == 200
+
+
+@pytest.mark.parametrize("superuser", [True, False])
+def test_privileged_password_login_and_voluntary_enrollment(client, superuser):
+    user = User.objects.create_user("operator@example.invalid", PASSWORD, is_staff=True, is_superuser=superuser)
+    assert start(client, user).url == "/app/"
+    assert client.get("/platform/").status_code == (200 if superuser else 403)
+    api = Client()
+    payload = {"email": user.email, "password": PASSWORD}
+    assert api.post(API+"login/", payload, content_type="application/json").status_code == 200
+    assert api.get(API+"me/").json()["id"] == user.pk
+    assert client.post(SECURITY, {"password": PASSWORD}).url == VERIFY
+    secret = client.get(VERIFY).context["secret"]
+    assert client.post(VERIFY, {"code": pyotp.TOTP(secret).now()}).context["codes"]
+    assert api.get(API+"me/").status_code == 403
+    assert start(Client(), user).url == VERIFY
+    assert api.post(API+"login/", payload, content_type="application/json").status_code == 202

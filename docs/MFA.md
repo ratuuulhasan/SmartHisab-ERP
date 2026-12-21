@@ -2,7 +2,7 @@
 
 ## Sign in and enroll
 
-1. Use the official HTTPS origin or the local loopback demo. Sign in at /accounts/login/. Staff and superusers must complete MFA before they can enter the application. Existing password-only sessions lose access when the policy applies.
+1. Use the official HTTPS origin or the local loopback demo. Sign in at /accounts/login/. Staff and superusers can sign in with a password alone until they enroll or an active business membership requires MFA. For optional setup open /accounts/mfa/ and confirm your password. Enroll privileged accounts before live use to reduce the risk of password compromise. Existing sessions lose access when the policy applies or when platform privileges change.
 2. On first enrollment, use an authenticator app to scan the QR code or enter its setup key. Keep the key and QR image private. The server generates the image locally. Enter the current six-digit code within five minutes. Allow the app to show a fresh code before using it again.
 3. Save the eight recovery codes offline in a secure location, separately from your password and device. The confirmation screen displays them once. Each works once after entering your password. Select Continue.
 4. Ordinary users may enroll under Security at /accounts/mfa/ after confirming their password. Once paired, the account always requires a second factor. There is no password-only disable button.

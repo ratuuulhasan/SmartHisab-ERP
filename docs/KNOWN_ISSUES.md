@@ -1,5 +1,7 @@
 # Open issues
 
+AUTH-01 · High risk for privileged accounts without MFA. A compromised password can expose platform controls. Strongly recommend voluntary enrollment and independent review under F05 before production use.
+
 UI-23 · Owner reports completing the demo. No step-level observations supplied. The public demo models sample stock and sales only. Physical device, assistive technology, cashier comprehension and real shop acceptance remain unverified.
 
 UI-22 · Real Bangla input methods, screen readers and first-time shop staff on low-cost phones still need observation. Browser emulation checks selected screens only.

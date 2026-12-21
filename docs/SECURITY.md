@@ -1,5 +1,7 @@
 # Security boundaries
 
+AUTH-01 · Role alone no longer requires MFA in any environment. Preserve enrolled devices and active membership policies. Password compromise now suffices for an unenrolled operator without a policy. Require independent risk review before release. Bind staff and superuser flags to each login session and require fresh login on change. Existing privileged sessions without that snapshot must sign in again.
+
 P22-03 · [MFA security and key custody](MFA.md) covers staff, superusers, enrolled users and active member policies. Share verification between browser and API. Never log pairing secrets or codes.
 
 P22-02 · Use TenantContext.locations() and documents() for row scope after membership, operation and subscription checks. Use require_full_branch() where partial aggregates would misstate branch-wide results. Recheck linked objects and idempotent retries. [Warehouse matrix](WAREHOUSE_ACCESS.md).

@@ -7,6 +7,8 @@ from uuid import uuid4
 import pyotp
 from django.conf import settings
 from django.contrib.auth import login, logout
+from django.contrib.auth.signals import user_logged_in
+from django.dispatch import receiver
 from django.core.exceptions import ImproperlyConfigured, PermissionDenied
 from django.db import transaction
 from django.http import JsonResponse
@@ -23,8 +25,18 @@ PROOF = "factor_proof"
 TTL = 300
 
 
+ROLE = "login_privileges"
+
+
+@receiver(user_logged_in, sender=User)
+def remember_privileges(sender, request, user, **kwargs):
+    # An existing password session must never inherit new platform privileges.
+    request.session[ROLE] = [user.is_staff, user.is_superuser]
+    request.session.pop(PENDING, None)
+
+
 def mandatory(user):
-    return user.is_staff or user.is_superuser or FactorPolicy.objects.filter(
+    return FactorPolicy.objects.filter(
         required=True, business__active=True, business__membership__user=user,
         business__membership__active=True).exists()
 
@@ -50,6 +62,11 @@ def enforce(get_response):
     def middleware(request):
         user = request.user
         if user.is_authenticated:
+            if request.session.get(ROLE, [False, False]) != [user.is_staff, user.is_superuser]:
+                logout(request)
+                if request.path.startswith("/api/"):
+                    return JsonResponse({"code": "login_required"}, status=403)
+                return redirect("login")
             factor = Factor.objects.filter(user=user).first()
             if factor or mandatory(user):
                 proof = request.session.get(PROOF)

@@ -706,6 +706,13 @@ try {
     await evaluate("document.querySelector('header form').requestSubmit()");
     await waitFor("Boolean(document.querySelector('#id_password'))");
     await evaluate(`document.querySelector('#id_username').value='publisher@example.invalid';document.querySelector('#id_password').value=${JSON.stringify(TEST_PASSWORD)};document.querySelector('#id_password').form.requestSubmit()`);
+    await waitFor("Boolean(document.querySelector('a[href=\"/platform/\"]'))");
+    await command('Page.navigate',{url:BASE_URL+'/platform/'},sessionId);
+    await waitFor("Boolean(document.querySelector('a[href=\"/platform/website/\"]'))");
+    console.log('PASS Chrome password-only operator login before optional enrollment');
+    await command('Page.navigate',{url:BASE_URL+'/accounts/mfa/'},sessionId);
+    await waitFor("Boolean(document.querySelector('button[value=setup]'))");
+    await evaluate(`document.querySelector('input[name=password]').value=${JSON.stringify(TEST_PASSWORD)};document.querySelector('button[value=setup]').click()`);
     await waitFor("Boolean(document.querySelector('#setup-key'))");
     const setup = await evaluate("document.querySelector('#setup-key').textContent");
     const otp = execFileSync(process.env.MFA_TEST_PYTHON, ['-c',
@@ -713,7 +720,9 @@ try {
     await evaluate(`document.querySelector('#factor-code').value=${JSON.stringify(otp)};document.querySelector('#factor-code').form.requestSubmit()`);
     await waitFor("document.querySelectorAll('#recovery code').length === 8");
     await evaluate("document.querySelector('#mfa-continue').click()");
-    console.log('PASS Chrome privileged MFA enrollment and recovery display');
+    await waitFor("Boolean(document.querySelector('button[value=setup]'))");
+    await command('Page.navigate',{url:BASE_URL+'/app/'},sessionId);
+    console.log('PASS Chrome optional privileged MFA enrollment and recovery display');
     await waitFor("Boolean(document.querySelector('a[href=\"/platform/\"]'))");
     await evaluate("document.querySelector('a[href=\"/platform/\"]').click()");
     await waitFor("Boolean(document.querySelector('a[href=\"/platform/website/\"]'))");

@@ -1,6 +1,6 @@
 # Super Admin manual
 
-Staff and Super Admin users must [enroll an authenticator](MFA.md). Complete setup under supervision before opening the host. Keep recovery codes offline. Support requests never require a password or a QR screenshot.
+Staff and Super Admin users can sign in with their email and password. We strongly recommend [enrolling an authenticator](MFA.md) before handling customer data. Enrolled accounts and accounts covered by a required business policy still need verification. Keep recovery codes offline. Support requests never require a password or a QR screenshot.
 
 Platform administration is separate from shop ownership. Use a named active superuser only in the authorized environment. For first setup use the interactive createsuperuser command in the [installation guide](INSTALLATION_GUIDE.md). Never distribute shared credentials.
 

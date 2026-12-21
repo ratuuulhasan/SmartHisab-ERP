@@ -48,7 +48,8 @@ def main():
                     "tests/test_accounting.py", "tests/test_variance_review.py")
                 return
             if "--mfa" in sys.argv:
-                run(sys.executable, "-m", "pytest", "-q", "tests/test_mfa.py", "tests/test_identity.py", "tests/test_contracts.py")
+                run(sys.executable, "-m", "pytest", "-q", "tests/test_mfa.py", "tests/test_identity.py", "tests/test_contracts.py",
+                    "tests/test_website.py")
                 return
             if "--warehouse" in sys.argv:
                 run(sys.executable, "-m", "pytest", "-q", "tests/test_warehouse_access.py", "tests/test_tenants.py")
