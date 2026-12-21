@@ -1,5 +1,7 @@
 # Decision record
 
+UI-21 · A separate business-scoped invoice lookup keeps the next action visible regardless of history filters. Pending verification suppresses payment and withdrawal controls. The server still validates each operation. A single invoice form accepts a dropdown selection or a plan card and leaves all pricing to the existing service.
+
 UI-20 · Derive progress from saved and deferred steps, independently of the current step number. Industry guidance is informational. Preview only modules selected by existing template and entitlement logic. Rebind invalid entries only on the same version, step and branch.
 
 UI-19 · Derive staff task cards from authorized navigation rather than job title text. Use existing member field choices as checkboxes and group all Grant values without selecting implied permissions. Scope changes remain validated and applied by the existing service.

@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% load books_ui %}
+{% block title %}{{ submit_label }}{% endblock %}
+{% block content %}
+<div class="owner-billing-form">
+<a href="{{ back }}">← {% if language == 'bn' %}সাবস্ক্রিপশনে ফিরুন{% else %}Back to subscription{% endif %}</a>
+<h1>{% if action == "withdraw" %}{% if language == 'bn' %}বিল বাতিল করুন{% else %}Withdraw invoice{% endif %} #{{ request.resolver_match.kwargs.target }}{% else %}{{ title|ui }}{% endif %}</h1>
+<section>
+{% if action == "preferences" %}<p>{% if language == 'bn' %}পরের বিলগুলোতে যে নাম থাকবে এবং কখন মনে করিয়ে দেব তা বাছুন।{% else %}Set the billing name for future invoices and choose when to receive reminders.{% endif %}</p>
+{% elif action == "schedule" %}<p>{% if language == 'bn' %}এখানে শুধু নবায়নের বিল তৈরির সময় ঠিক করা হয়। নিজে থেকে টাকা কাটা হবে না।{% else %}This creates renewal invoices only. No automatic payment is taken.{% endif %}</p>
+{% elif action == "grant" %}<p>{% if language == 'bn' %}বিশ্বস্ত সহায়তাকারীকে শুধু সারাংশ দেখার অনুমতি দিন। যেকোনো সময় অনুমতি তুলে নিতে পারবেন।{% else %}Only share the read-only summary with a trusted support operator. You can revoke access at any time.{% endif %}</p>
+{% elif action == "ticket" %}<p>{% if language == 'bn' %}কখন কী সমস্যা হয়েছে লিখুন। পাসওয়ার্ড বা পিন পাঠাবেন না।{% else %}Describe what happened and when. Never send passwords or PINs.{% endif %}</p>
+{% elif action == "withdraw" %}<p>{% if language == 'bn' %}শুধু টাকা না দেওয়া বিল বাতিল করুন। টাকা পাঠিয়ে থাকলে আগে সহায়তা নিন।{% else %}Only withdraw an unpaid invoice. If you have already sent money, contact support first.{% endif %}</p>
+{% elif action == "cancellation" %}<p>{% if language == 'bn' %}আবেদনটি পর্যালোচনার জন্য পাঠানো হবে। ততক্ষণ বর্তমান বিল ও মেয়াদ বহাল থাকবে।{% else %}This sends a request for review. Existing invoices and coverage remain until reviewed.{% endif %}</p>
+{% else %}<p>{% if language == 'bn' %}মেয়াদ বেছে টাকা পাঠানোর আগে বিল মিলিয়ে নিন।{% else %}Choose the billing cycle and check the invoice before sending money.{% endif %}</p>{% endif %}
+<form method="post" enctype="multipart/form-data"
+{% if action == 'withdraw' %}data-confirm="{% if language == 'bn' %}এই বিল বাতিল করবেন? এরপর এই বিলে আর পেমেন্ট করা যাবে না।{% else %}Withdraw this invoice? It will no longer accept payments.{% endif %}"
+{% elif action == 'cancellation' %}data-confirm="{% if language == 'bn' %}নির্ধারিত বিল তৈরি বন্ধ করে বাতিলের আবেদন পাঠাবেন?{% else %}Stop scheduled invoices and submit a cancellation request?{% endif %}"
+{% elif action == 'grant' %}data-confirm="{% if language == 'bn' %}নির্ধারিত সময়ের জন্য এই সহায়তাকারীকে ব্যবসার সারাংশ দেখতে দেবেন?{% else %}Allow the named support operator to read this business summary for the selected time?{% endif %}"{% endif %}>
+{% csrf_token %}{{ form.as_p }}
+<button type="submit">{{ submit_label }}</button>
+</form></section></div>
+{% endblock %}

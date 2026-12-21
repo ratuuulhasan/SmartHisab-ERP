@@ -5,7 +5,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.paginator import Paginator
 from django.db import connection, transaction
-from django.db.models import Prefetch, Sum, Q
+from django.db.models import Exists, OuterRef, Prefetch, Sum, Q
 from django.http import Http404, HttpResponse, JsonResponse
 from django.views.decorators.cache import never_cache
 from django.shortcuts import get_object_or_404, redirect, render
@@ -16,7 +16,7 @@ from apps.accounting.templatetags.books_ui import ui
 from apps.authentication.models import User
 from apps.tenants.models import Business
 from apps.tenants.services import open_business
-from . import analytics, billing, forms, portal, support
+from . import analytics, billing, forms, portal, presentation, support
 from .gateways import available
 from .models import (Account, Announcement, Coupon, Edition, Event, Invoice, Payment, PlatformSettings,
                      ConfirmedRefund, Coverage, Reply, SupportGrant, Ticket)
@@ -47,6 +47,13 @@ def edit_form(request, title, form, save, success, *, portal=False):
             form.add_error(None, " ".join(exc.messages))
         else:
             return redirect(success)
+    if not portal:
+        action = request.resolver_match.kwargs["action"]
+        return render(request, "subscriptions/owner_form.html", {
+            "title": title, "action": action, "back": success,
+            "form": presentation.display_form(form, action),
+            "submit_label": presentation.ACTIONS[action][request.LANGUAGE_CODE == "bn"],
+        })
     return render(request, "subscriptions/form.html", {"form": form, "title": title, "portal": portal})
 
 
@@ -180,7 +187,11 @@ def account(request, pk):
     business = owner_business(request, pk)
     terms = policy(business)
     details = portal.details(business, terms)
-    history = Invoice.objects.filter(business=business).select_related(
+    scoped = Invoice.objects.filter(business=business).annotate(
+        awaiting=Exists(Payment.objects.filter(invoice_id=OuterRef("pk"), status="pending")))
+    # The next action must not disappear when browsing another history page or status.
+    outstanding = scoped.filter(status="open").order_by("-pk").first()
+    history = scoped.select_related(
         "price__edition__package", "coverage").prefetch_related(
             Prefetch("payment_set", queryset=Payment.objects.defer("evidence").order_by("-pk")),
             "sandbox_attempts").order_by("-pk")
@@ -190,9 +201,10 @@ def account(request, pk):
     else:
         status = ""
     return render(request, "subscriptions/account.html", {"business": business, "terms": terms,
-        **details, "plans": portal.choices(details["last"]), "status": status,
+        **details, "plans": list(presentation.offer_cards(portal.choices(details["last"]))),
+        "status": status, "outstanding": outstanding,
         "usage": usage(business, terms) if terms.permits(mode="read") else [], "export_allowed": terms.permits(mode="export"),
-        "renew": forms.RenewalForm(initial={"key": uuid4()}), "sandbox": list(available(pk)),
+        "renew": presentation.display_form(forms.RenewalForm(initial={"key": uuid4()}), "renew"), "sandbox": list(available(pk)),
         "invoices": Paginator(history, 10).get_page(request.GET.get("page")),
         "grants": SupportGrant.objects.filter(business=business, revoked=False, ends__gt=timezone.now()).select_related("operator"),
         "tickets": Ticket.objects.filter(business=business).order_by("-pk")})
@@ -231,7 +243,7 @@ def account_form(request, pk, action, target=None):
                 form.add_error(None, " ".join(exc.messages))
             else:
                 return redirect(done)
-        return render(request, "subscriptions/payment.html", {"invoice": invoice, "form": form,
+        return render(request, "subscriptions/payment.html", {"invoice": invoice, "form": presentation.display_form(form, action),
             "methods": methods, "pending": invoice.payment_set.filter(status="pending").exists()})
     if action == "withdraw":
         invoice = get_object_or_404(Invoice, business=business, pk=target)
@@ -277,7 +289,7 @@ def tickets(request, target, pk=None):
         else:
             return redirect(request.path)
     replies = row.reply_set.defer("attachment").annotate(has_file=Q(attachment__isnull=False)).order_by("pk")
-    return render(request, "subscriptions/ticket.html", {"ticket": row, "form": form, "replies": replies, "owner_pk": pk})
+    return render(request, "subscriptions/ticket.html", {"ticket": row, "form": presentation.display_form(form, "reply"), "replies": replies, "owner_pk": pk})
 
 
 @login_required

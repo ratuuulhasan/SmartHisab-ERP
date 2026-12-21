@@ -1,0 +1,29 @@
+{% load static books_ui %}
+<section id="renewal">
+<h2>{% if language == 'bn' %}নবায়ন বা প্যাকেজ বদল{% else %}Renew or change plan{% endif %}</h2>
+<p>{% if last.ends and last.ends > now %}{% if language == 'bn' %}পেমেন্ট যাচাই হলে নতুন মেয়াদ শুরু হবে এই সময়ের পর{% else %}After verification your new term starts after{% endif %} {{ last.ends }}.{% else %}{% if language == 'bn' %}পেমেন্ট যাচাই হলে নতুন মেয়াদ শুরু হবে।{% else %}The new term starts on verification.{% endif %}{% endif %}
+{% if language == 'bn' %}আগের তথ্য থাকবে। সীমা কমলে নতুন ব্যবহার সীমিত হবে। ভিন্ন দাম অনুমোদিত হলে আগের বিলের সময়সূচি বাতিল হবে।{% else %}Existing data stays in place. Lower limits restrict new usage. Approval at a different price clears the old invoice schedule.{% endif %}</p>
+<div class="subscription-options">
+{% for offer in plans %}{% with price=offer.price %}
+<article><span class="bill-badge">{{ offer.kind|ui }}</span><h3>{{ price.edition }}</h3>
+<p class="bill-price">{{ price.amount }} {{ price.currency }}</p><small>{{ price.get_months_display|ui }}</small>
+{% if price.setup_fee %}<p>{% if language == 'bn' %}প্রথমবার পেইড প্যাকেজের ফি{% else %}First paid setup only{% endif %} · {{ price.setup_fee }} {{ price.currency }}</p>{% endif %}
+<details><summary>{% if language == 'bn' %}সুবিধা ও পরিবর্তন{% else %}Features and changes{% endif %}</summary>
+{% if offer.changes %}<ul>{% for change in offer.changes %}<li>{{ change }}</li>{% endfor %}</ul>{% endif %}
+<p>{{ offer.features|join:", " }}</p>
+{% for resource, limit in price.edition.limits.items %}<p>{{ resource|ui }} · {{ limit }}</p>{% endfor %}</details>
+{% if not outstanding %}<button hidden type="button" class="secondary" data-plan="{{ price.pk }}">{% if language == 'bn' %}এই প্যাকেজ বাছুন{% else %}Select this option{% endif %}</button>{% endif %}
+</article>{% endwith %}
+{% empty %}<p>{% if language == 'bn' %}এখন প্যাকেজ নেই। নিচে সহায়তা চান।{% else %}No offers available. Contact support below.{% endif %}</p>{% endfor %}</div>
+<div id="checkout-plan">
+{% if outstanding %}<p class="notice">{% if language == 'bn' %}একটি বিল এখনও খোলা আছে। নতুন বিল নেওয়ার আগে সেটির অবস্থা দেখুন।{% else %}An invoice is already open. Check its status before requesting another.{% endif %} <a href="#open-invoice">{% if language == 'bn' %}বিল দেখুন{% else %}Check invoice{% endif %} →</a></p>
+{% elif plans %}
+<h3>{% if language == 'bn' %}বিল নিন{% else %}Request an invoice{% endif %}</h3>
+<p>{% if language == 'bn' %}বিল নিলে টাকা কাটা বা প্যাকেজ চালু হয় না। কুপনের ছাড় প্যাকেজের দামে প্রযোজ্য। টাকা পাঠানোর আগে মোট অঙ্ক দেখুন।{% else %}An invoice does not charge you or activate service. Coupons reduce the subscription price. Check the final amount before paying.{% endif %}</p>
+<form method="post" action="{% url 'billing-action' business.pk 'renew' %}">{% csrf_token %}{{ renew.key }}
+<label for="id_price">{% if language == 'bn' %}প্যাকেজ ও মেয়াদ{% else %}Plan and billing cycle{% endif %}</label>{{ renew.price }}
+<label for="id_coupon">{% if language == 'bn' %}কুপন (ঐচ্ছিক){% else %}Coupon (optional){% endif %}</label>{{ renew.coupon }}
+<button>{% if language == 'bn' %}প্যাকেজের বিল নিন{% else %}Request subscription invoice{% endif %}</button></form>
+<script defer src="{% static 'billing.js' %}"></script>
+{% endif %}
+</div></section>

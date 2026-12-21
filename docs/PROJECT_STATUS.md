@@ -1,5 +1,7 @@
 # Project status · 2026-12-22
 
+UI-21 verified locally · Final disposable PostgreSQL --portal-ui run passed 50 tests in 179.77s. Chrome passed 43 checkpoints, including plan selection, the Bangla portal, payment and filtered history at 320, 390, 768 and 1366 px. Django startup, 103 templates and Node syntax passed. No migration or live deployment. Live providers and commercial acceptance remain unverified. UI-22 proposed for cross-screen accessibility and usability checks.
+
 UI-20 verified locally · PostgreSQL --setup-ui passed 25 tests in 66.20s including the six-business simulation. Chrome passed 42 checkpoints including dynamic previews, first-sale warning, Bangla summary, pause and revisit counts. Setup previews and summary were checked at 320, 390, 768 and 1366 px. Django startup, 100 templates and Node syntax passed. No migration or deployment. Commercial gates remain unchanged. Proposed UI-21 customer billing and support experience.
 
 UI-19 verified locally · PostgreSQL --staff-ui passed 49 tests in 40.51s with an independent limited plan. Chrome passed 41 checkpoints including owner access forms, location choices, confirmation dismissal and restricted staff navigation at four widths. Django check, 100 templates and JavaScript syntax passed. No migration or deployment. Actual staff usability acceptance remains open. UI-20 guided onboarding and industry setup proposed.

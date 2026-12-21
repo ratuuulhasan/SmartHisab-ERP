@@ -1,39 +1,36 @@
+{% load books_ui %}
 <section id="subscription-details">
-<h2>{{ terms.state|capfirst }}{% if terms.term %} · {{ terms.term.edition }}{% endif %}</h2>
+<div class="billing-row"><h2>{% if terms.term %}{{ terms.term.edition }}{% else %}{% if language == 'bn' %}চলতি প্যাকেজ{% else %}Current plan{% endif %}{% endif %}</h2>
+<span class="bill-badge {{ terms.state }}">{{ terms.state|capfirst|ui }}</span></div>
 {% if terms.term %}
-<p>Current term · {{ terms.term.starts }} – {{ terms.term.ends|default:"No scheduled cutoff" }}</p>
-{% if terms.state == "trial" %}<p><strong>{{ days }} trial day{{ days|pluralize }} remaining</strong></p>
-{% elif terms.state == "grace" %}<p role="status">Grace period ends {{ terms.next_check }}.</p>
-{% elif terms.state == "expired" %}<p role="status">Subscription expired. Renew below to restore access.</p>{% endif %}
-<p>Workspace writes · {{ writable|yesno:"Allowed,Blocked" }} · Export · {{ export_allowed|yesno:"Allowed,Blocked" }}</p>
-<details><summary>Enabled features ({{ features|length }})</summary>
-<ul>{% for label in features %}<li>{{ label }}</li>{% empty %}<li>No enabled features</li>{% endfor %}</ul></details>
-{% else %}<p>Select a plan below to start a paid subscription.</p>{% endif %}
-{% if upcoming %}<h3>Confirmed next terms</h3>
+<div class="billing-facts">
+<div>{% if language == 'bn' %}বর্তমান মেয়াদ{% else %}Current term{% endif %}<b>{{ terms.term.starts|date:"Y-m-d" }} → {% if terms.term.ends %}{{ terms.term.ends|date:"Y-m-d H:i T" }}{% else %}{% if language == 'bn' %}শেষ তারিখ নেই{% else %}No scheduled cutoff{% endif %}{% endif %}</b></div>
+{% if terms.state == "trial" %}<div><b>{{ days }} {% if language == 'bn' %}দিন ট্রায়াল বাকি{% else %}trial day{{ days|pluralize }} remaining{% endif %}</b></div>
+{% elif terms.state == "grace" %}<div role="status">{% if language == 'bn' %}অতিরিক্ত সময় শেষ হবে{% else %}Grace period ends{% endif %}<b>{{ terms.next_check }}</b></div>
+{% elif terms.state == "expired" %}<div role="status">{% if language == 'bn' %}মেয়াদ শেষ। আবার কাজ করতে নবায়ন করুন।{% else %}Subscription expired. Renew to restore access.{% endif %}</div>{% endif %}
+<div>{% if language == 'bn' %}তথ্য যোগ বা বদল{% else %}Record changes{% endif %}<b>{% if writable %}{% if language == 'bn' %}চালু{% else %}Allowed{% endif %}{% else %}{% if language == 'bn' %}বন্ধ{% else %}Blocked{% endif %}{% endif %}</b></div>
+<div>{% if language == 'bn' %}তথ্য নামানো{% else %}Export{% endif %}<b>{% if export_allowed %}{% if language == 'bn' %}চালু{% else %}Allowed{% endif %}{% else %}{% if language == 'bn' %}বন্ধ{% else %}Blocked{% endif %}{% endif %}</b></div>
+</div>
+<details><summary>{% if language == 'bn' %}চালু সুবিধা{% else %}Enabled features{% endif %} ({{ features|length }})</summary>
+<ul class="bill-features">{% for label in features %}<li>{{ label|ui }}</li>{% empty %}<li>{% if language == 'bn' %}কোনো সুবিধা চালু নেই{% else %}No enabled features{% endif %}</li>{% endfor %}</ul></details>
+{% else %}<p>{% if language == 'bn' %}সাবস্ক্রিপশন শুরু করতে প্যাকেজ বাছুন।{% else %}Choose a package to start your subscription.{% endif %}</p>{% endif %}
+{% if upcoming %}<h3>{% if language == 'bn' %}পরের নিশ্চিত মেয়াদ{% else %}Confirmed next terms{% endif %}</h3>
 {% for term in upcoming %}<p>{{ term.edition }} · {{ term.starts }} – {{ term.ends }}</p>{% endfor %}{% endif %}
-{% if account.renewal_price %}<p>Scheduled invoice · {{ account.renewal_price }} · {{ account.invoice_due|default:"No next issue date" }}</p>
-{% if not account.renewal_price.edition.sellable %}<p role="status">This price has retired. Select a current offer.</p>{% endif %}{% endif %}
-<nav><a href="{% url 'billing-action' business.pk 'schedule' %}">Configure scheduled renewal invoices</a>
-<a href="{% url 'billing-action' business.pk 'preferences' %}">Billing and expiry reminders</a>
-<a href="#history">Billing history</a></nav>
-{% if notices %}<details><summary>Recent expiry reminders</summary>
-{% for notice in notices %}<p>{{ notice.created }} · {{ notice.coverage.edition }} · Term end {{ notice.coverage.ends }} · {{ notice.delivery }}</p>{% endfor %}
+{% if outstanding %}
+<div class="bill-next" id="open-invoice">
+<h3>{% if language == 'bn' %}বিল{% else %}Invoice{% endif %} #{{ outstanding.pk }} · {{ outstanding.total }} {{ outstanding.currency }}</h3>
+{% if outstanding.awaiting %}<p role="status">{% if language == 'bn' %}পেমেন্ট যাচাই চলছে। আবার টাকা পাঠাবেন না।{% else %}Payment pending verification. Do not pay again.{% endif %}</p>
+{% else %}<p>{% if language == 'bn' %}টাকা পাঠানোর আগে এই বাকি বিল মিলিয়ে নিন।{% else %}Review this unpaid invoice before sending money.{% endif %}</p>
+<a class="btn" href="{% url 'billing-target' business.pk 'receipt' outstanding.pk %}">{% if language == 'bn' %}টাকা পাঠানোর নিয়ম ও তথ্য জমা{% else %}Payment instructions and submission{% endif %} →</a>{% endif %}
+<a href="?status=open#history">{% if language == 'bn' %}বাকি বিল দেখুন{% else %}View open invoice{% endif %} →</a></div>
+{% else %}<a class="btn" href="#renewal">{% if language == 'bn' %}প্যাকেজ মিলিয়ে দেখুন{% else %}Compare plans{% endif %} →</a>{% endif %}
+{% if account.renewal_price %}<p>{% if language == 'bn' %}নির্ধারিত বিল{% else %}Scheduled invoice{% endif %} · {{ account.renewal_price }} · {% if account.invoice_due %}{{ account.invoice_due }}{% else %}{% if language == 'bn' %}পরের তারিখ নেই{% else %}No next issue date{% endif %}{% endif %}</p>
+{% if not account.renewal_price.edition.sellable %}<p role="status">{% if language == 'bn' %}এই দাম আর চালু নেই। নতুন অফার বাছুন।{% else %}This price has retired. Select a current offer.{% endif %}</p>{% endif %}{% endif %}
+<nav><a href="{% url 'billing-action' business.pk 'schedule' %}">{% if language == 'bn' %}নবায়নের বিলের সময় ঠিক করুন{% else %}Schedule renewal invoices{% endif %}</a>
+<a href="{% url 'billing-action' business.pk 'preferences' %}">{% if language == 'bn' %}বিল ও মেয়াদের অনুস্মারক{% else %}Billing and expiry reminders{% endif %}</a></nav>
+{% if notices %}<details><summary>{% if language == 'bn' %}মেয়াদের সাম্প্রতিক বার্তা{% else %}Recent expiry reminders{% endif %}</summary>
+{% for notice in notices %}<p>{{ notice.created }} · {{ notice.coverage.edition }} · {% if language == 'bn' %}মেয়াদ শেষ{% else %}Term end{% endif %} {{ notice.coverage.ends }} · {{ notice.delivery }}</p>{% endfor %}
 </details>{% endif %}
 </section>
-<section id="renewal">
-<h2>Renew or change plan</h2>
-<p>Verified payments start {% if last.ends and last.ends > now %}after {{ last.ends }}{% else %}on verification{% endif %}. Your existing data stays in place. Lower limits restrict new usage. Choosing a different price clears the previous invoice schedule on approval.</p>
-<div class="subscription-options">
-{% for price, kind, changes, key in plans %}
-<article><h3>{{ kind }} · {{ price.edition }}</h3><p>{{ price.get_months_display }} · {{ price.amount }} {{ price.currency }}</p>
-{% if price.setup_fee %}<p>First paid setup only · {{ price.setup_fee }} {{ price.currency }}</p>{% endif %}
-<details><summary>Features and changes</summary>
-{% if changes %}<ul>{% for change in changes %}<li>{{ change }}</li>{% endfor %}</ul>{% endif %}
-<p>{{ price.edition.features|join:", " }}</p>
-{% for resource, limit in price.edition.limits.items %}<p>{{ resource }} · {{ limit }}</p>{% endfor %}
-</details>
-<form method="post" action="{% url 'billing-action' business.pk 'renew' %}">{% csrf_token %}
-<input type="hidden" name="price" value="{{ price.pk }}"><input type="hidden" name="key" value="{{ key }}">
-<label>Coupon (optional) <input name="coupon" maxlength="50"></label>
-<button>Request {{ kind|lower }} invoice</button></form></article>
-{% empty %}<p>No offers available. Contact support below.</p>{% endfor %}</div></section>
+{% if usage %}<div id="plan-usage">{% include "subscriptions/usage.html" %}</div>{% endif %}
+{% include "subscriptions/offers.html" %}

@@ -1,14 +1,18 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SmartHisab · Invoice #{{ invoice.pk }}</title>
-<style>body{font:1rem/1.6 system-ui;max-width:42rem;margin:5% auto;padding:1rem;overflow-wrap:anywhere}h1{color:#b51030;border-bottom:2px solid}</style>
-<body><strong>SmartHisab ERP · Subscription</strong>
-<h1>{% if payment %}Payment receipt #{{ payment.pk }}{% else %}Invoice #{{ invoice.pk }}{% endif %}</h1>
-<p>{{ invoice.billed_to|default:invoice.business.name }} · Business #{{ invoice.business_id }}</p>
+{% load i18n books_ui %}{% get_current_language as language %}<!doctype html>
+<html lang="{{ language }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartHisab · {% if language == 'bn' %}বিল{% else %}Invoice{% endif %} #{{ invoice.pk }}</title>
+<style>body{font:1rem/1.6 system-ui;max-width:42rem;margin:5% auto;padding:1rem;overflow-wrap:anywhere}h1{color:#b51030;border-bottom:2px solid}dl{display:grid;grid-template-columns:1fr 1fr;gap:10px}dd{text-align:right;margin:0;font-variant-numeric:tabular-nums}dt:last-of-type,dd:last-child{font-weight:bold;border-top:1px solid;padding-top:8px}@media print{body{margin:0}}</style>
+</head><body><strong>SmartHisab ERP · {% if language == 'bn' %}সাবস্ক্রিপশন{% else %}Subscription{% endif %}</strong>
+<h1>{% if payment %}{% if language == 'bn' %}পেমেন্টের রসিদ{% else %}Payment receipt{% endif %} #{{ payment.pk }}{% else %}{% if language == 'bn' %}বিল{% else %}Invoice{% endif %} #{{ invoice.pk }}{% endif %}</h1>
+<p>{{ invoice.billed_to|default:invoice.business.name }} · {% if language == 'bn' %}ব্যবসা{% else %}Business{% endif %} #{{ invoice.business_id }}</p>
 {% if invoice.billing_address %}<p>{{ invoice.billing_address }}</p>{% endif %}
-{% if invoice.change_kind %}<p>{{ invoice.change_kind }}</p>{% endif %}
-<p>Invoice #{{ invoice.pk }} · {{ invoice.created }} · {{ invoice.status }}</p>
-<h2>{{ invoice.plan_label|default:invoice.price.edition }} · {{ invoice.price.get_months_display }}</h2>
-<p>Subscription {{ invoice.price.amount }}<br>Setup {{ invoice.setup_fee }}<br>Subtotal {{ invoice.subtotal }}<br>Discount {{ invoice.discount }} {{ invoice.coupon_code }}</p>
-<strong>Total {{ invoice.total }} {{ invoice.currency }}</strong>
-{% if payment %}<p>Verified {{ payment.reviewed_at }} · {{ payment.get_method_display }} · {{ payment.reference }}</p>
-<p>Paid coverage {{ invoice.coverage.starts }} – {{ invoice.coverage.ends }}</p>{% endif %}</body></html>
+{% if invoice.change_kind %}<p>{{ invoice.change_kind|ui }}</p>{% endif %}
+<p>{% if language == 'bn' %}বিল{% else %}Invoice{% endif %} #{{ invoice.pk }} · {{ invoice.created }} · {{ invoice.status|capfirst|ui }}</p>
+<h2>{{ invoice.plan_label|default:invoice.price.edition }} · {{ invoice.price.get_months_display|ui }}</h2>
+<dl><dt>{% if language == 'bn' %}প্যাকেজের দাম{% else %}Subscription{% endif %}</dt><dd>{{ invoice.price.amount }}</dd>
+<dt>{% if language == 'bn' %}শুরুর ফি{% else %}Setup{% endif %}</dt><dd>{{ invoice.setup_fee }}</dd>
+<dt>{% if language == 'bn' %}ছাড়ের আগে{% else %}Subtotal{% endif %}</dt><dd>{{ invoice.subtotal }}</dd>
+<dt>{% if language == 'bn' %}ছাড়{% else %}Discount{% endif %} {{ invoice.coupon_code }}</dt><dd>{{ invoice.discount }}</dd>
+<dt>{% if language == 'bn' %}মোট{% else %}Total{% endif %}</dt><dd>{{ invoice.total }} {{ invoice.currency }}</dd></dl>
+{% if payment %}<p>{% if language == 'bn' %}যাচাই হয়েছে{% else %}Verified{% endif %} {{ payment.reviewed_at }} · {{ payment.get_method_display|ui }} · {{ payment.reference }}</p>
+<p>{% if language == 'bn' %}পরিশোধিত মেয়াদ{% else %}Paid coverage{% endif %} {{ invoice.coverage.starts }} – {{ invoice.coverage.ends }}</p>{% endif %}</body></html>

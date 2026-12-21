@@ -174,3 +174,33 @@ def test_concurrent_notices():
     with ThreadPoolExecutor(max_workers=2) as pool:
         assert sum(pool.map(run, range(2))) == 1
     assert ExpiryNotice.objects.count() == 1
+
+
+def test_owner_invoice_actions_across_filters_and_languages(client):
+    admin, user, shop, edition = make_shop()
+    select(client, user, shop)
+    base = f"/billing/{shop.pk}/"
+    assert b'id="id_price"' in client.get(base).content
+    invoice = billing.issue(user, shop.pk, edition.price_set.get(months=1).pk, uuid4())
+    page = client.get(base + "?status=paid&page=3")
+    assert page.context["outstanding"] == invoice
+    assert b'id="id_price"' not in page.content and b'id="open-invoice"' in page.content
+    receipt = base + f"receipt/{invoice.pk}/"
+    withdraw = base + f"withdraw/{invoice.pk}/"
+    assert receipt.encode() in page.content
+    assert withdraw.encode() in client.get(base).content
+    payment = billing.submit(user, shop.pk, invoice.pk, "owner-21", invoice.total, invoice.currency)
+    waiting = client.get(base)
+    assert b"Do not pay again" in waiting.content
+    assert receipt.encode() not in waiting.content and withdraw.encode() not in waiting.content
+    assert b"Do not pay again" in client.get(receipt).content
+    document = base + f"documents/{invoice.pk}/receipt/"
+    assert client.get(document).status_code == 404
+    billing.review(admin, payment.pk, True, "Matched independently")
+    client.post("/language/setlang/", {"language": "bn", "next": base})
+    paid = client.get(base)
+    assert paid.context["outstanding"] is None and document.encode() in paid.content
+    assert "পেমেন্টের রসিদ" in client.get(document).content.decode()
+    assert "বিলের ঠিকানা" in client.get(base + "preferences/").content.decode()
+    for action in ("grant", "schedule", "cancellation", "ticket", "renew"):
+        assert client.get(base + action + "/").status_code == 200

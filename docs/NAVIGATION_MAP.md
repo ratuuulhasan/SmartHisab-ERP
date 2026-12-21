@@ -2,6 +2,7 @@
 
 - Public site → existing registration, login, recovery and searchable help. Keep private panels out of indexing.
 - Business home → select business then branch. Daily actions follow the signed-in membership. Search covers allowed destinations. Use native module search for records.
+- Owner → Subscription and support → current term, usage, plan comparison, billing history and tickets. The outstanding invoice stays visible across history filters. Scheduled invoicing does not collect funds.
 - Owner → Getting started → current setup step → save or defer optional steps → summary. Use Shop settings → Review setup to reopen eligible deferred steps. Return from product, stock or staff entry via Home → Resume setup.
 - Staff → My tasks → permitted sales, purchasing, inventory, people, review and finance links. Choose a branch from the top bar. Owner → Team & roles → create role → assign a registered member to branches and warehouses.
 - Platform Admin → Overview → business search and access, payment review, tickets, plans and activity. Subscription analytics → verified payments and external refund records. Administration → announcements and platform settings. Workspace switching still requires membership.

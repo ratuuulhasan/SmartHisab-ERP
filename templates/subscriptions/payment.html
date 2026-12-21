@@ -1,16 +1,21 @@
-{% extends "base.html" %}{% block content %}
-<a href="{% url 'billing' invoice.business_id %}">Back to subscription</a>
-<h1>Manual payment · Invoice #{{ invoice.pk }}</h1>
-<section><h2>{{ invoice.plan_label|default:invoice.price.edition }} · {{ invoice.price.get_months_display }}</h2>
-<p>Pay exactly <strong>{{ invoice.total }} {{ invoice.currency }}</strong>. Include invoice #{{ invoice.pk }} with your transfer.</p>
+{% extends "base.html" %}{% load books_ui %}
+{% block title %}{% if language == 'bn' %}পেমেন্টের তথ্য{% else %}Manual payment{% endif %} #{{ invoice.pk }}{% endblock %}
+{% block content %}
+<div class="owner-billing-form">
+<a href="{% url 'billing' invoice.business_id %}#history">← {% if language == 'bn' %}সাবস্ক্রিপশনে ফিরুন{% else %}Back to subscription{% endif %}</a>
+<h1>{% if language == 'bn' %}পেমেন্টের তথ্য{% else %}Manual payment{% endif %} · {% if language == 'bn' %}বিল{% else %}Invoice{% endif %} #{{ invoice.pk }}</h1>
+<section><h2>{{ invoice.plan_label|default:invoice.price.edition }} · {{ invoice.price.get_months_display|ui }}</h2>
+<p class="bill-price">{{ invoice.total }} {{ invoice.currency }}</p>
 {{ form.non_field_errors }}
-{% if invoice.status != 'open' %}<p>Invoice {{ invoice.status }}</p>
-{% elif pending %}<p>Pending verification. Do not pay again.</p>
+{% if invoice.status != 'open' %}<p>{% if language == 'bn' %}বিল{% else %}Invoice{% endif %} · {{ invoice.status|capfirst|ui }}</p>
+{% elif pending %}<p class="notice" role="status">{% if language == 'bn' %}যাচাই চলছে। আবার টাকা পাঠাবেন না।{% else %}Pending verification. Do not pay again.{% endif %}</p>
 {% elif methods %}
-{% for label, instructions in methods.values %}<h3>{{ label }}</h3>{{ instructions|linebreaks }}{% endfor %}
-<p>Enter the transaction reference after payment. Never submit a PIN, password or card number. Coverage starts only after independent verification.</p>
+<p>{% if language == 'bn' %}নিচের একটি মাধ্যমে ঠিক এই অঙ্ক একবার পাঠান। বিল নম্বর উল্লেখ করুন।{% else %}Send the exact amount once using one method below. Include the invoice number.{% endif %}</p>
+{% for label, instructions in methods.values %}<div class="bill-next"><h3>{{ label|ui }}</h3>{{ instructions|linebreaks }}</div>{% endfor %}
+<p>{% if language == 'bn' %}টাকা পাঠানোর পর যাচাইয়ের জন্য লেনদেন নম্বর দিন। পিন, পাসওয়ার্ড বা কার্ড নম্বর দেবেন না।{% else %}After paying, submit the transaction reference for verification. Never enter a PIN, password or card number.{% endif %}</p>
 <form method="post" enctype="multipart/form-data">{% csrf_token %}
-{% for field in form %}<p>{{ field.label_tag }} {{ field }} {{ field.help_text }} {{ field.errors }}</p>{% endfor %}
-<button>Submit for verification</button></form>
-{% else %}<p>Payment instructions are unavailable. Contact support before paying.</p>{% endif %}</section>
-{% endblock %}
+{% for field in form %}<p>{{ field.label_tag }} {{ field }} <small>{{ field.help_text }}</small> {{ field.errors }}</p>{% endfor %}
+<button>{% if language == 'bn' %}যাচাইয়ের জন্য পাঠান{% else %}Submit for verification{% endif %}</button></form>
+{% else %}<p>{% if language == 'bn' %}টাকা পাঠানোর নির্দেশনা নেই। আগে সহায়তা নিন।{% else %}No payment instructions available. Contact support before paying.{% endif %}</p>
+<a href="{% url 'billing' invoice.business_id %}#assistance">{% if language == 'bn' %}সহায়তা নিন{% else %}Get support{% endif %} →</a>{% endif %}</section>
+</div>{% endblock %}

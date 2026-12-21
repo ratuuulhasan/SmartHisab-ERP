@@ -4,6 +4,19 @@ from django.utils.translation import get_language
 register = template.Library()
 # Translate interface labels only. Product names, account names and customer data remain verbatim.
 BN = {
+    "Activation":"চালু করুন", "Renewal":"নবায়ন", "Upgrade":"সুবিধা বাড়ান",
+    "Downgrade":"সুবিধা কমান", "Plan change":"প্যাকেজ বদল", "usage_units":"এই মেয়াদে POS বিক্রি",
+    "Billing and expiry reminders":"বিল ও মেয়াদের অনুস্মারক", "Request subscription cancellation":"সাবস্ক্রিপশন বাতিলের আবেদন",
+    "Schedule renewal invoices":"নবায়নের বিল তৈরির সময়", "Open support ticket":"সহায়তা চান",
+    "Request renewal":"নবায়নের আবেদন", "Authorize read-only support summary":"শুধু সারাংশ দেখার অনুমতি",
+    "Staff, targets and attendance":"কর্মী, লক্ষ্য ও হাজিরা", "Monthly payroll":"মাসিক বেতন",
+    "Single warehouse production":"এক গুদামে উৎপাদন", "Batch and unit traceability":"ব্যাচ ও পণ্য অনুসরণ",
+    "Warranty and repair service":"ওয়ারেন্টি ও মেরামত", "Dining room and kitchen":"টেবিল ও রান্নাঘর",
+    "External provider integrations":"বাইরের সেবার সংযোগ", "Contacts and sales leads":"পরিচিতি ও আগ্রহী ক্রেতা",
+    "Loyalty, promotions and gift cards":"পুরস্কার, অফার ও গিফট কার্ড", "Employee commissions":"কর্মীর কমিশন",
+    "Consented customer notifications":"সম্মতি নিয়ে ক্রেতাকে বার্তা", "Public catalogue":"প্রকাশ্য পণ্য তালিকা",
+    "Financial books and statements":"হিসাব ও আর্থিক প্রতিবেদন", "Sales and point of sale":"বিক্রি ও ক্যাশ কাউন্টার",
+    "Business settings":"ব্যবসার সেটিংস", "Roles and members":"দায়িত্ব ও কর্মী", "Warehouses":"গুদাম",
     "Unlimited":"সীমাহীন", "Void":"বাতিল", "Record an external refund":"ফেরত দেওয়া টাকা লিখুন",
     "Manual":"ম্যানুয়াল", "Bank transfer":"ব্যাংকে পাঠানো", "Mobile banking":"মোবাইল ব্যাংকিং",
     "Choose after checking the statement":"বিবরণী মিলিয়ে সিদ্ধান্ত নিন",

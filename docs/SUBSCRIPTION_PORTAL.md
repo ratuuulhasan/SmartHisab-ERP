@@ -2,6 +2,10 @@
 
 ## Owner workflow
 
+UI-21 keeps the outstanding invoice visible above filtered and paginated history. Use **Select this option** or the plan dropdown, check the cycle, add any coupon and request an invoice. No money moves during selection. If an invoice is already open, review that invoice first. A pending submission hides repeat payment and withdrawal links. After approval, download the HTML receipt from Billing history.
+
+মালিক হিসেবে ব্যবসা খুলে **সাবস্ক্রিপশন ও সহায়তা** বাছুন। প্যাকেজ ও মেয়াদ মিলিয়ে বিল নিন। বাকি বিল থাকলে সেটি খুলুন। যাচাই চললে আবার টাকা পাঠাবেন না। অনুমোদনের পর **আগের বিল** থেকে রসিদ নামান। সমস্যায় **সহায়তা নিন** থেকে টিকিট খুলুন।
+
 Sign in, open the business at /app/ and choose **Subscription and support**. Only the selected business's active owner can view this page. Billing is business-wide and does not require selecting a branch. Staff access to operational features still requires the appropriate membership, branch grants and current subscription.
 
 - Check the current term, trial days remaining, grace deadline, effective read features, workspace write status, usage, export rights and confirmed future terms. Remaining days round up from the actual time left.

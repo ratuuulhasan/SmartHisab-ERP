@@ -1,0 +1,45 @@
+{% load books_ui %}
+<section id="history">
+<div class="billing-row">
+<h2>{% if language == 'bn' %}আগের বিল{% else %}Billing history{% endif %} · {{ invoices.paginator.count }}</h2>
+<nav aria-label="{% if language == 'bn' %}বিলের অবস্থা{% else %}Invoice status{% endif %}">
+<a href="?status=#history" {% if not status %}aria-current="page"{% endif %}>{% if language == 'bn' %}সব বিল{% else %}All invoices{% endif %}</a>
+<a href="?status=open#history" {% if status == 'open' %}aria-current="page"{% endif %}>{% if language == 'bn' %}বাকি{% else %}Open{% endif %}</a>
+<a href="?status=paid#history" {% if status == 'paid' %}aria-current="page"{% endif %}>{% if language == 'bn' %}পরিশোধিত{% else %}Paid{% endif %}</a>
+<a href="?status=void#history" {% if status == 'void' %}aria-current="page"{% endif %}>{% if language == 'bn' %}বাতিল{% else %}Void{% endif %}</a></nav></div>
+{% for i in invoices %}
+<article class="bill-entry">
+<div class="billing-row"><h3>{% if language == 'bn' %}বিল{% else %}Invoice{% endif %} #{{ i.pk }} · {{ i.plan_label|default:i.price.edition }}</h3>
+<span class="bill-badge {{ i.status }}">{{ i.status|capfirst|ui }}</span></div>
+<p>{{ i.created }} · {{ i.price.get_months_display|ui }} · {{ i.change_kind|ui }}</p>
+{% if i.coverage %}<p>{% if language == 'bn' %}মেয়াদ{% else %}Coverage{% endif %} {{ i.coverage.starts }} – {{ i.coverage.ends }}</p>{% endif %}
+<div class="billing-facts">
+<div>{% if language == 'bn' %}ছাড়ের আগে{% else %}Subtotal{% endif %}<b>{{ i.subtotal }}</b></div>
+<div>{% if language == 'bn' %}ছাড়{% else %}Discount{% endif %}<b>{{ i.discount }}</b></div>
+<div>{% if language == 'bn' %}মোট{% else %}Total{% endif %}<b>{{ i.total }} {{ i.currency }}</b></div></div>
+{% if i.setup_fee %}<p>{% if language == 'bn' %}ছাড়ের আগের অঙ্কে শুরুর ফি অন্তর্ভুক্ত{% else %}Setup fee included in subtotal{% endif %} · {{ i.setup_fee }} {{ i.currency }}</p>{% endif %}
+<a href="{% url 'billing-document' business.pk i.pk 'invoice' %}">↓ {% if language == 'bn' %}বিল নামান{% else %}Download invoice{% endif %} #{{ i.pk }}</a>
+{% for receipt in i.payment_set.all %}
+<div class="bill-payment">
+<p>{{ receipt.get_method_display|ui }} · {{ receipt.reference }} · {{ receipt.amount }} {{ receipt.currency }} · {{ receipt.status|capfirst|ui }} {{ receipt.reviewed_at|default:"" }}</p>
+{% if receipt.status == "verified" and i.status == "paid" %}<a href="{% url 'billing-document' business.pk i.pk 'receipt' %}">↓ {% if language == 'bn' %}রসিদ নামান{% else %}Download receipt{% endif %} #{{ receipt.pk }}</a>
+{% elif receipt.status == "rejected" %}<p>{% if language == 'bn' %}কারণ{% else %}Reason{% endif %} · {{ receipt.reason }}</p>{% endif %}
+</div>{% endfor %}
+{% if i.status == "open" %}
+{% if i.awaiting %}<p class="notice">{% if language == 'bn' %}পেমেন্ট যাচাই চলছে। আবার টাকা পাঠাবেন না।{% else %}Payment pending verification. Do not pay again.{% endif %}</p>
+{% else %}<nav><a href="{% url 'billing-target' business.pk 'receipt' i.pk %}">{% if language == 'bn' %}পেমেন্টের তথ্য দিন{% else %}Submit manual payment{% endif %}</a>
+<a href="{% url 'billing-target' business.pk 'withdraw' i.pk %}">{% if language == 'bn' %}বিল বাতিল করুন{% else %}Withdraw invoice{% endif %}</a></nav>{% endif %}
+{% if sandbox and i.currency == 'BDT' %}
+<div class="bill-sandbox"><h4>{% if language == 'bn' %}শুধু পরীক্ষা · টাকা কাটা বা সেবা চালু হবে না{% else %}Sandbox only · No real payment or activation{% endif %}</h4>
+{% if not i.awaiting %}{% for provider in sandbox %}
+<form method="post" action="{% url 'sandbox-checkout' business.pk i.pk provider %}">{% csrf_token %}
+<button class="secondary">{% if language == 'bn' %}{{ provider }} একবার পরীক্ষা করুন{% else %}Test {{ provider }} once{% endif %}</button></form>{% endfor %}{% endif %}
+{% for attempt in i.sandbox_attempts.all %}<p>{{ attempt.provider }} · {{ attempt.state }} · {{ attempt.reason }}</p>{% endfor %}</div>{% endif %}
+{% endif %}
+</article>
+{% empty %}<p>{% if language == 'bn' %}এখানে কোনো বিল নেই।{% else %}No matching invoices.{% endif %} {% if status %}<a href="?status=#history">{% if language == 'bn' %}সব বিল দেখুন{% else %}Show all invoices{% endif %}</a>{% endif %}</p>{% endfor %}
+{% if invoices.paginator.num_pages > 1 %}<nav>
+{% if invoices.has_previous %}<a href="?status={{ status }}&amp;page={{ invoices.previous_page_number }}#history">{{ "Previous"|ui }}</a>{% endif %}
+{{ invoices.number }} / {{ invoices.paginator.num_pages }}
+{% if invoices.has_next %}<a href="?status={{ status }}&amp;page={{ invoices.next_page_number }}#history">{{ "Next"|ui }}</a>{% endif %}</nav>{% endif %}
+</section>

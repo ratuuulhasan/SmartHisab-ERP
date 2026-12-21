@@ -1,5 +1,10 @@
 # Changelog
 
+## UI-21 · Owner subscription and support
+
+- Grouped plan information, usage, renewal choices, reminders, billing history and private support in a responsive bilingual portal.
+- Kept the current unpaid invoice visible independently of history filters. Removed redundant payment actions during verification and localized HTML downloads. No schema or posting changes.
+
 ## UI-20 · Guided shop setup
 
 - Added bilingual industry previews, first-sale guidance, clearer location, stock and staff checks and a responsive setup checklist.

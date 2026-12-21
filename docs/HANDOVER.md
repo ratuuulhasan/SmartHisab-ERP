@@ -1,5 +1,9 @@
 # Engineering handover · Phase 22.10 · 2026-12-22
 
+UI-21 verified locally · Final disposable PostgreSQL --portal-ui run passed 50 tests in 179.77s. Chrome passed 43 checkpoints, including plan selection, the Bangla portal, payment and filtered history at 320, 390, 768 and 1366 px. Django startup, 103 templates and Node syntax passed. No migration or live deployment.
+
+Choose Subscription and support as the selected owner at http://127.0.0.1:8004/app/. Changes cover subscription presentation, views, templates, bilingual labels, styles, billing.js, verification scripts, portal tests and guides. Run .venv/Scripts/python.exe scripts/check_postgres.py --portal-ui and .venv/Scripts/python.exe scripts/check_browser.py with CHROME_BIN. Publish templates, static files and refreshed workers together when authorized. The existing requirements-dev.txt edit is excluded. UI-22 is awaiting instruction.
+
 UI-20 verified locally · PostgreSQL --setup-ui passed 25 tests in 66.20s including the six-business simulation. Chrome passed 42 checkpoints including dynamic previews, first-sale warning, Bangla summary, pause and revisit counts. Setup previews and summary were checked at 320, 390, 768 and 1366 px. Django startup, 100 templates and Node syntax passed. No migration or deployment.
 
 Open http://127.0.0.1:8004/app/ as an eligible owner. Choose Start setup, Resume setup or Shop settings → Review setup. Updates cover onboarding guidance and views, tenant workspace context, setup templates, CSS and preview JavaScript, onboarding tests, smoke runners and owner docs. Run .venv/Scripts/python.exe scripts/check_postgres.py --setup-ui and .venv/Scripts/python.exe scripts/check_browser.py with CHROME_BIN. Refresh static files and workers together when promoted. Existing requirements-dev.txt edit excluded. Await UI-21 instruction.

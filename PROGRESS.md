@@ -119,3 +119,14 @@ Reuse the 12-step owner wizard, authorized industry templates, existing evidence
 UI-20 · PostgreSQL --setup-ui passed 25 tests in 66.20s, covering signup, industry, onboarding and the business simulation. Startup, 100 template compiles, scope checks and JavaScript syntax passed. Browser acceptance pending.
 
 UI-20 verified locally · PostgreSQL --setup-ui passed 25 tests in 66.20s including the six-business simulation. Chrome passed 42 checkpoints including dynamic previews, first-sale warning, Bangla summary, pause and revisit counts. Setup previews and summary were checked at 320, 390, 768 and 1366 px. Django startup, 100 templates and Node syntax passed. No migration or deployment. Local UI refreshed at http://127.0.0.1:8004/app/. Anonymous requests to workspace and platform reached login and warehouse API returned 403. UI-21 customer subscription, billing and support experience proposed only.
+
+## UI-21 · verified locally
+Owner portal for current and upcoming terms, usage, plan comparison, invoices, payment review status and support. Preserve owner guards, billing calculations, document checks and private evidence. Verify the open invoice independently of filters and pagination. Exclude existing requirements-dev.txt edit.
+
+UI-21 verification · Django startup and 103 templates, restricted navigation, owner GET checks and JavaScript syntax passed. Isolated PostgreSQL and Chrome checks running.
+
+UI-21 · First PostgreSQL run passed 49 of 50. Restored the expected provider-specific sandbox action caption and reran the full portal suite. Local 8004 demo refreshed. Anonymous workspace and operator requests reached login and warehouse API returned 403.
+
+UI-21 · Chrome passed 43 checkpoints. The new owner flow covered plan selection, bilingual rendering, ticket creation, renewal invoice, manual payment and the pending state under the paid filter. Provider-side settlement remains unverified.
+
+UI-21 verified locally · Final disposable PostgreSQL --portal-ui run passed 50 tests in 179.77s. Chrome passed 43 checkpoints, including plan selection, the Bangla portal, payment and filtered history at 320, 390, 768 and 1366 px. Django startup, 103 templates and Node syntax passed. No migration or live deployment. Owner portal available on 127.0.0.1:8004 via the selected business. UI-22 cross-screen accessibility and usability checks proposed only.
