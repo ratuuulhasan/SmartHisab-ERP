@@ -1,5 +1,7 @@
 # Pilot acceptance checklist
 
+Phase 22.10 · **Entry blocked.** Review the [assessment](../PHASE_22_10_PILOT.md) before creating a restricted [store record](STORE_RECORD.md). No customer gate below was signed. Keep PT09 synthetic.
+
 **Current decision — HOLD.** Complete a private copy for the candidate and for each store. Use an evidence ID, reviewer role and date for every decision. Never convert a blank to a pass. Proposed thresholds require agreement before use.
 
 Candidate commit _____ · Environment _____ · Store alias _____ · Dates _____ · Decision owner _____

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-21 · P22-10 · Unreleased
+
+Assessed all 30 commercial areas, documented the six-sector synthetic rehearsal and added a Bangla pilot record. No real customer acceptance. At 96919af PostgreSQL passed 280 tests in 310.55 s. Chrome passed 25 scenarios. The six-sector simulation passed in 93.36 s. Release gates separately passed 69 and failed 2 in 150.48 s under P22-08-R1. No migration drift. W005 and W021 remain.
+
 ## 2026-12-21 · P22-09 · Unreleased
 
 Prepared a private staging package, isolated TLS PostgreSQL rehearsal, environment template and read-only Passenger runtime checks. [Staging report](docs/PHASE_22_9_STAGING.md). PostgreSQL regression passed 280 tests in 290.14 s and Chrome passed 25 scenarios. Release gates separately returned 69 passed and 2 failed in 96.59 s. P22-08-R1 remains High P0 under F03 and F05. W005 and W021 remain. No migration drift. The owner requested local verification only. No hosted deployment.

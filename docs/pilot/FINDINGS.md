@@ -1,5 +1,11 @@
 # Pilot findings and release decision
 
+## Phase 22.10 · HOLD
+
+No customer invitation, enrollment, signed close, incident assessment, owner feedback or exit approval. PT01–PT08 are unobserved. PT09 is synthetic only. See [entry evaluation](../PHASE_22_10_PILOT.md) and [current issue status](../PHASE_22_ISSUE_TRACKER.md). F08 is resolved by agreed scope. Twelve findings remain open.
+
+## Historical Phase 20 evidence
+
 14 December 2026 · P20-01 · **HOLD**
 
 ## Customer evidence

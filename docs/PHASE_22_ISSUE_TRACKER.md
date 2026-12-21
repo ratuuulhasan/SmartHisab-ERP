@@ -1,5 +1,11 @@
 # Phase 22 issue tracker
 
+P22-10 · 21 December 2026 · **Pilot HOLD · Commercial release NOT READY.** No real customer participation, trading days, owner acceptance or hosted validation. Twelve unresolved parents including seven P0. [Pilot evaluation](PHASE_22_10_PILOT.md).
+
+At 96919af PostgreSQL passed 280 tests in 310.55 s. Chrome passed 25 scenarios. The six-sector simulation passed in 93.36 s. Release gates separately passed 69 and failed 2 in 150.48 s under P22-08-R1. No migration drift. W005 and W021 remain.
+
+## Earlier stage
+
 P22-09 · 21 December 2026 · **Local staging preparation verified. Hosted staging blocked. Commercial release NOT READY.** The owner confirmed there is no cPanel staging host and requested local work only. No remote deployment, customer data, pilot or production changes.
 
 PostgreSQL regression passed 280 tests in 290.14 s and Chrome passed 25 scenarios. Release gates separately returned 69 passed and 2 failed in 96.59 s. P22-08-R1 remains High P0 under F03 and F05. W005 and W021 remain. No migration drift.
@@ -60,7 +66,7 @@ The [Phase 21 register](FINAL_KNOWN_ISSUES.md) supplies the original wording and
 12. **F12** · HR, CRM and optional industry modules
 13. **F15** · Release governance and pilot
 
-Warehouse, MFA, posting controls and performance have local evidence. F11 needs agreed budgets and authorized staging. Hold at Phase 22.9. Collect external prerequisites early. F01 must precede hosted F03 and F02 verification. F15 remains last regardless of priority. Work one bounded change at a time and attach regression results before closing any item. Separate authorization is required for deployment and pilot activity.
+Warehouse, MFA, posting controls and performance have local evidence. F11 needs agreed budgets and authorized staging. Hold customer exposure at 22.10. Collect external prerequisites early. F01 must precede hosted F03 and F02 verification. F15 remains last regardless of priority. Work one bounded change at a time and attach regression results before closing any item. Separate authorization is required for deployment and pilot activity.
 
 ## Evidence and acceptance
 
@@ -237,6 +243,8 @@ Warehouse, MFA, posting controls and performance have local evidence. F11 needs 
 - Test evidence — tests/test_staff_production.py exercises local payroll and stock reconciliation. Independent acceptance remains pending.
 
 ### F15 · High P0 · Blocked
+
+**22.10 review** · Zero observed customer days. [Entry blocked](PHASE_22_10_PILOT.md).
 
 **22.8 review** · Pilot register remains on hold. Local payment export acceptance failed and independent signatures are missing.
 

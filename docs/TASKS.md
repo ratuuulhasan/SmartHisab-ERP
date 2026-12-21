@@ -4,6 +4,8 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 
 |ID|State|Deliverable|
 |---|---|---|
+|P22-10|completed|Assess pilot entry, document rehearsal and evaluate all 30 commercial areas. See PHASE_22_10_PILOT.md.|
+|P22-10P|blocked|F15 needs independent entry approval, authorized host, consent and a separately approved real cohort. Require signed reconciliations and exit assessment.|
 |P22-09|completed|Local-only staging scope. Verify archive, TLS, separate roles, configuration rejection, static files, migration history and tests. See PHASE_22_9_STAGING.md.|
 |P22-09H|blocked|F01 and F03 need a separately authorized staging target, private cPanel access, PostgreSQL TLS, domain, mail sink, cron monitoring and recovery owner. No host available. P22-08-R1 still blocks exposure.|
 |P22-08|completed|Reaudit all 13 findings on 607f1fa. Publish PHASE_22_FINAL_REPORT.md and inventory. NOT READY. The review is complete and remediation remains open.|

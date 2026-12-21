@@ -1,5 +1,58 @@
 # SmartHisab ERP commercial release checklist · 2026-12-21
 
+P22-10 · 21 December 2026 · **Pilot HOLD · Commercial release NOT READY.** No real customer participation, trading days, owner acceptance or hosted validation. Twelve unresolved parents including seven P0. [Pilot evaluation](PHASE_22_10_PILOT.md).
+
+At 96919af PostgreSQL passed 280 tests in 310.55 s. Chrome passed 25 scenarios. The six-sector simulation passed in 93.36 s. Release gates separately passed 69 and failed 2 in 150.48 s under P22-08-R1. No migration drift. W005 and W021 remain.
+
+## Commercial review of all 30 areas
+
+This table supersedes earlier build-specific decisions below. **Local** means passing evidence for the stated isolated check. **Partial** leaves scope or acceptance evidence outstanding. **Failed** records a reproduced defect. **Blocked** requires unavailable infrastructure or independent evidence. Every row has an assessment. No row grants release authority.
+
+|#|Area|Status|Evidence and required action|
+|---|---|---|---|
+|1|Tenant boundaries|Partial|Six synthetic businesses exercised receipt and switch denials. Independent tenant and export review remains due under F05.|
+|2|Branch and warehouse|Partial|Warehouse assignments, revocation and both ends of transfers have local tests. Rehearse the real staff matrix on the approved host.|
+|3|Authentication|Partial|Local privileged MFA, reset and recovery tests. Verify devices, operator custody, session expiry and proxy cache behavior.|
+|4|Plans and limits|Partial|Sale usage, quota and duplicate checks exist. Approve actual package scope and exercise each enabled limit before signup.|
+|5|Subscription payments|Failed|Separate manual approval and renewals work in fixtures. Approval evidence appears in owner exports. Resolve P22-08-R1. F02 settlement is unverified.|
+|6|Expiry|Local|Synthetic grace and expired POS denial and independent export-policy tests. Confirm host reminders and support escalation.|
+|7|Products|Partial|Variants and customer group pricing exercised. Verify retained catalogue, industry settings and sample imports with the store.|
+|8|Inventory|Local|Movement, quantity, valuation and Stock control reconciled for all six fixtures. Require signed physical opening and daily counts.|
+|9|Concurrent checkout|Local|Independent PostgreSQL checkout and material races exercised. Verify F11 peak capacity on the actual worker configuration.|
+|10|Duplicate checkout|Local|Same-key retries and transaction rollback covered. Observe reference matching without inducing failures in live accounts.|
+|11|Purchases and sales|Local|Simulated receipts, supplier balances and cash, split and credit sales reconciled. Real source documents remain unobserved.|
+|12|Returns and exchanges|Local|Linked corrections, cost and quantity tests passed. Confirm approved settlement paths with finance.|
+|13|Transfers and adjustments|Local|Fixture dispatch, transit, receipt and correction checks. Require custody and stock count evidence for retained workflows.|
+|14|Double entry and cash|Partial|110 synthetic journals balanced. F07 sign-off on accounting treatment, periods, drawers and variance decisions remains open.|
+|15|Receivables and payables|Local|Each fixture ended with BDT 10 customer due and zero supplier due. Verify independent aging and signed cutover totals.|
+|16|Reports|Partial|Synthetic profit, stock and balance sheets reconciled. Verify F09 filters, definitions and exception categories independently.|
+|17|Tax and rounding|Partial|Fixture tax, landed cost and refund examples exercised. Require finance acceptance of discounts, input and output VAT and rounding.|
+|18|Import and export|Failed|P22-08-R1 exposes payment proof and approval notes. Verify role-appropriate output, all statuses, streaming and populated imports after remediation.|
+|19|Uploads|Failed|Direct proof access rejects the owner. Export still contains the normalized image. Review every delivery path and private alias.|
+|20|API authorization|Partial|Local session and permission tests cover scoped routes. Approve external credential lifecycle or keep external access disabled.|
+|21|Webhooks|Partial|Sandbox verification, mismatches and replay tests exist. F02 requires live provider acceptance or enforced exclusions.|
+|22|Recovery|Partial|Local restored data and JPEG hash checked. Require encrypted matched offsite restore, recovery time and cutoff proof and exact-build rollback.|
+|23|PostgreSQL only|Local|Disposable PostgreSQL migration and concurrency tests. The prior 22.9 rehearsal verified local TLS and roles. Recheck on the actual host.|
+|24|cPanel Passenger|Blocked|No staging host. Require P22-09H, real Passenger routing, certificate, proxy, aliases, secret rotation and W005/W021 decisions.|
+|25|Cron|Partial|Eight commands tested on an isolated restore. Confirm actual schedules, missed runs, alerts and delivery recovery.|
+|26|Responsive interface|Partial|Chrome includes narrow views. F13 and F14 still need device, keyboard, accessibility and conditional controls evidence.|
+|27|Bangla and English|Partial|Bilingual navigation and POS validation sampled. Verify remaining messages and both languages with intended operators.|
+|28|Invoices|Partial|Browser outputs and decoding tested. Verify receipts, labels, scanners and physical 58 mm, 80 mm and A4 printouts. F08 excludes fulfillment.|
+|29|Dependencies and licenses|Partial|[Inventory](THIRD_PARTY.md) and local pin checks available. Review advisories, target wheels, notices and distribution rights for the final build.|
+|30|Onboarding and support|Blocked|Synthetic onboarding and ticket workflows exist. No approved customer, staffed escalation drill, owner feedback or acceptance.|
+
+### Commercial authorization
+
+- [ ] Security lead records a passing retest of both export assertions plus independent isolation review. Current result **failed**.
+- [ ] Operations completes the [deployment checklist](PRODUCTION_DEPLOYMENT_CHECKLIST.md) including monitoring, backup and rollback on an authorized target. Currently **blocked**.
+- [ ] Product, finance and integration owners sign accepted scope, settlement evidence and accounting rules. Retained F12 workflows require independent acceptance. Currently **unverified**.
+- [ ] Qualified reviewers approve applicable customer terms, refund, privacy and retention policies, licenses and support commitments. Currently **unverified**.
+- [ ] Obtain separate written pilot authorization after entry approval. Record trading days, exceptions, reconciliation and exit signatures before commercial review. Currently **blocked**.
+
+Use the [upgrade guide](UPGRADE_GUIDE.md), [recovery procedure](RECOVERY.md) and [staging report](PHASE_22_9_STAGING.md) only within an approved change window. Retain the previous release decision. No new version, tag or rollout is approved.
+
+## Historical checklists
+
 ## P22-09 · Local preparation only · NOT READY
 
 - [x] Verify committed source ZIP, checksum, local certificate enforcement, role separation, migrations, collected files and Passenger import. See [local staging rehearsal](PHASE_22_9_STAGING.md).

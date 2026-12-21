@@ -1,5 +1,11 @@
 # SmartHisab ERP commercial release review
 
+P22-10 · 21 December 2026 · **Pilot HOLD · Commercial release NOT READY.** No real customer participation, trading days, owner acceptance or hosted validation. Twelve unresolved parents including seven P0. [Pilot evaluation](PHASE_22_10_PILOT.md).
+
+[Checklist assessment](RELEASE_CHECKLIST.md) includes all 30 areas. No approval or change to release version.
+
+## Prior decisions
+
 **NOT READY** · P22-08 · 21 December 2026 · Application baseline 607f1fa. Of 13 original findings, F08 is resolved by scope, eight are partial (F05, F07, F09, F10, F11, F12, F13, F14) and four blocked (F01, F02, F03, F15). Twelve remain unresolved, including all seven High P0 gates.
 
 **P22-08-R1 · High P0 · Open under F03 and F05.** A synthetic owner export included platform-only payment proof and the internal approval note. Direct proof access correctly returned 403. No cross-business disclosure was demonstrated. Block release until export minimization, status and permission regression tests and independent review. See [22.8 audit](PHASE_22_FINAL_REPORT.md). 69 release checks passed and two confidentiality checks failed. No pilot, deployment, version promotion or release authorization. Reassess after remediation and independent acceptance.

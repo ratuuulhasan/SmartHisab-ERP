@@ -1,5 +1,9 @@
 # Verification strategy
 
+## P22-10
+
+[Simulation and entry assessment](PHASE_22_10_PILOT.md) specifies the four local commands and evidence boundaries. Never perform negative tests on customer accounts.
+
 ## P22-09 staging verification
 
 See the [local staging rehearsal](PHASE_22_9_STAGING.md) for reproducible packaging, runtime checks, negative configuration checks and limits. Use `python scripts/rehearse_staging.py` locally with PostgreSQL utilities and OpenSSL. The rehearsal uses a temporary private cluster. The host-side check `python -m scripts.check_staging --help` describes the required expected values and document root. A successful run cannot approve commercial use or clear failing acceptance gates.

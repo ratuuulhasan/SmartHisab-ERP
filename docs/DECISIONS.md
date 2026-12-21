@@ -1,5 +1,9 @@
 # Decision record
 
+## P22-10 · Pilot entry
+
+Use observed customer results only after approval. Keep PT09 synthetic and record customer outcomes privately. Hold enrollment pending all [entry requirements](pilot/ACCEPTANCE.md).
+
 ## P22-09 · 21 December 2026
 
 Owner selected local preparation only. Retain Python, Django production settings, PostgreSQL verify-full and Passenger without containers. Package from allowlisted committed paths only. Keep artifacts local. Test the extracted application using isolated loopback TLS, synthetic credentials and distinct database roles. The hosted milestone remains blocked. No privacy remediation or new deployment authorization inferred.

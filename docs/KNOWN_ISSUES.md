@@ -1,5 +1,11 @@
 # Open issues
 
+P22-10 · 21 December 2026 · **Pilot HOLD · Commercial release NOT READY.** No real customer participation, trading days, owner acceptance or hosted validation. Twelve unresolved parents including seven P0. [Pilot evaluation](PHASE_22_10_PILOT.md).
+
+P22-10P needs hosted acceptance, independent approvals and separate consent. See [findings](pilot/FINDINGS.md).
+
+## Earlier issues
+
 ## P22-09 · Hosted staging unavailable
 
 The owner confirmed there is no staging host and requested local work only. No cPanel, Passenger process, public certificate, private DNS, mail capture, scheduled job or offsite recovery has been verified on a provider. The [local staging rehearsal](PHASE_22_9_STAGING.md) documents local evidence and infrastructure prerequisites. P22-08-R1 still fails both owner payment privacy assertions. Domain warnings W005 and W021 remain.

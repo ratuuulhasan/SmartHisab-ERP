@@ -1,5 +1,9 @@
 # SmartHisab ERP controlled pilot plan
 
+## Phase 22.10 · Entry on hold
+
+See the [current evaluation](PHASE_22_10_PILOT.md) and blank [Bangla store record](pilot/STORE_RECORD.md). Use only a private copy after approval. PT09 uses synthetic data exclusively. The following earlier proposal is subject to current entry gates.
+
 14 December 2026 · P20-01 · **HOLD — no customer enrollment or live posting authorized**
 
 This is a proposed protocol. No customer has tested this pilot. The inspected application baseline is d65ce49. Record the exact candidate separately before approval. Phase 19 evidence was unavailable in the repository. No intervening sign-off is assumed.
