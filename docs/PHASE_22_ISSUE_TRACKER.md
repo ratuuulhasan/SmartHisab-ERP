@@ -1,5 +1,13 @@
 # Phase 22 issue tracker
 
+**NOT READY** · P22-08 · 21 December 2026 · Application baseline 607f1fa. Of 13 original findings, F08 is resolved by scope, eight are partial (F05, F07, F09, F10, F11, F12, F13, F14) and four blocked (F01, F02, F03, F15). Twelve remain unresolved, including all seven High P0 gates.
+
+PostgreSQL regression passed 280 tests in 615.62 s. Chrome passed 25 scenarios. Separate release gates failed with 69 passed and 2 failed in 206.67 s. No migration drift. W005 and W021 remain.
+
+**P22-08-R1 · High P0 · Open under F03 and F05.** A synthetic owner export included platform-only payment proof and the internal approval note. Direct proof access correctly returned 403. No cross-business disclosure was demonstrated. Block release until export minimization, status and permission regression tests and independent review. See [22.8 audit](PHASE_22_FINAL_REPORT.md). Stop at Phase 22.8. Next remediation task P22-08-R1 requires separate scope. No production deployment, pilot or commercial approval.
+
+## Historical checkpoint · 22.7
+
 P22-07 · 21 December 2026 · **Local regression complete. Commercial release NOT READY.** [Phase 22.7 regression report](PHASE_22_7_REGRESSION.md). PostgreSQL passed 280 tests in 672.06 s, including the five new cases. The separate accounting run passed 24 tests with migration round trip. Chrome passed 25 scenarios. No migration drift. W005 and W021 remain.
 
 P22-07-R1 · Low · Fixed and verified the monthly sales target filter overflow at December 9999. F08 stays resolved by scope, eight findings remain partial and four blocked. Twelve unresolved including seven P0. No external approval or pilot. Hold at 22.7.
@@ -44,11 +52,13 @@ The [Phase 21 register](FINAL_KNOWN_ISSUES.md) supplies the original wording and
 12. **F12** · HR, CRM and optional industry modules
 13. **F15** · Release governance and pilot
 
-Warehouse, MFA, posting controls and performance have local evidence. F11 needs agreed budgets and authorized staging. Hold at Phase 22.6. Collect external prerequisites early. F01 must precede hosted F03 and F02 verification. F15 remains last regardless of priority. Work one bounded change at a time and attach regression results before closing any item. Separate authorization is required for deployment and pilot activity.
+Warehouse, MFA, posting controls and performance have local evidence. F11 needs agreed budgets and authorized staging. Hold at Phase 22.8. Collect external prerequisites early. F01 must precede hosted F03 and F02 verification. F15 remains last regardless of priority. Work one bounded change at a time and attach regression results before closing any item. Separate authorization is required for deployment and pilot activity.
 
 ## Evidence and acceptance
 
 ### F05 · High P0 · Partial
+
+**22.8 review** · P22-08-R1 High P0 also affects this gate. A separate owner export returned information protected on the operator route. Correct the role boundary and verify hosted session and proxy behavior.
 
 **Original finding** — Branch membership alone does not establish warehouse separation. Privileged MFA, revocation and cache behavior require acceptance
 
@@ -63,6 +73,8 @@ Warehouse, MFA, posting controls and performance have local evidence. F11 needs 
 
 ### F07 · High P0 · Partial
 
+**22.8 review** · Retain finance review for VAT, purchase discounts, tender separation, landed costs, returns and recurring approvals.
+
 **Original finding** — Purchase discounts, input VAT, tender separation, landed costs, partial returns and recurring expense approvals need finance acceptance
 
 - Affected modules — Books, purchasing, payments, POS and returns
@@ -75,6 +87,8 @@ Warehouse, MFA, posting controls and performance have local evidence. F11 needs 
 - P22-04 · [Accounting controls](ACCOUNTING_CONTROLS.md) verified locally. PostgreSQL passed 254 tests in 325.02s, including 24 focused tests also run separately. Chrome passed 24 workflows. Restore, prior-code reads, eight cron commands, Passenger, static assets, HTTPS redirect and log redaction passed locally. No migration drift. Deployment warnings W005 and W021 await domain review. F07 High P0 remains open for finance rules and independent sign-off.
 
 ### F11 · High P0 · Partial
+
+**22.8 review** · Reused measured Phase 22.5 performance as historical context. Hosted budgets and external credential lifecycle remain open.
 
 **Original finding** — No approved capacity or external API credential lifecycle. Large exports and legacy unpaged inventory responses can consume memory
 
@@ -90,6 +104,8 @@ Warehouse, MFA, posting controls and performance have local evidence. F11 needs 
 
 ### F01 · High P0 · Blocked
 
+**22.8 review** · Local configuration checks cannot close hosted TLS, mail, approval and monitoring requirements.
+
 **Original finding** — No verified production hosting, proxy, recovery communications, canonical offers or qualified legal review
 
 - Affected modules — Passenger, deployment, public CMS and recovery
@@ -101,6 +117,8 @@ Warehouse, MFA, posting controls and performance have local evidence. F11 needs 
 - Test evidence — Recovery verified Passenger, redirects and eight cron commands locally. W005 and W021 remain.
 
 ### F03 · High P0 · Blocked
+
+**22.8 review** · P22-08-R1 High P0 failed. Owner JSON exposed the normalized payment proof and internal approval note. The two expired ticket export checks passed. Review the [114-model inventory](PHASE_22_EXPORT_INVENTORY.csv) and require matched recovery evidence.
 
 **Original finding** — Workspace export is incomplete. Database-only recovery omits matched private media
 
@@ -114,6 +132,8 @@ Warehouse, MFA, posting controls and performance have local evidence. F11 needs 
 
 ### F02 · High P0 · Blocked
 
+**22.8 review** · Provider simulations remain disabled in production. No live settlement or merchant acceptance evidence was supplied.
+
 **Original finding** — No real settlement or verified provider round trips. Native bKash and Nagad adapters absent
 
 - Affected modules — Billing, payments, WooCommerce and courier
@@ -125,6 +145,8 @@ Warehouse, MFA, posting controls and performance have local evidence. F11 needs 
 - Test evidence — Manual checkout, sandbox and integration suites exist. Live settlement evidence is absent.
 
 ### F09 · Medium P1 · Partial
+
+**22.8 review** · Operational reporting now covers supplier grouping, sales by employee and inventory aging. Dated source reconciliation, expiry categories and independent definitions remain open.
 
 **Original finding** — Margin, due and expense views, supplier grouping, stock aging, dead stock and employee reports incomplete
 
@@ -138,6 +160,8 @@ Warehouse, MFA, posting controls and performance have local evidence. F11 needs 
 
 ### F10 · Medium P1 · Partial
 
+**22.8 review** · Queue health and correlation exist. Verify live alerts, retention and representative capacity.
+
 **Original finding** — Alert delivery, consistent audit outcomes and correlation, job recovery and analytics scale unverified
 
 - Affected modules — Scheduled jobs, audit and analytics
@@ -149,6 +173,8 @@ Warehouse, MFA, posting controls and performance have local evidence. F11 needs 
 - Test evidence — Local log redaction and cron checks passed. External alerts and recovery under backlog remain unverified.
 
 ### F13 · Medium P1 · Partial
+
+**22.8 review** · 25 Chrome scenarios passed. Real devices and printouts, translation coverage and other browsers remain unverified.
 
 **Original finding** — BDT and Asia/Dhaka scope, partial translated validation, no physical printer, scanner or full browser matrix approval
 
@@ -162,6 +188,8 @@ Warehouse, MFA, posting controls and performance have local evidence. F11 needs 
 
 ### F14 · Medium P1 · Partial
 
+**22.8 review** · All 1,359 inventory rows matched across 78 source files. Exhaustive action and role coverage remains unverified.
+
 **Original finding** — All conditional controls and mutations have not been exhaustively exercised
 
 - Affected modules — Public, tenant and platform UI
@@ -173,6 +201,8 @@ Warehouse, MFA, posting controls and performance have local evidence. F11 needs 
 - Test evidence — Chrome evidence is selective. No exhaustive control matrix found.
 
 ### F08 · Medium P2 · Resolved by scope
+
+**22.8 review** · Scope closure reaffirmed for orders and invoicing only. The owner excluded shipment and delivery. Reopen before advertising fulfillment.
 
 **Original finding** — Invoicing is not proof of shipment. Packing, dispatch, fees and tracking are incomplete
 
@@ -186,6 +216,8 @@ Warehouse, MFA, posting controls and performance have local evidence. F11 needs 
 
 ### F12 · Medium P2 · Partial
 
+**22.8 review** · Workforce, payroll and production have local fixtures. Require independent HR, cost, liability and correction acceptance.
+
 **Original finding** — Employee profiles, targets, attendance and segmentation incomplete. Manufacturing and payroll not accepted
 
 - Affected modules — HR, CRM and optional industry modules
@@ -197,6 +229,8 @@ Warehouse, MFA, posting controls and performance have local evidence. F11 needs 
 - Test evidence — tests/test_staff_production.py exercises local payroll and stock reconciliation. Independent acceptance remains pending.
 
 ### F15 · High P0 · Blocked
+
+**22.8 review** · Pilot register remains on hold. Local payment export acceptance failed and independent signatures are missing.
 
 **Original finding** — No independent release signatures or real pilot acceptance
 
@@ -212,4 +246,4 @@ Warehouse, MFA, posting controls and performance have local evidence. F11 needs 
 
 P16-08 now follows the owner-approved [warehouse matrix](WAREHOUSE_ACCESS.md). Rehearse on authorized staging before release. Use two businesses, two branches and two warehouses in one branch. Check allowed and denied list, detail, stock availability, checkout, purchase, return, count, adjustment and transfer paths. Repeat after grant revocation for HTML, APIs, reports, print, exports and queued jobs. Confirm denied writes leave balances, journals and stock unchanged. Preserve subscription and branch checks. See apps/tenants/models.py, apps/trading/views.py, apps/trading/services.py, apps/corrections/services.py and tests/test_tenants.py.
 
-PostgreSQL remains the repository baseline. The Phase 22 brief also mentions MySQL. No MySQL compatibility is assumed or verified. Resolve that discrepancy before changing database scope.
+The owner confirmed PostgreSQL only. All Phase 22.8 database checks used disposable local PostgreSQL clusters.

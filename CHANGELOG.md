@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-21 · P22-08 · Unreleased
+
+Reaudited all 13 original findings. Added a metadata-only export inventory and four synthetic acceptance checks to the release gate. Two checks exposed a payment proof and approval note privacy issue in the owner export. PostgreSQL regression passed 280 tests in 615.62 s. Chrome passed 25 scenarios. Separate release gates failed with 69 passed and 2 failed in 206.67 s. No migration drift. W005 and W021 remain. No application or database change. [Readiness decision](docs/PHASE_22_FINAL_REPORT.md) remains NOT READY.
+
 ## 2026-12-21 · P22-07 · Unreleased
 
 Fixed the December 9999 target report overflow. Added PostgreSQL tests for competing POS and production requests, duplicate production batches and interrupted payroll postings. [Regression results](docs/PHASE_22_7_REGRESSION.md) cover 280 pytest cases and 25 Chrome checks. No migration or commercial approval.

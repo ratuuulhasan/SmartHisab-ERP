@@ -1,5 +1,9 @@
 # Verification strategy
 
+## P22-08 acceptance boundary
+
+Run `python scripts/check_postgres.py --release-gates` in addition to the normal PostgreSQL audit and Chrome checks. This command explicitly collects tests/phase22_acceptance.py with the existing focused suites. A nonzero result blocks acceptance. The four cases cover normalized proof, approval notes and expired owner ticket export with both policy values. Do not combine overlapping suite counts. See [22.8 results](PHASE_22_FINAL_REPORT.md).
+
 ## Phase 22.7
 
 Use `python scripts/check_postgres.py --regression` to run the five targeted tests on a disposable database. The race tests check separate PostgreSQL backend PIDs and the financial effect of the winning transaction. Run `python scripts/check_postgres.py --accounting` separately for the reversible guard migration. See [regression report](PHASE_22_7_REGRESSION.md) for comprehensive commands and results.

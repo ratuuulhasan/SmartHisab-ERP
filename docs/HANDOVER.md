@@ -1,4 +1,16 @@
-# Engineering handover · Phase 22.7 · 2026-12-21
+# Engineering handover · Phase 22.8 · 2026-12-21
+
+**NOT READY** · P22-08 · 21 December 2026 · Application baseline 607f1fa. Of 13 original findings, F08 is resolved by scope, eight are partial (F05, F07, F09, F10, F11, F12, F13, F14) and four blocked (F01, F02, F03, F15). Twelve remain unresolved, including all seven High P0 gates.
+
+PostgreSQL regression passed 280 tests in 615.62 s. Chrome passed 25 scenarios. Separate release gates failed with 69 passed and 2 failed in 206.67 s. No migration drift. W005 and W021 remain.
+
+**P22-08-R1 · High P0 · Open under F03 and F05.** A synthetic owner export included platform-only payment proof and the internal approval note. Direct proof access correctly returned 403. No cross-business disclosure was demonstrated. Block release until export minimization, status and permission regression tests and independent review. See [22.8 audit](PHASE_22_FINAL_REPORT.md).
+
+Reproduce from the project virtual environment with `python scripts/check_postgres.py --release-gates`. The two failing assertions are in tests/phase22_acceptance.py, explicitly collected by scripts/check_postgres.py. Compare apps/subscriptions/portability.py, the audited proof view, docs/SECURITY.md and the status-specific guidance in docs/MANUAL_CHECKOUT.md. Require owner-visible rejection reasons and valid invoices and receipts to survive any future redaction. Recheck streamed and buffered exports, owner and unrelated business access and all payment states.
+
+Run `python scripts/check_postgres.py --audit --rollback` and `python scripts/check_browser.py` with CHROME_BIN configured as separate checks. Review [export metadata](PHASE_22_EXPORT_INVENTORY.csv) before accepting F03. Only test harness, test, report and continuity files changed. No migration, application patch or demo restart. Stop at Phase 22.8. Next remediation task P22-08-R1 requires separate scope. No production deployment, pilot or commercial approval.
+
+## Prior handover · 22.7
 
 P22-07 · 21 December 2026 · **Local regression complete. Commercial release NOT READY.** [Phase 22.7 regression report](PHASE_22_7_REGRESSION.md). PostgreSQL passed 280 tests in 672.06 s, including the five new cases. The separate accounting run passed 24 tests with migration round trip. Chrome passed 25 scenarios. No migration drift. W005 and W021 remain.
 

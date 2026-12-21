@@ -1,5 +1,7 @@
 # Phase 22.6 review and operating notes
 
+> **Superseded export guidance.** **P22-08-R1 · High P0 · Open under F03 and F05.** A synthetic owner export included platform-only payment proof and the internal approval note. Direct proof access correctly returned 403. No cross-business disclosure was demonstrated. Block release until export minimization, status and permission regression tests and independent review. See [22.8 audit](PHASE_22_FINAL_REPORT.md).
+
 21 December 2026 · Base b8d4ea9 · **NOT READY**
 
 Recovered the uncommitted 22.6 work on top of 22.5. The interrupted draft had registration, portability, integration, reporting and localization changes and unfinished workforce and production work. Continued with F12, database guards, concurrency, regressions and verification. Earlier 22.2 through 22.5 evidence remains historical. The [tracker](PHASE_22_ISSUE_TRACKER.md) preserves original findings and required sign-offs.

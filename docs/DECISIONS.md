@@ -1,5 +1,9 @@
 # Decision record
 
+## P22-08 · 21 December 2026
+
+Evaluate the original 13 against the 15-item register with F04 and F06 outside the count. Keep F08 limited to orders and invoicing. Treat platform-only approval evidence in an owner export as a failed authorization control under existing F03 and F05. Keep the independent release checks in the explicit --release-gates run and report failures separately from ordinary regression. Hold commercial release, deployment and pilot.
+
 ## P22-07 · 21 December 2026
 
 The owner confirmed PostgreSQL only. Use independent PostgreSQL connections for concurrency checks. Keep the calendar correction limited to monthly target reporting and preserve all existing posting rules and permissions. No new package, migration, deployment or release approval.

@@ -1,5 +1,11 @@
 # Phase 18 security and reliability audit
 
+## Phase 22.8 update
+
+**P22-08-R1 · High P0 · Open under F03 and F05.** A synthetic owner export included platform-only payment proof and the internal approval note. Direct proof access correctly returned 403. No cross-business disclosure was demonstrated. Block release until export minimization, status and permission regression tests and independent review. See [22.8 audit](PHASE_22_FINAL_REPORT.md).
+
+## Previous security evidence
+
 ## Subsequent local controls
 
 [Phase 22.6 evidence](PHASE_22_6_EVIDENCE.md) covers trusted peers, enrollment approval, restricted provider simulations, export boundaries and operation permissions. Original audit remains historical. Independent hosted review is outstanding.

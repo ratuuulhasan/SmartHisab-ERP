@@ -1,5 +1,15 @@
 # SmartHisab ERP commercial release checklist · 2026-12-21
 
+## Phase 22.8 · NOT READY
+
+**P22-08-R1 · High P0 · Open under F03 and F05.** A synthetic owner export included platform-only payment proof and the internal approval note. Direct proof access correctly returned 403. No cross-business disclosure was demonstrated. Block release until export minimization, status and permission regression tests and independent review. See [22.8 audit](PHASE_22_FINAL_REPORT.md).
+
+- [ ] Resolve the two payment export failures. Run all release gates, broader regression and browser checks on the corrected candidate.
+- [ ] Verify independent security and accounting review, hosting, recovery, providers, support readiness and operational budgets.
+- [ ] Obtain separate authorization and documented customer acceptance before seeking commercial release.
+
+## Earlier checklists
+
 **NOT READY** · 21 December 2026 · P22-06 · [Evidence and remaining gates](PHASE_22_6_EVIDENCE.md). F08 resolved by approved scope. Eight partial findings (F05, F07, F11, F09, F10, F13, F14, F12) and four externally blocked (F01, F03, F02, F15) leave 12 unresolved including all seven P0.
 
 - [ ] Obtain signed security, accounting, operations, legal and hosting acceptance.

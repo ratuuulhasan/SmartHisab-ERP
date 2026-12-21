@@ -1,0 +1,115 @@
+Model,JSON v2 tables,Lookup or ownership signal,Field count,Omitted concrete fields
+accounting.AccountDetail,Projected,business_id,6,
+accounting.BankMatch,Projected,business_id,7,
+accounting.FiscalYear,Projected,business_id,5,
+accounting.Memo,Projected,business_id,4,
+accounting.Period,Projected,business_id,6,
+accounting.Statement,Projected,business_id,8,digest key
+authentication.AuthAttempt,Excluded,,0,All
+authentication.Factor,Excluded,,0,All
+authentication.FactorEvent,Excluded,,0,All
+authentication.FactorPolicy,Excluded,business_id present,0,All
+authentication.User,Excluded,,0,All
+catalogue.Attribute,Projected,business_id,3,
+catalogue.Brand,Projected,business_id,3,
+catalogue.Category,Projected,business_id,3,
+catalogue.Component,Projected,business_id,5,
+catalogue.Option,Projected,business_id,4,
+catalogue.PriceGroup,Projected,business_id,3,
+catalogue.PriceRule,Projected,business_id,9,
+catalogue.Product,Projected,business_id,8,
+catalogue.ProductImage,Projected,business_id,5,
+catalogue.ProductImport,Projected,business_id,8,errors rows
+catalogue.Selection,Projected,business_id,4,
+catalogue.Unit,Projected,business_id,6,
+catalogue.Variant,Projected,business_id,9,
+corrections.Action,Projected,business_id,8,digest key
+corrections.Request,Projected,business_id,11,
+corrections.ReturnLine,Projected,business_id,10,
+corrections.Settlement,Projected,business_id,10,
+engagement.Benefit,Projected,business_id,12,
+engagement.CommissionRule,Projected,business_id,5,
+engagement.ConsentEvent,Projected,business_id,10,
+engagement.CustomerGroup,Projected,business_id,4,
+engagement.Delivery,Projected,business_id,12,key
+engagement.FollowUp,Projected,business_id,8,
+engagement.GiftCard,Projected,business_id,3,digest
+engagement.Lead,Projected,business_id,6,
+engagement.Listing,Projected,business_id,7,
+engagement.MessageTemplate,Projected,business_id,6,
+engagement.Profile,Projected,business_id,11,
+engagement.Promotion,Projected,business_id,9,
+engagement.Publication,Projected,business_id,6,token
+engagement.RewardRule,Projected,business_id,5,
+industry.CaseEvent,Projected,case__branch__business_id,6,
+industry.CommandLog,Projected,branch__business_id,6,digest key
+industry.DiningTable,Projected,branch__business_id,3,
+industry.Employee,Projected,branch__business_id,4,
+industry.Identity,Projected,business_id,6,
+industry.Payroll,Projected,employee__branch__business_id,12,
+industry.ProductionRun,Projected,recipe__branch__business_id,4,
+industry.Recipe,Projected,branch__business_id,5,
+industry.SalesTarget,Projected,employee__branch__business_id,4,
+industry.ServiceCase,Projected,branch__business_id,7,
+industry.Settings,Projected,business_id,4,
+industry.Ticket,Projected,table__branch__business_id,5,
+industry.TicketLine,Projected,ticket__table__branch__business_id,5,
+industry.Trace,Projected,identity__business_id,7,
+industry.Tracking,Projected,variant__business_id,4,
+industry.Workday,Projected,employee__branch__business_id,4,
+integrations.Connection,Projected,branch__business_id,5,public_id
+integrations.Job,Projected,connection__branch__business_id,7,detail key lease payload
+integrations.Mapping,Projected,connection__branch__business_id,5,snapshot
+integrations.MockObject,Excluded,,0,All
+onboarding.Progress,Projected,business_id,10,
+pos.ProductTax,Projected,business_id,5,
+pos.Receipt,Projected,business_id,11,
+pos.Register,Projected,business_id,5,
+pos.SavedCart,Projected,business_id,10,
+pos.Shift,Projected,business_id,9,
+pos.VarianceApproval,Projected,business_id,6,
+signup.Application,Excluded,business_id present,0,All
+signup.DemoBusiness,Excluded,,0,All
+signup.DemoSale,Excluded,,0,All
+signup.Offer,Excluded,,0,All
+signup.Referral,Excluded,,0,All
+signup.SalesLead,Excluded,,0,All
+signup.SalesNote,Excluded,,0,All
+subscriptions.Account,Projected,business_id,7,
+subscriptions.Announcement,Excluded,,0,All
+subscriptions.BillingProfile,Projected,business_id,5,
+subscriptions.ConfirmedRefund,Projected,payment__invoice__business_id,6,
+subscriptions.Coupon,Excluded,,0,All
+subscriptions.Coverage,Projected,business_id,6,
+subscriptions.Edition,Excluded,,0,All
+subscriptions.Event,Excluded,business_id present,0,All
+subscriptions.ExpiryNotice,Excluded,,0,All
+subscriptions.Invoice,Projected,business_id,16,key
+subscriptions.MeterEvent,Projected,business_id,5,key
+subscriptions.Package,Excluded,,0,All
+subscriptions.Payment,Projected,invoice__business_id,12,evidence_hash
+subscriptions.PlatformSettings,Excluded,,0,All
+subscriptions.Price,Excluded,,0,All
+subscriptions.Reply,Projected,ticket__business_id,7,
+subscriptions.SandboxAttempt,Excluded,,0,All
+subscriptions.SandboxEvent,Excluded,,0,All
+subscriptions.SupportGrant,Excluded,business_id present,0,All
+subscriptions.Ticket,Projected,business_id,6,
+tenants.AccessEvent,Projected,business_id,6,
+tenants.Branch,Projected,business_id,3,
+tenants.BranchAccess,Projected,business_id,4,
+tenants.Business,Projected,pk,4,
+tenants.Membership,Projected,business_id,5,
+tenants.Role,Projected,business_id,4,
+tenants.Warehouse,Projected,business_id,4,
+tenants.WarehouseAccess,Projected,business_id,5,
+trading.Balance,Projected,business_id,6,
+trading.Contact,Projected,business_id,8,
+trading.ControlAccount,Projected,business_id,4,
+trading.Document,Projected,business_id,13,digest key
+trading.JournalTransfer,Projected,business_id,6,
+trading.Movement,Projected,business_id,9,
+trading.OrderLine,Projected,business_id,6,
+trading.PostingEvent,Projected,business_id,4,
+website.Entry,Excluded,,0,All
+website.Revision,Excluded,,0,All
