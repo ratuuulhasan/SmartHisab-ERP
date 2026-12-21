@@ -15,7 +15,8 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 |UI-15|completed|Verified contact directory, branch dues, ledger filters, invoice selection and payment navigation locally.|
 |UI-16|completed|Money overview, cash and bank history, entry forms and reconciliation guidance verified locally.|
 |UI-17|completed|Bilingual reporting, scope-preserving navigation, financial highlights and help verified locally.|
-|UI-18|pending|Proposed platform administration workspace. Await instruction.|
+|UI-18|completed locally|Verified bilingual operator dashboard, business directory, payment review, support, analytics and confirmations.|
+|UI-19|pending|Proposed staff workspace and role-based navigation improvements. Await instruction.|
 |UI-11|completed|Bilingual POS controls, touch and keyboard checkout, permission and receipt regression. Images and wallet accounting require separate backend work.|
 |UI-10|completed locally|Branch dashboard, warehouse limits, net best sellers and 30-day expiry. See PROGRESS.md. Search, POS thumbnails and tenders remain separate.|
 |P22-10|completed|Assess pilot entry, document rehearsal and evaluate all 30 commercial areas. See PHASE_22_10_PILOT.md.|

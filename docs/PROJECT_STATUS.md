@@ -1,5 +1,7 @@
 # Project status · 2026-12-21
 
+UI-18 verified locally · Platform dashboard, business directory, payment decisions, subscription analytics and ticket navigation. Final disposable PostgreSQL --operator-ui suite passed 42 tests in 137.85s. Chrome passed 39 checkpoints including MFA, Bangla business search, cancellation dismissal, settlement, support and analytics. Tested responsive widths of 320, 390, 768 and 1366 px. Django system check, 97 template compiles and Node syntax checks passed. No migrations or deployment. Real settlement, hosting and commercial acceptance remain separate. UI-19 staff and role workspaces proposed.
+
 UI-17 completed locally · All 17 report types rendered on PostgreSQL. 47 tests passed (52.18s) and 38 Chrome checkpoints passed, including help, dates, trial balance, scoped export link and viewport checks at 320, 390, 768 and 1366 px. Django checks, 97 templates and Node syntax checks passed. No migration. Commercial gates unchanged. UI-18 platform administration proposed.
 
 UI-16 · `python scripts/check_postgres.py --money-ui` passed 46 tests in 47.54 s including balances, reversals, transfer replay, bank reconciliation and access controls. `python scripts/check_browser.py` passed 37 Chrome checkpoints including money filters, Bangla transfer direction and bank matching form. Django startup, 96 template compiles, scoped requests and JS syntax passed. No migration or deployment. UI-17 proposed only. Release holds remain.

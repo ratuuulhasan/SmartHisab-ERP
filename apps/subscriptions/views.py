@@ -12,13 +12,14 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
+from apps.accounting.templatetags.books_ui import ui
 from apps.authentication.models import User
 from apps.tenants.models import Business
 from apps.tenants.services import open_business
 from . import analytics, billing, forms, portal, support
 from .gateways import available
 from .models import (Account, Announcement, Coupon, Edition, Event, Invoice, Payment, PlatformSettings,
-                     ConfirmedRefund, Reply, SupportGrant, Ticket)
+                     ConfirmedRefund, Coverage, Reply, SupportGrant, Ticket)
 from .policy import audit, policy, require_access, usage
 
 
@@ -52,8 +53,14 @@ def edit_form(request, title, form, save, success, *, portal=False):
 @platform
 @never_cache
 def dashboard(request):
-    states, _, _ = analytics.snapshot(request.user, timezone.now())
-    rows = Business.objects.order_by("name", "pk")
+    now = timezone.now()
+    states, _, _ = analytics.snapshot(request.user, now)
+    latest = Coverage.objects.filter(starts__lte=now).select_related("edition__package").order_by("-starts", "-pk")[:1]
+    rows = Business.objects.select_related("owner").prefetch_related(
+        Prefetch("coverage_set", queryset=latest, to_attr="latest_terms")
+    ).order_by("name", "pk")
+    pending = Payment.objects.filter(status="pending")
+    tickets = Ticket.objects.filter(closed=False)
     search = request.GET.get("q", "").strip()
     if search:
         rows = rows.filter(name__icontains=search)
@@ -61,10 +68,11 @@ def dashboard(request):
     return render(request, "subscriptions/platform.html", {
         "businesses": Paginator(rows, 30).get_page(request.GET.get("page")), "search": search,
         "business_count": sum(states.values()), "states": [{"state": k, "total": v} for k, v in sorted(states.items())],
-        "receipts": receipts, "payments": Payment.objects.filter(status="pending").defer("evidence").select_related("invoice__business").order_by("pk")[:50],
+        "pending_count": pending.count(), "ticket_count": tickets.count(),
+        "receipts": receipts, "payments": pending.defer("evidence").select_related("invoice__business").order_by("pk")[:50],
         "editions": Edition.objects.filter(sellable=True).select_related("package").prefetch_related("price_set"),
         "events": Event.objects.select_related("actor", "business").order_by("-pk")[:30],
-        "tickets": Ticket.objects.filter(closed=False).select_related("business").order_by("pk")[:50],
+        "tickets": tickets.select_related("business").order_by("pk")[:50],
         "coupons": Coupon.objects.filter(ends__gt=timezone.now()).order_by("code"),
     })
 
@@ -125,6 +133,9 @@ def business_action(request, pk, action):
 def verify(request, pk):
     payment = get_object_or_404(Payment.objects.defer("evidence").select_related("invoice__business"), pk=pk)
     form = forms.VerificationForm(request.POST if request.method == "POST" else None)
+    # Translate displayed choices only. Validation still uses the original decision codes.
+    decision = form.fields["decision"]
+    decision.widget.choices = [(value, ui(label)) for value, label in decision.choices]
     if form.is_valid():
         try:
             billing.review(request.user, pk, form.cleaned_data["decision"] == "approve", form.cleaned_data["reason"])

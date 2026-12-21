@@ -1,18 +1,87 @@
-{% extends "subscriptions/operator.html" %}{% block title %}Platform administration{% endblock %}{% block content %}
-<div class="operator-head"><p class="eyebrow">SmartHisab ERP</p><h1>{% if language == 'bn' %}প্ল্যাটফর্ম পরিচালনা{% else %}Platform administration{% endif %}</h1><p>{% if language == 'bn' %}ব্যবসা খুঁজুন। অনুমতি বদলানোর আগে পেমেন্ট যাচাই করুন।{% else %}Find a business or review a payment before changing access.{% endif %}</p></div><nav><a href="{% url 'platform:configure' 'business' %}">{% if language == 'bn' %}ব্যবসা নিবন্ধন করুন{% else %}Register business{% endif %}</a>
-<a href="{% url 'platform:sandbox' %}">Sandbox reconciliation</a>
-<a href="{% url 'platform:configure' 'plan' %}">{% if language == 'bn' %}প্যাকেজ প্রকাশ করুন{% else %}Publish package{% endif %}</a><a href="{% url 'platform:configure' 'coupon' %}">{% if language == 'bn' %}কুপন তৈরি করুন{% else %}Create coupon{% endif %}</a>
-<a href="{% url 'platform:configure' 'announcement' %}">{% if language == 'bn' %}ঘোষণা দিন{% else %}Post announcement{% endif %}</a><a href="{% url 'platform:configure' 'settings' %}">{% if language == 'bn' %}প্ল্যাটফর্ম সেটিংস{% else %}Platform settings{% endif %}</a></nav>
-<section><h2>{% if language == 'bn' %}সাবস্ক্রিপশন{% else %}Subscriptions{% endif %}</h2><div class="operator-grid"><div><strong>{{ business_count }}</strong> {% if language == 'bn' %}নিবন্ধিত ব্যবসা{% else %}registered businesses{% endif %}</div>{% for row in states %}<div><strong>{{ row.total }}</strong>{{ row.state|capfirst }}</div>{% endfor %}</div>
-<h3>{% if language == 'bn' %}যাচাই করা আদায়{% else %}Verified collections{% endif %}</h3>{% for row in receipts %}<p>{{ row.currency }} {{ row.total }}</p>{% empty %}<p>{% if language == 'bn' %}যাচাই করা পেমেন্ট নেই।{% else %}No verified payments.{% endif %}</p>{% endfor %}</section>
-<section id="businesses"><h2>{% if language == 'bn' %}ব্যবসা{% else %}Businesses{% endif %}</h2><form method="get"><label for="q">{% if language == 'bn' %}ব্যবসা খুঁজুন{% else %}Search businesses{% endif %}</label><input id="q" name="q" value="{{ search }}"><button>{% if language == 'bn' %}খুঁজুন{% else %}Search{% endif %}</button></form>
-<ul class="records">{% for b in businesses %}<li><a href="{% url 'platform:business' b.pk %}">{{ b.name }}</a><span class="badge">{% if b.active %}{% if language == 'bn' %}চালু{% else %}Active{% endif %}{% else %}{% if language == 'bn' %}বন্ধ{% else %}Inactive{% endif %}{% endif %}</span></li>{% empty %}<li>{% if language == 'bn' %}কোনো ব্যবসা পাওয়া যায়নি।{% else %}No businesses found.{% endif %}</li>{% endfor %}</ul>
-{% if businesses.has_previous %}<a href="?q={{ search|urlencode }}&amp;page={{ businesses.previous_page_number }}">Previous</a>{% endif %}
-{% if businesses.has_next %}<a href="?q={{ search|urlencode }}&amp;page={{ businesses.next_page_number }}">Next</a>{% endif %}</section>
-<section id="plans"><h2>{% if language == 'bn' %}প্যাকেজ{% else %}Packages{% endif %}</h2>{% for e in editions %}<h3>{{ e }}</h3><p>{{ e.trial_days }} trial days · {{ e.grace_days }} grace days</p>
-<ul>{% for p in e.price_set.all %}<li>{{ p.get_months_display }} · {{ p.amount }} {{ p.currency }}</li>{% endfor %}</ul>
-<p>{{ e.features|join:", " }}</p>{% for k,v in e.limits.items %}<span>{{ k }} · {{ v }} </span>{% endfor %}{% empty %}<p>No packages published.</p>{% endfor %}
-<h3>Active coupons</h3>{% for c in coupons %}<p>{{ c.code }} · {{ c.percent }}% · until {{ c.ends }}</p>{% empty %}<p>No active coupons.</p>{% endfor %}</section>
-<section id="payments"><h2>{% if language == 'bn' %}যাচাইয়ের অপেক্ষায় থাকা পেমেন্ট{% else %}Payments awaiting verification{% endif %}</h2><ul>{% for p in payments %}<li><a href="{% url 'platform:verify' p.pk %}">{{ p.invoice.business.name }} · {{ p.reference }} · {{ p.currency }} {{ p.amount }}</a></li>{% empty %}<li>No pending payments.</li>{% endfor %}</ul></section>
-<section><h2>{% if language == 'bn' %}চলমান সহায়তার অনুরোধ{% else %}Open support tickets{% endif %}</h2>{% for t in tickets %}<p><a href="{% url 'platform:ticket' t.pk %}">{{ t.business.name }} · {{ t.subject }}</a></p>{% empty %}<p>{% if language == 'bn' %}চলমান অনুরোধ নেই।{% else %}No open tickets.{% endif %}</p>{% endfor %}</section>
-<section id="events"><h2>{% if language == 'bn' %}সাম্প্রতিক কাজ{% else %}Recent platform activity{% endif %}</h2><ul>{% for e in events %}<li>{{ e.at }} · {{ e.actor.email|default:"Scheduler" }} · {{ e.action }} · {{ e.detail }}</li>{% empty %}<li>No events yet.</li>{% endfor %}</ul></section>{% endblock %}
+{% extends "subscriptions/operator.html" %}{% load books_ui %}
+{% block title %}{% if language == 'bn' %}প্ল্যাটফর্ম পরিচালনা{% else %}Platform administration{% endif %}{% endblock %}
+{% block content %}
+<header class="operator-head ops-line">
+  <div><span class="eyebrow">SmartHisab ERP</span>
+    <h1>{% if language == 'bn' %}প্ল্যাটফর্ম পরিচালনা{% else %}Platform administration{% endif %}</h1>
+    <p>{% if language == 'bn' %}পেমেন্ট যাচাই করুন, সহায়তার উত্তর দিন বা প্যাকেজ দেখতে ব্যবসা খুঁজুন।{% else %}Review payments, answer requests or find a business to manage its subscription.{% endif %}</p>
+  </div>
+  <a class="btn" href="{% url 'platform:configure' 'business' %}">＋ {% if language == 'bn' %}ব্যবসা নিবন্ধন করুন{% else %}Register business{% endif %}</a>
+</header>
+<nav class="ops-stats" aria-label="{% if language == 'bn' %}প্ল্যাটফর্মের সারাংশ{% else %}Platform totals{% endif %}">
+  <a href="#businesses"><svg class="ico" aria-hidden="true"><use href="#ic-store"/></svg>{% if language == 'bn' %}নিবন্ধিত ব্যবসা{% else %}Registered businesses{% endif %}<strong>{{ business_count }}</strong></a>
+  <a href="#payments"><svg class="ico" aria-hidden="true"><use href="#ic-wallet"/></svg>{% if language == 'bn' %}যাচাই বাকি{% else %}Pending payments{% endif %}<strong>{{ pending_count }}</strong></a>
+  <a href="{% url 'platform:support' %}"><svg class="ico" aria-hidden="true"><use href="#ic-help"/></svg>{% if language == 'bn' %}চলমান সহায়তার অনুরোধ{% else %}Open support tickets{% endif %}<strong>{{ ticket_count }}</strong></a>
+  <a href="{% url 'platform:analytics' %}"><svg class="ico" aria-hidden="true"><use href="#ic-chart"/></svg>{% if language == 'bn' %}যাচাই করা আদায়{% else %}Verified collections{% endif %}
+    {% for row in receipts %}<strong>{{ row.currency }} {{ row.total|floatformat:"2u" }}</strong>{% empty %}<span>{% if language == 'bn' %}যাচাই করা পেমেন্ট নেই।{% else %}No verified payments.{% endif %}</span>{% endfor %}
+    <small>{% if language == 'bn' %}শুরু থেকে, ফেরত বাদ দেওয়ার আগে{% else %}All time, before refunds{% endif %}</small>
+  </a>
+</nav>
+<div class="ops-line ops-status">
+  <b>{% if language == 'bn' %}সাবস্ক্রিপশন{% else %}Subscriptions{% endif %}</b>
+  {% for row in states %}<span>{{ row.state|capfirst|ui }} <b>{{ row.total }}</b></span>{% endfor %}
+  <a href="{% url 'platform:analytics' %}">{% if language == 'bn' %}আদায় দেখুন →{% else %}View revenue →{% endif %}</a>
+</div>
+<section id="businesses">
+  <div class="ops-line">
+    <h2>{% if language == 'bn' %}ব্যবসা{% else %}Businesses{% endif %} · {{ businesses.paginator.count }}</h2>
+    <form method="get" action="#businesses" class="ops-search">
+      <label for="q">{% if language == 'bn' %}ব্যবসার নাম{% else %}Business name{% endif %}</label>
+      <input id="q" type="search" name="q" value="{{ search }}" placeholder="{% if language == 'bn' %}ব্যবসা খুঁজুন{% else %}Search businesses{% endif %}">
+      <button>{% if language == 'bn' %}খুঁজুন{% else %}Search{% endif %}</button>
+      {% if search %}<a href="{% url 'platform:dashboard' %}#businesses">{% if language == 'bn' %}সব দেখুন{% else %}Clear{% endif %}</a>{% endif %}
+    </form>
+  </div>
+  <ul class="ops-directory">
+  {% for b in businesses %}
+    <li>
+      <div><a href="{% url 'platform:business' b.pk %}">{{ b.name }} ↗</a><small>{% if language == 'bn' %}মালিক{% else %}Owner{% endif %} · {{ b.owner.email }}</small></div>
+      <div>{% with term=b.latest_terms.0 %}{% if term %}{{ term.edition }}<small>{% if language == 'bn' %}সর্বশেষ মেয়াদ শেষ{% else %}Latest term ends{% endif %} · {{ term.ends|date:"Y-m-d"|default:"—" }}</small>{% else %}{% if language == 'bn' %}মেয়াদ শুরু হয়নি{% else %}No term started{% endif %}{% endif %}{% endwith %}</div>
+      <span class="ops-pill{% if not b.active %} muted{% endif %}">{% if b.active %}{% if language == 'bn' %}চালু{% else %}Active{% endif %}{% else %}{% if language == 'bn' %}বন্ধ{% else %}Inactive{% endif %}{% endif %}</span>
+    </li>
+  {% empty %}<li>{% if language == 'bn' %}ব্যবসা পাওয়া যায়নি। নাম মিলিয়ে নিন অথবা সব দেখুন।{% else %}No businesses found. Check the name or clear your search.{% endif %}</li>{% endfor %}
+  </ul>
+  {% if businesses.paginator.num_pages > 1 %}<nav>
+    {% if businesses.has_previous %}<a href="{% querystring page=businesses.previous_page_number %}#businesses">{{ "Previous"|ui }}</a>{% endif %}
+    {{ businesses.number }} / {{ businesses.paginator.num_pages }}
+    {% if businesses.has_next %}<a href="{% querystring page=businesses.next_page_number %}#businesses">{{ "Next"|ui }}</a>{% endif %}
+  </nav>{% endif %}
+</section>
+<div class="ops-pair">
+  <section id="payments">
+    <h2>{% if language == 'bn' %}যাচাইয়ের অপেক্ষায় থাকা পেমেন্ট{% else %}Payments awaiting verification{% endif %}</h2>
+    <p>{% if language == 'bn' %}প্রতিটি লেনদেনের নম্বর ব্যাংক বা সেবাদাতার বিবরণীর সঙ্গে মেলান।{% else %}Match each reference with an independent statement.{% endif %}</p>
+    {% if pending_count > 50 %}<small>{% if language == 'bn' %}প্রথম ৫০টি অনুরোধ দেখানো হচ্ছে।{% else %}First 50 pending submissions shown.{% endif %}</small>{% endif %}
+    <ul class="records">{% for p in payments %}<li><a href="{% url 'platform:verify' p.pk %}">{{ p.invoice.business.name }} · {{ p.reference }}</a><b>{{ p.currency }} {{ p.amount }}</b></li>{% empty %}<li>{% if language == 'bn' %}যাচাই করার মতো পেমেন্ট নেই।{% else %}No pending payments.{% endif %}</li>{% endfor %}</ul>
+    <a href="{% url 'platform:sandbox' %}">{% if language == 'bn' %}পরীক্ষামূলক পেমেন্ট মেলান{% else %}Sandbox reconciliation{% endif %} →</a>
+  </section>
+  <section id="requests">
+    <h2>{% if language == 'bn' %}চলমান সহায়তার অনুরোধ{% else %}Open support tickets{% endif %}</h2>
+    {% if ticket_count > 50 %}<small>{% if language == 'bn' %}প্রথম ৫০টি খোলা টিকিট দেখানো হচ্ছে।{% else %}First 50 open tickets shown.{% endif %}</small>{% endif %}
+    <ul class="records">{% for t in tickets %}<li><a href="{% url 'platform:ticket' t.pk %}">{{ t.business.name }} · {{ t.subject }}</a><span class="ops-pill">{{ t.get_priority_display|ui }}</span></li>{% empty %}<li>{% if language == 'bn' %}চলমান অনুরোধ নেই।{% else %}No open tickets.{% endif %}</li>{% endfor %}</ul>
+    <a href="{% url 'platform:support' %}?status=all">{% if language == 'bn' %}সব টিকিট{% else %}All tickets{% endif %} →</a>
+  </section>
+</div>
+<section id="plans">
+  <div class="ops-line"><h2>{% if language == 'bn' %}প্যাকেজ{% else %}Packages{% endif %}</h2>
+    <nav><a href="{% url 'platform:configure' 'plan' %}">＋ {% if language == 'bn' %}প্যাকেজ প্রকাশ করুন{% else %}Publish package{% endif %}</a>
+    <a href="{% url 'platform:configure' 'coupon' %}">＋ {% if language == 'bn' %}কুপন তৈরি করুন{% else %}Create coupon{% endif %}</a></nav>
+  </div>
+  <div class="ops-plans">{% for e in editions %}<div>
+    <h3>{{ e }}</h3>
+    <small>{% if language == 'bn' %}পরীক্ষার দিন{% else %}Trial days{% endif %} · {{ e.trial_days }} / {% if language == 'bn' %}অতিরিক্ত দিন{% else %}Grace days{% endif %} · {{ e.grace_days }}</small>
+    {% for p in e.price_set.all %}<p>{{ p.get_months_display|ui }} · <b>{{ p.amount }} {{ p.currency }}</b>{% if p.setup_fee %}<small>{% if language == 'bn' %}শুরুর ফি{% else %}Setup fee{% endif %} · {{ p.setup_fee }} {{ p.currency }}</small>{% endif %}</p>{% endfor %}
+    <details><summary>{% if language == 'bn' %}সুবিধা ও সীমা{% else %}Features and limits{% endif %}</summary><p>{{ e.features|join:", " }}</p>
+    {% for k,v in e.limits.items %}<div>{{ k }} · {{ v }}</div>{% endfor %}</details>
+  </div>{% empty %}<p>{% if language == 'bn' %}কোনো প্যাকেজ প্রকাশ করা হয়নি।{% else %}No packages published.{% endif %}</p>{% endfor %}</div>
+  <h3>{% if language == 'bn' %}চালু কুপন{% else %}Active coupons{% endif %}</h3>
+  {% for c in coupons %}<p>{{ c.code }} · {{ c.percent }}% · {% if language == 'bn' %}শেষ তারিখ{% else %}Until{% endif %} {{ c.ends }}</p>{% empty %}<p>{% if language == 'bn' %}চালু কুপন নেই।{% else %}No active coupons.{% endif %}</p>{% endfor %}
+</section>
+<section id="events">
+  <div class="ops-line"><h2>{% if language == 'bn' %}সাম্প্রতিক কাজ{% else %}Recent platform activity{% endif %}</h2>
+    <nav><a href="{% url 'platform:configure' 'announcement' %}">{% if language == 'bn' %}ঘোষণা দিন{% else %}Post announcement{% endif %}</a>
+    <a href="{% url 'platform:configure' 'settings' %}">{% if language == 'bn' %}প্ল্যাটফর্ম সেটিংস{% else %}Platform settings{% endif %}</a></nav>
+  </div>
+  <ul class="records">{% for e in events %}<li><time>{{ e.at }}</time><span>{% if e.actor %}{{ e.actor.email }}{% else %}{% if language == 'bn' %}স্বয়ংক্রিয় কাজ{% else %}Scheduler{% endif %}{% endif %}</span><b>{{ e.action }}</b><span>{{ e.detail }}</span></li>{% empty %}<li>{% if language == 'bn' %}এখনও কোনো কাজ নথিভুক্ত হয়নি।{% else %}No events yet.{% endif %}</li>{% endfor %}</ul>
+</section>
+{% endblock %}

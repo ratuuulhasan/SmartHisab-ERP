@@ -59,6 +59,11 @@ def test_statement_review_and_documents(client):
     with pytest.raises(PermissionDenied):
         billing.review(user, payment.pk, True, "Self")
     verified_session(client, admin)
+    client.post("/language/setlang/", {"language": "bn", "next": review})
+    screen = client.get(review).content.decode()
+    assert 'value="approve">পেমেন্ট অনুমোদন করুন' in screen
+    assert 'value="reject">পেমেন্ট বাতিল করুন' in screen
+    client.post("/language/setlang/", {"language": "en", "next": review})
     response = client.get(image)
     assert response.content.startswith(b"\x89PNG") and "no-store" in response["Cache-Control"]
     for _ in range(2):

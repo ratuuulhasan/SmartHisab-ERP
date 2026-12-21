@@ -209,7 +209,9 @@ def test_platform_access_business_status_and_trial(client):
     assert client.post(f"/platform/business/{shop.pk}/suspend/").status_code == 403
     verified_session(client, admin)
     assert client.get("/platform/").status_code == 200
-    assert client.get(f"/platform/business/{shop.pk}/").status_code == 200
+    detail = client.get(f"/platform/business/{shop.pk}/")
+    assert detail.status_code == 200
+    assert b"data-confirm" in detail.content and b"Cancel subscription" in detail.content
     for action, state in [("suspend", "suspended"), ("activate", "trial"), ("cancel", "cancelled")]:
         assert client.post(f"/platform/business/{shop.pk}/{action}/").status_code == 302
         shop.refresh_from_db()
@@ -248,3 +250,24 @@ def test_postgres_concurrent_commands(race):
         assert sum(result) == 1 and Branch.objects.filter(business=shop).count() == 1
     else:
         assert all(result) and Coverage.objects.filter(kind="paid").count() == 1
+
+
+def test_operator_directory_and_limits(client):
+    from apps.subscriptions.models import Ticket
+
+    admin, user, shop, edition = make_shop()
+    select(client, user, shop)
+    assert client.get("/platform/?q=Merchant").status_code == 403
+    verified_session(client, admin)
+    Ticket.objects.bulk_create([Ticket(business=shop, subject=f"Request {n}") for n in range(51)])
+    response = client.get("/platform/", {"q": "  merCH  "})
+    assert response.status_code == 200
+    assert response.context["ticket_count"] == 51 and len(response.context["tickets"]) == 50
+    assert response.context["pending_count"] == 0
+    assert response.context["businesses"][0].latest_terms[0].edition == edition
+    assert user.email.encode() in response.content and b"First 50 open" in response.content
+    assert client.get("/platform/?q=unmatched").context["businesses"].paginator.count == 0
+    client.cookies["django_language"] = "bn"
+    for path, label in [("", "প্ল্যাটফর্ম পরিচালনা"), ("support/", "সহায়তার অনুরোধ"),
+                        ("analytics/", "সাবস্ক্রিপশনের হিসাব"), (f"business/{shop.pk}/", "বিলের ইতিহাস")]:
+        assert label in client.get("/platform/" + path).content.decode()

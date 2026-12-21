@@ -62,6 +62,11 @@ def main():
                 run(sys.executable, "-m", "pytest", "-q", "tests/test_overview.py", "tests/test_reporting.py",
                     "tests/test_warehouse_access.py")
                 return
+            if "--operator-ui" in sys.argv:
+                run(sys.executable, "-m", "pytest", "-q", "tests/test_subscriptions.py",
+                    "tests/test_manual_checkout.py", "tests/test_subscription_portal.py",
+                    "tests/test_support_analytics.py", "tests/test_mfa.py")
+                return
             if "--money-ui" in sys.argv:
                 run(sys.executable, "-m", "pytest", "-q", "tests/test_money_ui.py", "tests/test_accounting.py",
                     "tests/test_accounting_controls.py", "tests/test_reporting.py", "tests/test_warehouse_access.py")

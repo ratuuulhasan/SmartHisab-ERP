@@ -1,5 +1,7 @@
 # Decision record
 
+UI-18 · Dashboard counts are independent of capped previews. Show historical gross verified collections per currency and separate them from 30-day collections net of recorded refunds. Preserve original payment and trial form values, operator checks and business mutations. Confirmation dialogs assist operators and confer no access.
+
 UI-17 uses validated filters to pin dates and branch across report links. Keep account and contact filters on same-report shortcuts and exports only. Keep dashboard sales and purchases together so exported data matches the displayed scope. Use original Decimal totals without summing a page of results.
 
 UI-16 · Use the existing cash report with `?money=1` for full-branch, posted cash and bank history. Display each cash/bank journal pair once. An internal transfer appears under either account but does not count as external inflow or outflow. Current book balances include postings through today independently of history filters. Preserve the unmodified cash flow report route.

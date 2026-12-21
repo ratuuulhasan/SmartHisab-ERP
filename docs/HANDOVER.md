@@ -1,5 +1,9 @@
 # Engineering handover · Phase 22.10 · 2026-12-21
 
+UI-18 verified locally · Platform dashboard, business directory, payment decisions, subscription analytics and ticket navigation. Final disposable PostgreSQL --operator-ui suite passed 42 tests in 137.85s. Chrome passed 39 checkpoints including MFA, Bangla business search, cancellation dismissal, settlement, support and analytics. Tested responsive widths of 320, 390, 768 and 1366 px. Django system check, 97 template compiles and Node syntax checks passed. No migrations or deployment.
+
+Open http://127.0.0.1:8004/platform/ with authorized superuser MFA. The previous 8003 demo had active connections and was left intact. Updated subscriptions views and templates, books_ui, app.css, browser and PostgreSQL runners, subscription and manual checkout tests. Run .venv/Scripts/python.exe scripts/check_postgres.py --operator-ui and .venv/Scripts/python.exe scripts/check_browser.py with CHROME_BIN. Refresh static files and restart workers together when promoted. See KNOWN_ISSUES for preview limits. Await UI-19 authorization.
+
 UI-17 completed locally · All 17 report types rendered on PostgreSQL. 47 tests passed (52.18s) and 38 Chrome checkpoints passed, including help, dates, trial balance, scoped export link and viewport checks at 320, 390, 768 and 1366 px. Django checks, 97 templates and Node syntax checks passed. No migration.
 
 Open http://127.0.0.1:8003/app/ and choose Reports. Report presentation lives in accounting/books.html, report_help.html, report_ui.py, books_ui.py, static/app.css, reports.js and activity.js. Recheck with .venv/Scripts/python.exe scripts/check_postgres.py --money-ui and .venv/Scripts/python.exe scripts/check_browser.py with CHROME_BIN set. Refresh static files and restart Django when promoting. No deployment performed. Await UI-18 authorization.

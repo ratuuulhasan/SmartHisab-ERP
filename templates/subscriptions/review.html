@@ -1,10 +1,17 @@
-{% extends "subscriptions/operator.html" %}{% block content %}
-<h1>Verify payment #{{ payment.pk }}</h1>
-<section><h2>{{ payment.invoice.business.name }} · Invoice #{{ payment.invoice_id }}</h2>
-<p>Expected {{ payment.invoice.total }} {{ payment.invoice.currency }} · Submitted {{ payment.amount }} {{ payment.currency }}</p>
-<p>{{ payment.get_method_display }} · {{ payment.reference }} · {{ payment.status }}</p>
-{% if payment.evidence_hash %}<a href="{% url 'platform:proof' payment.pk %}" target="_blank" rel="noopener">Inspect private evidence</a>{% endif %}
+{% extends "subscriptions/operator.html" %}{% load books_ui %}
+{% block title %}{% if language == 'bn' %}পেমেন্ট যাচাই{% else %}Verify payment{% endif %} #{{ payment.pk }}{% endblock %}
+{% block content %}
+<a href="{% url 'platform:dashboard' %}#payments">← {% if language == 'bn' %}যাচাই বাকি{% else %}Pending payments{% endif %}</a>
+<h1>{% if language == 'bn' %}পেমেন্ট যাচাই{% else %}Verify payment{% endif %} #{{ payment.pk }}</h1>
+<section><div class="ops-line"><h2>{{ payment.invoice.business.name }} · {% if language == 'bn' %}বিল{% else %}Invoice{% endif %} #{{ payment.invoice_id }}</h2><span class="ops-pill">{{ payment.status|capfirst|ui }}</span></div>
+<div class="operator-grid"><div>{% if language == 'bn' %}বিলের অঙ্ক{% else %}Expected{% endif %}<strong>{{ payment.invoice.total }} {{ payment.invoice.currency }}</strong></div>
+<div>{% if language == 'bn' %}জমার দাবি{% else %}Submitted{% endif %}<strong>{{ payment.amount }} {{ payment.currency }}</strong></div></div>
+<p>{{ payment.get_method_display|ui }} · <b>{{ payment.reference }}</b></p>
+{% if payment.evidence_hash %}<a href="{% url 'platform:proof' payment.pk %}" target="_blank" rel="noopener">{% if language == 'bn' %}জমা দেওয়া প্রমাণ দেখুন{% else %}Inspect private evidence{% endif %} ↗</a>{% endif %}
 {% if payment.status == "pending" %}
-<p>Match the settled transaction, beneficiary, reference, amount, currency and invoice to an independent statement. A screenshot alone is insufficient. Rejection reasons are visible to the owner.</p>
-<form method="post">{% csrf_token %}{{ form.as_p }}<button>Record decision</button></form>
+<p>{% if language == 'bn' %}ব্যাংক বা সেবাদাতার বিবরণীতে টাকা জমা, প্রাপক, রেফারেন্স, অঙ্ক, মুদ্রা ও বিল মিলিয়ে নিন। শুধু স্ক্রিনশট দেখে অনুমোদন দেবেন না। বাতিলের কারণ মালিক দেখতে পাবেন।{% else %}Match the settled transaction, beneficiary, reference, amount, currency and invoice to an independent statement. A screenshot alone is insufficient. Rejection reasons are visible to the owner.{% endif %}</p>
+<form method="post">{% csrf_token %}{{ form.non_field_errors }}
+<label for="{{ form.decision.id_for_label }}">{% if language == 'bn' %}সিদ্ধান্ত{% else %}Decision{% endif %}</label>{{ form.decision }}{{ form.decision.errors }}
+<label for="{{ form.reason.id_for_label }}">{% if language == 'bn' %}যাচাইয়ের প্রমাণ বা বাতিলের কারণ{% else %}Verification evidence or rejection reason{% endif %}</label>{{ form.reason }}{{ form.reason.errors }}
+<button>{% if language == 'bn' %}সিদ্ধান্ত সংরক্ষণ করুন{% else %}Record decision{% endif %}</button></form>
 {% endif %}</section>{% endblock %}

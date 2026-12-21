@@ -1,14 +1,18 @@
-{% extends "subscriptions/operator.html" %}
+{% extends "subscriptions/operator.html" %}{% load books_ui %}
+{% block title %}{% if language == 'bn' %}সহায়তার অনুরোধ{% else %}Support tickets{% endif %}{% endblock %}
 {% block content %}
-<h1>Support tickets</h1>
-<form method="get">
-<label>Status <select name="status"><option value="open">Open</option><option value="closed" {% if status == "closed" %}selected{% endif %}>Closed</option><option value="all" {% if status == "all" %}selected{% endif %}>All</option></select></label>
-<label>Category <select name="category"><option value="">All</option>{% for key,label in categories %}<option value="{{ key }}" {% if request.GET.category == key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
-<label>Priority <select name="priority"><option value="">All</option>{% for key,label in priorities %}<option value="{{ key }}" {% if request.GET.priority == key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
-<button>Filter</button></form>
-{% for t in rows %}<section><a href="{% url 'platform:ticket' t.pk %}">#{{ t.pk }} · {{ t.subject }}</a>
-<p>{{ t.business.name }} · {{ t.get_priority_display }} · {{ t.get_category_display }} · {{ t.closed|yesno:"Closed,Open" }}</p></section>
-{% empty %}<p>No matching tickets.</p>{% endfor %}
-{% if rows.has_previous %}<a href="{% querystring page=rows.previous_page_number %}">Previous</a>{% endif %}
-{% if rows.has_next %}<a href="{% querystring page=rows.next_page_number %}">Next</a>{% endif %}
+<h1>{% if language == 'bn' %}সহায়তার অনুরোধ{% else %}Support tickets{% endif %} · {{ rows.paginator.count }}</h1>
+<p>{% if language == 'bn' %}গুরুত্ব অনুযায়ী টিকিট বাছুন। বার্তা পড়তে বা ব্যক্তিগতভাবে উত্তর দিতে টিকিট খুলুন।{% else %}Choose a priority and open a ticket to read or reply privately.{% endif %}</p>
+<form method="get" class="filters">
+<label>{% if language == 'bn' %}অবস্থা{% else %}Status{% endif %} <select name="status"><option value="open">{% if language == 'bn' %}খোলা{% else %}Open{% endif %}</option><option value="closed" {% if status == "closed" %}selected{% endif %}>{% if language == 'bn' %}বন্ধ{% else %}Closed{% endif %}</option><option value="all" {% if status == "all" %}selected{% endif %}>{% if language == 'bn' %}সব{% else %}All{% endif %}</option></select></label>
+<label>{% if language == 'bn' %}বিষয়{% else %}Category{% endif %} <select name="category"><option value="">{% if language == 'bn' %}সব{% else %}All{% endif %}</option>{% for key,label in categories %}<option value="{{ key }}" {% if request.GET.category == key %}selected{% endif %}>{% if key == 'account' %}{% if language == 'bn' %}অ্যাকাউন্ট{% else %}Account{% endif %}{% else %}{{ label|ui }}{% endif %}</option>{% endfor %}</select></label>
+<label>{% if language == 'bn' %}গুরুত্ব{% else %}Priority{% endif %} <select name="priority"><option value="">{% if language == 'bn' %}সব{% else %}All{% endif %}</option>{% for key,label in priorities %}<option value="{{ key }}" {% if request.GET.priority == key %}selected{% endif %}>{{ label|ui }}</option>{% endfor %}</select></label>
+<button>{% if language == 'bn' %}টিকিট দেখুন{% else %}Filter tickets{% endif %}</button><a href="{% url 'platform:support' %}">{% if language == 'bn' %}আবার শুরু করুন{% else %}Reset{% endif %}</a></form>
+<section><ul class="ops-directory">{% for t in rows %}<li>
+<div><a href="{% url 'platform:ticket' t.pk %}">#{{ t.pk }} · {{ t.subject }}</a><small>{{ t.business.name }}</small></div>
+<span>{% if t.category == 'account' %}{% if language == 'bn' %}অ্যাকাউন্ট{% else %}Account{% endif %}{% else %}{{ t.get_category_display|ui }}{% endif %} · {{ t.closed|yesno:"Closed,Open"|ui }}</span>
+<span class="ops-pill {{ t.priority }}">{{ t.get_priority_display|ui }}</span></li>
+{% empty %}<li>{% if language == 'bn' %}কোনো টিকিট পাওয়া যায়নি। অন্য অবস্থা বাছুন।{% else %}No matching tickets. Try another status.{% endif %}</li>{% endfor %}</ul>
+<nav>{% if rows.has_previous %}<a href="{% querystring page=rows.previous_page_number %}">{{ "Previous"|ui }}</a>{% endif %}
+{% if rows.has_next %}<a href="{% querystring page=rows.next_page_number %}">{{ "Next"|ui }}</a>{% endif %}</nav></section>
 {% endblock %}

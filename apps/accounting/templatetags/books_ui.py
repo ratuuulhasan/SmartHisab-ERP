@@ -4,6 +4,19 @@ from django.utils.translation import get_language
 register = template.Library()
 # Translate interface labels only. Product names, account names and customer data remain verbatim.
 BN = {
+    "Unlimited":"সীমাহীন", "Void":"বাতিল", "Record an external refund":"ফেরত দেওয়া টাকা লিখুন",
+    "Manual":"ম্যানুয়াল", "Bank transfer":"ব্যাংকে পাঠানো", "Mobile banking":"মোবাইল ব্যাংকিং",
+    "Choose after checking the statement":"বিবরণী মিলিয়ে সিদ্ধান্ত নিন",
+    "Verify payment":"পেমেন্ট অনুমোদন করুন", "Reject payment":"পেমেন্ট বাতিল করুন",
+    "Trial":"ট্রায়াল", "Paid":"পরিশোধিত", "Legacy":"পুরোনো চুক্তি", "Pending":"অপেক্ষায়",
+    "Cancelled":"বাতিল", "Suspended":"স্থগিত", "Grace":"অতিরিক্ত সময়", "Expired":"মেয়াদ শেষ",
+    "Verified":"যাচাই হয়েছে", "Rejected":"গ্রহণ করা হয়নি", "Monthly":"মাসিক",
+    "Quarterly":"তিন মাস অন্তর", "Yearly":"বার্ষিক", "Billing":"বিল", "Technical":"কারিগরি",
+    "General":"সাধারণ", "Normal":"স্বাভাবিক", "High":"গুরুত্বপূর্ণ", "Urgent":"জরুরি",
+    "Closed":"বন্ধ", "Register business":"ব্যবসা নিবন্ধন করুন", "Publish package revision":"প্যাকেজের নতুন সংস্করণ প্রকাশ করুন",
+    "Settings":"সেটিংস", "Announcement":"ঘোষণা", "Coupon":"কুপন", "Start trial":"ট্রায়াল চালু করুন",
+    "Platform support":"প্ল্যাটফর্ম সহায়তা", "Business owner":"ব্যবসার মালিক", "Previous message":"আগের বার্তা",
+    "users":"ব্যবহারকারী", "branches":"শাখা", "warehouses":"গুদাম", "storage_bytes":"সংরক্ষণ (বাইট)",
     "Total assets":"মোট সম্পদ", "Total liabilities and equity":"মোট দেনা ও মূলধন",
     "Gross margin":"মোট মুনাফা", "Expenses excluding cost of goods":"পণ্যের ব্যয় বাদে খরচ",
     "Customer due":"গ্রাহকের বাকি", "Supplier due":"সরবরাহকারীর পাওনা",

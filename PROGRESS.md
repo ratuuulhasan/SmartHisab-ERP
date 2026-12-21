@@ -94,3 +94,12 @@ UI-17 verification · PostgreSQL --money-ui 47 passed in 43.88s. Django checks a
 UI-17 completed locally · All 17 report types rendered on PostgreSQL. 47 tests passed (52.18s) and 38 Chrome checkpoints passed, including help, dates, trial balance, scoped export link and viewport checks at 320, 390, 768 and 1366 px. Django checks, 97 templates and Node syntax checks passed. No migration. Updated report templates, template tags, static styles and scripts, browser smoke, reporting and warehouse tests, and progress documentation. Physical printing and independent accounting approval remain external. Next proposed UI-18 platform administration.
 
 UI-17 recovery · Confirmed 21 staged files, no unstaged edits, clean whitespace check and local /app/ login redirect (302). Resumed at Git publication without repeating completed suites.
+
+## UI-18 · verified locally
+Platform dashboard, business access, payment review, support and subscription analytics. Keep operator guards, verified collection sources, private evidence and existing writes. Verify dashboard scope, bilingual layouts and independent payment review on PostgreSQL and Chrome.
+
+UI-18 · 42 PostgreSQL operator tests passed in 106.03s. Django startup, 97 templates, access checks and JavaScript syntax passed. Added Bangla decision option assertions for independent payment review, rerun pending.
+
+UI-18 · Initial Chrome run stopped after MFA when an already-running worker encountered a newly introduced template filter. Removed the filter dependency, keeping the original select widget and translating its display labels in the view. PostgreSQL with the new Bangla assertions passed 42 tests before the change. Final reruns pending. Kept active 8003 connections intact. Refreshed 127.0.0.1:8004 and verified protected redirects and warehouse API 403.
+
+UI-18 verified locally · Platform dashboard, business directory, payment decisions, subscription analytics and ticket navigation. Final disposable PostgreSQL --operator-ui suite passed 42 tests in 137.85s. Chrome passed 39 checkpoints including MFA, Bangla business search, cancellation dismissal, settlement, support and analytics. Tested responsive widths of 320, 390, 768 and 1366 px. Django system check, 97 template compiles and Node syntax checks passed. No migrations or deployment. Use http://127.0.0.1:8004/platform/. Some technical form labels and event names remain in English. UI-19 staff workspace and role navigation proposed only.

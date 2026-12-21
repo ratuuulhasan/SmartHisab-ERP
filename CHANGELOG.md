@@ -1,5 +1,10 @@
 # Changelog
 
+## UI-18 · Platform Admin
+
+- Added a responsive operations overview with owner and package details, separate payment and support counts, grouped actions and confirmation prompts.
+- Updated subscription analytics, bilingual payment review and ticket controls. Added focused operator verification. No database migration.
+
 ## UI-17 · Reports and accounting
 
 - Grouped everyday reports and advanced accounting with bilingual guidance, localized summary figures and period labels.

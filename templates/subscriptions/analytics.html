@@ -1,31 +1,41 @@
-{% extends "subscriptions/operator.html" %}
-{% block title %}Subscription analytics{% endblock %}
+{% extends "subscriptions/operator.html" %}{% load books_ui %}
+{% block title %}{% if language == 'bn' %}সাবস্ক্রিপশনের হিসাব{% else %}Subscription analytics{% endif %}{% endblock %}
 {% block content %}
-<h1>Subscription analytics</h1>
-<section><h2>Current subscriptions</h2>
-<p>{{ registered }} registered businesses · {{ trials }} active trials · {{ active }} active paid · {{ grace }} in grace · {{ expired }} expired</p>
-<p>Verified website trial conversion · {{ conversion.paid }} of {{ conversion.trials }} all time
+<header class="operator-head"><h1>{% if language == 'bn' %}সাবস্ক্রিপশনের হিসাব{% else %}Subscription analytics{% endif %}</h1>
+<p>{% if language == 'bn' %}শুধু প্ল্যাটফর্মের সাবস্ক্রিপশন। প্রতিটি মুদ্রায় আদায় ও ফেরতের হিসাব আলাদা করে দেখুন।{% else %}Platform subscriptions only. Compare collections and refunds in each currency separately.{% endif %}</p></header>
+<nav><a href="#collections">{% if language == 'bn' %}গত ৩০ দিন{% else %}Last 30 days{% endif %}</a><a href="#verified">{% if language == 'bn' %}যাচাই করা পেমেন্ট{% else %}Verified payments{% endif %}</a><a href="#refunds">{% if language == 'bn' %}ফেরত দেওয়া টাকা{% else %}Confirmed refunds{% endif %}</a></nav>
+<section><h2>{% if language == 'bn' %}বর্তমান সাবস্ক্রিপশন{% else %}Current subscriptions{% endif %}</h2>
+<div class="operator-grid">
+<div>{% if language == 'bn' %}নিবন্ধিত ব্যবসা{% else %}Registered businesses{% endif %}<strong>{{ registered }}</strong></div>
+<div>{% if language == 'bn' %}চলমান ট্রায়াল{% else %}Active trials{% endif %}<strong>{{ trials }}</strong></div>
+<div>{% if language == 'bn' %}চলমান পেইড প্যাকেজ{% else %}Active paid{% endif %}<strong>{{ active }}</strong></div>
+<div>{% if language == 'bn' %}অতিরিক্ত সময়ে{% else %}In grace{% endif %}<strong>{{ grace }}</strong></div>
+<div>{% if language == 'bn' %}মেয়াদ শেষ{% else %}Expired{% endif %}<strong>{{ expired }}</strong></div></div>
+<p>{% if language == 'bn' %}ওয়েবসাইটে যাচাই করা ট্রায়াল থেকে পেইড প্যাকেজ নিয়েছেন{% else %}Verified website trials converted to paid plans, all time{% endif %} · {{ conversion.paid }} / {{ conversion.trials }}
 {% if conversion.rate != None %}({{ conversion.rate }}%){% endif %}</p></section>
-<section><h2>Last 30 days</h2><p>{{ start }} – {{ now }}</p>
-<p>{{ new }} new paid subscriptions · {{ renewals }} renewals including plan changes · {{ failed }} failed payments (rejected submissions)</p>
-<p>Estimated customer churn · {{ lost }} of {{ opening }} businesses with paid coverage 30 days ago
-have no active paid subscription today{% if churn != None %} ({{ churn|floatformat:2 }}%){% endif %}.</p>
-<p>Historical suspensions are unavailable. The starting count uses coverage dates alone.
-Businesses currently in grace, suspended or cancelled count as lost.</p></section>
+<section id="collections"><h2>{% if language == 'bn' %}গত ৩০ দিন{% else %}Last 30 days{% endif %}</h2><p>{{ start }} – {{ now }}</p>
+<div class="operator-grid">
+<div>{% if language == 'bn' %}নতুন পেইড সাবস্ক্রিপশন{% else %}New paid subscriptions{% endif %}<strong>{{ new }}</strong></div>
+<div>{% if language == 'bn' %}প্যাকেজ বদলসহ নবায়ন{% else %}Renewals including plan changes{% endif %}<strong>{{ renewals }}</strong></div>
+<div>{% if language == 'bn' %}বাতিল পেমেন্ট আবেদন{% else %}Rejected submissions{% endif %}<strong>{{ failed }}</strong></div></div>
+<p>{% if language == 'bn' %}আনুমানিক গ্রাহক হারানোর হার{% else %}Estimated customer churn{% endif %} · {{ lost }} / {{ opening }} {% if churn != None %} ({{ churn|floatformat:2 }}%){% endif %}</p>
+<p>{% if language == 'bn' %}৩০ দিন আগে পেইড মেয়াদ ছিল কিন্তু আজ চালু নেই এমন ব্যবসা গোনা হয়েছে। আগের স্থগিতের তথ্য নেই। শুরুর সংখ্যা শুধু মেয়াদ দেখে নেওয়া। এখন অতিরিক্ত সময়ে থাকা, স্থগিত ও বাতিল ব্যবসাও হারানো হিসেবে ধরা হয়েছে।{% else %}Of businesses with paid coverage 30 days ago, this counts those without active paid coverage today. Historical suspensions are unavailable. The starting count uses coverage dates alone. Businesses currently in grace, suspended or cancelled count as lost.{% endif %}</p></section>
 {% for currency,row in totals %}<section><h2>{{ currency }}</h2>
-<p>Monthly recurring revenue (MRR) {{ row.mrr|floatformat:2 }} · Annual recurring revenue (ARR) {{ row.arr|floatformat:2 }}</p>
-<p>Outstanding invoices {{ row.invoices }} · {{ row.outstanding|floatformat:2 }}</p>
-<p>30-day collections {{ row.gross|floatformat:2 }} · Recorded refunds {{ row.refunds|floatformat:2 }} · Net {{ row.net|floatformat:2 }}</p></section>
-{% empty %}<p>No recurring amounts, open invoices or recent collections.</p>{% endfor %}
-<section><h2>Subscription revenue by plan and business type</h2>
-<p>Verified cash less recorded refunds over 30 days. Recurring estimates use current paid terms excluding setup fees.</p>
-{% for key,row in segments %}<p>{{ key.0 }} · {{ key.1 }} · {{ key.2 }} {{ row.net|floatformat:2 }}</p>{% empty %}<p>No activity.</p>{% endfor %}</section>
-<section><h2>Verified payments</h2>
-{% for p in payments %}<p>#{{ p.pk }} · {{ p.invoice.business.name }} · {{ p.reference }} · {{ p.currency }} {{ p.amount }} · {{ p.reviewed_at }}</p>{% empty %}<p>No verified payments.</p>{% endfor %}
-{% if payments.has_previous %}<a href="?page={{ payments.previous_page_number }}">Previous</a>{% endif %}
-{% if payments.has_next %}<a href="?page={{ payments.next_page_number }}">Next</a>{% endif %}</section>
-<section><h2>Latest confirmed refunds</h2>
-<p>Record only settled external refunds. Recording does not transfer funds or change coverage.</p>
-<a href="{% url 'platform:refund' %}">Record external refund</a>
-{% for r in refunds %}<p>Payment #{{ r.payment_id }} · {{ r.reference }} · {{ r.payment.currency }} {{ r.amount }} · {{ r.recorded }}</p>{% endfor %}</section>
+<div class="operator-grid">
+<div>{% if language == 'bn' %}আনুমানিক নিয়মিত মাসিক আয়{% else %}Monthly recurring revenue{% endif %} (MRR)<strong>{{ row.mrr|floatformat:2 }}</strong></div>
+<div>{% if language == 'bn' %}আনুমানিক নিয়মিত বার্ষিক আয়{% else %}Annual recurring revenue{% endif %} (ARR)<strong>{{ row.arr|floatformat:2 }}</strong></div>
+<div>{% if language == 'bn' %}বাকি বিল{% else %}Outstanding invoices{% endif %} · {{ row.invoices }}<strong>{{ row.outstanding|floatformat:2 }}</strong></div>
+</div><div class="ops-status ops-line"><span>{% if language == 'bn' %}৩০ দিনের আদায়{% else %}30-day collections{% endif %} {{ row.gross|floatformat:2 }}</span><span>{% if language == 'bn' %}ফেরত{% else %}Recorded refunds{% endif %} {{ row.refunds|floatformat:2 }}</span><b>{% if language == 'bn' %}ফেরত বাদে{% else %}Net{% endif %} {{ row.net|floatformat:2 }}</b></div></section>
+{% empty %}<p>{% if language == 'bn' %}নিয়মিত আয়, বাকি বিল বা সাম্প্রতিক আদায় নেই।{% else %}No recurring amounts, open invoices or recent collections.{% endif %}</p>{% endfor %}
+<section><h2>{% if language == 'bn' %}প্যাকেজ ও ব্যবসার ধরন অনুযায়ী আদায়{% else %}Subscription revenue by plan and business type{% endif %}</h2>
+<p>{% if language == 'bn' %}৩০ দিনের যাচাই করা আদায় থেকে ফেরত বাদ দেওয়া হয়েছে। নিয়মিত আয়ের হিসাবে বর্তমান পেইড প্যাকেজের শুরুর ফি বাদ গেছে।{% else %}Verified cash less recorded refunds over 30 days. Recurring estimates use current paid terms excluding setup fees.{% endif %}</p>
+<ul class="records">{% for key,row in segments %}<li>{{ key.0 }} · {{ key.1 }} <b>{{ key.2 }} {{ row.net|floatformat:2 }}</b></li>{% empty %}<li>{% if language == 'bn' %}লেনদেন নেই।{% else %}No activity.{% endif %}</li>{% endfor %}</ul></section>
+<section id="verified"><h2>{% if language == 'bn' %}যাচাই করা পেমেন্ট{% else %}Verified payments{% endif %}</h2>
+<ul class="records">{% for p in payments %}<li><a href="{% url 'platform:verify' p.pk %}">#{{ p.pk }} · {{ p.invoice.business.name }} · {{ p.reference }}</a><b>{{ p.currency }} {{ p.amount }}</b><time>{{ p.reviewed_at }}</time></li>{% empty %}<li>{% if language == 'bn' %}যাচাই করা পেমেন্ট নেই।{% else %}No verified payments.{% endif %}</li>{% endfor %}</ul>
+<nav>{% if payments.has_previous %}<a href="?page={{ payments.previous_page_number }}#verified">{{ "Previous"|ui }}</a>{% endif %}
+{% if payments.has_next %}<a href="?page={{ payments.next_page_number }}#verified">{{ "Next"|ui }}</a>{% endif %}</nav></section>
+<section id="refunds"><h2>{% if language == 'bn' %}সম্প্রতি ফেরত দেওয়া টাকা{% else %}Latest confirmed refunds{% endif %}</h2>
+<p>{% if language == 'bn' %}বাইরে টাকা ফেরত দেওয়া শেষ হলে এখানে লিখুন। এখানে লিখলে টাকা পাঠানো বা মেয়াদ বদল হয় না।{% else %}Record only settled external refunds. Recording does not transfer funds or change coverage.{% endif %}</p>
+<a class="btn" href="{% url 'platform:refund' %}">{% if language == 'bn' %}ফেরত দেওয়া টাকা লিখুন{% else %}Record external refund{% endif %}</a>
+{% for r in refunds %}<p>{% if language == 'bn' %}পেমেন্ট{% else %}Payment{% endif %} #{{ r.payment_id }} · {{ r.reference }} · {{ r.payment.currency }} {{ r.amount }} · {{ r.recorded }}</p>{% endfor %}</section>
 {% endblock %}
