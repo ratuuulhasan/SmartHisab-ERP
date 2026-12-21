@@ -1,0 +1,30 @@
+# UI acceptance checks
+
+Each stage uses check, template loader, anonymous home/login/workspace/platform and read-only owner requests across five pages in en and bn. Review layout breakpoints and actual Chrome separately. Preserve field names, POST controls and form errors.
+
+Release verification requires scoped stock, financial and subscription tests on PostgreSQL plus browser smoke. Check real shop usability separately with consent. Include shoe setup, variation purchase, cashier partial sale, size exchange, rent, reports, collections, admin renewal, denied staff and foreign tenant. Check keyboard, 320px, tablet, dark mode, large type, screen reader, printed paper and cheap Android. Automated coverage alone cannot close manual acceptance.
+
+## Results • 21 December 2026
+
+Windows local, PostgreSQL only. Baseline 77 release checks passed in 107.47 s. Django startup and stage render results are in [the plan](IMPLEMENTATION_PLAN.md). No migration changes detected or pending on the demo. Final local probes compiled 85 HTML templates. Five owner pages across en and bn, key anchor assertions, anonymous guards and six error renders passed. An in-memory POS-only membership showed no financial or platform actions. Tenant resolution rejected the unregistered user. The initial probe used an unsaved membership without a key, which Django correctly rejected. Retested with an isolated synthetic key under SET TRANSACTION READ ONLY.
+
+- During implementation, scripts/check_postgres.py --audit --rollback passed 280 tests in 331.00 s on a fresh cluster. Restored ledger and inventory, matched private image hash, prior-version reads, eight cron commands, redaction, static collection, HTTPS redirect and Passenger import passed. security.W005 and security.W021 remain host-dependent. Final --release-gates passed 77 tests in 131.67 s after mobile, language and POS polish. These are overlapping suites. The 280-test run preceded the last presentation changes.
+- Chrome initially passed all 25 existing scenarios. Supplemental layout probes found 330px content at 320px from the empty trend canvas. After constraining the canvas and hiding it when empty, all 16 width assertions passed for home in English and Bangla, POS and report at 320, 390, 768 and 1366 CSS pixels. Inspected synthetic desktop and mobile home previews. Temporary QA runs initially failed on module resolution and a top-level JS return in the harness. Fixed the harness and reran. Browser suite now includes task search, tour opening, drawer state, date control, posted cash, Chart.js dataset and 30-day selection checks. These sample screens do not establish site-wide accessibility.
+- Manual testing remains required for installed devices, physical printers, accessibility technology and first-time user comprehension. No pilot customers.
+
+|Scenario|Evidence|Still needed|
+|---|---|---|
+|Shoe setup, product sizes and colours|test_business_simulation.test_cycle exercises six sectors including shoe sizes 42 and 40. Chrome registration, onboarding and catalogue paths|One observed first-time operator through every shoe step|
+|Cashier checkout, partial payment, exchange|Simulation and POS and correction tests cover stock, tenders and linked exchange. Chrome hold/resume, split tender, change, PDF sizes, refund review|Observe size exchange and partial credit in one mobile session|
+|Purchase, rent, collection, daily figures|Simulation checks supplier settlement, rent expense, 12 collection, 10 due, per-journal balance, stock totals, profit and assets. Chrome covers procurement, posted expense, chart and report|Compare printed register with a real shift|
+|Admin, staff and tenant boundaries|Chrome owner invoice, independent verification, scoped branches and foreign switch rejection. PostgreSQL tenant, warehouse, policy, concurrency and permission tests|Independent review and role-by-role customer validation|
+
+Reproduce in PowerShell with the repository virtual environment and PostgreSQL tools on PATH. Set CHROME_BIN to installed Chrome. Use the project's existing Node and QR test dependency. The browser suite uses synthetic accounts only.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/check_postgres.py --audit --rollback
+.\.venv\Scripts\python.exe scripts/check_postgres.py --release-gates
+.\.venv\Scripts\python.exe scripts/check_browser.py
+```
+
+Final scripts/browser_smoke.mjs run through scripts/check_browser.py exited successfully with 27 Chrome PASS messages. The original 25 flows and both new groups ran against a disposable storefront. The local preview on 127.0.0.1:8001 returned HTTP 200 on /, redirected anonymous /app/ and /platform/ to login, and denied anonymous warehouse API access with 403. Existing port 8000 was left running because two established connections were present.

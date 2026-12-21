@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · Retail workspace · 2026-12-21
+
+Added role-aware navigation, light-default and dark themes, task search, bilingual guides, onboarding progress and tours. Refreshed authentication, scoped reports and charts, purchasing, POS, catalogue, customer and platform screens. Added local browser layout and data checks and friendly error pages. See [UI acceptance](docs/TESTING_CHECKLIST.md) for limitations. No migrations.
+
 ## 2026-12-21 · P22-08-R1 · Unreleased
 
 **P22-08-R1 · Local fix verified at ccf6fcc.** The owner JSON v2 export omits proof bytes and hashes. Its reason is empty unless the payment was rejected. All 77 release checks passed in 156.04 s, including both previous failures and six new status and download cases. P22-08-R1A still requires independent security review. After remediation, PostgreSQL passed 280 tests in 364.87 s and Chrome passed 25 scenarios. Eight cron commands, restore, prior-code reads, private JPEG verification, Passenger import, redirect and log redaction passed locally. No migration drift or new migrations. W005 and W021 remain. Test suites overlap. The pilot remains on hold.

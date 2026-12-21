@@ -1,0 +1,7 @@
+# Retail usability review • 21 December 2026
+
+At 0aa0eb8 the shared workspace mixes configuration, reporting and selling in an unranked stack. The only platform signpost is “Platform”. Branch selection sits below links that need a branch. Chart data lives in a separate books report. Accounting exposes one long action rail. Mobile tables, raw Django forms and language coverage vary by app. Public marketing, demo, registration and receipts have separate layouts. Tech admin remains restricted.
+
+Django 5.2 templates on PostgreSQL, DRF session endpoints, native forms with CSRF, plain JS, vendored Chart.js and public HTMX/Bootstrap grid. Translation uses language context and books_ui, pos_labels and public copy. TenantContext resolves active membership, branch grants, locations and full branch. Subscription policy constrains reads, writes and exports. Never copy permission decisions into the browser. Financial totals come from posted documents, journals and stock balances through existing reports. Keep POS request keys, correction lifecycle, weighted costs, periods and authoritative server calculations untouched.
+
+Review scope covers tracked paths, route declarations, template relationships, form and script contracts and selected implementations. The matrix separates evidence from backlog. No claim of clicking every control or observing an untrained customer. No hosted configuration or customer data needed.

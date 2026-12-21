@@ -1,6 +1,6 @@
 const toggle = document.querySelector("#theme");
 if (toggle) {
-    let dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    let dark = false;
     try {
         const saved = localStorage.getItem("smarthisab-theme");
         if (saved) dark = saved === "dark";

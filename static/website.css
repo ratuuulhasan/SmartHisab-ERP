@@ -106,3 +106,15 @@ footer nav { margin-top:24px; color:#ede7ef }
     .top { gap:6px }
     .bar { font-size:.72rem }
 }
+
+.auth,.signup-shell {display:grid;grid-template-columns:1fr 1.1fr;max-width:1024px;margin:6vh auto;align-items:stretch;border:1px solid var(--line,#dde2ec);border-radius:22px;background:var(--paper,#fff);overflow:hidden;box-shadow:0 14px 44px #17273e0c}
+.auth>div,.signup-shell>div {padding:clamp(24px,4vw,62px);min-width:0}
+.auth section,.signup-shell section.signup {margin:0;padding:0;border:0;box-shadow:none;width:100%}
+.signup-shell section.signup {padding:2rem}
+.auth button:not(.plain) {width:100%}
+.promise {background:#961233;color:white;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.promise h2 {font-size:clamp(26px,3vw,42px);line-height:1.18;color:white;margin:0}
+.promise p {color:#fff1f5;font-size:1.1rem}
+.promise .ico {width:52px;height:52px;margin-bottom:28px}
+button.reveal {background:none;color:inherit;padding:.45rem 0;border:0;cursor:pointer;min-height:44px}
+@media(max-width:720px){.auth,.signup-shell {grid-template-columns:100%;margin:0}.promise .ico {display:none}.promise p {margin:0;font-size:.94rem}}

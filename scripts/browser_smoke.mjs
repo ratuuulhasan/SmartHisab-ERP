@@ -248,6 +248,32 @@ try {
     await waitFor("Boolean(document.querySelector('#branch'))");
     await evaluate("const branchSelect=document.querySelector('#branch'); branchSelect.selectedIndex=1; branchSelect.form.requestSubmit()");
     await waitFor("Boolean(document.querySelector('a[href^=\"/trade/\"]'))");
+    await waitFor("document.querySelector('#numbers:not([hidden])') && document.querySelector('.comparison').textContent");
+    await evaluate("document.querySelector('#find').click();document.querySelector('#tasks').value='products';document.querySelector('#tasks').dispatchEvent(new Event('input'))");
+    assert.equal(await evaluate("document.querySelectorAll('#finder nav a').length"),1);
+    await evaluate("document.querySelector('#finder').close();document.querySelector('.tour').click()");
+    assert.ok(await evaluate("!!document.querySelector('dialog[open]')"));
+    await evaluate("document.querySelector('dialog[open]').close();window.scrollTo(0,0)");
+    async function inspectRetail(area) {
+      for(const width of [320,390,768,1366]){
+        await command('Emulation.setDeviceMetricsOverride',{width,height:880,deviceScaleFactor:1,mobile:width<800},sessionId);
+        await delay(260);
+        assert.ok(await evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth"),area+' overflow at '+width);
+      }
+      await command('Emulation.clearDeviceMetricsOverride',{},sessionId);
+    }
+    await inspectRetail('home');
+    await evaluate("if(document.querySelector('#rail').inert) document.querySelector('#drawer').click()");
+    assert.ok(await evaluate("!document.querySelector('#rail').inert"));
+    await evaluate("document.querySelector('#drawer').click()");
+    await evaluate("document.querySelector('#language').value='bn';document.querySelector('#language').form.requestSubmit()");
+    await waitFor("document.documentElement.lang==='bn' && document.querySelector('#numbers:not([hidden])')");
+    await inspectRetail('bn');
+    await evaluate("document.querySelector('#language').value='en';document.querySelector('#language').form.requestSubmit()");
+    await waitFor("document.documentElement.lang==='en' && document.querySelector('#numbers:not([hidden])')");
+    await evaluate("document.querySelector('[data-period=\"7\"]').click()");
+    await waitFor("document.querySelector('#numbers:not([hidden])') && !document.querySelector('.comparison').textContent");
+    console.log('PASS Chrome retail overview');
     const trade = await evaluate("document.querySelector('a[href^=\"/trade/\"]').href");
     async function openForm(path, selector) {
         await command('Page.navigate', { url: trade + path }, sessionId);
@@ -289,6 +315,7 @@ try {
     await waitFor("document.querySelector('#total')?.textContent.includes('19.95')");
     await evaluate("for(let i=0;i<2;i++){document.querySelector('#search').value='000123456789';document.querySelector('#scan').requestSubmit()}");
     await waitFor("document.querySelector('#total')?.textContent.includes('59.85')");
+    await inspectRetail('pos');
     await evaluate("const qty=document.querySelector('#cart input'); qty.value='1'; qty.dispatchEvent(new Event('input'))");
     await waitFor("document.querySelector('#total')?.textContent.includes('19.95')");
     await waitFor("!document.querySelector('#station').inert");
@@ -344,6 +371,11 @@ try {
     await command('Page.navigate',{url:books+'reports/profit/'},sessionId);
     await waitFor("document.querySelector('tbody')?.innerText.includes('-7.25')");
     console.log('PASS Chrome chart account, posted expense and profit and loss report');
+    await command('Page.navigate',{url:BASE_URL+'/app/'},sessionId);
+    await waitFor("window.Chart && Chart.getChart('trendChart')?.data.datasets.length===2 && document.querySelector('#cash-on-hand:not([hidden])')");
+    await evaluate("document.querySelector('#trend').value='30';document.querySelector('#trend').dispatchEvent(new Event('change'))");
+    await waitFor("Chart.getChart('trendChart')?.data.labels.length===30");
+    console.log('PASS Chrome new dashboard chart and cash');
     await command('Page.navigate',{url:books+'reports/dashboard/'},sessionId);
     await waitFor("window.Chart && Chart.getChart('activity')?.data.datasets.length===2");
     assert.ok(await evaluate("document.querySelector('.metrics').innerText.includes('Net sales')"));
@@ -353,6 +385,7 @@ try {
     await evaluate("document.querySelector('#theme').click()");
     await evaluate("const lang=document.querySelector('#language');lang.value='en';lang.form.requestSubmit()");
     await waitFor("document.documentElement.lang==='en' && document.querySelector('h1')?.innerText==='Business dashboard'");
+    await inspectRetail('report');
     await evidence('dashboard');
     console.log('PASS Chrome bilingual dashboard, live Chart.js datasets, keyboard-accessible data table and responsive width');
     const engagement = books.replace('/books/','/engagement/');

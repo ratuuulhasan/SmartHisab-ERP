@@ -1,0 +1,37 @@
+# Shop experience implementation log
+
+Keep established URLs, session guards and form payloads. Proceed only with a passing startup, template compile and scoped GET check per stage. Use disposable PostgreSQL and Chrome for broader acceptance. Review narrow layouts and keyboard paths, record outstanding checks.
+
+0. Inventory, contracts and baseline. New UI_UX_AUDIT, FEATURE_MATRIX, NAVIGATION_MAP, TESTING_CHECKLIST and this plan. Clean main 0aa0eb8. 77 release gates passed in 107.47s. Prior identical runtime tree from ccf6fcc had 280 rollback tests and 25 Chrome checks. Fresh Django check, 77 HTML compiles, guest guards and owner workspace, products, trade, POS and dashboard GETs in both languages passed.
+1. Shared tokens, adaptive shell and scoped navigation.
+2. Authentication, decision dashboard and task help.
+3. Touch sale, stock, purchasing and people.
+4. Financial vocabulary, grouped actions, risk confirmations.
+5. Operator overview and staff boundaries.
+6. Existing setup and industry paths.
+7. Billing and service discovery.
+8. Accessibility, language, error recovery, print and integrated regression.
+
+## Stage evidence, 21 December
+
+Each numbered pass ran Django check, loader compilation, guest guards and both language owner probes on local PostgreSQL with SET TRANSACTION READ ONLY. No issue reported by these probes. They test startup and scope, not every UI interaction. Cross-tenant, posting and browser flows are integrated passes documented in TESTING_CHECKLIST.
+
+|Pass|Affected files (paths under templates unless noted)|Compiled HTML|Design review and open points|
+|---|---|---:|---|
+|1|base, workspace, shop_brand, shop_icons, shop_guide, subscriptions/operator, trading/workspace, static/app.css, preferences.js, shell.js and apps/accounting/templatetags/shop_nav.py|80|Shared responsive rail, search, branch, identity and theme. Reuse existing resolved tenant and policy. No extra tenant resolution for anonymous pages.|
+|2|registration/login, register, password_reset_form, signup/form, workspace, shop_dashboard, base, static/password.js, overview.js, website.css and app.css|81|Split entry and actual scoped dashboard via API. Chart and KPI periods deliberately independent.|
+|3|pos/station, catalogue/list, corrections/index, trading/workspace, static/pos.css, app.css and shell.js|81|Touch controls, tour, page-local table tools, narrow stock grid, existing checkout.|
+|4|accounting/books, explain, form, shop_nav.py, static/shell.js and app.css|82|Disclosure for advanced operations, plain labels and examples. Browser confirmation supplements original server validation.|
+|5|subscriptions/operator and platform, static/app.css|82|Separate operator colours and destinations, business status, receipts by currency. Owner and staff follow grants.|
+|6|onboarding/wizard and help, static/app.css|82|Preserve optional skips, revisit and industry defaults. Never put a sample sale in real books.|
+|7|subscriptions/account, shop_guide and static/app.css|82|Plan, invoices, support and permitted action glossary. New competitive services deferred.|
+|8|Error templates, registration/reset views, commerce language, shop_dashboard, trading/post, static styles and scripts, continuity records|See testing log|Review narrow header, posted balances, localization and transfer to operator.|
+
+## Deferred contracts
+
+- Cross-module search needs a paginated server selector per entity, audited branch and warehouse filters, entitlement checks on each result and tests for revoked grants. No schema change expected unless search indexes are approved.
+- Low-stock alerts require agreed variant and warehouse thresholds, scoped editing permission, migration and backfill policy, correct available quantities including transfers and tests for returns, negative stock and unit conversion. Best sellers and unified activity require bounded query contracts with dates and returns.
+- POS thumbnails require a private authorized derivative and item response field. Additional mobile tenders need account mapping, clearing, reconciliation and provider verification before settlement. No changes to tender storage.
+- A new logo step, industry defaults or practice sale needs new protected settings or an isolated demo handoff. Preserve progress and migration compatibility. Offline sales, AI, voice and supplier suggestions remain separate reviews for privacy, conflict resolution and replay safety.
+
+Final stage 8 also touched scripts/browser_smoke.mjs, static/pos.js, static/pos.css, static/overview.js, static/shell.js, static/app.css, templates/base.html, shop_dashboard, workspace, 403/404/500, registration/password_reset_{confirm,complete,done}, subscriptions/{platform,account}, catalogue/{detail,form,list}, trading/{post,ledger,workspace}, pos/station and accounting/books. No app settings or dependency change. See [final results](TESTING_CHECKLIST.md).

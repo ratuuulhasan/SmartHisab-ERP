@@ -101,8 +101,17 @@ async function search() {
     try {
         const rows = await request("items/?customer="+encodeURIComponent(el("customer").value)+"&q="+encodeURIComponent(el("search").value));
         if (version !== searchVersion) return;
-        el("products").replaceChildren(...rows.map(item => button(
-            item.name+" · "+item.sku+" "+item.options+" · "+item.price,() => add(item))));
+        const grid = el("products");
+        grid.replaceChildren(...rows.map(item => {
+            const tile = button(item.name, () => add(item));
+            const details = document.createElement("small");
+            details.textContent = item.sku + " " + item.options;
+            const price = document.createElement("strong");
+            price.textContent = "৳ " + item.price;
+            tile.append(details, price);
+            return tile;
+        }));
+        if (!rows.length) grid.textContent = grid.dataset.empty;
     } catch (error) { show(error.message); }
 }
 async function deliver(record) {

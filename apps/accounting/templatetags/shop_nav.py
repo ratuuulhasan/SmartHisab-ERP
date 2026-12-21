@@ -1,0 +1,103 @@
+"""Presentation context only. Destinations still enforce their own scope."""
+from django import template
+from django.urls import reverse
+from django.utils.translation import get_language
+
+from apps.subscriptions.policy import policy
+from apps.tenants.context import TenantContext, memberships
+
+register = template.Library()
+
+
+@register.simple_tag(takes_context=True)
+def shop_menu(context):
+    request = context["request"]
+    user = request.user
+    if not user.is_authenticated or not user.is_active:
+        return {}
+    operator = request.resolver_match.namespace == "platform" and user.is_superuser
+    bn = get_language() == "bn"
+    links = []
+    home = reverse("platform:dashboard" if operator else "workspace:home")
+    menu = dict(operator=operator, home=home, links=links)
+
+    def add(icon, label, hint, url):
+        links.append(dict(icon=icon, label=label[bn], hint=hint[bn], url=url,
+                          active=request.path == url))
+
+    if operator:
+        menu["switch"] = memberships(user).exists()
+        return menu
+    add("home", ("Home", "হোম"), ("See daily activity", "আজকের হিসাব দেখুন"), home)
+    ctx = context.get("ctx")
+    if isinstance(ctx, TenantContext) and ctx.membership.user_id == user.pk:
+        terms = context.get("terms") or getattr(ctx, "subscription", None) or policy(ctx.business)
+        business = ctx.business.pk
+        menu["ctx"] = ctx
+        if terms.permits("branch"):
+            if "branches" in context:
+                menu["branches"] = context["branches"]
+            elif hasattr(ctx, "visible_branches"):
+                menu["branches"] = ctx.visible_branches.values()
+            else:
+                menu["branches"] = ctx.branches()
+        if ctx.branch:
+            pair = (business, ctx.branch.pk)
+            trade = terms.permits("purchasing") and ctx.allows("trade.view")
+            if terms.permits("pos") and ctx.allows("pos.sell"):
+                menu["pos"] = reverse("pos", args=pair)
+                add("cart", ("Sell", "বিক্রি"), ("Open the register and sell", "ক্যাশ খুলে বিক্রি করুন"), menu["pos"])
+            if trade:
+                stock = reverse("trade", args=pair)
+                add("bag", ("Purchases", "কেনাকাটা"), ("Receive stock or pay suppliers", "মাল নিন বা সরবরাহকারীকে টাকা দিন"), stock)
+                add("box", ("Stock", "স্টক"), ("Check quantities by warehouse", "গুদামের মজুত দেখুন"), stock + "#stock")
+                add("people", ("People", "ক্রেতা ও সরবরাহকারী"), ("Open a contact or check dues", "পরিচিতি ও বাকি দেখুন"), stock + "#people")
+            if terms.permits("corrections") and any(ctx.allows("correct." + op) for op in ("request", "approve", "post")):
+                add("undo", ("Returns & transfers", "ফেরত ও স্থানান্তর"), ("Exchange items or move stock", "পণ্য বদল বা স্থানান্তর করুন"), reverse("corrections", args=pair))
+            if terms.permits("accounting") and ctx.allows("books.view"):
+                menu["dashboard"] = reverse("books", args=(*pair, "dashboard"))
+                add("chart", ("Reports", "রিপোর্ট"), ("Compare sales and purchases", "বিক্রি ও কেনাকাটা মিলিয়ে দেখুন"), menu["dashboard"])
+                full = ctx.full_branch()
+                if full:
+                    add("wallet", ("Money", "টাকার হিসাব"), ("See cash flow and expenses", "আয় ও খরচ দেখুন"), reverse("books", args=(*pair, "cash")))
+                    menu["money_write"] = terms.permits("accounting", "write") and not getattr(context.get("branding"), "maintenance", False)
+                    menu["advanced"] = reverse("books", args=(*pair, "trial"))
+                    if ctx.allows("books.post") and terms.permits("accounting", "write"):
+                        menu["expense"] = reverse("book-action", args=(*pair, "expense"))
+        if terms.permits("catalogue") and ctx.allows("product.view"):
+            add("tag", ("Products", "পণ্য"), ("Find products and sizes", "পণ্য ও সাইজ খুঁজুন"), reverse("catalogue", args=[business]))
+            if ctx.allows("product.edit") and terms.permits("catalogue", "write"):
+                menu["create"] = reverse("catalogue-new", args=[business, "create"])
+        if ctx.owner:
+            add("card", ("Subscription", "সাবস্ক্রিপশন"), ("Plan, invoices and support", "প্যাকেজ, বিল ও সহায়তা"), reverse("billing", args=[business]))
+    add("settings", ("Settings", "সেটিংস"), ("Choose your shop and branch", "দোকান ও শাখা বেছে নিন"), home + "#settings")
+    return menu
+
+
+# Retain the original report name alongside these everyday labels.
+CAPTIONS = {
+    "Trial balance": ("Account totals check", "হিসাবের দুই পাশ মিলিয়ে দেখুন"),
+    "Profit and loss": ("Profit report", "লাভ কত হলো"),
+    "Balance sheet": ("What you own and owe", "কী আছে, কত দেনা"),
+    "Cash flow": ("Money in and out", "টাকা এলো ও গেল কত"),
+    "General ledger": ("All transactions by account", "খাতভিত্তিক লেনদেন"),
+    "Customer and supplier subledgers": ("Customer and supplier dues", "কার কাছে পাবেন, কাকে দেবেন"),
+    "Output tax": ("Tax collected from sales", "বিক্রিতে নেওয়া কর"),
+    "Bank reconciliation": ("Match your bank statement", "ব্যাংকের হিসাব মিলিয়ে নিন"),
+    "Chart of accounts": ("List of accounts", "হিসাবের খাত"),
+    "Inventory reconciliation": ("Check stock against the books", "খাতার সঙ্গে মজুত মিলিয়ে নিন"),
+    "Close fiscal year": ("Close the financial year", "হিসাব বছর শেষ করুন"),
+    "Allocate customer payment": ("Apply customer payment to invoices", "ক্রেতার টাকা চালানে জমা দিন"),
+    "Allocate supplier payment": ("Apply a payment to supplier bills", "সরবরাহকারীর বিল পরিশোধ করুন"),
+    "Reconcile bank statement": ("Match bank transactions", "ব্যাংকের লেনদেন মেলান"),
+    "Create chart account": ("Add an account", "হিসাবের খাত খুলুন"),
+    "Reverse accounting journal": ("Undo a posting with a new entry", "নতুন এন্ট্রি দিয়ে আগের হিসাব বাতিল করুন"),
+}
+
+
+@register.filter
+def everyday(title):
+    from .books_ui import ui
+    if title in CAPTIONS:
+        return CAPTIONS[title][get_language() == "bn"]
+    return ui(title)

@@ -1,5 +1,7 @@
 # Open issues
 
+Retail UI · UI-09. [Feature boundaries](FEATURE_MATRIX.md) include remaining English legacy labels and errors, page-local table controls, limited examples, partial advanced disclosure and manual keyboard, hardware and assistive technology checks. Shop search covers tasks. Stock warnings, unified record lookup, best sellers and new wallets require scoped server work. The home dashboard requests several independent reports. Measure these on the target host. Mobile width probes cannot certify field usability.
+
 **Pilot HOLD · Commercial release NOT READY** · 21 December 2026. F08 is resolved by scope. Eight remain partial (F05, F07, F09, F10, F11, F12, F13, F14) and four blocked (F01, F02, F03, F15). Twelve unresolved, including all seven High P0 gates. No real customer enrollment, trading days, independent acceptance or staging host.
 
 **P22-08-R1 · Local fix verified at ccf6fcc.** The owner JSON v2 export omits proof bytes and hashes. Its reason is empty unless the payment was rejected. All 77 release checks passed in 156.04 s, including both previous failures and six new status and download cases. P22-08-R1A still requires independent security review. Retire any pre-fix rehearsal package from use. Next P22-08-R1A needs independent export and access review. P22-09H needs an authorized staging target. Keep P22-10P blocked until all [entry conditions](pilot/ACCEPTANCE.md) and business-specific approvals are recorded. Stop within Phase 22.

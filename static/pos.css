@@ -18,3 +18,32 @@
 .receipt b {float:right}
 @media(max-width:720px){.pos-grid,.pos-heading {grid-template-columns:1fr}}
 @media print {.print-controls {display:none}.receipt {margin:0;width:100%}}
+
+
+#station {background:var(--canvas);padding:0;color:var(--ink)}
+#station:fullscreen {padding:1rem}
+#station section,#station details,#station form[data-action=open] {border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--paper);min-width:0}
+#station .pos-heading {margin:0 0 12px}
+#station :is(input,select) {width:100%}
+#station #status {color:var(--red)}
+#station #status:empty,#cart:not(:empty)+.cart-empty {display:none}
+#scan {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#scan label {grid-column:1/-1}
+#search {font-size:1.1rem;min-height:52px}
+#products button {color:var(--ink);background:var(--canvas);border:1px solid var(--line);min-height:108px;justify-content:flex-start;overflow-wrap:anywhere;display:block}
+#products button:hover {border-color:var(--red);background:var(--wash)}
+.pos-item {border-color:var(--line);grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#total {background:var(--mint);color:var(--green);padding:15px;border-radius:12px;font-size:1.45rem}
+#checkout,#exact {width:100%;min-height:52px;margin-bottom:6px}
+#checkout {font-size:1.14rem}
+@media(min-width:1100px){.pos-grid {grid-template-columns:minmax(0,1.45fr) minmax(340px,1fr);align-items:start;gap:16px}}
+@media(max-width:560px){#scan {grid-template-columns:100%}#products {max-height:300px;overflow:auto}}
+
+.print-controls {display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;padding:1rem}
+.print-controls a,.print-controls button {display:inline-flex;align-items:center;min-height:44px;color:#a41535;text-decoration:none;padding:0 14px;border:1px solid #dacdd0;border-radius:9px;font:600 16px system-ui}
+.print-controls button {background:#b5173a;color:white;cursor:pointer}
+@media print {.print-controls {display:none!important}.receipt {color:black;background:white}.receipt h2 {break-after:avoid}}
+
+#products button small,#products button strong {display:block;margin-top:6px}
+#products button small {font-weight:400}
+#products button strong {color:var(--red);font-size:1.1rem}

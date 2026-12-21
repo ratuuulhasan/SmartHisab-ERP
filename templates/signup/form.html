@@ -1,6 +1,7 @@
 {% extends "website/base.html" %}
 {% block content %}
-<section class="signup">
+{% load static %}<script defer src="{% static 'password.js' %}"></script>
+<div class="signup-shell"><div class="promise"><h2>{% if bn %}সহজ হিসাব, স্মার্ট ব্যবসা।{% else %}Your shop, in one place.{% endif %}</h2><p>{% if bn %}বিক্রি, মজুত আর বাকির হিসাব রাখুন এক জায়গায়।{% else %}Manage your sales, stock and dues together.{% endif %}</p></div><section class="signup">
 {% if step == "closed" %}
 <h1>{% if bn %}নিবন্ধন আপাতত বন্ধ{% else %}Registration is currently closed{% endif %}</h1>
 <a href="{% url 'public:pricing' %}">{{ labels.plans_pricing }}</a>
@@ -25,5 +26,5 @@
 </form>
 <p><a class="more" href="{% url 'login' %}">{{ labels.sign_in }}</a></p>
 {% endif %}
-</section>
+</section></div>
 {% endblock %}

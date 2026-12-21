@@ -10,7 +10,7 @@
 {% if 'account' in fields %}<label>Payment account <select name="account"><option>Cash</option><option>Bank</option><option>Supplier credit</option></select></label>{% endif %}
 {% if 'lines' in fields %}<section id="trade-lines"><fieldset><legend>Stock line</legend><label>SKU and stock unit <select name="variant" required><option value="">Choose product</option>{% for v in variants %}<option value="{{ v.pk }}">{{ v.sku }} · {{ v.product.unit }}</option>{% endfor %}</select></label>
 <label>Quantity <input name="qty" type="number" step=".000001" min=".000001" required></label>
-{% if op != 'receive' %}<label>Unit cost (BDT) <input name="unit_cost" type="number" step=".000001" min="0" required></label>{% endif %}</fieldset></section>
+{% if op != 'receive' %}<label>Unit cost (BDT) <input placeholder="{% if language == 'bn' %}যেমন ৮৫০{% else %}e.g. 850{% endif %}" name="unit_cost" type="number" step=".000001" min="0" required></label><small>{% if language == 'bn' %}একটি পণ্য কিনতে যে দাম দিয়েছেন সেটিই একক খরচ।{% else %}Unit cost is what you paid for one item.{% endif %}</small>{% endif %}</fieldset></section>
 <button type="button" id="add-line">Add stock line</button><script defer src="{% static 'trade-lines.js' %}"></script>{% endif %}
 {% if op == 'receive' %}<label>Freight billed by supplier (BDT) <input name="landed" type="number" step=".01" min="0" value="0"></label>{% endif %}
-<button type="submit">Confirm {{ op }}</button></form>{% endblock %}
+<button type="submit">{% if language == 'bn' %}নিশ্চিত করুন{% else %}Confirm{% endif %} · {{ label }}</button></form>{% endblock %}

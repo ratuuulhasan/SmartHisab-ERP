@@ -1,0 +1,13 @@
+# Navigation by task
+
+- Public site → existing registration, login, recovery and searchable help. Keep private panels out of indexing.
+- Business home → select business then branch. Daily actions follow the signed-in membership. Search covers allowed destinations. Use native module search for records.
+- Sell → POS, shift, receipts and collection. Buy → purchases and payments. Stock → catalogue, balances, corrections. People → contacts and ledgers. Money → posted expenses, income and account transfers. Reports → dashboard and financial statements. Advanced → accounting controls. Settings → business, warehouses and team. Help → guide and owner support.
+- Preserve additional entitled CRM, operations, industry and integration entry points. No job title grants rights.
+- Platform → overview, businesses, packages, payment review, analytics, support, site content, sales and audit. No tenant tools in the operator menu. Django admin remains separate.
+
+## Where to start
+
+Open /app/ → Shop settings → select business → choose a branch in the header. Ctrl K opens the permitted task list. The shop name links to settings. User guide is /app/#guide. The bell opens /app/#news. Sign out and Security are under the profile initial. Small screens place help and announcements in the workspace.
+
+For transactions use Sell → receipts, saved sales or collection with a shift. Purchases opens goods receipts and supplier payments. Stock and People jump to the corresponding tables on that same authorized page. Reports → Choose a report or Advanced accounting. Subscription → Billing history or Get support. Operators open /platform/ and use Businesses, Plans, Payment review, Support, Analytics and Recent activity. Only an active superuser receives platform links. Returning directly to an active business requires a membership.

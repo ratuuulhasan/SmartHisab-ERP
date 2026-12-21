@@ -1,0 +1,6 @@
+{% load i18n static %}{% get_current_language as language %}<!doctype html>
+<html lang="{{ language }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404 · SmartHisab ERP</title><link rel="stylesheet" href="{% static 'app.css' %}"></head>
+<body><main><section class="empty"><p>SmartHisab ERP · 404</p><h1>{% if language == 'bn' %}পাতাটি পাওয়া যায়নি{% else %}Page not found{% endif %}</h1>
+<p>{% if language == 'bn' %}ঠিকানাটি দেখুন বা দোকানে ফিরে যান।{% else %}Check the address or go back to your shop.{% endif %}</p><a class="btn" href="{% url 'workspace:home' %}">{% if language == 'bn' %}দোকানে ফিরুন{% else %}Open workspace{% endif %}</a>
+<a class="plain" href="{% url 'public:help' %}">{% if language == 'bn' %}সহায়তা কেন্দ্র{% else %}Help center{% endif %}</a></section></main></body></html>

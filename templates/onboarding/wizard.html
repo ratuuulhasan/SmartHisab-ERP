@@ -5,10 +5,10 @@
 <strong>{{ ctx.business.name }}{% if ctx.branch %} · {{ ctx.branch.name }}{% endif %}</strong>
 <a href="{% url 'workspace:home' %}">{% if bn %}বিরতি নিন ও ফিরে যান{% else %}Pause and return to workspace{% endif %}</a>
 </div>
-<h1>{{ title }}</h1>
+<section class="setup-intro"><p class="eyebrow">{% if language == 'bn' %}দোকানের সেটআপ{% else %}Shop setup{% endif %}{% if step < 13 %} · {{ step }}/12{% endif %}</p><h1>{{ title }}</h1>
 {% if error %}<p role="alert" class="errorlist">{{ error }}</p>{% endif %}
 <label for="reviewed">{{ reviewed }}/12 {% if bn %}ধাপ পর্যালোচিত{% else %}steps reviewed{% endif %}</label>
-<progress id="reviewed" value="{{ reviewed }}" max="12"></progress>
+<progress id="reviewed" value="{{ reviewed }}" max="12"></progress></section>
 <div class="wizard">
 <section>
 {% if switch %}
@@ -42,11 +42,11 @@
 <h2>{% if bn %}সব ধাপ{% else %}Your checklist{% endif %}</h2>
 <ol>
 {% for number,name,done,skipped,revisit in checklist %}
-<li {% if number == step %}aria-current="step"{% endif %}>{{ name }}
+<li class="{% if done %}done{% elif skipped %}deferred{% endif %}" {% if number == step %}aria-current="step"{% endif %}>{{ name }}
 {% if done %} · {% if bn %}সম্পন্ন{% else %}Done{% endif %}{% elif skipped %} · {% if bn %}পরে{% else %}Skipped{% endif %}{% endif %}
 {% if revisit and not switch %}
 <form method="post">{% include "onboarding/token.html" %}<input type="hidden" name="target" value="{{ number }}">
-<button name="action" value="revisit">{% if bn %}আবার খুলুন{% else %}Revisit{% endif %}</button></form>
+<button class="secondary" name="action" value="revisit">{% if bn %}আবার খুলুন{% else %}Revisit{% endif %}</button></form>
 {% endif %}</li>
 {% endfor %}
 </ol>

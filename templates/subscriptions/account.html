@@ -1,11 +1,12 @@
-{% extends "base.html" %}{% block content %}<a href="{% url 'workspace:home' %}">Workspace</a><h1>{{ business.name }} subscription</h1>
+{% extends "base.html" %}{% block content %}<h1>{{ business.name }} · {% if language == 'bn' %}সাবস্ক্রিপশন{% else %}Subscription{% endif %}</h1>
+<nav class="segments"><a href="#subscription-details">{% if language == 'bn' %}চলতি প্যাকেজ{% else %}Current plan{% endif %}</a><a href="#checkout-plan">{% if language == 'bn' %}বিল নিন{% else %}Request invoice{% endif %}</a><a href="#history">{% if language == 'bn' %}আগের বিল{% else %}Billing history{% endif %}</a><a href="#assistance">{% if language == 'bn' %}সহায়তা নিন{% else %}Get support{% endif %}</a></nav>
 {% include "subscriptions/details.html" %}
-<section>
-{% if export_allowed %}<a href="{% url 'workspace-export' business.pk %}">Export workspace records</a>{% endif %}
-<h2>Subscription checkout</h2><p>Choose a plan and billing cycle. Coupons apply to the subscription price. Setup is charged only on the first paid term. Review your invoice before sending money.</p>
-<form method="post" action="{% url 'billing-action' business.pk 'renew' %}">{% csrf_token %}{{ renew.as_p }}<button>Request subscription invoice</button></form></section>
-<section id="history"><h2>Billing history</h2>
-<nav aria-label="Invoice status"><a href="?status=#history">All invoices</a>
+<section id="checkout-plan">
+{% if export_allowed %}<a href="{% url 'workspace-export' business.pk %}">{% if language == 'bn' %}ব্যবসার তথ্য ডাউনলোড করুন{% else %}Export workspace records{% endif %}</a>{% endif %}
+<h2>{% if language == 'bn' %}প্যাকেজের বিল{% else %}Subscription checkout{% endif %}</h2><p class="notice">{% if language == 'bn' %}বিল নেওয়ার পর টাকা দিতে হবে। পেমেন্ট যাচাই হলে সেবা চালু হবে।{% else %}An invoice is a request for payment. Only verified payments activate service.{% endif %}</p><p>{% if language == 'bn' %}প্যাকেজ ও মেয়াদ বাছুন। প্যাকেজের দামে কুপনের ছাড় পাবেন। প্রথমবার সেটআপ ফি দিতে হয়। টাকা পাঠানোর আগে বিল মিলিয়ে দেখুন।{% else %}Choose a plan and billing cycle. Coupons apply to the subscription price. Setup is charged only on the first paid term. Review your invoice before sending money.{% endif %}</p>
+<form method="post" action="{% url 'billing-action' business.pk 'renew' %}">{% csrf_token %}{{ renew.as_p }}<button>{% if language == 'bn' %}সাবস্ক্রিপশনের বিল নিন{% else %}Request subscription invoice{% endif %}</button></form></section>
+<section id="history"><h2>{% if language == 'bn' %}আগের বিল{% else %}Billing history{% endif %}</h2>
+<nav aria-label="Invoice status"><a href="?status=#history">{% if language == 'bn' %}সব বিল{% else %}All invoices{% endif %}</a>
 <a href="?status=open#history">Open</a><a href="?status=paid#history">Paid</a><a href="?status=void#history">Void</a></nav>
 {% for i in invoices %}<h3>Invoice #{{ i.pk }} · {{ i.status }}</h3><p>{{ i.created }} · {{ i.plan_label|default:i.price.edition }} · {{ i.price.get_months_display }} · {{ i.change_kind }}</p>
 {% if i.coverage %}<p>Coverage {{ i.coverage.starts }} – {{ i.coverage.ends }}</p>{% endif %}
@@ -22,11 +23,11 @@
 {% for receipt in i.payment_set.all %}<p>{{ receipt.get_method_display }} · {{ receipt.reference }} · {{ receipt.amount }} {{ receipt.currency }} · {{ receipt.status }} {{ receipt.reviewed_at|default:"" }}
 {% if receipt.status == "verified" %}<a href="{% url 'billing-document' business.pk i.pk 'receipt' %}">Download receipt #{{ receipt.pk }}</a>
 {% elif receipt.status == "rejected" %} · {{ receipt.reason }}{% endif %}</p>{% endfor %}
-{% if i.status == "open" %}<nav><a href="{% url 'billing-target' business.pk 'receipt' i.pk %}">Submit manual payment</a><a href="{% url 'billing-target' business.pk 'withdraw' i.pk %}">Withdraw invoice</a></nav>{% endif %}{% empty %}<p>No subscription invoices.</p>{% endfor %}</section>
+{% if i.status == "open" %}<nav><a href="{% url 'billing-target' business.pk 'receipt' i.pk %}">{% if language == 'bn' %}পেমেন্টের তথ্য দিন{% else %}Submit manual payment{% endif %}</a><a href="{% url 'billing-target' business.pk 'withdraw' i.pk %}">{% if language == 'bn' %}বিল বাতিল করুন{% else %}Withdraw invoice{% endif %}</a></nav>{% endif %}{% empty %}<p>{% if language == 'bn' %}এখনো কোনো বিল নেই।{% else %}No subscription invoices.{% endif %}</p>{% endfor %}</section>
 {% if invoices.has_previous %}<a href="?status={{ status }}&amp;page={{ invoices.previous_page_number }}#history">Previous invoices</a>{% endif %}
 {% if invoices.has_next %}<a href="?status={{ status }}&amp;page={{ invoices.next_page_number }}#history">More invoices</a>{% endif %}
 {% include "subscriptions/usage.html" %}
-<p><a href="{% url 'billing-action' business.pk 'cancellation' %}">Request cancellation</a></p>
-<section><h2>Support</h2><nav><a href="{% url 'public:help' %}">Help center</a><a href="{% url 'billing-action' business.pk 'ticket' %}">Open ticket</a><a href="{% url 'billing-action' business.pk 'grant' %}">Authorize summary access</a></nav>
+<p><a href="{% url 'billing-action' business.pk 'cancellation' %}">{% if language == 'bn' %}বাতিলের আবেদন করুন{% else %}Request cancellation{% endif %}</a></p>
+<section id="assistance"><h2>{% if language == 'bn' %}সহায়তা{% else %}Support{% endif %}</h2><nav><a href="{% url 'public:help' %}">{% if language == 'bn' %}সহায়তা কেন্দ্র{% else %}Help center{% endif %}</a><a href="{% url 'billing-action' business.pk 'ticket' %}">{% if language == 'bn' %}সহায়তা চান{% else %}Open ticket{% endif %}</a><a href="{% url 'billing-action' business.pk 'grant' %}">{% if language == 'bn' %}সারসংক্ষেপ দেখার অনুমতি দিন{% else %}Authorize summary access{% endif %}</a></nav>
 {% for t in tickets %}<p><a href="{% url 'billing-ticket' business.pk t.pk %}">{{ t.subject }}</a> · {{ t.closed|yesno:"Closed,Open" }}</p>{% endfor %}
 {% for g in grants %}<p>{{ g.operator.email }} · {{ g.purpose }} · until {{ g.ends }}</p><form method="post" action="{% url 'support-revoke' business.pk g.pk %}">{% csrf_token %}<button>Revoke access</button></form>{% endfor %}</section>{% endblock %}

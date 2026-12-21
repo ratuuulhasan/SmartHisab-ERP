@@ -1,0 +1,6 @@
+{% load i18n static %}{% get_current_language as language %}<!doctype html>
+<html lang="{{ language }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>500 · SmartHisab ERP</title><link rel="stylesheet" href="{% static 'app.css' %}"></head>
+<body><main><section class="empty"><p>SmartHisab ERP · 500</p><h1>{% if language == 'bn' %}কাজে সমস্যা হয়েছে{% else %}Something went wrong{% endif %}</h1>
+<p>{% if language == 'bn' %}আবার টাকা বা বিক্রি লেখার আগে আগের রেকর্ড দেখুন। সমস্যা চললে সহায়তা নিন।{% else %}Check recent records before entering a payment or sale again. Contact support if this continues.{% endif %}</p><a class="btn" href="{% url 'workspace:home' %}">{% if language == 'bn' %}দোকানে ফিরুন{% else %}Open workspace{% endif %}</a>
+<a class="plain" href="{% url 'public:help' %}">{% if language == 'bn' %}সহায়তা কেন্দ্র{% else %}Help center{% endif %}</a></section></main></body></html>

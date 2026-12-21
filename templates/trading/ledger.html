@@ -1,6 +1,6 @@
 {% extends "base.html" %}{% block content %}
-<h1>{{ party }} · {{ ctx.branch.name }}</h1>{% if party.supplier %}<p>Supplier due · {{ due|floatformat:2 }} BDT</p>{% endif %}
-{% if party.customer %}<p>Customer due in branch · {{ receivable|floatformat:2 }} BDT</p><p>Business credit limit · {{ party.credit_limit }} BDT</p>{% endif %}
+<h1>{{ party }} · {{ ctx.branch.name }}</h1>{% if party.supplier %}<p class="notice">{% if language == 'bn' %}সরবরাহকারীকে দেবেন{% else %}Supplier due{% endif %} · {{ due|floatformat:2 }} BDT</p>{% endif %}
+{% if party.customer %}<p class="notice">{% if language == 'bn' %}এই শাখায় ক্রেতার কাছে পাবেন{% else %}Customer due in branch{% endif %} · {{ receivable|floatformat:2 }} BDT</p><p>{% if language == 'bn' %}পুরো ব্যবসায় বাকির সীমা{% else %}Business credit limit{% endif %} · {{ party.credit_limit }} BDT</p>{% endif %}
 {% if 'store' in credit %}<p>Store credit available across branches · {{ credit.store|floatformat:2 }} BDT</p>{% endif %}
 {% if 'supplier' in credit %}<p>Supplier credit available across branches · {{ credit.supplier|floatformat:2 }} BDT</p>{% endif %}
 <table><thead><tr><th>Date</th><th>Document</th><th>Debit</th><th>Credit</th><th>BDT</th></tr></thead><tbody>

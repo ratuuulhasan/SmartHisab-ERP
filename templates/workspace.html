@@ -1,38 +1,37 @@
 {% extends "base.html" %}{% load books_ui i18n %}{% block content %}
 {% get_current_language as language %}
-{% if setup_step %}
-<section class="setup-card">
-<strong>{% if language == "bn" %}ব্যবসা সেটআপ{% else %}Business setup{% endif %} · {{ ctx.business.name }}</strong>
-<a href="{% url 'workspace:setup' ctx.business.pk %}">
-{% if setup_step == 13 %}{% if language == "bn" %}সেটআপ দেখুন{% else %}Review setup{% endif %}
-{% elif setup_step == 1 %}{% if language == "bn" %}শুরু করুন{% else %}Start setup{% endif %}
-{% else %}{% if language == "bn" %}আবার শুরু করুন{% else %}Resume setup{% endif %} · {{ setup_step }}/12{% endif %} →</a>
-</section>
-{% endif %}
-{% if operations_links %}<nav>{% for key,label in operations_links.items %}<a href="{% url 'operations' ctx.business.pk ctx.branch.pk key %}">{{ label|ui }}</a> {% endfor %}</nav>{% endif %}
-{% if industry_read %}<nav><a href="{% url 'industry' ctx.business.pk ctx.branch.pk %}">{{ "Industry operations"|ui }}</a></nav>{% endif %}
-{% if integration_read %}<nav><a href="{% url 'integrations' ctx.business.pk ctx.branch.pk %}">{{ "Integrations"|ui }}</a></nav>{% endif %}
-{% if books_read %}<nav><a href="{% url 'books' ctx.business.pk ctx.branch.pk 'dashboard' %}">{{ "Business dashboard"|ui }}</a></nav>{% endif %}
-{% if engagement_read %}<nav><a href="{% url 'crm' ctx.business.pk ctx.branch.pk %}">{{ "Customer engagement"|ui }}</a></nav>{% endif %}
-<h1>{% if ctx %}{{ ctx.business.name }}{% else %}Choose a business{% endif %}</h1>
-{% if catalogue_read %}<nav><a href="{% url 'catalogue' ctx.business.pk %}">{{ "Product catalogue"|ui }}</a></nav>{% endif %}
-{% if trading_read %}<nav><a href="{% url 'trade' ctx.business.pk ctx.branch.pk %}">{{ "Stock and purchasing"|ui }}</a></nav>{% endif %}
-{% if pos_read %}<nav><a href="{% url 'pos' ctx.business.pk ctx.branch.pk %}">{{ "Point of sale"|ui }}</a></nav>{% endif %}
-{% if pos_review %}<nav><a href="{% url 'pos-variances' ctx.business.pk ctx.branch.pk %}">{% if request.LANGUAGE_CODE == "bn" %}ক্যাশের অমিল যাচাই{% else %}Review shift variances{% endif %}</a></nav>{% endif %}
-{% if corrections_read %}<nav><a href="{% url 'corrections' ctx.business.pk ctx.branch.pk %}">{{ "Returns and stock control"|ui }}</a></nav>{% endif %}
-{% if books_read and full_branch %}<nav><a href="{% url 'books' ctx.business.pk ctx.branch.pk 'trial' %}">{{ "Financial books"|ui }}</a></nav>{% endif %}
-<section><form method="post" action="{% url 'switch' 'business' %}">{% csrf_token %}
+<div class="pagehead"><div><p class="eyebrow">{% if language == 'bn' %}এক নজরে{% else %}Overview{% endif %} {% if ctx.branch %} / {{ ctx.branch.name }}{% endif %}</p>
+<h1>{% if ctx %}{{ ctx.business.name }}{% else %}{{ "Choose a business"|ui }}{% endif %}</h1></div>
+<button hidden type="button" class="secondary tour" data-tour="home">{% if language == 'bn' %}ঘুরে দেখুন{% else %}Take a tour{% endif %}</button>
+{% if menu.pos %}<a class="btn" href="{{ menu.pos }}"><svg class="ico" aria-hidden="true"><use href="#ic-plus"/></svg>{% if language == 'bn' %}বিক্রি করুন{% else %}New sale{% endif %}</a>{% endif %}</div>
+{% if ctx and not ctx.branch and branch_read %}<p class="notice">{% if language == 'bn' %}আজকের কাজ দেখতে উপরে শাখা বেছে নিন।{% else %}Open a branch above to see your daily tasks.{% endif %}</p>{% endif %}
+{% if setup_step and setup_step < 13 %}<section class="setup-card"><strong>{% if language == 'bn' %}দোকান সাজান{% else %}Getting started{% endif %} · {{ setup_step }}/12</strong>
+<progress max="12" value="{{ setup_step|add:'-1' }}" aria-label="{% if language == 'bn' %}কতটা হয়েছে{% else %}Setup progress{% endif %}"></progress>
+<a href="{% url 'workspace:setup' ctx.business.pk %}">{% if setup_step == 1 %}{% if language == 'bn' %}শুরু করুন{% else %}Start setup{% endif %}{% else %}{% if language == 'bn' %}বাকি কাজ শেষ করুন{% else %}Resume setup{% endif %}{% endif %} →</a></section>{% endif %}
+{% if menu.dashboard and full_branch %}{% include "shop_dashboard.html" %}{% endif %}
+{% if ctx %}<section id="tools"><h2>{% if language == 'bn' %}দোকানের কাজ{% else %}Shop tools{% endif %}</h2><nav>{% if operations_links %}{% for key,label in operations_links.items %}<a href="{% url 'operations' ctx.business.pk ctx.branch.pk key %}">{{ label|ui }}</a> {% endfor %}{% endif %}
+{% if industry_read %}<a href="{% url 'industry' ctx.business.pk ctx.branch.pk %}">{{ "Industry operations"|ui }}</a>{% endif %}
+{% if integration_read %}<a href="{% url 'integrations' ctx.business.pk ctx.branch.pk %}">{{ "Integrations"|ui }}</a>{% endif %}
+{% if books_read %}<a href="{% url 'books' ctx.business.pk ctx.branch.pk 'dashboard' %}">{{ "Business dashboard"|ui }}</a>{% endif %}
+{% if engagement_read %}<a href="{% url 'crm' ctx.business.pk ctx.branch.pk %}">{{ "Customer engagement"|ui }}</a>{% endif %}
+
+{% if catalogue_read %}<a href="{% url 'catalogue' ctx.business.pk %}">{{ "Product catalogue"|ui }}</a>{% endif %}
+{% if trading_read %}<a href="{% url 'trade' ctx.business.pk ctx.branch.pk %}">{{ "Stock and purchasing"|ui }}</a>{% endif %}
+{% if pos_read %}<a href="{% url 'pos' ctx.business.pk ctx.branch.pk %}">{{ "Point of sale"|ui }}</a>{% endif %}
+{% if pos_review %}<a href="{% url 'pos-variances' ctx.business.pk ctx.branch.pk %}">{% if request.LANGUAGE_CODE == "bn" %}ক্যাশের অমিল যাচাই{% else %}Review shift variances{% endif %}</a>{% endif %}
+{% if corrections_read %}<a href="{% url 'corrections' ctx.business.pk ctx.branch.pk %}">{{ "Returns and stock control"|ui }}</a>{% endif %}
+{% if books_read and full_branch %}<a href="{% url 'books' ctx.business.pk ctx.branch.pk 'trial' %}">{{ "Financial books"|ui }}</a>{% endif %}
+</nav></section>{% endif %}
+<section id="settings"><h2>{% if language == 'bn' %}দোকানের সেটিংস{% else %}Shop settings{% endif %}</h2>{% if setup_step == 13 %}<a href="{% url 'workspace:setup' ctx.business.pk %}">{% if language == 'bn' %}সেটআপ দেখুন{% else %}Review setup{% endif %}</a>{% endif %}<form method="post" action="{% url 'switch' 'business' %}">{% csrf_token %}
 <label for="business">{{ "Business"|ui }}</label><select name="id" id="business" required><option value="">{{ "Choose business"|ui }}</option>
 {% for m in memberships %}<option value="{{ m.business_id }}" {% if m.business_id == ctx.business.pk %}selected{% endif %}>{{ m.business.name }}</option>{% endfor %}</select>
 <button>{{ "Open business"|ui }}</button></form><p><a href="{% url 'business-create' %}">{{ "Create business"|ui }}</a></p></section>
-{% for item in announcements %}<section><h2>{{ item.title }}</h2><p>{{ item.body }}</p></section>{% endfor %}{% for grant in support_grants %}<p><a href="{% url 'support-summary' grant.pk %}">Authorized summary · {{ grant.business.name }}</a></p>{% endfor %}{% if ctx %}{% if ctx.owner %}<p><a href="{% url 'billing' ctx.business.pk %}">Subscription and support</a> · {{ terms.state }}</p>{% endif %}{% if branch_read %}<section><h2>{{ "Branches"|ui }}</h2><form method="post" action="{% url 'switch' 'branch' %}">{% csrf_token %}
-<input type="hidden" name="business" value="{{ ctx.business.pk }}"><label for="branch">{{ "Active branch"|ui }}</label><select name="id" id="branch" required>
-<option value="">{{ "Choose branch"|ui }}</option>{% for b in branches %}<option value="{{ b.pk }}" {% if b.pk == ctx.branch.pk %}selected{% endif %}>{{ b.name }}</option>{% endfor %}</select><button>{{ "Open branch"|ui }}</button></form>
-{% if 'branch.create' in grants %}<p><a href="{% url 'manage' 'branch' %}">Add branch</a></p>{% endif %}
+<details id="news"><summary>{% if language == 'bn' %}ঘোষণা{% else %}Announcements{% endif %}</summary>{% for item in announcements %}<section><h2>{{ item.title }}</h2><p>{{ item.body }}</p></section>{% empty %}<p>{% if language == 'bn' %}নতুন ঘোষণা নেই।{% else %}No announcements yet.{% endif %}</p>{% endfor %}</details>{% for grant in support_grants %}<p><a href="{% url 'support-summary' grant.pk %}">Authorized summary · {{ grant.business.name }}</a></p>{% endfor %}{% if ctx %}{% if ctx.owner %}<p><a href="{% url 'billing' ctx.business.pk %}">{% if language == 'bn' %}সাবস্ক্রিপশন ও সহায়তা{% else %}Subscription and support{% endif %}</a> · {{ terms.state }}</p>{% endif %}{% if branch_read %}<section><h2>{{ "Branches"|ui }}</h2>
+{% if 'branch.create' in grants %}<p><a href="{% url 'manage' 'branch' %}">{% if language == 'bn' %}শাখা যোগ করুন{% else %}Add branch{% endif %}</a></p>{% endif %}
 {% if ctx.branch and 'branch.edit' in grants %}<a href="{% url 'edit' 'branch' ctx.branch.pk %}">Edit {{ ctx.branch.name }}</a>{% endif %}</section>{% endif %}
-{% if ctx.branch and branch_read %}<section><h2>{{ ctx.branch.name }} warehouses</h2>{% if 'warehouse.view' in grants %}<ul>{% for w in warehouses %}<li>{{ w.name }} {% if 'warehouse.edit' in grants %}<a href="{% url 'edit' 'warehouse' w.pk %}">Edit</a>{% endif %}</li>{% empty %}<li>No warehouses yet.</li>{% endfor %}</ul>{% endif %}
-{% if 'warehouse.create' in grants %}<a href="{% url 'manage' 'warehouse' %}">Add warehouse</a>{% endif %}</section>{% endif %}
-{% if ctx.owner and business_write %}<a href="{% url 'manage' 'business' %}">Edit business name</a>{% endif %}{% if ctx.owner and team_read %}<section><h2>Business access</h2>{% if team_write %}<nav><a href="{% url 'manage' 'role' %}">Create role</a><a href="{% url 'manage' 'member' %}">Assign or update member access</a></nav>{% endif %}
-<h3>Roles</h3><ul>{% for r in roles %}<li><a href="{% url 'edit' 'role' r.pk %}">{{ r.name }}</a></li>{% empty %}<li>No custom roles.</li>{% endfor %}</ul>
-<h3>Members</h3><ul>{% for m in members %}<li>{{ m.user.email }} · {% if m.user_id == ctx.business.owner_id %}Owner{% else %}{{ m.role }} · <a href="{% url 'edit' 'member' m.pk %}">Edit access</a>{% endif %}{% if not m.active %} · Inactive{% endif %}</li>{% endfor %}</ul></section>{% endif %}
-{% endif %}{% endblock %}
+{% if ctx.branch and branch_read %}<section><h2>{{ ctx.branch.name }} warehouses</h2>{% if 'warehouse.view' in grants %}<ul>{% for w in warehouses %}<li>{{ w.name }} {% if 'warehouse.edit' in grants %}<a href="{% url 'edit' 'warehouse' w.pk %}">{% if language == 'bn' %}সম্পাদনা{% else %}Edit{% endif %}</a>{% endif %}</li>{% empty %}<li>{% if language == 'bn' %}এখনো কোনো গুদাম নেই।{% else %}No warehouses yet.{% endif %}</li>{% endfor %}</ul>{% endif %}
+{% if 'warehouse.create' in grants %}<a href="{% url 'manage' 'warehouse' %}">{% if language == 'bn' %}গুদাম যোগ করুন{% else %}Add warehouse{% endif %}</a>{% endif %}</section>{% endif %}
+{% if ctx.owner and business_write %}<a href="{% url 'manage' 'business' %}">{% if language == 'bn' %}ব্যবসার নাম বদলান{% else %}Edit business name{% endif %}</a>{% endif %}{% if ctx.owner and team_read %}<section><h2>{% if language == 'bn' %}কে কী করতে পারবেন{% else %}Business access{% endif %}</h2>{% if team_write %}<nav><a href="{% url 'manage' 'role' %}">{% if language == 'bn' %}দায়িত্ব তৈরি করুন{% else %}Create role{% endif %}</a><a href="{% url 'manage' 'member' %}">{% if language == 'bn' %}কর্মীর অনুমতি দিন বা বদলান{% else %}Assign or update member access{% endif %}</a></nav>{% endif %}
+<h3>{% if language == 'bn' %}দায়িত্ব{% else %}Roles{% endif %}</h3><ul>{% for r in roles %}<li><a href="{% url 'edit' 'role' r.pk %}">{{ r.name }}</a></li>{% empty %}<li>{% if language == 'bn' %}এখনো আলাদা দায়িত্ব তৈরি করা হয়নি।{% else %}No custom roles.{% endif %}</li>{% endfor %}</ul>
+<h3>{% if language == 'bn' %}সদস্য{% else %}Members{% endif %}</h3><ul>{% for m in members %}<li>{{ m.user.email }} · {% if m.user_id == ctx.business.owner_id %}Owner{% else %}{{ m.role }} · <a href="{% url 'edit' 'member' m.pk %}">{% if language == 'bn' %}অনুমতি বদলান{% else %}Edit access{% endif %}</a>{% endif %}{% if not m.active %} · Inactive{% endif %}</li>{% endfor %}</ul></section>{% endif %}
+{% endif %}{% include "shop_guide.html" %}{% endblock %}

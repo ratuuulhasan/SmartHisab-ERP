@@ -1,0 +1,26 @@
+# UI capability register
+
+Status describes scope of the interface. Working denotes existing automated evidence for core paths only.
+
+|Scope|Classification|Boundary|
+|---|---|---|
+|Login, MFA, language switch, owner and branch choice, membership and location enforcement|Existing and working|Keep guarded POSTs and server grants|
+|Website, CMS, verification, pricing, demo, help|Existing and working|Separate public base|
+|Products, variants, units, attributes, labels, imports, opening stock|Existing but needs improvement|Catalogue filter and authorized links|
+|Sales, holds, cash shifts, credit, split tender, receipt, customer payment|Existing but needs improvement|Retain supported payment inputs and idempotency|
+|Purchases, contacts, dues, stock, payments, returns, transfers, adjustments, exchanges|Existing but needs improvement|Scoped trade and corrections workflows|
+|Journal, fiscal controls, reconciliation, statements, VAT, export|Existing but needs improvement|Full scope for financial actions, server format guards|
+|Dashboard, trends, comparison and alerts|Partially implemented|Existing report aggregates only|
+|Twelve step setup and business-specific defaults, shoe sizes, colour, batches, serials, warranty, restaurant, payroll and production|Partially implemented|Only enabled server templates and modules. No live test sale on setup|
+|CRM, loyalty, campaigns, commission, catalogue, integrations|Partially implemented|Provider and hardware verification separate|
+|Platform billing, trials, limits, changes, payments, support, announcements, audit and analytics|Existing but needs improvement|Separate merchant books and platform collections|
+|Global record search, additional KPI feeds, automatic backups UI, privileged support impersonation, new tenders, new industry presets|Missing and requires backend development|Review permission, retention and data contracts first|
+|Offline sync, guided AI, voice, reorder suggestions, digital receipts, richer variant matrix, video|Future enhancement|Separate approvals and acceptance tests|
+
+## Redesign evidence and exclusions
+
+- **Existing and working** in local tests — dashboard API sales, purchases, non-product expenses, net profit, previous-day values, customer and supplier balances, closing stock, posted Cash when present, activity and chart periods. Cash is the ledger balance through today, never a physical drawer count. No substitution when unavailable. Authorized overview requests use the existing report URL and v1 report prefix. The latest calls are separate snapshots and can straddle new transactions.
+- **Existing but needs improvement** — responsive sidebar, search of permitted destinations, business and branch switching, status announcements, owner billing, setup links, admin work queues, auth and POS. Existing legacy forms, error messages, secondary tables and operator text still have English copy. There is no guarantee of complete translation or one-click completion for every task.
+- **Partially implemented** — guide and tours, field examples, everyday accounting names, high-impact confirmation, inventory and report table controls. Mobile uses a drawer. Tables sort and search only displayed rows. Built-in report exports keep their own server filters and permissions. No new export permissions. Advanced is a disclosure per page. Activity and best-selling item feeds, thresholds and platform health are not inferred from partial pages.
+- **Missing and requires backend development** — verified all-record search, fine-grained mobile wallet reconciliation, private product thumbnail data for POS, and additional business presets requested outside onboarding. See [contracts](IMPLEMENTATION_PLAN.md).
+- **Future enhancement** — voice, offline and AI need separate safety reviews. No operational simulation in merchant accounts.

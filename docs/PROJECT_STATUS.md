@@ -1,5 +1,7 @@
 # Project status · 2026-12-21
 
+Retail UI 0–8 · Local implementation and regression review. See [stage log](IMPLEMENTATION_PLAN.md), [matrix](FEATURE_MATRIX.md) and [verification](TESTING_CHECKLIST.md). Shared workspace and operator shell, guide, scoped task search, posted dashboard, POS and accounting screens updated. No schema changes. UI-09 remains open for observed usability, translation and accessibility acceptance. All release conditions below still apply.
+
 **Pilot HOLD · Commercial release NOT READY** · 21 December 2026. F08 is resolved by scope. Eight remain partial (F05, F07, F09, F10, F11, F12, F13, F14) and four blocked (F01, F02, F03, F15). Twelve unresolved, including all seven High P0 gates. No real customer enrollment, trading days, independent acceptance or staging host.
 
 **P22-08-R1 · Local fix verified at ccf6fcc.** The owner JSON v2 export omits proof bytes and hashes. Its reason is empty unless the payment was rejected. All 77 release checks passed in 156.04 s, including both previous failures and six new status and download cases. P22-08-R1A still requires independent security review.

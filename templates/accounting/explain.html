@@ -1,0 +1,8 @@
+<details class="explain"><summary>{% if language == 'bn' %}এখানে কী দেখবেন?{% else %}What is this?{% endif %}</summary>
+{% if kind == "bank" or title == "Reconcile bank statement" %}
+<p>{% if language == 'bn' %}ব্যাংকের বিবরণীর সঙ্গে তারিখ ও টাকা মিলিয়ে দেখুন। কোনো জমা বা ব্যাংক চার্জ বাদ গেছে কি না দেখুন। নিশ্চিত হয়ে তারপর সংরক্ষণ করুন।{% else %}Compare each entry with your bank statement. Check dates and amounts. Look for missed deposits or fees before confirming.{% endif %}</p>
+{% elif kind == "profit" or kind == "dashboard" %}
+<p>{% if language == 'bn' %}বাকির বিক্রিও বিক্রির হিসাবে আসে। পণ্যের দাম ও খরচ বাদ দিয়ে লাভ দেখা যায়। টাকা হাতে আসার আগেই বাকির বিক্রিতে লাভ হতে পারে।{% else %}Sales include credit sales. Profit also accounts for costs and expenses. A sale on credit can increase profit before cash arrives.{% endif %}</p>
+{% elif kind == "trial" or title == "Post journal" or title == "Reverse accounting journal" %}
+<p>{% if language == 'bn' %}প্রতি লেনদেনের দুই পাশ সমান হতে হয়। যেমন নগদে ভাড়া দিলে খরচ বাড়ে। একই পরিমাণ টাকা ক্যাশ থেকে কমে।{% else %}Each posting has two sides. Debits and credits must match. Paying rent in cash increases rent expense and reduces cash by the same amount.{% endif %}</p>
+{% else %}<p>{% if language == 'bn' %}আগে শাখা ও তারিখ দেখুন। লেনদেনগুলো যাচাই করুন। যেমন সরবরাহকারীর পেমেন্ট আগের বিলের সঙ্গে মিলিয়ে নিন।{% else %}Check the selected branch and dates. Review the entries before acting. For example, compare a supplier payment with the original bill.{% endif %}</p>{% endif %}</details>

@@ -1,7 +1,7 @@
-{% extends "base.html" %}{% block content %}
+{% extends "base.html" %}{% load shop_nav %}{% block content %}
 <a href="{% url 'books' ctx.business.pk ctx.branch.pk 'trial' %}">Financial books</a>
-<h1>{{ title }}</h1><p>{{ ctx.business.name }} · {{ ctx.branch.name }} · BDT</p>
-<form method="post">{% csrf_token %}{{ form.as_p }}
+<h1>{{ title|everyday }}</h1>{% include 'accounting/explain.html' %}<p>{{ ctx.business.name }} · {{ ctx.branch.name }} · BDT</p>
+<form method="post" {% if confirm_final or title == "Reverse accounting journal" or title == "Archive custom account" %}data-confirm="{% if title == 'Reverse accounting journal' %}{% if language == 'bn' %}সংশোধনী এন্ট্রি তৈরি হবে। আগের এন্ট্রি ও টাকার পরিমাণ মিলিয়ে নিন।{% else %}This creates a correcting entry. Verify the original and the amount.{% endif %}{% elif title == 'Archive custom account' %}{% if language == 'bn' %}এই খাতে নতুন এন্ট্রি করা যাবে না।{% else %}This account will no longer be available for new entries.{% endif %}{% elif title == 'Reconcile bank statement' %}{% if language == 'bn' %}ব্যাংকের হিসাব মেলানো নিশ্চিত করছেন। শেষ স্থিতি দেখুন।{% else %}You are confirming the statement match. Check the closing balance.{% endif %}{% else %}{% if language == 'bn' %}এই সময়ে আর নতুন হিসাব যোগ করা যাবে না। তারিখ দেখুন।{% else %}New postings to this period will be blocked. Check the dates.{% endif %}{% endif %}"{% endif %}>{% csrf_token %}{{ form.as_p }}
 {% if confirm_final %}<p><label><input type="checkbox" required> I have reviewed the dates and figures and want to finalize this record.</label></p>{% endif %}
-<button type="submit">{{ title }}</button></form>
+<button type="submit">{{ title|everyday }}</button></form>
 {% endblock %}

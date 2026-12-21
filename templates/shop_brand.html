@@ -1,0 +1,1 @@
+<a class="brand" href="{% if menu %}{{ menu.home }}{% else %}{% url 'public:home' %}{% endif %}"><span><svg class="ico" aria-hidden="true"><use href="#ic-store"/></svg></span>{{ branding.name|default:"SmartHisab ERP" }}</a>
