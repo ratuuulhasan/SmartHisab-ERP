@@ -47,3 +47,11 @@ Base 8c83c6b. Reuse the scoped station via ?sales=1. Add read-only page context 
 UI-12 · `python scripts/check_postgres.py --report-checks` passed 58 tests in 126.06 s. `python scripts/check_browser.py` passed 32 Chrome checkpoints, including the English and Bangla sales list at 320, 390, 768 and 1366 px, filters, reset and selected return invoice. Django check, 88 templates, bilingual scoped GETs and Node syntax passed. No migration or deployment.
 
 Changed POS station context, history selector, navigation, sales and receipt templates, return form preselection, CSS, guide, tests and docs. Individual PDF via existing print only. Volume profiling and physical device checks remain. Local preview http://127.0.0.1:8003/app/ because 8002 was busy. UI-13 proposed for purchases.
+
+## UI-13 · Purchases and suppliers · locally verified
+
+Base eabfc09. Add read-only navigation and paginated history within the scoped trade workspace. Use existing document IDs, grant checks, write entitlements, locations and return eligibility. No external supplier invoice number field, new API, migration or change to posting. Check totals against account_due and test receiving, payments, returns, cancellation, permission boundaries and responsive bilingual navigation.
+
+UI-13 verification so far · 73 PostgreSQL checks passed in 188.42 s, 33 Chrome checkpoints passed including supplier creation, partial receipt, freight, payment and preselected return. Django startup and 90 templates passed. Refreshed verified idle loopback port 8003. Testing reversed payment and cancelled subscription separately.
+
+Focused --purchases rerun passed 3 tests in 20.48 s (two overlapping and one additional reversal and subscription test). Final bilingual help and template checks passed. Changes include trade views and purchase selector, shop navigation, templates, shared CSS, line controls, Chrome and database tests and continuity docs. No migration or live deployment. Preview http://127.0.0.1:8003/app/ → Purchases. External invoice references and physical device acceptance remain outside these checks. Stop before proposed UI-14 stock and product workspace.

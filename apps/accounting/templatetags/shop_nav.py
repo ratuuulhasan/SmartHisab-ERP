@@ -52,7 +52,8 @@ def shop_menu(context):
                     links[-2]["active"], links[-1]["active"] = False, True
             if trade:
                 stock = reverse("trade", args=pair)
-                add("bag", ("Purchases", "কেনাকাটা"), ("Receive stock or pay suppliers", "মাল নিন বা সরবরাহকারীকে টাকা দিন"), stock)
+                add("bag", ("Purchases", "কেনাকাটা"), ("Receive stock or pay suppliers", "মাল নিন বা সরবরাহকারীকে টাকা দিন"), stock + "?purchases=1")
+                links[-1]["active"] = request.path == stock and request.GET.get("purchases") == "1"
                 add("box", ("Stock", "স্টক"), ("Check quantities by warehouse", "গুদামের মজুত দেখুন"), stock + "#stock")
                 add("people", ("People", "ক্রেতা ও সরবরাহকারী"), ("Open a contact or check dues", "পরিচিতি ও বাকি দেখুন"), stock + "#people")
             if terms.permits("corrections") and any(ctx.allows("correct." + op) for op in ("request", "approve", "post")):

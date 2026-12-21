@@ -1,4 +1,5 @@
 import uuid
+from itertools import zip_longest
 
 from django import forms
 from django.contrib.auth.decorators import login_required
@@ -18,6 +19,7 @@ from django.core.exceptions import PermissionDenied
 from config.api_errors import error_response
 from apps.tenants.models import AccessEvent
 from . import services
+from .purchases import history, permissions
 from .models import Balance, Contact, Document, JournalTransfer, Movement
 
 
@@ -83,6 +85,8 @@ def contact(request, business, branch, pk=None):
             return redirect("trade", business, branch)
     else:
         form = ContactForm(ctx, instance=get_object_or_404(Contact, business=ctx.business, pk=pk) if pk else None)
+        if not pk and request.GET.get("supplier") == "1":
+            form.initial.update(supplier=True, customer=False)
     return render(request, "trading/contact.html", {"form": form,"ctx":ctx})
 
 
@@ -95,11 +99,14 @@ def branch_documents(ctx):
 def workspace(request, business, branch):
     ctx = services.scope(request.user, request.session, business, branch)
     docs = branch_documents(ctx)
+    if request.GET.get("purchases") == "1":
+        return render(request, "trading/purchases.html", history(request, ctx, docs))
+    access = permissions(ctx)
     contacts = Contact.objects.filter(business=ctx.business).order_by("name")
     balances = Balance.objects.filter(business=ctx.business, warehouse__in=ctx.locations()).select_related("warehouse","variant")
     return render(request, "trading/workspace.html", {"ctx":ctx, "contacts":contacts, "balances": balances,
-                  "docs":docs.select_related("contact").order_by("-pk"), "edit":ctx.allows("contact.edit"),
-                  "actions":[(op,services.LABELS[op]) for op, grant in services.GRANTS.items() if ctx.allows(grant)]})
+                  "docs":docs.select_related("contact").order_by("-pk"), "edit":access["can_edit"],
+                  "actions":[(op,services.LABELS[op]) for op in access["actions_allowed"]]})
 
 
 @login_required
@@ -139,12 +146,18 @@ def detail(request, business, branch, pk):
     due = None
     if doc.operation in {"receive","opening_ap"}:
         due = services.account_due(doc)
-    order_rows = []
-    for line in doc.order_lines.select_related("variant"):
-        received = Movement.objects.filter(document__source=doc, variant=line.variant).exclude(document__followups__operation="reverse")
-        remaining = line.qty - (received.aggregate(v=Sum("qty"))["v"] or 0)
-        order_rows.append((line,remaining))
-    return render(request, "trading/detail.html", {"ctx":ctx,"doc":doc,"due":due,"order_rows":order_rows})
+    order_rows = remaining_lines(doc)
+    return render(request, "trading/detail.html", {"ctx":ctx,"doc":doc,"due":due,"order_rows":order_rows,
+                  "voided":doc.followups.filter(operation="reverse").exists(),
+                  "can_receive":any(qty > 0 for _, qty in order_rows), **permissions(ctx)})
+
+
+def remaining_lines(doc):
+    received = Movement.objects.filter(business=doc.business_id, document__source=doc).exclude(
+        document__followups__operation="reverse")
+    totals = dict(received.values_list("variant_id").annotate(v=Sum("qty")))
+    return [(line, line.qty - totals.get(line.variant_id, 0))
+            for line in doc.order_lines.select_related("variant")]
 
 
 def choices(ctx, operation):
@@ -153,7 +166,7 @@ def choices(ctx, operation):
              "reverse":["receive","payment","opening","opening_ar","opening_ap"]}
     return {"contacts":Contact.objects.filter(business=ctx.business, **({"customer":True} if operation=="opening_ar" else {"supplier":True})),
             "warehouses":ctx.locations(),
-            "sources":docs.filter(operation__in=kinds.get(operation, [])).order_by("-pk"),
+            "sources":docs.filter(operation__in=kinds.get(operation, [])).select_related("contact", "warehouse").order_by("-pk"),
             "variants":Variant.objects.filter(business=ctx.business, product__active=True, product__kind__in=["simple","variable"]).select_related("product__unit")}
 
 
@@ -186,8 +199,23 @@ def editor(request, business, branch, operation):
                 return redirect("trade-doc", business, branch, doc.pk)
             except (ValidationError, serializers.ValidationError) as exc:
                 error = getattr(exc, "detail", None) or exc.messages
+    options = choices(ctx, operation)
+    source_id = request.GET.get("source")
+    if operation in ("receive", "payment") and source_id:
+        if not source_id.isascii() or not source_id.isdigit() or len(source_id) > 19 or int(source_id) >= 2**63:
+            from django.http import Http404
+            raise Http404
+        source = get_object_or_404(options["sources"], pk=source_id)
+        options["sources"] = [source]
+        if operation == "receive":
+            remaining = {line.variant_id: qty for line, qty in remaining_lines(source) if qty > 0}
+            options["variants"] = options["variants"].filter(pk__in=remaining)
+        else:
+            options["balance"] = services.account_due(source)
+    entered = list(zip_longest(*(request.POST.getlist(k)[:100] for k in ("variant", "qty", "unit_cost")), fillvalue=""))
     return render(request, "trading/post.html", {"ctx":ctx, "op":operation,"label":services.LABELS[operation],"fields":fields,"key":key,
-                  "today":timezone.localdate().isoformat(),"error":error, **choices(ctx, operation)})
+                  "today":timezone.localdate().isoformat(), "error":error,
+                  "entered":entered or [("", "", "")], **permissions(ctx), **options})
 
 
 @api_view(["POST"])

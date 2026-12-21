@@ -1,3 +1,8 @@
 {% extends "base.html" %}{% block content %}
-<h1>Contact and credit settings</h1><form method="post">{% csrf_token %}{{ form.as_p }}<button>Save contact</button></form>
-{% endblock %}
+<a href="{% url 'trade' ctx.business.pk ctx.branch.pk %}#people">← {% if language == 'bn' %}ক্রেতা ও সরবরাহকারী{% else %}Customers & suppliers{% endif %}</a>
+<h1>{% if language == 'bn' %}পরিচিতি ও বাকির সীমা{% else %}Contact and credit settings{% endif %}</h1>
+<p>{% if language == 'bn' %}যাঁর কাছ থেকে মাল কেনেন তিনি সরবরাহকারী। যাঁর কাছে বিক্রি করেন তিনি ক্রেতা। দুটোই বেছে নিতে পারেন।{% else %}Choose how you work with this person. You can select both roles.{% endif %}</p>
+<form method="post" class="buy-editor">{% csrf_token %}{{ form.non_field_errors }}
+{% for field in form %}<div>{{ field.errors }}<label for="{{ field.id_for_label }}">
+{% if field.name == 'name' %}{% if language == 'bn' %}নাম{% else %}Name{% endif %}{% elif field.name == 'customer' %}{% if language == 'bn' %}ক্রেতা{% else %}Customer{% endif %}{% elif field.name == 'supplier' %}{% if language == 'bn' %}সরবরাহকারী{% else %}Supplier{% endif %}{% elif field.name == 'supplier_group' %}{% if language == 'bn' %}সরবরাহকারীর ধরন{% else %}Supplier group{% endif %}{% elif field.name == 'credit_limit' %}{% if language == 'bn' %}ক্রেতাকে সর্বোচ্চ কত টাকা বাকি দেবেন{% else %}Customer credit limit (BDT){% endif %}{% elif field.name == 'price_group' %}{% if language == 'bn' %}ক্রেতার জন্য দামের তালিকা{% else %}Customer price group{% endif %}{% else %}{{ field.label }}{% endif %}</label>{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}</div>{% endfor %}
+<button type="submit">{% if language == 'bn' %}পরিচিতি সংরক্ষণ করুন{% else %}Save contact{% endif %}</button></form>{% endblock %}

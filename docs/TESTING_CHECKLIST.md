@@ -1,5 +1,7 @@
 # UI acceptance checks
 
+UI-13 · Local checks passed. `python scripts/check_postgres.py --report-checks` passed 73 tests. The subsequent `--purchases` run passed 3 tests including 2 overlapping cases and the new reversal and cancelled subscription test. `python scripts/check_browser.py` passed 33 Chrome checkpoints including purchasing in English and Bangla at 320, 390, 768 and 1366 px. Django startup, 90 template compiles and scoped GET checks passed.
+
 UI-12 · `python scripts/check_postgres.py --report-checks` passed 58 tests in 126.06 s. `python scripts/check_browser.py` passed 32 Chrome checkpoints, including the English and Bangla sales list at 320, 390, 768 and 1366 px, filters, reset and selected return invoice. Django check, 88 templates, bilingual scoped GETs and Node syntax passed. No migration or deployment.
 
 UI-11 · POS frontend locally verified. 56 PostgreSQL tests passed after changes, 31 Chrome checkpoints passed on rerun, 87 templates compiled, bilingual workspace and scoped access checks passed. No migrations. See [progress](../PROGRESS.md). Exercises include quantity changes, filling cash and bank payments, due guidance, F2/F4, empty search recovery, resume, split checkout, receipt PDFs and shift cancellation then approval.

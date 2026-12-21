@@ -1,9 +1,16 @@
 {% extends "base.html" %}{% block content %}
-<a href="{% url 'trade' ctx.business.pk ctx.branch.pk %}">Stock and purchasing</a>
-<h1>{{ doc }}</h1><p>{{ doc.date }} · {{ ctx.branch.name }} · {{ doc.contact|default:"" }} · {{ doc.warehouse|default:"" }}</p>
-<p>Total {{ doc.total }} {{ doc.currency }}{% if doc.landed %} including freight {{ doc.landed }}{% endif %}</p>
-{% if due != None %}<p>Supplier due {{ due|floatformat:2 }} BDT</p>{% endif %}
-{% if doc.source_id %}<a href="{% url 'trade-doc' ctx.business.pk ctx.branch.pk doc.source_id %}">Source {{ doc.source }}</a>{% endif %}
-{% for line,remaining in order_rows %}<p>{{ line.variant }} · Ordered {{ line.qty }} at {{ line.unit_cost }} · Remaining {{ remaining }}</p>{% endfor %}
-{% for row in doc.movements.all %}<p>{{ row.variant }} · Stock movement {{ row.qty }} · Value {{ row.value }}</p>{% endfor %}
-{% for pair in doc.journal.all %}<p>Debit {{ pair.debit }} · Credit {{ pair.credit }} · {{ pair.amount }}</p>{% endfor %}{% endblock %}
+<a href="{% url 'trade' ctx.business.pk ctx.branch.pk %}?purchases=1">← {% if language == 'bn' %}কেনাকাটা{% else %}Purchases{% endif %}</a>
+<h1>{% include "trading/kind.html" with kind=doc.operation %} #{{ doc.pk }}</h1>
+<p>{{ doc.date|date:"Y-m-d" }} · {{ ctx.branch.name }} · {{ doc.warehouse|default:"" }}
+{% if doc.contact_id %}<a href="{% url 'trade-ledger' ctx.business.pk ctx.branch.pk doc.contact_id %}">{{ doc.contact }} →</a>{% endif %}</p>
+<div class="buy-summary"><p>{% if language == 'bn' %}মোট{% else %}Total{% endif %} {{ doc.total }} {{ doc.currency }}{% if doc.landed %} {% if language == 'bn' %}এর মধ্যে পরিবহন খরচ{% else %}including freight{% endif %} {{ doc.landed }}{% endif %}</p>
+{% if voided %}<strong>{% if language == 'bn' %}বাতিল করা হয়েছে{% else %}Reversed{% endif %}</strong>{% elif due != None %}<strong>{% if language == 'bn' %}সরবরাহকারীকে দিতে হবে{% else %}Supplier due{% endif %} {{ due|floatformat:2 }} BDT</strong>{% endif %}</div>
+<nav class="buy-tools">
+{% if can_receive and "receive" in actions_allowed %}<a class="btn" href="{% url 'trade-post' ctx.business.pk ctx.branch.pk 'receive' %}?source={{ doc.pk }}">{% if language == 'bn' %}মাল বুঝে নিন{% else %}Receive goods{% endif %}</a>{% endif %}
+{% if due > 0 and "payment" in actions_allowed %}<a class="btn" href="{% url 'trade-post' ctx.business.pk ctx.branch.pk 'payment' %}?source={{ doc.pk }}">{% if language == 'bn' %}টাকা দিন{% else %}Pay supplier{% endif %}</a>{% endif %}
+{% if can_return and doc.operation == 'receive' and not voided %}<a href="{% url 'correction-new' ctx.business.pk ctx.branch.pk 'purchase_return' %}?invoice={{ doc.pk }}&amp;store={{ doc.warehouse_id }}">{% if language == 'bn' %}মাল ফেরতের আবেদন{% else %}Request purchase return{% endif %}</a>{% endif %}
+{% if doc.source_id %}<a href="{% url 'trade-doc' ctx.business.pk ctx.branch.pk doc.source_id %}">{% if language == 'bn' %}মূল নথি{% else %}Source{% endif %} {% include "trading/kind.html" with kind=doc.source.operation %} #{{ doc.source_id }}</a>{% endif %}
+</nav>
+{% for line,remaining in order_rows %}<p>{{ line.variant }} · {% if language == 'bn' %}অর্ডার{% else %}Ordered{% endif %} {{ line.qty }} × ৳ {{ line.unit_cost }} · {% if language == 'bn' %}আসতে বাকি{% else %}Remaining{% endif %} {{ remaining }}</p>{% endfor %}
+{% for row in doc.movements.all %}<p>{{ row.variant }} · {% if language == 'bn' %}মজুতের পরিবর্তন{% else %}Stock movement{% endif %} {{ row.qty }} · {% if language == 'bn' %}মূল্য{% else %}Value{% endif %} {{ row.value }}</p>{% endfor %}
+{% for pair in doc.journal.all %}<p>{% if language == 'bn' %}ডেবিট{% else %}Debit{% endif %} {{ pair.debit }} · {% if language == 'bn' %}ক্রেডিট{% else %}Credit{% endif %} {{ pair.credit }} · {{ pair.amount }}</p>{% endfor %}{% endblock %}

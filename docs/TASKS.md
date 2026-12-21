@@ -10,7 +10,8 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 |UI-09|completed|Shared design system, navigation groups, panel controls, keyboard and responsive checks. See [progress](../PROGRESS.md).|
 |UI-09A|pending|Validate remaining secondary form translations, assistive technology and staff comprehension on inexpensive devices with actual operators. Record per-screen acceptance.|
 |UI-12|completed|Scoped sales history, invoice search, date and payment filters, individual receipt printing, returns navigation and cashier tests.|
-|UI-13|pending|Proposed purchase list, supplier bills and receipt navigation. Await instruction.|
+|UI-13|completed|Scoped purchases, receiving, supplier payments and return navigation. Local verification in PROGRESS.md.|
+|UI-14|pending|Proposed stock and product workspace. Await instruction.|
 |UI-11|completed|Bilingual POS controls, touch and keyboard checkout, permission and receipt regression. Images and wallet accounting require separate backend work.|
 |UI-10|completed locally|Branch dashboard, warehouse limits, net best sellers and 30-day expiry. See PROGRESS.md. Search, POS thumbnails and tenders remain separate.|
 |P22-10|completed|Assess pilot entry, document rehearsal and evaluate all 30 commercial areas. See PHASE_22_10_PILOT.md.|

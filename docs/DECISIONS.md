@@ -1,5 +1,7 @@
 # Decision record
 
+UI-13 · Present goods receipts and opening payables as supplier bills. Orders alone create no payable. Reuse existing document numbers, not external supplier references. Show the posted original amount and remaining payable separately. Preserve branch and warehouse scope, service validations and posting keys.
+
 UI-12 · Use the existing station with `?sales=1`. Sales exclude collections. Preserve the original invoice total. Current due deducts active collections and return allocations. A return flag is independent of the balance. Settled means zero outstanding, including returns. Use only the existing authorized receipt output.
 
 UI-11 · The supplied brief lists POS after the dashboard. Use that ordering for this increment. Quick payment actions only populate existing payment fields. F4 moves focus to cash. No shortcut posts a sale. The server still supplies the quote and validates the completed transaction.

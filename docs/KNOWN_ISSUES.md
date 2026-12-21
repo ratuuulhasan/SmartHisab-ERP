@@ -1,5 +1,7 @@
 # Open issues
 
+UI-13 · There is no separate external supplier invoice number or file upload in this workflow. The supplier list is a selector, not a full-text search. Target hosting load, physical phone usability and the remaining mixed-language accounting labels need review.
+
 UI-12 · No authorized bulk CSV/XLSX sales-list export contract. Only individual receipt print and Save PDF are offered with pos.print. Check the customer selector and filtered totals at production volume. The return editor still requires separate full localization.
 
 UI-11 · Product lookup supplies text variants and prices without authorized thumbnails. Cash, recorded bank/card, existing store credit and authorized dues remain available. Separate bKash and Nagad tenders need settlement and reconciliation contracts. Physical scanners, printers, budget Android devices and cashier acceptance remain unverified.

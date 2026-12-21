@@ -19,6 +19,8 @@ Status describes scope of the interface. Working denotes existing automated evid
 
 ## Redesign evidence and exclusions
 
+UI-13 · Locally verified purchase history, partial receipts with freight, supplier payments and remaining dues, supplier ledger navigation and purchase return selection. External invoice capture remains outside this UI.
+
 UI-12 · Sales list locally verified for owner and cashier scopes, date and payment filters, snapshot invoice amount, current outstanding, return requests and existing individual print/PDF controls. No standalone bulk sales export.
 
 UI-11 · POS controls use existing lookup, draft, quote, payment and receipt paths. Product photography and individual mobile payment methods remain outside the current POS response and tender contract.
