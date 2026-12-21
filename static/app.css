@@ -561,3 +561,40 @@ button.danger {background:#a1122e;color:white}
  .operator .ops-search {width:100%}
  .operator .ops-status a {margin:0}
 }
+
+/* UI-19 · Staff workspace and team access */
+#team,.team-editor,.staff-tasks {overflow-wrap:anywhere;scroll-margin-top:94px}
+.staff-tasks .pagehead,#team .pagehead {margin:0;gap:12px;flex-wrap:wrap}
+.staff-tasks h2,#team h2 {margin:.3rem 0}
+.staff-scope,.team-save,.team-rows li {display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.staff-scope {font-size:.94rem;color:var(--muted);margin:14px 0}
+.staff-scope span,.team-state {display:inline-block;font-size:.88rem;padding:5px 12px;border-radius:30px;background:var(--mint);color:var(--green);font-weight:600}
+.team-state.off {background:var(--canvas);color:var(--muted)}
+.staff-tasks .task-tiles {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+main .task-tiles a {padding:16px;align-items:flex-start;gap:12px;font-size:1rem;border-radius:13px}
+.task-tiles svg {background:var(--wash);color:var(--red);width:38px;height:38px;padding:9px;border-radius:12px;flex:none}
+.task-tiles small,.team-editor small,.team-rows small {display:block;margin-top:4px;color:var(--muted);font-size:.91rem;font-weight:400}
+.team-rows {list-style:none;padding:0}
+.team-rows li {border-top:1px solid var(--line);padding:14px 0}
+.team-rows li>:first-child {margin-right:auto;min-width:0}
+.team-rows a,.team-editor a,.staff-tasks .pagehead a {display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.team-editor {max-width:960px;margin:auto}
+.team-editor h1 {margin:.25rem 0}
+.team-form section label {margin-top:.75rem}
+.team-form section :is(input:not([type=checkbox]),select) {width:100%;max-width:32rem;display:block}
+.permission-list {display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start}
+.permission-list fieldset {min-width:0;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--paper)}
+.permission-list legend {font-weight:700;font-size:1.07rem;padding-inline:8px;max-width:100%}
+.permission-list label,.team-active {display:flex;align-items:center;min-height:48px;cursor:pointer;gap:10px;font-weight:450;padding:8px;border-radius:9px}
+.permission-list label:hover {background:var(--canvas)}
+.permission-list label:has(:checked) {color:var(--ink);background:var(--sky)}
+.team-form input[type=checkbox] {flex:none}
+.team-save {position:sticky;bottom:0;justify-content:flex-end;padding:12px 0;border-top:1px solid var(--line);margin-top:14px;background:var(--canvas);z-index:2}
+.team-form :is(label,a,button) {scroll-margin-bottom:100px}
+@media(max-width:580px){
+ #team .pagehead nav {width:100%;margin:0}
+ .team-rows li>:first-child {width:100%}
+ .team-rows li a {margin-inline-start:auto}
+ .team-save {justify-content:space-between}
+ .permission-list fieldset {padding:8px}
+}

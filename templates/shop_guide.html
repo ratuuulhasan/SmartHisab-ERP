@@ -1,5 +1,13 @@
 <section id="guide"><h2><svg class="ico" aria-hidden="true"><use href="#ic-help"/></svg> {% if language == 'bn' %}ব্যবহার নির্দেশিকা{% else %}User guide{% endif %}</h2>
 <p>{% if language == 'bn' %}লেনদেনের আগে দোকান ও শাখা মিলিয়ে নিন। এখানে আপনার অনুমতি অনুযায়ী কাজ দেখানো হয়েছে।{% else %}Select your shop and branch before recording a transaction. Only tasks available to you appear here.{% endif %}</p>
+{% if ctx.owner and team_write %}
+<details><summary>{% if language == 'bn' %}কর্মীকে কীভাবে অনুমতি দেব?{% else %}How do I give someone access?{% endif %}</summary>
+<p>{% if language == 'bn' %}কর্মী ও দায়িত্ব খুলুন। দায়িত্ব তৈরি করে কাজ বাছুন। তারপর কর্মীর নিবন্ধিত ইমেইল দিয়ে দায়িত্ব, শাখা ও গুদাম বেছে সংরক্ষণ করুন। যেমন, ক্যাশিয়ারকে বিক্রির অনুমতি ও কাউন্টারের গুদামে কাজের অনুমতি দিন।{% else %}Open Team & roles. Create a role and select the tasks. Then assign it to a registered email, choose the branches and warehouses and save. For example, a cashier needs permission to sell and access to the warehouse used by the register.{% endif %}</p>
+<a href="#team">{% if language == 'bn' %}কর্মী ও দায়িত্ব{% else %}Team & roles{% endif %} →</a></details>
+{% elif ctx and not ctx.owner %}
+<details><summary>{% if language == 'bn' %}কাজ খুঁজে পাচ্ছেন না?{% else %}Why is a task missing?{% endif %}</summary>
+<p>{% if language == 'bn' %}আগে ব্যবসা ও শাখা মিলিয়ে নিন। তারপরও কাজটি না পেলে মালিককে আপনার দায়িত্ব, গুদামের অনুমতি ও প্যাকেজ দেখতে বলুন।{% else %}Check the business and branch first. Ask the owner to check your role, assigned warehouses and subscription if the task is still missing.{% endif %}</p></details>
+{% endif %}
 <div class="guide-list">{% for link in menu.links %}<a href="{{ link.url }}"><svg class="ico" aria-hidden="true"><use href="#ic-{{ link.icon }}"/></svg><span>{{ link.label }}<small>{{ link.hint }}</small></span></a>{% endfor %}</div>
 {% if menu.pos %}<details><summary>{% if language == 'bn' %}পুরোনো রসিদ আর বাকি কোথায় দেখব?{% else %}Where can I check past sales and dues?{% endif %}</summary>
 <p>{% if language == 'bn' %}বিক্রির তালিকায় রসিদ নম্বর, ক্রেতা বা তারিখ দিয়ে খুঁজুন। মোট বিক্রি হলো রসিদের মূল অঙ্ক। বাকি দেখায় এখন কত টাকা পাওনা। অনুমতি থাকলে করণীয় থেকে রসিদ প্রিন্ট বা ফেরতের আবেদন করতে পারবেন।{% else %}In Sales list, search by invoice number, customer or date. Original total is the amount at sale. Due is what is still owed. Open Options to print or request a return if permitted.{% endif %}</p><a href="{{ menu.pos }}?sales=1">{% if language == 'bn' %}বিক্রির তালিকা{% else %}Sales list{% endif %}</a></details>

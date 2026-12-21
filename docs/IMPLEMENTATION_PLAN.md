@@ -31,6 +31,7 @@ Each numbered pass ran Django check, loader compilation, guest guards and both l
 
 - Cross-module search needs a paginated server selector per entity, audited branch and warehouse filters, entitlement checks on each result and tests for revoked grants. No schema change expected unless search indexes are approved.
 - UI-10 implemented owner-set limits per product and warehouse across variants, with no backfill. The overview ranks five items by quantity after returns and lists recent postings. See [verification](../PROGRESS.md). Search, thumbnails and payment changes remain separate.
+- UI-19 presents authorized tasks and role controls using the existing context, form choices and management service. Verify current assignments, limited plans, role revocation, inaccessible branches and warehouse scope.
 - UI-18 reuses the operator guard, policy, support, billing and analytics services. Fetch owners and the latest started term for each paginated business without per-row queries. Check MFA, operator-only controls, payment decisions, ticket limits, localization and mobile navigation.
 - UI-17 reuses report snapshots and permission-filtered choices. Verify date shortcuts, scope propagation, totals, scrolling, help and exports without changing posting or export formats.
 - UI-16 adds current money balances and journal history inside the existing accounting snapshot. Reuse the validated action forms and bank matching service. See [progress](../PROGRESS.md).

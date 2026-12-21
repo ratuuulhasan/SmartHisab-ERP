@@ -103,3 +103,12 @@ UI-18 · 42 PostgreSQL operator tests passed in 106.03s. Django startup, 97 temp
 UI-18 · Initial Chrome run stopped after MFA when an already-running worker encountered a newly introduced template filter. Removed the filter dependency, keeping the original select widget and translating its display labels in the view. PostgreSQL with the new Bangla assertions passed 42 tests before the change. Final reruns pending. Kept active 8003 connections intact. Refreshed 127.0.0.1:8004 and verified protected redirects and warehouse API 403.
 
 UI-18 verified locally · Platform dashboard, business directory, payment decisions, subscription analytics and ticket navigation. Final disposable PostgreSQL --operator-ui suite passed 42 tests in 137.85s. Chrome passed 39 checkpoints including MFA, Bangla business search, cancellation dismissal, settlement, support and analytics. Tested responsive widths of 320, 390, 768 and 1366 px. Django system check, 97 template compiles and Node syntax checks passed. No migrations or deployment. Use http://127.0.0.1:8004/platform/. Some technical form labels and event names remain in English. UI-19 staff workspace and role navigation proposed only.
+
+## UI-19 · verified locally
+Use existing grant and subscription checks for staff tasks, branch and warehouse scope. Improve owner team management and role forms. Keep existing form keys and service validation. Test restricted staff, assignment, revocation, isolation and mobile navigation.
+
+UI-19 checks · Django startup, 100 templates and read-only isolation checks passed. First PostgreSQL run passed 47 with one test error reading a ModelChoiceIteratorValue as an int. Updated the assertion to compare the underlying ID and added a subscription entitlement case. Browser checks in progress.
+
+UI-19 · Chrome passed 41 checkpoints. Second PostgreSQL pass had 48 passes and a setup error because the new test attempted to edit an immutable published edition. Replaced that fixture with a separate limited package and business. No billing protections changed.
+
+UI-19 verified locally · PostgreSQL --staff-ui passed 49 tests in 40.51s with an independent limited plan. Chrome passed 41 checkpoints including owner access forms, location choices, confirmation dismissal and restricted staff navigation at four widths. Django check, 100 templates and JavaScript syntax passed. No migration or deployment. Refreshed http://127.0.0.1:8004/app/ with protected routes verified. Staff device acceptance remains manual. UI-20 guided onboarding and industry setup proposed only.

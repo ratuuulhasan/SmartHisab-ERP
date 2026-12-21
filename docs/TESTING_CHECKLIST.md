@@ -1,5 +1,7 @@
 # UI acceptance checks
 
+UI-19 · Run scripts/check_postgres.py --staff-ui and scripts/check_browser.py with CHROME_BIN. Verify owner-only links, checked assignments, cross-branch rejection, role revocation, limited subscription visibility, staff-only tasks and confirmation dismissal at 320, 390, 768 and 1366 px.
+
 UI-18 · Use scripts/check_postgres.py --operator-ui and scripts/check_browser.py with CHROME_BIN. Check owner denial, operator MFA, 51 tickets against a 50-row preview, business search, cancellation dismissal, private evidence, approval codes in Bangla, operator reply and currency totals.
 
 UI-17 · Run scripts/check_postgres.py --money-ui and scripts/check_browser.py with Chrome. Verify all report routes, selected branch and dates, ledger-specific filters, invalid range, authorized exports, returns, restricted warehouses and BDT grouping. Open help and navigate to the trial balance on mobile and desktop. Check printed files on target devices separately.

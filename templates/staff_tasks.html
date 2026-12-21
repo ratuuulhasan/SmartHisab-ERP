@@ -1,0 +1,20 @@
+{% load books_ui %}
+<section id="tools" class="staff-tasks">
+<div class="pagehead"><div>
+<p class="eyebrow">{% if language == 'bn' %}কর্মীর কাজ{% else %}Staff workspace{% endif %}{% if ctx.membership.role %} · {{ ctx.membership.role.name }}{% endif %}</p>
+<h2>{% if language == 'bn' %}আমার কাজ{% else %}My tasks{% endif %}</h2></div>
+{% if ctx.branch %}<a href="#settings">{{ ctx.branch.name }} · {% if language == 'bn' %}দোকানের সেটিংস{% else %}Shop settings{% endif %}</a>{% endif %}</div>
+{% if ctx.branch and warehouses %}<div class="staff-scope">{% if language == 'bn' %}অনুমতি পাওয়া গুদাম{% else %}Assigned warehouses{% endif %}{% for w in warehouses %}<span>{{ w.name }}</span>{% endfor %}</div>
+{% elif ctx.branch and 'warehouse.view' in grants %}<p class="notice">{% if language == 'bn' %}এই শাখায় কোনো গুদামের অনুমতি নেই। মালিককে জানান।{% else %}No warehouses assigned here. Ask the owner for access.{% endif %}</p>{% endif %}
+{% if menu.tasks %}<nav aria-label="{% if language == 'bn' %}আমার কাজ{% else %}My tasks{% endif %}" class="task-tiles">
+{% for link in menu.tasks %}<a href="{{ link.url }}"><svg class="ico" aria-hidden="true"><use href="#ic-{{ link.icon }}"/></svg><div><b>{{ link.label }}</b><small>{{ link.hint }}</small></div></a>{% endfor %}
+</nav>{% endif %}
+{% if trading_read or operations_links or industry_read or integration_read or engagement_read or menu.advanced %}<nav>
+{% if trading_read %}<a href="{% url 'trade' ctx.business.pk ctx.branch.pk %}">{{ "Stock and purchasing"|ui }}</a>{% endif %}
+{% for key,label in operations_links.items %}<a href="{% url 'operations' ctx.business.pk ctx.branch.pk key %}">{{ label|ui }}</a>{% endfor %}
+{% if industry_read %}<a href="{% url 'industry' ctx.business.pk ctx.branch.pk %}">{{ "Industry operations"|ui }}</a>{% endif %}
+{% if integration_read %}<a href="{% url 'integrations' ctx.business.pk ctx.branch.pk %}">{{ "Integrations"|ui }}</a>{% endif %}
+{% if engagement_read %}<a href="{% url 'crm' ctx.business.pk ctx.branch.pk %}">{{ "Customer engagement"|ui }}</a>{% endif %}
+{% if menu.advanced %}<a href="{{ menu.advanced }}#advanced">{% if language == 'bn' %}হিসাবরক্ষণ{% else %}Accounting{% endif %} →</a>{% endif %}
+</nav>{% elif not menu.tasks %}<p>{% if language == 'bn' %}শাখা আর নিচের অনুমতি দেখে নিন। অন্য কাজের অনুমতি লাগলে মালিককে জানান।{% else %}Check your branch and access below. Ask the owner if you need another task.{% endif %}</p><a href="#settings">{% if language == 'bn' %}সেটিংস দেখুন{% else %}Check settings{% endif %} →</a>{% endif %}
+</section>

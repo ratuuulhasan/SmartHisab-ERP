@@ -1,5 +1,10 @@
 # Changelog
 
+## UI-19 · Staff workspace and team access
+
+- Added bilingual task cards based on staff access, role and warehouse guidance, an owner directory and grouped permission choices.
+- Added confirmations for role and assignment changes. Existing grants, subscription rules, endpoints and database schema are unchanged.
+
 ## UI-18 · Platform Admin
 
 - Added a responsive operations overview with owner and package details, separate payment and support counts, grouped actions and confirmation prompts.

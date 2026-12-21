@@ -1,0 +1,15 @@
+<section id="team">
+<div class="pagehead"><div><p class="eyebrow">{{ ctx.business.name }}</p>
+<h2>{% if language == 'bn' %}কর্মী ও দায়িত্ব{% else %}Team & roles{% endif %}</h2></div>
+{% if team_write %}<nav><a href="{% url 'manage' 'role' %}">＋ {% if language == 'bn' %}দায়িত্ব তৈরি করুন{% else %}Create role{% endif %}</a><a href="{% url 'manage' 'member' %}">＋ {% if language == 'bn' %}কর্মীর অনুমতি দিন বা বদলান{% else %}Assign or update member access{% endif %}</a></nav>{% endif %}</div>
+<p>{% if language == 'bn' %}দায়িত্ব অনুযায়ী কাজ ঠিক হয়। প্রত্যেক কর্মীর শাখা ও গুদাম আলাদাভাবে বেছে দিন।{% else %}Roles control tasks. Each employee also needs permission for their branches and warehouses.{% endif %}</p>
+<h3>{% if language == 'bn' %}সদস্য{% else %}Members{% endif %} · {{ members|length }}</h3>
+<ul class="team-rows">{% for m in members %}
+<li><div><b>{{ m.user.email }}</b><small>{% if m.user_id == ctx.business.owner_id %}{% if language == 'bn' %}মালিক{% else %}Owner{% endif %}{% elif m.role %}{{ m.role }}{% else %}{% if language == 'bn' %}দায়িত্ব দেওয়া হয়নি{% else %}No role{% endif %}{% endif %}</small></div>
+<span class="team-state{% if not m.active %} off{% endif %}">{% if m.active %}{% if language == 'bn' %}চালু{% else %}Active{% endif %}{% else %}{% if language == 'bn' %}বন্ধ{% else %}Inactive{% endif %}{% endif %}</span>
+{% if team_write and m.user_id != ctx.business.owner_id %}<a href="{% url 'edit' 'member' m.pk %}">{% if language == 'bn' %}অনুমতি বদলান{% else %}Edit access{% endif %} →</a>{% endif %}</li>{% endfor %}</ul>
+<h3>{% if language == 'bn' %}দায়িত্ব{% else %}Roles{% endif %} · {{ roles|length }}</h3>
+<ul class="team-rows">{% for r in roles %}<li><b>{{ r.name }}</b><span>{% if language == 'bn' %}অনুমতি{% else %}Permissions{% endif %} · {{ r.grants|length }}</span>
+{% if team_write %}<a href="{% url 'edit' 'role' r.pk %}">{% if language == 'bn' %}দায়িত্ব বদলান{% else %}Edit role{% endif %} →</a>{% endif %}</li>
+{% empty %}<li>{% if language == 'bn' %}এখনও কোনো দায়িত্ব নেই। কর্মী যোগ করার আগে দায়িত্ব তৈরি করুন।{% else %}No custom roles. Create a role before assigning staff.{% endif %}</li>{% endfor %}</ul>
+</section>

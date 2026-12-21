@@ -1,4 +1,6 @@
-# Project status · 2026-12-21
+# Project status · 2026-12-22
+
+UI-19 verified locally · PostgreSQL --staff-ui passed 49 tests in 40.51s with an independent limited plan. Chrome passed 41 checkpoints including owner access forms, location choices, confirmation dismissal and restricted staff navigation at four widths. Django check, 100 templates and JavaScript syntax passed. No migration or deployment. Actual staff usability acceptance remains open. UI-20 guided onboarding and industry setup proposed.
 
 UI-18 verified locally · Platform dashboard, business directory, payment decisions, subscription analytics and ticket navigation. Final disposable PostgreSQL --operator-ui suite passed 42 tests in 137.85s. Chrome passed 39 checkpoints including MFA, Bangla business search, cancellation dismissal, settlement, support and analytics. Tested responsive widths of 320, 390, 768 and 1366 px. Django system check, 97 template compiles and Node syntax checks passed. No migrations or deployment. Real settlement, hosting and commercial acceptance remain separate. UI-19 staff and role workspaces proposed.
 

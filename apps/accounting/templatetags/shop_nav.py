@@ -82,6 +82,12 @@ def shop_menu(context):
             add("tag", ("Products", "পণ্য"), ("Find products and sizes", "পণ্য ও সাইজ খুঁজুন"), reverse("catalogue", args=[business]))
             if ctx.allows("product.edit") and terms.permits("catalogue", "write"):
                 menu["create"] = reverse("catalogue-new", args=[business, "create"])
+        if ctx.owner and terms.permits("team"):
+            add("shield", ("Team & roles", "কর্মী ও দায়িত্ব"), ("Review staff access", "কর্মীর অনুমতি দেখুন"), home + "#team")
+        if not ctx.owner and ctx.branch and terms.permits("pos") and ctx.allows("pos.review"):
+            add("book", ("Review cash differences", "ক্যাশের অমিল দেখুন"),
+                ("Check cashier shift differences", "শিফটের শেষে ক্যাশের অমিল যাচাই করুন"),
+                reverse("pos-variances", args=pair))
         if ctx.owner:
             add("card", ("Subscription", "সাবস্ক্রিপশন"), ("Plan, invoices and support", "প্যাকেজ, বিল ও সহায়তা"), reverse("billing", args=[business]))
     add("settings", ("Settings", "সেটিংস"), ("Choose your shop and branch", "দোকান ও শাখা বেছে নিন"), home + "#settings")
@@ -91,7 +97,7 @@ def shop_menu(context):
         (("", ""), ("home",)),
         (("Daily work", "প্রতিদিনের কাজ"), ("cart", "invoice", "bag", "tag", "box", "people", "undo")),
         (("Finances", "টাকার হিসাব"), ("wallet", "chart")),
-        (("Manage", "পরিচালনা"), ("card", "settings")),
+        (("Manage", "পরিচালনা"), ("book", "shield", "card", "settings")),
     ]
     by_icon = {item["icon"]: item for item in links}
     menu["groups"] = []
@@ -99,6 +105,7 @@ def shop_menu(context):
         items = [by_icon[key] for key in icons if key in by_icon]
         if items:
             menu["groups"].append((heading[bn], items))
+    menu["tasks"] = [link for link in links if link["icon"] not in ("home", "settings", "card", "shield")]
     return menu
 
 

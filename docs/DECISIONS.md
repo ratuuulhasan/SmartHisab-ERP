@@ -1,5 +1,7 @@
 # Decision record
 
+UI-19 · Derive staff task cards from authorized navigation rather than job title text. Use existing member field choices as checkboxes and group all Grant values without selecting implied permissions. Scope changes remain validated and applied by the existing service.
+
 UI-18 · Dashboard counts are independent of capped previews. Show historical gross verified collections per currency and separate them from 30-day collections net of recorded refunds. Preserve original payment and trial form values, operator checks and business mutations. Confirmation dialogs assist operators and confer no access.
 
 UI-17 uses validated filters to pin dates and branch across report links. Keep account and contact filters on same-report shortcuts and exports only. Keep dashboard sales and purchases together so exported data matches the displayed scope. Use original Decimal totals without summing a page of results.

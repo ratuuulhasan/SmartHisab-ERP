@@ -141,4 +141,7 @@ def manage(request, action, target=None):
             form.add_error(None, " ".join(exc.messages))
         else:
             return redirect("workspace:home")
+    if action in ("member", "role"):
+        from .presentation import team_editor
+        return render(request, "team_editor.html", {"ctx": ctx, **team_editor(form, action, target)})
     return render(request, "form.html", {"form": form, "ctx": ctx, "title": f"Manage {action}"})

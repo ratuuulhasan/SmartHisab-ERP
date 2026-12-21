@@ -319,6 +319,19 @@ try {
     await waitFor("document.querySelector('#numbers:not([hidden])') && !document.querySelector('.comparison').textContent");
     console.log('PASS Chrome retail overview');
     const trade = await evaluate("document.querySelector('a[href^=\"/trade/\"]').href.split('?')[0]");
+    await evaluate("document.querySelector('#team .team-rows a[href*=member]').click()");
+    await waitFor("document.querySelector('.team-form [name=warehouses]:checked') && document.querySelector('#id_email').disabled");
+    await inspectRetail('staff location assignments');
+    await evaluate("document.querySelector('.team-form button[type=submit]').click()");
+    await waitFor("document.querySelector('#confirm-action').open");
+    await escapePanel();
+    await waitFor("!document.querySelector('#confirm-action').open && document.querySelector('.team-form [name=branches]:checked')");
+    await evaluate("document.querySelector('.team-save a').click()");
+    await waitFor("Boolean(document.querySelector('#team .team-rows a[href*=role]'))");
+    await evaluate("document.querySelector('#team .team-rows a[href*=role]').click()");
+    await waitFor("document.querySelectorAll('.team-form [name=grants]:checked').length===2");
+    await inspectRetail('role permissions');
+    console.log('PASS Chrome team access, assigned locations, cancel confirmation and role choices');
     async function openForm(path, selector) {
         await command('Page.navigate', { url: trade + path }, sessionId);
         await waitFor('Boolean(document.querySelector(' + JSON.stringify(selector) + '))');
@@ -609,6 +622,10 @@ try {
     await waitFor("Boolean(document.querySelector('#branch'))");
     await evaluate("const outlet=document.querySelector('#branch');outlet.selectedIndex=1;outlet.form.requestSubmit()");
     await waitFor("Boolean(document.querySelector('a[href^=\"/corrections/\"]'))");
+    await waitFor("Boolean(document.querySelector('.staff-tasks a[href^=\"/corrections/\"]'))");
+    assert.ok(await evaluate("!document.querySelector('#team, #overview, #rail a[href^=\"/pos/\"], #rail a[href^=\"/platform/\"]')"));
+    await inspectRetail('restricted staff');
+    console.log('PASS Chrome restricted staff task list and hidden owner controls');
     await command('Page.navigate',{url:returnUrl},sessionId);
     await waitFor("Boolean(document.querySelector('form[action$=\"/approve/\"]'))");
     await evaluate("document.querySelector('form[action$=\"/approve/\"]').requestSubmit()");

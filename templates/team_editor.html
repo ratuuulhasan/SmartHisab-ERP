@@ -1,0 +1,53 @@
+{% extends "base.html" %}{% load books_ui %}
+{% block title %}{% if language == 'bn' %}কর্মী ও দায়িত্ব{% else %}Team & roles{% endif %}{% endblock %}
+{% block content %}
+<div class="team-editor">
+<a href="{% url 'workspace:home' %}#team">← {% if language == 'bn' %}কর্মী ও দায়িত্ব{% else %}Team & roles{% endif %}</a>
+<p class="eyebrow">{{ ctx.business.name }}</p>
+{% if action == "role" %}
+<h1>{% if editing %}{% if language == 'bn' %}দায়িত্ব বদলান{% else %}Edit role{% endif %}{% else %}{% if language == 'bn' %}দায়িত্ব তৈরি করুন{% else %}Create role{% endif %}{% endif %}</h1>
+<p>{% if language == 'bn' %}এই দায়িত্বে যতটুকু কাজ দরকার ততটুকুই বাছুন। বদলালে একই দায়িত্বে থাকা সবার অনুমতি বদলাবে। প্যাকেজ ও শাখা-গুদামের সীমা বহাল থাকবে।{% else %}Select only the tasks this role needs. Changes apply to everyone with this role. Package and location limits still apply.{% endif %}</p>
+{% else %}
+<h1>{% if language == 'bn' %}কর্মীর অনুমতি{% else %}Staff access{% endif %}</h1>
+<p>{% if language == 'bn' %}আগে দায়িত্ব বাছুন। তারপর প্রতিটি শাখা ও তার গুদাম বাছুন। সংরক্ষণ করলে আগের বাছাই বদলে যাবে।{% else %}Choose a role, then select each branch and its warehouses. Saving replaces the previous selections.{% endif %}</p>
+{% endif %}
+<form method="post" class="team-form" {% if action == "member" %}data-confirm="{% if language == 'bn' %}এই অনুমতি সংরক্ষণ করবেন? টিক তুলে নিলে সেই শাখা বা গুদামের অনুমতি থাকবে না। চালু থেকে টিক সরালে এই ব্যবসায় ঢোকা যাবে না।{% else %}Save these permissions? Unchecked locations will no longer be assigned. Clearing Active removes access to this business.{% endif %}"{% elif editing %}data-confirm="{% if language == 'bn' %}এই দায়িত্বে থাকা সবার অনুমতি বদলাবেন?{% else %}Change permissions for everyone with this role?{% endif %}"{% endif %}>
+{% csrf_token %}
+<input type="hidden" name="business" value="{{ ctx.business.pk }}"><input type="hidden" name="branch" value="{{ ctx.branch.pk }}">
+{% if form.errors %}<div role="alert" class="notice">{% if language == 'bn' %}চিহ্নিত ঘরগুলো দেখুন। গুদাম বাছলে তার শাখাও বাছতে হবে।{% else %}Check the highlighted fields. Make sure each warehouse belongs to a selected branch.{% endif %}{{ form.non_field_errors }}</div>{% endif %}
+{% for hidden in form.hidden_fields %}{{ hidden }}{{ hidden.errors }}{% endfor %}
+{% if action == "role" %}
+<section><label for="{{ form.name.id_for_label }}">{% if language == 'bn' %}দায়িত্বের নাম{% else %}Role name{% endif %}</label>{{ form.name }}{{ form.name.errors }}
+<small>{% if language == 'bn' %}যেমন, সন্ধ্যার ক্যাশিয়ার। শুধু নাম দিলে কোনো অনুমতি মিলবে না।{% else %}For example, evening cashier. A name alone grants no access.{% endif %}</small></section>
+{{ form.grants.errors }}
+<div class="permission-list">
+{% for heading,choices in groups.items %}
+<fieldset><legend>{{ heading }}</legend>
+{% for choice,label in choices %}<label>{{ choice.tag }}<span>{{ label }}</span></label>{% endfor %}
+</fieldset>
+{% endfor %}
+</div>
+{% else %}
+<section>
+<label for="{{ form.email.id_for_label }}">{% if language == 'bn' %}নিবন্ধিত ইমেইল{% else %}Registered email{% endif %}</label>{{ form.email }}{{ form.email.errors }}
+{% if not editing %}<small>{% if language == 'bn' %}কর্মীর নিবন্ধিত ইমেইল দিন। আগে অনুমতি দেওয়া থাকলে সেটি বদলে যাবে।{% else %}Use an existing staff account. An existing assignment for this email will be updated.{% endif %}</small>{% endif %}
+<label for="{{ form.role.id_for_label }}">{% if language == 'bn' %}দায়িত্ব{% else %}Role{% endif %}</label>{{ form.role }}{{ form.role.errors }}
+<a href="{% url 'manage' 'role' %}">{% if language == 'bn' %}আগে দায়িত্ব তৈরি করুন{% else %}Create a role first{% endif %} →</a>
+<label class="team-active">{{ form.active }} {% if language == 'bn' %}এই ব্যবসায় কাজ করতে পারবেন{% else %}Active in this business{% endif %}</label>{{ form.active.errors }}
+</section>
+<div class="permission-list">
+{% if not form.branches.is_hidden %}<fieldset><legend>{% if language == 'bn' %}শাখা{% else %}Branches{% endif %}</legend>
+{{ form.branches.errors }}
+{% for option in form.branches %}<label>{{ option.tag }}<span>{{ option.choice_label }}</span></label>{% empty %}<p>{% if language == 'bn' %}কোনো শাখা নেই।{% else %}No branches available.{% endif %}</p>{% endfor %}
+</fieldset>{% endif %}
+{% if form.warehouses %}<fieldset><legend>{% if language == 'bn' %}গুদাম{% else %}Warehouses{% endif %}</legend>
+<small>{% if language == 'bn' %}নতুন গুদামের অনুমতি আলাদা করে দিন। মাল পাঠাতে দুই গুদামেরই অনুমতি লাগে।{% else %}New warehouses need separate permission. Transfers require both locations.{% endif %}</small>
+{{ form.warehouses.errors }}
+{% for option in form.warehouses %}<label>{{ option.tag }}<span>{{ option.choice_label }}</span></label>{% empty %}<p>{% if language == 'bn' %}কোনো গুদাম নেই।{% else %}No warehouses available.{% endif %}</p>{% endfor %}
+</fieldset>{% endif %}
+</div>
+{% endif %}
+<div class="team-save"><a href="{% url 'workspace:home' %}#team">{% if language == 'bn' %}ফিরে যান{% else %}Cancel{% endif %}</a>
+<button type="submit">{% if action == "role" %}{% if language == 'bn' %}দায়িত্ব সংরক্ষণ করুন{% else %}Save role{% endif %}{% else %}{% if language == 'bn' %}অনুমতি সংরক্ষণ করুন{% else %}Save staff access{% endif %}{% endif %}</button></div>
+</form></div>
+{% endblock %}

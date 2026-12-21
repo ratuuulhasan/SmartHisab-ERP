@@ -1,4 +1,8 @@
-# Engineering handover · Phase 22.10 · 2026-12-21
+# Engineering handover · Phase 22.10 · 2026-12-22
+
+UI-19 verified locally · PostgreSQL --staff-ui passed 49 tests in 40.51s with an independent limited plan. Chrome passed 41 checkpoints including owner access forms, location choices, confirmation dismissal and restricted staff navigation at four widths. Django check, 100 templates and JavaScript syntax passed. No migration or deployment.
+
+Open http://127.0.0.1:8004/app/#team as an authorized owner. Use registered staff accounts. Staff see My tasks after selecting their business and branch. Changes cover shop_nav, tenant presentation and management rendering, workspace, team and guide templates, app.css, test_staff_ui and test runners. Run .venv/Scripts/python.exe scripts/check_postgres.py --staff-ui and .venv/Scripts/python.exe scripts/check_browser.py with CHROME_BIN. Refresh workers and static files together when promoted. Await UI-20 authorization.
 
 UI-18 verified locally · Platform dashboard, business directory, payment decisions, subscription analytics and ticket navigation. Final disposable PostgreSQL --operator-ui suite passed 42 tests in 137.85s. Chrome passed 39 checkpoints including MFA, Bangla business search, cancellation dismissal, settlement, support and analytics. Tested responsive widths of 320, 390, 768 and 1366 px. Django system check, 97 template compiles and Node syntax checks passed. No migrations or deployment.
 

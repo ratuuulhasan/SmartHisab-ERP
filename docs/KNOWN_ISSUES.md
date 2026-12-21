@@ -1,5 +1,7 @@
 # Open issues
 
+UI-19 · Assignments require a registered active account. The role editor lists grant capabilities independently of plan availability. Entitlements and warehouse scope still constrain effective access. No invitation flow or automatic role presets were added. Some server validation messages remain English.
+
 UI-18 · Overview lists the first 50 pending payments and open tickets with independent counts and the latest 30 events. Additional payments are accessible via business history. No creation-date estimates, weekly activity statistics, backup status or server monitoring were added. Some underlying configuration field labels, service messages, feature codes and event names remain English.
 
 UI-17 limitations · Combined daily sales and purchases show dates with recorded activity. Stock and dues use the end date. Existing accounting data labels and export formats are unchanged. Physical print output and independent financial sign-off remain unverified.
