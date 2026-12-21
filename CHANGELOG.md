@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-21 · P22-07 · Unreleased
+
+Fixed the December 9999 target report overflow. Added PostgreSQL tests for competing POS and production requests, duplicate production batches and interrupted payroll postings. [Regression results](docs/PHASE_22_7_REGRESSION.md) cover 280 pytest cases and 25 Chrome checks. No migration or commercial approval.
+
 ## 2026-12-21 · P22-06 · Unreleased
 
 Recovered workforce, attendance, sales targets, segments, dual payroll approval and single-warehouse production. Added supplier grouping and reports, scoped export, production enrollment and proxy gates, restricted simulated providers, queue monitoring, request correlation, bilingual POS improvements and control inventory. Orders and invoices retained with fulfillment excluded. See [evidence](docs/PHASE_22_6_EVIDENCE.md).

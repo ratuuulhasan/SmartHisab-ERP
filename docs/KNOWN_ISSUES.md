@@ -1,5 +1,9 @@
 # Open issues
 
+P22-07-R1 · Low · Resolved locally. The December 9999 target filter now renders without overflowing. Invalid month returns 400. [Phase 22.7 regression report](PHASE_22_7_REGRESSION.md). F08 stays resolved by scope, eight findings remain partial and four blocked. Twelve unresolved including seven P0. No external approval or pilot. Hold at 22.7. HSTS warnings remain.
+
+## Previous findings
+
 **NOT READY** · 21 December 2026 · P22-06 · [Evidence and remaining gates](PHASE_22_6_EVIDENCE.md). F08 resolved by approved scope. Eight partial findings (F05, F07, F11, F09, F10, F13, F14, F12) and four externally blocked (F01, F03, F02, F15) leave 12 unresolved including all seven P0.
 
 Outstanding risks include unverified hosting and recovery, incomplete external provider and credential lifecycle, accounting policies and independent reconciliation, translations and devices, incomplete control coverage and pilot approval. Payroll deductions need settlement and correction rules. Production is restricted to untracked materials. New plans require explicit grants and features.

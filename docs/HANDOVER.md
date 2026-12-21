@@ -1,4 +1,12 @@
-# Engineering handover · Phase 22.6 · 2026-12-21
+# Engineering handover · Phase 22.7 · 2026-12-21
+
+P22-07 · 21 December 2026 · **Local regression complete. Commercial release NOT READY.** [Phase 22.7 regression report](PHASE_22_7_REGRESSION.md). PostgreSQL passed 280 tests in 672.06 s, including the five new cases. The separate accounting run passed 24 tests with migration round trip. Chrome passed 25 scenarios. No migration drift. W005 and W021 remain.
+
+Started from clean 20f31fb. apps/industry/operations_views.py now uses calendar month length. tests/test_phase22_regression.py and scripts/check_postgres.py add financial rollback, last-material races, replay and date coverage. No migration. See the linked report for exact commands, restore and deployment checks. The existing --noreload demo was left running with its previously loaded code.
+
+F08 stays resolved by scope, eight findings remain partial and four blocked. Twelve unresolved including seven P0. No external approval or pilot. Hold at 22.7. Next outstanding prerequisite is P22-06A. Obtain authorized staging scope for independent F05 revocation, tenant isolation and cache acceptance before proceeding with hosted checks.
+
+## Historical handover · 22.6
 
 **NOT READY** · 21 December 2026 · P22-06 · [Evidence and remaining gates](PHASE_22_6_EVIDENCE.md). F08 resolved by approved scope. Eight partial findings (F05, F07, F11, F09, F10, F13, F14, F12) and four externally blocked (F01, F03, F02, F15) leave 12 unresolved including all seven P0.
 

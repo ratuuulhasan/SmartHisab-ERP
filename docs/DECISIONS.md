@@ -1,5 +1,9 @@
 # Decision record
 
+## P22-07 · 21 December 2026
+
+The owner confirmed PostgreSQL only. Use independent PostgreSQL connections for concurrency checks. Keep the calendar correction limited to monthly target reporting and preserve all existing posting rules and permissions. No new package, migration, deployment or release approval.
+
 ## P22-06 · 21 December 2026
 
 Owner retains orders and invoices and excludes shipment and delivery for this release. F12 retains employee profiles, attendance, targets, segmentation, payroll and production. Use separate commission, monthly salary plus allowance less deductions, two distinct cash or bank reviewers and single-warehouse weighted-average BOM conversion. Record deductions as a liability pending finance review. Existing plans receive no implicit new entitlements. See [Phase 22.6 evidence](PHASE_22_6_EVIDENCE.md).

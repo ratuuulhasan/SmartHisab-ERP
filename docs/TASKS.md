@@ -4,6 +4,8 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 
 |ID|State|Deliverable|
 |---|---|---|
+|P22-07|completed|Local PostgreSQL regression, accounting migration round trip, rollback and Chrome workflows. See PHASE_22_7_REGRESSION.md. External acceptance remains under P22-06.|
+|P22-07-R1|completed|Use calendar month end in target reporting. Verify 9999-12 renders and 2026-13 returns 400.|
 |P22-06|in-progress|Recover local controls and retained F12 workflows, verify migrations and regressions. Track unresolved acceptance in PHASE_22_6_EVIDENCE.md.|
 |P22-06A|blocked|F05 first. Obtain authorized staging scope and independent revocation, isolation and cache evidence. Coordinate P22-04F and P22-05H before exposure.|
 |P22-06B|blocked|F01 hosting, qualified review and mail proof before matched F03 recovery and F02 provider acceptance. Require operator authorization.|

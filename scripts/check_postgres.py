@@ -36,6 +36,9 @@ def main():
                 f"CREATE ROLE phase_one LOGIN CREATEDB PASSWORD '{password}';", text=True)
             run("createdb", "-O", "phase_one", "phase_one")
             env.update(PGDATABASE="phase_one", PGUSER="phase_one", PGPASSWORD=password)
+            if "--regression" in sys.argv:
+                run(sys.executable, "-m", "pytest", "-q", "tests/test_phase22_regression.py")
+                return
             if "--accounting" in sys.argv:
                 # Exercise the reversible guards only on this disposable database.
                 for target in ("0003", "0002", "0003"):

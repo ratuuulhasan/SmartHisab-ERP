@@ -1,4 +1,4 @@
-from datetime import timedelta
+from calendar import monthrange
 from decimal import Decimal
 
 from django import forms
@@ -64,7 +64,7 @@ def history(ctx, op, query):
             "-day","pk").values_list("day","employee__member__user__email","status")
     if op == "target":
         month = forms.DateField(input_formats=["%Y-%m"]).clean(query.get("month") or timezone.localdate().strftime("%Y-%m"))
-        end = (month + timedelta(days=32)).replace(day=1) - timedelta(days=1)
+        end = month.replace(day=monthrange(month.year, month.month)[1])
         entries = sales(ctx, month, end).annotate(person=Case(
             When(document__operation="sale_return",then=F("document__source__actor_id")),default=F("document__actor_id")))
         totals = dict(entries.values_list("person").annotate(total=Sum("net")))

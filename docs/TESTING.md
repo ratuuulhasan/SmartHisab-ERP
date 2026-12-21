@@ -1,5 +1,9 @@
 # Verification strategy
 
+## Phase 22.7
+
+Use `python scripts/check_postgres.py --regression` to run the five targeted tests on a disposable database. The race tests check separate PostgreSQL backend PIDs and the financial effect of the winning transaction. Run `python scripts/check_postgres.py --accounting` separately for the reversible guard migration. See [regression report](PHASE_22_7_REGRESSION.md) for comprehensive commands and results.
+
 ## P22-06 checks
 
 Run `python scripts/check_postgres.py --release-gates` for focused checks, `python scripts/check_postgres.py --audit --rollback` for the broader isolated run and `python scripts/check_browser.py` with CHROME_BIN configured. See [Phase 22.6 evidence](PHASE_22_6_EVIDENCE.md) for scope and results. The browser runner allows 240 seconds overall after a loaded run timed out at 90 seconds.
