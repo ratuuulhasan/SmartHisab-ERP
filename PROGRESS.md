@@ -85,3 +85,12 @@ UI-16 · Initial disposable PostgreSQL --money-ui run passed 46 tests in 47.54 s
 UI-16 · `python scripts/check_postgres.py --money-ui` passed 46 tests in 47.54 s including balances, reversals, transfer replay, bank reconciliation and access controls. `python scripts/check_browser.py` passed 37 Chrome checkpoints including money filters, Bangla transfer direction and bank matching form. Django startup, 96 template compiles, scoped requests and JS syntax passed.
 
 Changed accounting presentation and money selector, navigation, forms and help, shared styles, verification scripts and continuity docs. Refreshed http://127.0.0.1:8003/app/. Anonymous workspace and platform reached login, warehouse API returned 403. No schema or live deployment changes. Physical cash checks, statement review and operator acceptance remain manual. Stop before proposed UI-17 reports.
+
+## UI-17 · verified locally
+Reports and accounting navigation. Use authorized report rows, validated branch/date filters and existing export routes. Check PostgreSQL reconciliation, limited warehouse access, bilingual Chrome and narrow layouts before handover.
+
+UI-17 verification · PostgreSQL --money-ui 47 passed in 43.88s. Django checks and 97 templates passed. First Chrome run stopped at an obsolete ledger h1 assertion. Now checking the ledger URL, plain heading and technical subtitle. Final PostgreSQL rerun passed 47 in 52.18s. Local demo refreshed on 127.0.0.1:8003 with login redirects and warehouse API denial verified.
+
+UI-17 completed locally · All 17 report types rendered on PostgreSQL. 47 tests passed (52.18s) and 38 Chrome checkpoints passed, including help, dates, trial balance, scoped export link and viewport checks at 320, 390, 768 and 1366 px. Django checks, 97 templates and Node syntax checks passed. No migration. Updated report templates, template tags, static styles and scripts, browser smoke, reporting and warehouse tests, and progress documentation. Physical printing and independent accounting approval remain external. Next proposed UI-18 platform administration.
+
+UI-17 recovery · Confirmed 21 staged files, no unstaged edits, clean whitespace check and local /app/ login redirect (302). Resumed at Git publication without repeating completed suites.

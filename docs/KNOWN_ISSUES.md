@@ -1,5 +1,7 @@
 # Open issues
 
+UI-17 limitations · Combined daily sales and purchases show dates with recorded activity. Stock and dues use the end date. Existing accounting data labels and export formats are unchanged. Physical print output and independent financial sign-off remain unverified.
+
 UI-16 · Cash and bank are posted ledger balances. Physical cash counts and live bank balances require independent comparison. Reconciliation uses manual statement lines. No live bank connection or money movement. Stored account names stay verbatim. High-volume performance and real operator acceptance remain unverified.
 
 UI-15 · Accounting account names still follow stored ledger names. On partial warehouse grants visible balances may differ from branch totals. A POS cashier only sees their own eligible receipts, so authorized ledger and receipt totals can differ. Physical phones and high-volume directory query costs remain unverified.

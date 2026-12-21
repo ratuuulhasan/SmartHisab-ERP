@@ -1,0 +1,50 @@
+{% load static shop_nav %}
+<script defer src="{% static 'reports.js' %}"></script>
+<div class="report-guide">
+{% if kind == "dashboard" %}
+  <p>{% if language == 'bn' %}একই সময়ের বিক্রি, কেনাকাটা আর লাভ মিলিয়ে দেখুন।{% else %}Compare sales, purchases and profit for the same period.{% endif %}</p>
+  <div class="guide-copy">{% if language == 'bn' %}বাকিতে বিক্রি করলে টাকা হাতে আসার আগেই বিক্রি দেখাবে। শেষ দিনে কত বাকি আছে দেখুন।{% else %}Credit sales count before cash arrives. Check dues at the end date.{% endif %}</div>
+{% elif kind == "profit" %}
+  <p>{% if language == 'bn' %}পণ্যের দাম ও অন্যান্য খরচ বাদ দিয়ে কত থাকল দেখুন।{% else %}Check what remains after costs and expenses.{% endif %}</p>
+  <div class="guide-copy">{% if language == 'bn' %}ভাড়া দিলে লাভ কমে। কেনা মাল বিক্রি না হওয়া পর্যন্ত তার দাম বিক্রির খরচে আসে না।{% else %}Rent reduces profit. Buying unsold stock does not immediately count as a cost of sale.{% endif %}</div>
+{% elif kind == "inventory" %}
+  <p>{% if language == 'bn' %}শেষ দিনে কোন গুদামে কত মাল ছিল আর তার মূল্য কত দেখুন।{% else %}See each item’s quantity and value at the end date.{% endif %}</p>
+  <div class="guide-copy">{% if language == 'bn' %}জুতার মাপ অনুযায়ী পণ্য কোড খুঁজুন। সেই গুদামে গুনে পাওয়া জোড়ার সঙ্গে মেলান।{% else %}Find the SKU for a shoe size. Compare its quantity with the shelf count in the same warehouse.{% endif %}</div>
+{% elif kind == "parties" %}
+  <p>{% if language == 'bn' %}শেষ দিন পর্যন্ত বাকি দেখতে ক্রেতা বা সরবরাহকারী বাছুন।{% else %}Choose a customer or supplier to check dues at the end date.{% endif %}</p>
+  <div class="guide-copy">{% if language == 'bn' %}বাকি বিল আর খাতার পাওনা মিলিয়ে দেখুন। অমিল থাকলে টাকা কোন বিলে জমা হয়েছে দেখুন।{% else %}Compare unpaid bills with ledger balances. If they differ, check which bill received the payment.{% endif %}</div>
+{% elif kind == "tax" %}
+  <p>{% if language == 'bn' %}বিক্রির কর আর কত টাকা পরিশোধ বাকি আছে দেখুন।{% else %}Review sales tax and the amount still payable.{% endif %}</p>
+  <div class="guide-copy">{% if language == 'bn' %}মাল ফেরত এলে কর কমতে পারে। শেষ অঙ্ক ব্যবহারের আগে লেনদেনগুলো দেখুন।{% else %}A return may reduce the tax owed. Check the entries before using the closing figure.{% endif %}</div>
+{% elif kind == "cash" %}
+  <p>{% if language == 'bn' %}ক্যাশ ও ব্যাংকে কত টাকা এলো আর গেল দেখুন।{% else %}Follow money moving through cash and bank accounts.{% endif %}</p>
+  <div class="guide-copy">{% if language == 'bn' %}আগের বাকি তুললে নতুন বিক্রি ছাড়াই টাকা আসে। শুরুর টাকার সঙ্গে শেষের টাকা মেলান।{% else %}Collecting an old due brings in money without a new sale. Compare opening and closing balances.{% endif %}</div>
+{% elif kind == "trial" %}
+  <p>{% if language == 'bn' %}শেষ দিনের ডেবিট আর ক্রেডিট মিলিয়ে দেখুন।{% else %}Compare both sides of the accounts at the end date.{% endif %}</p>
+  <div class="guide-copy">{% if language == 'bn' %}নগদে ভাড়া দিলে খরচ যত বাড়ে ক্যাশ তত কমে। দুই পাশ মিললেও খাত ভুল হতে পারে।{% else %}Paying rent increases expense and reduces cash equally. Equal totals alone cannot prove every entry is correct.{% endif %}</div>
+{% elif kind == "balance" %}
+  <p>{% if language == 'bn' %}শেষ দিনে সম্পদের সঙ্গে দেনা ও মালিকের মূলধন মিলিয়ে দেখুন।{% else %}Compare assets with liabilities and equity at the end date.{% endif %}</p>
+  <div class="guide-copy">{% if language == 'bn' %}বাকিতে মাল কিনলে মজুত আর সরবরাহকারীর পাওনা দুটোই বাড়ে। দুই পাশের মোট টাকা মেলান।{% else %}Stock bought on credit increases both stock and supplier dues. Compare the two totals.{% endif %}</div>
+{% elif kind == "ledger" %}
+  <p>{% if language == 'bn' %}চলতি জের দেখতে একটি হিসাবের খাত বাছুন।{% else %}Select an account to see its running balance.{% endif %}</p>
+  <div class="guide-copy">{% if language == 'bn' %}ক্যাশ খাতে ভাড়ার লেনদেন খুঁজুন। নির্দিষ্ট কাউকে বাছলে শুধু তাঁর লেনদেন দেখাবে।{% else %}Choose Cash and look up the document for a rent payment. A contact filter narrows the entries shown.{% endif %}</div>
+{% elif kind == "bank" %}
+  <p>{% if language == 'bn' %}ব্যাংকের বিবরণীর সঙ্গে খাতার টাকা মেলান।{% else %}Compare the books with your bank statement.{% endif %}</p>
+  <div class="guide-copy">{% if language == 'bn' %}অমিল থাকলে আগে দেখুন কোনো জমা বা ব্যাংকের চার্জ বাদ পড়েছে কি না।{% else %}Check pending deposits and fees before investigating the remaining difference.{% endif %}</div>
+{% elif kind == "stock" %}
+  <p>{% if language == 'bn' %}শেষ দিনে গুদামের মালের মূল্যের সঙ্গে খাতার অঙ্ক মেলান।{% else %}Compare warehouse movements with the stock account at the end date.{% endif %}</p>
+  <div class="guide-copy">{% if language == 'bn' %}অমিল হলে মাল গ্রহণ ও ফেরতের রসিদ দেখুন। এখানে খাতার মূল্য মেলে, গুনে দেখা পরিমাণ নয়।{% else %}Review receipts and returns if values differ. This compares recorded values, not physical counts.{% endif %}</div>
+{% elif kind == "chart" %}
+  <p>{% if language == 'bn' %}খাতের নাম আর ধরন দেখুন।{% else %}Find the account and its purpose.{% endif %}</p>
+  <div class="guide-copy">{% if language == 'bn' %}যেমন ভাড়া খরচের খাতে যায়। টাকা দেওয়ার আগে খাতের ধরন দেখুন।{% else %}For example, rent belongs under expenses. Check the account type before recording payments.{% endif %}</div>
+{% else %}
+  <p>{% if language == 'bn' %}মোট অঙ্ক মেলানোর আগে শাখা ও তারিখ দেখুন।{% else %}Check the branch and dates before comparing totals.{% endif %}</p>
+  <div class="guide-copy">{% if language == 'bn' %}দুই সময়ের একই পণ্যের হিসাব মেলান। যেমন নতুন মাল কেনার আগে শেষ কবে বিক্রি হয়েছে দেখুন।{% else %}Compare the same items across periods. For example, check the last sale before ordering more stock.{% endif %}</div>
+{% endif %}
+<button type="button" class="secondary" hidden aria-haspopup="dialog">{% if language == 'bn' %}কীভাবে বুঝব?{% else %}What is this?{% endif %}</button>
+<dialog aria-labelledby="report-guide-title">
+  <form method="dialog"><button>{% if language == 'bn' %}বন্ধ করুন{% else %}Close{% endif %}</button></form>
+  <h2 id="report-guide-title">{{ title|everyday }}</h2>
+  <p>{% if language == 'bn' %}শাখা ও তারিখ বেছে ফিল্টার প্রয়োগ করুন। ফাইল নামানোর আগে অঙ্কের ওপরে শাখা ও সময় দেখে নিন।{% else %}Choose the branch and dates, then apply filters. Check the scope shown above the figures before exporting.{% endif %}</p>
+</dialog>
+</div>

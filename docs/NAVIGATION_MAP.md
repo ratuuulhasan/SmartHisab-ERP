@@ -2,6 +2,7 @@
 
 - Public site → existing registration, login, recovery and searchable help. Keep private panels out of indexing.
 - Business home → select business then branch. Daily actions follow the signed-in membership. Search covers allowed destinations. Use native module search for records.
+- Reports → sales and purchases → daily breakdown. Select a date shortcut or branch and custom dates. Use Advanced accounting for account totals, assets and liabilities, ledger and reconciliations. What is this? opens contextual help.
 - Money → posted cash and bank balances, filtered history, expense, income, transfer, cash flow and bank differences. The matching form requires bank permission. Account setup remains owner-only.
 - People → search name, select roles or outstanding balance → open account. Follow unpaid sales to Options → Receive payment. Supplier bills link to the scoped payment form. Eligible opening receivables use accounting allocation. History can be filtered by date or document.
 - Products → settings, editor, variant → SKU label or stock search. Stock → items, low stock or expiry → select a warehouse and search. Open an item code for movements. Transfer, count and adjustment requests use the corrections workflow.

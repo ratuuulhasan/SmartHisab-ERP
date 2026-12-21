@@ -19,6 +19,8 @@ Status describes scope of the interface. Working denotes existing automated evid
 
 ## Redesign evidence and exclusions
 
+- UI-17 existing reporting improved. Sales and purchases share one daily breakdown. Profit, stock, dues, VAT and cash are primary links. Advanced includes trial balance, balance sheet, ledger and controls. CSV, Excel, PDF and print use the existing grant and server checks.
+
 UI-16 · Locally verified money workspace for cash and bank, filtered transaction history, expense and income entry, transfers and manual bank matching. No automated bank feeds or real transfers.
 
 UI-15 · Locally verified scoped people directory, separate customer and supplier balances, contact creation and credit editing, filtered ledger and authorized payment navigation. Physical operator acceptance pending.

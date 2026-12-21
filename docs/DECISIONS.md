@@ -1,5 +1,7 @@
 # Decision record
 
+UI-17 uses validated filters to pin dates and branch across report links. Keep account and contact filters on same-report shortcuts and exports only. Keep dashboard sales and purchases together so exported data matches the displayed scope. Use original Decimal totals without summing a page of results.
+
 UI-16 · Use the existing cash report with `?money=1` for full-branch, posted cash and bank history. Display each cash/bank journal pair once. An internal transfer appears under either account but does not count as external inflow or outflow. Current book balances include postings through today independently of history filters. Preserve the unmodified cash flow report route.
 
 UI-15 · Use the existing business contact directory with separate branch receivable and payable totals. Respect branch_documents and warehouse grants. Display an explicit partial-scope notice. Ledger filters affect history only. Preserve the business-wide credit limit and owner-only credit information. Collection and bill links reuse existing posting services.

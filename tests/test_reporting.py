@@ -187,6 +187,7 @@ def test_export_scope_formats_and_inert_cells(client,shop):
     member = Membership.objects.create(business=shop[1],user=reader,role=role)
     assign_existing(BranchAccess.objects.create(business=shop[1],branch=shop[2],membership=member))
     login(client,shop,reader)
+    assert b'class="export"' not in client.get(base+"ledger/").content
     assert client.get(base+"ledger/").status_code==200
     for fmt in ("csv","xlsx","pdf","print"):
         assert client.get(dl+fmt+"/").status_code==403
@@ -249,3 +250,28 @@ def test_expired_report_export_policy(client,read,export):
     set_end(business,timezone.now()-timedelta(days=4))
     assert client.get(base+"dashboard/").status_code==(200 if read else 403)
     assert client.get(base+"dashboard/export/csv/").status_code==(200 if export else 403)
+
+
+def test_report_controls_and_totals(client, shop):
+    from apps.accounting.reports import REPORTS
+    from apps.accounting.templatetags.report_ui import taka
+    from django.utils.translation import override
+
+    base = login(client, shop)
+    today = timezone.localdate()
+    start = today - timedelta(days=6)
+    params = dict(selected_branch=shop[2].pk, start=start, end=today)
+    for kind in REPORTS:
+        response = client.get(base + kind + "/", params)
+        assert response.status_code == 200, kind
+        assert b"report-guide-title" in response.content and not response.context["filters"].errors
+    html = client.get(base + "ledger/", dict(params, page_0=3, account="Cash")).content.decode()
+    scope = f"selected_branch={shop[2].pk}&amp;start={start}&amp;end={today}"
+    assert f'profit/?{scope}"' in html
+    assert f'ledger/export/csv/?{scope}&amp;account=Cash"' in html
+    assert 'aria-current="true">7 days' in html
+    invalid = client.get(base + "profit/", dict(params, end=start - timedelta(days=1)))
+    assert b'role="alert"' in invalid.content and b'class="export"' not in invalid.content
+    assert taka(Decimal("-1234567.89")) == "−12,34,567.89"
+    with override("bn"):
+        assert taka(Decimal("123456.70")) == "১,২৩,৪৫৬.৭০"

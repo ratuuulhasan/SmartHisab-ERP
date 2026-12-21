@@ -494,7 +494,7 @@ try {
     await command('Page.navigate',{url:books+'actions/account/'},sessionId);
     await waitFor("Boolean(document.querySelector('#id_code'))");
     await evaluate("const f=document.querySelector('#id_code').form; f.elements.code.value='5490'; f.elements.name.value='Shop supplies'; f.elements.kind.value='expense'; f.requestSubmit()");
-    await waitFor("document.querySelector('h1')?.textContent==='General ledger'");
+    await waitFor("location.pathname.endsWith('/reports/ledger/') && document.querySelector('.report-heading h1')?.textContent==='All transactions by account' && document.querySelector('.report-heading h1 + small')?.textContent==='General ledger'");
     await command('Page.navigate',{url:books+'actions/archive/'},sessionId);
     await waitFor("document.querySelector('#id_account')?.options.length>0");
     await evaluate("document.querySelector('#id_account').form.requestSubmit()");
@@ -556,6 +556,18 @@ try {
     await waitFor("document.documentElement.lang==='en' && document.querySelector('h1')?.innerText==='Business dashboard'");
     await inspectRetail('report');
     await evidence('dashboard');
+    await evaluate("document.querySelector('.report-guide > button').click()");
+    assert.ok(await evaluate("document.querySelector('.report-guide dialog[open] .guide-copy')?.innerText.includes('Credit sales')"));
+    await evaluate("document.querySelector('.report-guide dialog button').click()");
+    await evaluate("document.querySelector('#report-filters nav a').click()");
+    await waitFor("location.search.includes('start=') && document.querySelector('#id_start').value===document.querySelector('#id_end').value");
+    await evaluate("document.querySelector('#report-filters a[href*=advanced]').click()");
+    await waitFor("document.querySelector('#advanced').open");
+    await evaluate("document.querySelector('#advanced a[href*=trial]').click()");
+    await waitFor("location.pathname.endsWith('/trial/') && document.querySelector('.reports-ui .metrics')?.innerText.includes('Closing Dr')");
+    assert.ok(await evaluate("document.querySelector('.reports-ui .export a')?.href.includes('start=')"));
+    await inspectRetail('trial');
+    console.log('PASS Chrome report help, quick dates, advanced trial balance and scoped export link');
     console.log('PASS Chrome bilingual dashboard, live Chart.js datasets, keyboard-accessible data table and responsive width');
     const engagement = books.replace('/books/','/engagement/');
     await command('Page.navigate',{url:engagement+'lead/'},sessionId);

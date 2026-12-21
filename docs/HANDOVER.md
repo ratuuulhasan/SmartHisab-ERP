@@ -1,5 +1,9 @@
 # Engineering handover · Phase 22.10 · 2026-12-21
 
+UI-17 completed locally · All 17 report types rendered on PostgreSQL. 47 tests passed (52.18s) and 38 Chrome checkpoints passed, including help, dates, trial balance, scoped export link and viewport checks at 320, 390, 768 and 1366 px. Django checks, 97 templates and Node syntax checks passed. No migration.
+
+Open http://127.0.0.1:8003/app/ and choose Reports. Report presentation lives in accounting/books.html, report_help.html, report_ui.py, books_ui.py, static/app.css, reports.js and activity.js. Recheck with .venv/Scripts/python.exe scripts/check_postgres.py --money-ui and .venv/Scripts/python.exe scripts/check_browser.py with CHROME_BIN set. Refresh static files and restart Django when promoting. No deployment performed. Await UI-18 authorization.
+
 UI-16 · Local preview http://127.0.0.1:8003/app/ → choose business and branch → Money. Existing cash report with `?money=1`. Requires full branch and books.view. No migration. Refresh static assets and restart Django on authorized rollout. See [verification](../PROGRESS.md). UI-17 proposed for reports.
 
 UI-15 · Preview http://127.0.0.1:8003/app/ → choose business and branch → People. Existing trade entry with `?people=1`. Filter dues, select a contact, then open unpaid sales or supplier bills. History filters do not change current balances. No migrations. Restart Django with updated assets on authorized rollout. See [progress](../PROGRESS.md). Proposed UI-16 covers money workflows.

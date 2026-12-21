@@ -4,6 +4,7 @@ from django.utils.translation import get_language
 register = template.Library()
 # Translate interface labels only. Product names, account names and customer data remain verbatim.
 BN = {
+    "Total assets":"মোট সম্পদ", "Total liabilities and equity":"মোট দেনা ও মূলধন",
     "Gross margin":"মোট মুনাফা", "Expenses excluding cost of goods":"পণ্যের ব্যয় বাদে খরচ",
     "Customer due":"গ্রাহকের বাকি", "Supplier due":"সরবরাহকারীর পাওনা",
     "Supplier groups":"সরবরাহকারী গ্রুপ", "Employee sales":"কর্মীভিত্তিক বিক্রয়",

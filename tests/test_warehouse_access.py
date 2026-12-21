@@ -105,6 +105,9 @@ def test_reports_purchasing_counts_and_replay(client, shop, staff):
         assert response.status_code == 200
         assert b"Store" in response.content and b"Restricted" not in response.content
     assert client.get(base+"ledger/export/csv/").status_code == 403
+    screen = client.get(base + "dashboard/").content
+    assert b"Assigned warehouses only" in screen and b"Restricted" not in screen
+    assert b'id="advanced"' not in screen and b'/reports/profit/' not in screen
     dashboard = client.get("/api/v1"+base+"dashboard/").json()
     assert Decimal(dashboard["tables"][0]["rows"][-1][-1]) == 10
     api = f"/api/v1/corrections/{b.pk}/{br.pk}/"

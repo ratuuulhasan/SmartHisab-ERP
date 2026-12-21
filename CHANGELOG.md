@@ -1,5 +1,10 @@
 # Changelog
 
+## UI-17 · Reports and accounting
+
+- Grouped everyday reports and advanced accounting with bilingual guidance, localized summary figures and period labels.
+- Added quick dates and retained validated report scope for navigation and export. No schema, posting, billing or permission changes.
+
 ## 2026-12-21 · UI-16
 
 Added a bilingual money workspace with posted cash and bank balances, movement filters, guided income, expense and transfer entry, and statement matching instructions. Kept existing posting, reconciliation and export routes. No migration.
