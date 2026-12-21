@@ -1,5 +1,15 @@
 # Phase 22 issue tracker
 
+**Pilot HOLD · Commercial release NOT READY** · 21 December 2026. F08 is resolved by scope. Eight remain partial (F05, F07, F09, F10, F11, F12, F13, F14) and four blocked (F01, F02, F03, F15). Twelve unresolved, including all seven High P0 gates. No real customer enrollment, trading days, independent acceptance or staging host.
+
+**P22-08-R1 · Local fix verified at ccf6fcc.** The owner JSON v2 export omits proof bytes and hashes. Its reason is empty unless the payment was rejected. All 77 release checks passed in 156.04 s, including both previous failures and six new status and download cases. P22-08-R1A still requires independent security review.
+
+After remediation, PostgreSQL passed 280 tests in 364.87 s and Chrome passed 25 scenarios. Eight cron commands, restore, prior-code reads, private JPEG verification, Passenger import, redirect and log redaction passed locally. No migration drift or new migrations. W005 and W021 remain. Test suites overlap.
+
+Next P22-08-R1A needs independent export and access review. P22-09H needs an authorized staging target. Keep P22-10P blocked until all [entry conditions](pilot/ACCEPTANCE.md) and business-specific approvals are recorded. Stop within Phase 22.
+
+## Historical decision before P22-08-R1
+
 P22-10 · 21 December 2026 · **Pilot HOLD · Commercial release NOT READY.** No real customer participation, trading days, owner acceptance or hosted validation. Twelve unresolved parents including seven P0. [Pilot evaluation](PHASE_22_10_PILOT.md).
 
 At 96919af PostgreSQL passed 280 tests in 310.55 s. Chrome passed 25 scenarios. The six-sector simulation passed in 93.36 s. Release gates separately passed 69 and failed 2 in 150.48 s under P22-08-R1. No migration drift. W005 and W021 remain.
@@ -72,6 +82,8 @@ Warehouse, MFA, posting controls and performance have local evidence. F11 needs 
 
 ### F05 · High P0 · Partial
 
+**Current retest** · P22-08-R1 redaction passed locally. P22-08-R1A independent review remains pending. See [current handover](HANDOVER.md).
+
 **22.8 review** · P22-08-R1 High P0 also affects this gate. A separate owner export returned information protected on the operator route. Correct the role boundary and verify hosted session and proxy behavior.
 
 **Original finding** — Branch membership alone does not establish warehouse separation. Privileged MFA, revocation and cache behavior require acceptance
@@ -131,6 +143,8 @@ Warehouse, MFA, posting controls and performance have local evidence. F11 needs 
 - Test evidence — Recovery verified Passenger, redirects and eight cron commands locally. W005 and W021 remain.
 
 ### F03 · High P0 · Blocked
+
+**Current retest** · P22-08-R1 redaction passed locally. P22-08-R1A independent review remains pending. See [current handover](HANDOVER.md).
 
 **22.8 review** · P22-08-R1 High P0 failed. Owner JSON exposed the normalized payment proof and internal approval note. The two expired ticket export checks passed. Review the [114-model inventory](PHASE_22_EXPORT_INVENTORY.csv) and require matched recovery evidence.
 

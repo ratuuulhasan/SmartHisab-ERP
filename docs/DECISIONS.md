@@ -1,5 +1,9 @@
 # Decision record
 
+## P22-08-R1 · 21 December 2026
+
+Preserve public rejection messages in the existing owner export reason field. Project the value conditionally in PostgreSQL and omit evidence and hashes altogether. Preserve authorized operator access and transactional records. Keep local implementation closure separate from independent acceptance under F03 and F05.
+
 ## P22-10 · Pilot entry
 
 Use observed customer results only after approval. Keep PT09 synthetic and record customer outcomes privately. Hold enrollment pending all [entry requirements](pilot/ACCEPTANCE.md).

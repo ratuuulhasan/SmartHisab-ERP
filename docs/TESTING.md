@@ -1,5 +1,9 @@
 # Verification strategy
 
+## P22-08-R1 regression coverage
+
+Run `python scripts/check_postgres.py --release-gates` explicitly. The release suite separately collects tests/phase22_acceptance.py. It checks denied owner proof views, exported bytes, verified approval notes, pending and rejected messages, tenant selection and audited operator proof access. Lowering the spooling threshold in the test fixture exercises FileResponse without changing production limits. The historical 69/2 result predates ccf6fcc.
+
 ## P22-10
 
 [Simulation and entry assessment](PHASE_22_10_PILOT.md) specifies the four local commands and evidence boundaries. Never perform negative tests on customer accounts.

@@ -1,5 +1,11 @@
 # Phase 18 security and reliability audit
 
+## Phase 22 payment export retest
+
+**P22-08-R1 · Local fix verified at ccf6fcc.** The owner JSON v2 export omits proof bytes and hashes. Its reason is empty unless the payment was rejected. All 77 release checks passed in 156.04 s, including both previous failures and six new status and download cases. P22-08-R1A still requires independent security review. The authenticated operator proof route retained no-store and recorded a proof access event. The tests exercised selected business scope with a second business owned by the same user. Separate expiry and foreign-tenant cases remain in the gate suite. Prior downloaded files cannot be recalled by this change. Review any actual prior exposure privately under the incident process.
+
+## Pre-fix findings
+
 ## Phase 22.8 update
 
 **P22-08-R1 · High P0 · Open under F03 and F05.** A synthetic owner export included platform-only payment proof and the internal approval note. Direct proof access correctly returned 403. No cross-business disclosure was demonstrated. Block release until export minimization, status and permission regression tests and independent review. See [22.8 audit](PHASE_22_FINAL_REPORT.md).

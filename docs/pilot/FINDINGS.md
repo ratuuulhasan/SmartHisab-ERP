@@ -1,5 +1,9 @@
 # Pilot findings and release decision
 
+**P22-08-R1 · Local fix verified at ccf6fcc.** The owner JSON v2 export omits proof bytes and hashes. Its reason is empty unless the payment was rejected. All 77 release checks passed in 156.04 s, including both previous failures and six new status and download cases. P22-08-R1A still requires independent security review. No real customer run followed this retest.
+
+## Prior evidence
+
 ## Phase 22.10 · HOLD
 
 No customer invitation, enrollment, signed close, incident assessment, owner feedback or exit approval. PT01–PT08 are unobserved. PT09 is synthetic only. See [entry evaluation](../PHASE_22_10_PILOT.md) and [current issue status](../PHASE_22_ISSUE_TRACKER.md). F08 is resolved by agreed scope. Twelve findings remain open.

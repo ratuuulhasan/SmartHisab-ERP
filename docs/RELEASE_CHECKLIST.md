@@ -1,12 +1,20 @@
 # SmartHisab ERP commercial release checklist · 2026-12-21
 
+**Pilot HOLD · Commercial release NOT READY** · 21 December 2026. F08 is resolved by scope. Eight remain partial (F05, F07, F09, F10, F11, F12, F13, F14) and four blocked (F01, F02, F03, F15). Twelve unresolved, including all seven High P0 gates. No real customer enrollment, trading days, independent acceptance or staging host.
+
+**P22-08-R1 · Local fix verified at ccf6fcc.** The owner JSON v2 export omits proof bytes and hashes. Its reason is empty unless the payment was rejected. All 77 release checks passed in 156.04 s, including both previous failures and six new status and download cases. P22-08-R1A still requires independent security review.
+
+After remediation, PostgreSQL passed 280 tests in 364.87 s and Chrome passed 25 scenarios. Eight cron commands, restore, prior-code reads, private JPEG verification, Passenger import, redirect and log redaction passed locally. No migration drift or new migrations. W005 and W021 remain. Test suites overlap.
+
+Current matrix below includes the retest. Earlier 96919af failures are retained for traceability.
+
 P22-10 · 21 December 2026 · **Pilot HOLD · Commercial release NOT READY.** No real customer participation, trading days, owner acceptance or hosted validation. Twelve unresolved parents including seven P0. [Pilot evaluation](PHASE_22_10_PILOT.md).
 
 At 96919af PostgreSQL passed 280 tests in 310.55 s. Chrome passed 25 scenarios. The six-sector simulation passed in 93.36 s. Release gates separately passed 69 and failed 2 in 150.48 s under P22-08-R1. No migration drift. W005 and W021 remain.
 
 ## Commercial review of all 30 areas
 
-This table supersedes earlier build-specific decisions below. **Local** means passing evidence for the stated isolated check. **Partial** leaves scope or acceptance evidence outstanding. **Failed** records a reproduced defect. **Blocked** requires unavailable infrastructure or independent evidence. Every row has an assessment. No row grants release authority.
+This table supersedes earlier build-specific decisions below. **Local** means passing evidence for the stated isolated check. **Partial** leaves scope or acceptance evidence outstanding. **Blocked** requires unavailable infrastructure or independent evidence. Every row has an assessment. No row grants release authority.
 
 |#|Area|Status|Evidence and required action|
 |---|---|---|---|
@@ -43,7 +51,8 @@ This table supersedes earlier build-specific decisions below. **Local** means pa
 
 ### Commercial authorization
 
-- [ ] Security lead records a passing retest of both export assertions plus independent isolation review. Local retest passed. Independent review is still pending.
+- [x] Both export confidentiality assertions passed together with six additional buffered and streamed cases.
+- [ ] Security lead records independent isolation and export acceptance on the candidate.
 - [ ] Operations completes the [deployment checklist](PRODUCTION_DEPLOYMENT_CHECKLIST.md) including monitoring, backup and rollback on an authorized target. Currently **blocked**.
 - [ ] Product, finance and integration owners sign accepted scope, settlement evidence and accounting rules. Retained F12 workflows require independent acceptance. Currently **unverified**.
 - [ ] Qualified reviewers approve applicable customer terms, refund, privacy and retention policies, licenses and support commitments. Currently **unverified**.

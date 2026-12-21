@@ -1,5 +1,19 @@
 # Engineering handover · Phase 22.10 · 2026-12-21
 
+**Pilot HOLD · Commercial release NOT READY** · 21 December 2026. F08 is resolved by scope. Eight remain partial (F05, F07, F09, F10, F11, F12, F13, F14) and four blocked (F01, F02, F03, F15). Twelve unresolved, including all seven High P0 gates. No real customer enrollment, trading days, independent acceptance or staging host.
+
+**P22-08-R1 · Local fix verified at ccf6fcc.** The owner JSON v2 export omits proof bytes and hashes. Its reason is empty unless the payment was rejected. All 77 release checks passed in 156.04 s, including both previous failures and six new status and download cases. P22-08-R1A still requires independent security review.
+
+After remediation, PostgreSQL passed 280 tests in 364.87 s and Chrome passed 25 scenarios. Eight cron commands, restore, prior-code reads, private JPEG verification, Passenger import, redirect and log redaction passed locally. No migration drift or new migrations. W005 and W021 remain. Test suites overlap.
+
+Resumed uncommitted pilot preparation on 96919af. Commit 13744a1 records the six-sector rehearsal, 30-area checklist and Bangla store record. Commit ccf6fcc changes apps/subscriptions/portability.py and tests/phase22_acceptance.py. Verified the 13 original IDs and priorities against the remediation register and recomputed the UI inventory. The [projection inventory](PHASE_22_EXPORT_INVENTORY.csv) counts 567 directly selected fields across 88 models. Payment uses ten direct fields plus a computed reason. No customer data or credentials are included.
+
+The localhost demo passed migrate --check, was restarted on 127.0.0.1 port 8000 and returned home 200, login redirects for both portals and anonymous warehouse API 403. The old 4b17523e2d68 staging archive still contains the defect. Use only the new private rehearsal archive SmartHisab-ERP-staging-f8f53cf1321b.zip for local evaluation, SHA-256 `f8f53cf1321b7e57edc956ae3c41faf40bd13d2e305f98ff6f8aa3b05c1e6ec3`. Two builds matched. The extracted 322-file archive passed the separate TLS 1.3, role, session rollback and migration checks. No remote deployment.
+
+Reproduce from the project venv with `python scripts/check_postgres.py --release-gates`, `python scripts/check_postgres.py --audit --rollback`, `python scripts/check_browser.py` and `python scripts/package_staging.py`. See [staging procedure](PHASE_22_9_STAGING.md) for archive testing. Next P22-08-R1A needs independent export and access review. P22-09H needs an authorized staging target. Keep P22-10P blocked until all [entry conditions](pilot/ACCEPTANCE.md) and business-specific approvals are recorded. Stop within Phase 22.
+
+## Earlier handover
+
 P22-10 · 21 December 2026 · **Pilot HOLD · Commercial release NOT READY.** No real customer participation, trading days, owner acceptance or hosted validation. Twelve unresolved parents including seven P0. [Pilot evaluation](PHASE_22_10_PILOT.md).
 
 At 96919af PostgreSQL passed 280 tests in 310.55 s. Chrome passed 25 scenarios. The six-sector simulation passed in 93.36 s. Release gates separately passed 69 and failed 2 in 150.48 s under P22-08-R1. No migration drift. W005 and W021 remain.

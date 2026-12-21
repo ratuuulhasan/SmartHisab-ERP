@@ -1,5 +1,9 @@
 # Phase 22.10 · Pilot entry evaluation
 
+**P22-08-R1 · Local fix verified at ccf6fcc.** The owner JSON v2 export omits proof bytes and hashes. Its reason is empty unless the payment was rejected. All 77 release checks passed in 156.04 s, including both previous failures and six new status and download cases. P22-08-R1A still requires independent security review. The entry decision remains HOLD. The findings below record the exact 96919af baseline.
+
+## Initial assessment
+
 21 December 2026 · P22-10 · Assessed revision 96919af · **Pilot HOLD · Commercial release NOT READY**
 
 The entry review is complete. Real customer testing is blocked. No customer was contacted, enrolled or charged by this work. No real customer records were used. The [pilot findings register](pilot/FINDINGS.md) contains no accepted participant, signed daily close, customer feedback or independent exit decision. Zero observed customer trading days. Incident frequency, acceptance rate and real customer satisfaction are unknown. No invitations, deployment, expansion or release are authorized by this report.
