@@ -1,5 +1,13 @@
 # SmartHisab ERP commercial release checklist · 2026-12-21
 
+## P22-09 · Local preparation only · NOT READY
+
+- [x] Verify committed source ZIP, checksum, local certificate enforcement, role separation, migrations, collected files and Passenger import. See [local staging rehearsal](PHASE_22_9_STAGING.md).
+- [ ] Correct P22-08-R1 and retest both payment confidentiality cases with independent review.
+- [ ] Obtain a separate approved staging target. Verify real proxy, TLS, static mapping, restricted access, private files, SMTP sink, timed cron, alert delivery and offsite restore before any pilot decision.
+
+## Previous release decisions
+
 ## Phase 22.8 · NOT READY
 
 **P22-08-R1 · High P0 · Open under F03 and F05.** A synthetic owner export included platform-only payment proof and the internal approval note. Direct proof access correctly returned 403. No cross-business disclosure was demonstrated. Block release until export minimization, status and permission regression tests and independent review. See [22.8 audit](PHASE_22_FINAL_REPORT.md).

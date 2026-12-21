@@ -1,5 +1,13 @@
 # Phase 22 issue tracker
 
+P22-09 · 21 December 2026 · **Local staging preparation verified. Hosted staging blocked. Commercial release NOT READY.** The owner confirmed there is no cPanel staging host and requested local work only. No remote deployment, customer data, pilot or production changes.
+
+PostgreSQL regression passed 280 tests in 290.14 s and Chrome passed 25 scenarios. Release gates separately returned 69 passed and 2 failed in 96.59 s. P22-08-R1 remains High P0 under F03 and F05. W005 and W021 remain. No migration drift.
+
+[Local artifact and verification](PHASE_22_9_STAGING.md) add evidence for F01, F03, F05 and F10. No additional finding closed. F08 resolved by prior scope, eight partial, four blocked and all seven P0 gates remain. P22-09H needs an approved isolated cPanel target and independent recovery, access and operational verification. Hold at Phase 22.9.
+
+## Historical decision · 22.8
+
 **NOT READY** · P22-08 · 21 December 2026 · Application baseline 607f1fa. Of 13 original findings, F08 is resolved by scope, eight are partial (F05, F07, F09, F10, F11, F12, F13, F14) and four blocked (F01, F02, F03, F15). Twelve remain unresolved, including all seven High P0 gates.
 
 PostgreSQL regression passed 280 tests in 615.62 s. Chrome passed 25 scenarios. Separate release gates failed with 69 passed and 2 failed in 206.67 s. No migration drift. W005 and W021 remain.
@@ -52,7 +60,7 @@ The [Phase 21 register](FINAL_KNOWN_ISSUES.md) supplies the original wording and
 12. **F12** · HR, CRM and optional industry modules
 13. **F15** · Release governance and pilot
 
-Warehouse, MFA, posting controls and performance have local evidence. F11 needs agreed budgets and authorized staging. Hold at Phase 22.8. Collect external prerequisites early. F01 must precede hosted F03 and F02 verification. F15 remains last regardless of priority. Work one bounded change at a time and attach regression results before closing any item. Separate authorization is required for deployment and pilot activity.
+Warehouse, MFA, posting controls and performance have local evidence. F11 needs agreed budgets and authorized staging. Hold at Phase 22.9. Collect external prerequisites early. F01 must precede hosted F03 and F02 verification. F15 remains last regardless of priority. Work one bounded change at a time and attach regression results before closing any item. Separate authorization is required for deployment and pilot activity.
 
 ## Evidence and acceptance
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-21 · P22-09 · Unreleased
+
+Prepared a private staging package, isolated TLS PostgreSQL rehearsal, environment template and read-only Passenger runtime checks. [Staging report](docs/PHASE_22_9_STAGING.md). PostgreSQL regression passed 280 tests in 290.14 s and Chrome passed 25 scenarios. Release gates separately returned 69 passed and 2 failed in 96.59 s. P22-08-R1 remains High P0 under F03 and F05. W005 and W021 remain. No migration drift. The owner requested local verification only. No hosted deployment.
+
 ## 2026-12-21 · P22-08 · Unreleased
 
 Reaudited all 13 original findings. Added a metadata-only export inventory and four synthetic acceptance checks to the release gate. Two checks exposed a payment proof and approval note privacy issue in the owner export. PostgreSQL regression passed 280 tests in 615.62 s. Chrome passed 25 scenarios. Separate release gates failed with 69 passed and 2 failed in 206.67 s. No migration drift. W005 and W021 remain. No application or database change. [Readiness decision](docs/PHASE_22_FINAL_REPORT.md) remains NOT READY.

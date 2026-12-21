@@ -1,5 +1,9 @@
 # Verification strategy
 
+## P22-09 staging verification
+
+See the [local staging rehearsal](PHASE_22_9_STAGING.md) for reproducible packaging, runtime checks, negative configuration checks and limits. Use `python scripts/rehearse_staging.py` locally with PostgreSQL utilities and OpenSSL. The rehearsal uses a temporary private cluster. The host-side check `python -m scripts.check_staging --help` describes the required expected values and document root. A successful run cannot approve commercial use or clear failing acceptance gates.
+
 ## P22-08 acceptance boundary
 
 Run `python scripts/check_postgres.py --release-gates` in addition to the normal PostgreSQL audit and Chrome checks. This command explicitly collects tests/phase22_acceptance.py with the existing focused suites. A nonzero result blocks acceptance. The four cases cover normalized proof, approval notes and expired owner ticket export with both policy values. Do not combine overlapping suite counts. See [22.8 results](PHASE_22_FINAL_REPORT.md).

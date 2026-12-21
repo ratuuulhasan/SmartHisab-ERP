@@ -1,5 +1,9 @@
 # Decision record
 
+## P22-09 · 21 December 2026
+
+Owner selected local preparation only. Retain Python, Django production settings, PostgreSQL verify-full and Passenger without containers. Package from allowlisted committed paths only. Keep artifacts local. Test the extracted application using isolated loopback TLS, synthetic credentials and distinct database roles. The hosted milestone remains blocked. No privacy remediation or new deployment authorization inferred.
+
 ## P22-08 · 21 December 2026
 
 Evaluate the original 13 against the 15-item register with F04 and F06 outside the count. Keep F08 limited to orders and invoicing. Treat platform-only approval evidence in an owner export as a failed authorization control under existing F03 and F05. Keep the independent release checks in the explicit --release-gates run and report failures separately from ordinary regression. Hold commercial release, deployment and pilot.

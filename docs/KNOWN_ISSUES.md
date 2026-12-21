@@ -1,5 +1,11 @@
 # Open issues
 
+## P22-09 · Hosted staging unavailable
+
+The owner confirmed there is no staging host and requested local work only. No cPanel, Passenger process, public certificate, private DNS, mail capture, scheduled job or offsite recovery has been verified on a provider. The [local staging rehearsal](PHASE_22_9_STAGING.md) documents local evidence and infrastructure prerequisites. P22-08-R1 still fails both owner payment privacy assertions. Domain warnings W005 and W021 remain.
+
+## Prior open findings
+
 **NOT READY** · P22-08 · 21 December 2026 · Application baseline 607f1fa. Of 13 original findings, F08 is resolved by scope, eight are partial (F05, F07, F09, F10, F11, F12, F13, F14) and four blocked (F01, F02, F03, F15). Twelve remain unresolved, including all seven High P0 gates.
 
 **P22-08-R1 · High P0 · Open under F03 and F05.** A synthetic owner export included platform-only payment proof and the internal approval note. Direct proof access correctly returned 403. No cross-business disclosure was demonstrated. Block release until export minimization, status and permission regression tests and independent review. See [22.8 audit](PHASE_22_FINAL_REPORT.md). Release gates returned 69 passes and two failures. W005 and W021 require domain review. No incident involving actual customers was established.

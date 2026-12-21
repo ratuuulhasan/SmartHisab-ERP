@@ -1,4 +1,14 @@
-# Engineering handover · Phase 22.8 · 2026-12-21
+# Engineering handover · Phase 22.9 · 2026-12-21
+
+P22-09 · 21 December 2026 · **Local staging preparation verified. Hosted staging blocked. Commercial release NOT READY.** The owner confirmed there is no cPanel staging host and requested local work only. No remote deployment, customer data, pilot or production changes.
+
+PostgreSQL regression passed 280 tests in 290.14 s and Chrome passed 25 scenarios. Release gates separately returned 69 passed and 2 failed in 96.59 s. P22-08-R1 remains High P0 under F03 and F05. W005 and W021 remain. No migration drift.
+
+See the [22.9 staging report](PHASE_22_9_STAGING.md) for the verified ZIP digest, commands and host prerequisites. Started clean at f8904f2. Commit e0fba86 added scripts/package_staging.py, scripts/rehearse_staging.py, scripts/check_staging.py and updated .env.example. The ZIP and checksum remain local. The subsequent documentation checkpoint records the tests. The extracted tree ran on temporary TLS PostgreSQL with separate roles. No application change, migration file, credentials or demo restart.
+
+Hold at 22.9. P22-08-R1 requires separate remediation before exposure. P22-09H needs an approved isolated host, access profile, runtime and rollback owner before any remote work. Rebuild and verify a new package after a fix.
+
+## Previous handover · 22.8
 
 **NOT READY** · P22-08 · 21 December 2026 · Application baseline 607f1fa. Of 13 original findings, F08 is resolved by scope, eight are partial (F05, F07, F09, F10, F11, F12, F13, F14) and four blocked (F01, F02, F03, F15). Twelve remain unresolved, including all seven High P0 gates.
 

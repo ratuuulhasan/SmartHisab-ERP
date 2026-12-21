@@ -1,5 +1,9 @@
 # Install SmartHisab ERP on Python-enabled cPanel
 
+## Phase 22.9 private staging
+
+Start with the [local staging rehearsal](PHASE_22_9_STAGING.md). Only local preparation was authorized. The owner confirmed no staging host is available. Use separate migration and runtime credentials, private edge access and a mail sink. The runtime check requires read-only django_migrations and session DML. Do not expose customer services while P22-08-R1 is open. Resolve all earlier example paths to the specific approved revision.
+
 ## P22-06 production gates
 
 Follow [Phase 22.6 evidence](PHASE_22_6_EVIDENCE.md) for proxy validation, enrollment review, restricted provider behavior, job health and recovery. Set DJANGO_TRUSTED_PROXY_IPS to the actual comma-separated immediate peer IPs whenever DJANGO_TRUST_PROXY_HTTPS=1. Missing or invalid lists block startup. Leave DJANGO_ENROLLMENT_APPROVAL unset pending qualified approval. Schedule `python manage.py job_health --minutes 30` and route nonzero results to an operator.
