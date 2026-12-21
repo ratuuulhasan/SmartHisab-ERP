@@ -1,5 +1,7 @@
 # Project status · 2026-12-21
 
+UI-14 · `python scripts/check_postgres.py --inventory-ui` passed 46 tests in 86.83 s. `python scripts/check_browser.py` passed 35 Chrome checkpoints, including bilingual catalogue, narrow product form, SKU label selection, barcode and QR decoding, warehouse search and movement history. Django startup, 92 template compiles, scoped bilingual requests and Node syntax passed. No migration or deployment. UI-15 proposed only. Release holds remain.
+
 UI-13 · Local checks passed. `python scripts/check_postgres.py --report-checks` passed 73 tests. The subsequent `--purchases` run passed 3 tests including 2 overlapping cases and the new reversal and cancelled subscription test. `python scripts/check_browser.py` passed 33 Chrome checkpoints including purchasing in English and Bangla at 320, 390, 768 and 1366 px. Django startup, 90 template compiles and scoped GET checks passed. No migration. UI-14 proposed only. Release holds remain.
 
 UI-12 · `python scripts/check_postgres.py --report-checks` passed 58 tests in 126.06 s. `python scripts/check_browser.py` passed 32 Chrome checkpoints, including the English and Bangla sales list at 320, 390, 768 and 1366 px, filters, reset and selected return invoice. Django check, 88 templates, bilingual scoped GETs and Node syntax passed. No migration or deployment. See [progress](../PROGRESS.md). UI-13 proposed only. Release remains on hold.

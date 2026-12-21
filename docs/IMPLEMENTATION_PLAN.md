@@ -31,6 +31,7 @@ Each numbered pass ran Django check, loader compilation, guest guards and both l
 
 - Cross-module search needs a paginated server selector per entity, audited branch and warehouse filters, entitlement checks on each result and tests for revoked grants. No schema change expected unless search indexes are approved.
 - UI-10 implemented owner-set limits per product and warehouse across variants, with no backfill. The overview ranks five items by quantity after returns and lists recent postings. See [verification](../PROGRESS.md). Search, thumbnails and payment changes remain separate.
+- UI-14 uses the existing catalogue, private images and label renderer with the branch stock workspace. Selectors paginate variants, product limits and expiry separately. No posting changes. See [progress](../PROGRESS.md).
 - UI-13 adds purchase history to the existing trade workspace with scoped source selection, partial receiving and supplier bill settlement. See [progress](../PROGRESS.md).
 - UI-12 adds a paginated read-only sales view within POS. Reuse the station scope, render original snapshot and current dues separately and leave settlement and posting services unchanged. See [progress](../PROGRESS.md).
 - UI-11 continues the supplied Phase 4 sales experience with the POS station, language labels, help, CSS, JS and Chrome exercises. Preserve original tender fields and request bodies. Next proposed work is the sales list and receipt navigation.

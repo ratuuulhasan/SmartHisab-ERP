@@ -218,6 +218,20 @@ try {
         document.querySelector('#id_retail').value='19.95';
         document.querySelector('#id_sku').form.requestSubmit()`);
     await waitFor("document.querySelector('h1')?.textContent === 'Browser product'");
+    await evaluate(`document.querySelector('main a[href*="labels/?sku="]').click()`);
+    await waitFor("document.querySelector('#id_variants')?.selectedOptions[0]?.textContent.includes('BROWSER-SKU')");
+    await command('Page.navigate', {url:catalogue}, sessionId);
+    await waitFor("document.querySelector('.item-card')");
+    await inspectRetail('product catalogue');
+    await evaluate("document.querySelector('#language').value='bn'; document.querySelector('#language').form.requestSubmit()");
+    await waitFor("document.querySelector('.catalog-filter')?.textContent.includes('বারকোড')");
+    await inspectRetail('Bangla products');
+    await command('Page.navigate', {url:catalogue+'manage/create/'}, sessionId);
+    await waitFor("document.querySelector('.catalogue-editor')?.textContent.includes('বিক্রির দাম')");
+    await inspectRetail('Bangla product form');
+    await evaluate("document.querySelector('#language').value='en'; document.querySelector('#language').form.requestSubmit()");
+    await waitFor("document.documentElement.lang==='en' && document.querySelector('#id_sku')");
+    console.log('PASS Chrome bilingual products, mobile editor and SKU label selection');
     for (const [style, layout] of [['barcode', 'a4'], ['qr', 'thermal']]) {
         await command('Page.navigate', { url: catalogue + 'labels/' }, sessionId);
         await waitFor("Boolean(document.querySelector('#id_variants'))");
@@ -346,6 +360,12 @@ try {
     await waitFor("document.querySelector('select[name=source]')");
     assert.equal(await evaluate("document.querySelector('select[name=source]').value"),purchaseId);
     console.log('PASS Chrome purchase history, supplier due filter and preselected purchase return in scoped branch');
+    await command('Page.navigate', {url:trade+'?stock=items&q=BROWSER-SKU'}, sessionId);
+    await waitFor("document.querySelector('.stock-line a')?.textContent.includes('BROWSER-SKU')");
+    await inspectRetail('warehouse stock');
+    await evaluate("document.querySelector('.stock-line a').click()");
+    await waitFor("document.querySelector('.buy-summary')?.textContent.includes('Carrying value')");
+    console.log('PASS Chrome warehouse search and movement history');
     const pos = trade.replace('/trade/', '/pos/');
     await command('Page.navigate', { url: pos }, sessionId);
     await waitFor("Boolean(document.querySelector('form[data-action=register]'))");

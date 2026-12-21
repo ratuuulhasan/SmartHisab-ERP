@@ -54,7 +54,9 @@ def shop_menu(context):
                 stock = reverse("trade", args=pair)
                 add("bag", ("Purchases", "কেনাকাটা"), ("Receive stock or pay suppliers", "মাল নিন বা সরবরাহকারীকে টাকা দিন"), stock + "?purchases=1")
                 links[-1]["active"] = request.path == stock and request.GET.get("purchases") == "1"
-                add("box", ("Stock", "স্টক"), ("Check quantities by warehouse", "গুদামের মজুত দেখুন"), stock + "#stock")
+                add("box", ("Stock", "স্টক"), ("Check quantities by warehouse", "গুদামের মজুত দেখুন"), stock + "?stock=items")
+                menu["stock"] = stock + "?stock=items"
+                links[-1]["active"] = request.path == stock and "stock" in request.GET
                 add("people", ("People", "ক্রেতা ও সরবরাহকারী"), ("Open a contact or check dues", "পরিচিতি ও বাকি দেখুন"), stock + "#people")
             if terms.permits("corrections") and any(ctx.allows("correct." + op) for op in ("request", "approve", "post")):
                 add("undo", ("Returns & transfers", "ফেরত ও স্থানান্তর"), ("Exchange items or move stock", "পণ্য বদল বা স্থানান্তর করুন"), reverse("corrections", args=pair))

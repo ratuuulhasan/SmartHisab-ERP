@@ -3,7 +3,8 @@ from django import forms
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.paginator import Paginator
-from django.db.models import Prefetch
+from django.db.models import OuterRef, Prefetch
+from apps.subscriptions.policy import policy
 from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.cache import never_cache
@@ -11,14 +12,18 @@ from django.views.decorators.http import require_http_methods
 
 from . import imports, services
 from .forms import ConversionForm
+from .presentation import label, present
 from .labels import label_image
 from .models import Product, ProductImage, PriceRule, Unit, Variant
 from .selectors import Filters, products, selling_price, variants
 
 
 def flags(ctx):
-    return {"can_edit": ctx.allows("product.edit"), "can_price": ctx.allows("product.price"),
-            "can_labels": ctx.allows("product.label"), "can_import": ctx.allows("product.import"),
+    plan = policy(ctx.business)
+    write = plan.permits("catalogue", "write")
+    return {"can_edit": write and ctx.allows("product.edit"), "can_price": write and ctx.allows("product.price"),
+            "can_labels": plan.permits("catalogue", "export") and ctx.allows("product.label"),
+            "can_import": write and ctx.allows("product.import"),
             "can_cost": ctx.allows("product.cost")}
 
 
@@ -30,14 +35,15 @@ def listing(request, business_id):
     if form.is_valid():
         f = form.cleaned_data
         choices = variants(ctx, f["group"], f["quantity"] or Decimal(1))
-        rows = products(ctx, f).prefetch_related(Prefetch("variants", queryset=choices, to_attr="items"))
+        image_ids = ProductImage.objects.filter(business=ctx.business, product_id=OuterRef("pk")).order_by("pk")
+        rows = products(ctx, f).annotate(cover=image_ids.values("pk")[:1]).prefetch_related(Prefetch("variants", queryset=choices, to_attr="items"))
     page = Paginator(rows, 25).get_page(request.GET.get("page"))
     for product in page:
         for item in product.items:
             item.display_price = selling_price(item)
     params = request.GET.copy()
     params.pop("page", None)
-    return render(request, "catalogue/list.html", {"ctx":ctx, "filter":form, "page":page,
+    return render(request, "catalogue/list.html", {"ctx":ctx, "filter":present(form), "page":page,
                   "query":params.urlencode(), **flags(ctx)})
 
 
@@ -68,7 +74,7 @@ def setup(request, business_id):
             converted = values["source"].convert(values["quantity"], values["target"])
         except ValidationError as exc:
             converter.add_error("target", " ".join(exc.messages))
-    return render(request, "catalogue/setup.html", {"ctx":ctx, "tables":tables, "converter":converter,
+    return render(request, "catalogue/setup.html", {"ctx":ctx, "tables":tables, "converter":present(converter),
                   "converted":converted, **flags(ctx)})
 
 
@@ -118,7 +124,7 @@ def editor(request, business_id, action, target=None):
     titles = {"create":"Create product and first variant", "edit":"Edit product", "variant":"Add variant",
               "edit-variant":"Edit variant", "price":"Add price rule", "edit-price":"Edit price rule", "image":"Add product image",
               "components":"Edit combo components","remove-image":"Remove product image"}
-    return render(request, "catalogue/form.html", {"ctx":ctx, "form":form, "title":titles.get(action, "Add "+action)})
+    return render(request, "catalogue/form.html", {"ctx":ctx, "form":present(form), "action":action, "title":label(titles.get(action, "Add "+action))})
 
 
 @login_required
@@ -144,6 +150,8 @@ def labels(request, business_id):
     ctx = services.context(request.user, request.session, business_id, "product.label", "export")
     form = LabelForm(request.POST if request.method == "POST" else None)
     form.fields["variants"].queryset = Variant.objects.filter(business=ctx.business, product__active=True).select_related("product").order_by("sku")
+    if request.method == "GET" and request.GET.get("sku"):
+        form.initial["variants"] = list(form.fields["variants"].queryset.filter(sku=request.GET["sku"]).values_list("pk", flat=True))
     if request.method == "POST" and form.is_valid():
         data = form.cleaned_data
         if len(data["variants"])*data["copies"] > 200:
@@ -154,7 +162,7 @@ def labels(request, business_id):
                 printed.extend([{"name":v.product.name, "sku":v.sku, "code":v.barcode,
                     "image":label_image(v.barcode, data["style"])}]*data["copies"])
             return render(request, "catalogue/labels.html", {"labels":printed,"layout":data["layout"],"ctx":ctx})
-    return render(request, "catalogue/form.html", {"ctx":ctx,"form":form,"title":"Print labels","button":"Preview labels"})
+    return render(request, "catalogue/form.html", {"ctx":ctx,"form":present(form),"title":label("Print labels"),"button":label("Preview labels")})
 
 
 class UploadForm(forms.Form):

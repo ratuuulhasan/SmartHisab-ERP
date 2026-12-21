@@ -55,3 +55,13 @@ Base eabfc09. Add read-only navigation and paginated history within the scoped t
 UI-13 verification so far · 73 PostgreSQL checks passed in 188.42 s, 33 Chrome checkpoints passed including supplier creation, partial receipt, freight, payment and preselected return. Django startup and 90 templates passed. Refreshed verified idle loopback port 8003. Testing reversed payment and cancelled subscription separately.
 
 Focused --purchases rerun passed 3 tests in 20.48 s (two overlapping and one additional reversal and subscription test). Final bilingual help and template checks passed. Changes include trade views and purchase selector, shop navigation, templates, shared CSS, line controls, Chrome and database tests and continuity docs. No migration or live deployment. Preview http://127.0.0.1:8003/app/ → Purchases. External invoice references and physical device acceptance remain outside these checks. Stop before proposed UI-14 stock and product workspace.
+
+## UI-14 · Products and stock · locally verified
+
+Base eb57f8d. Enhance the existing product catalogue, editor, private image and label paths. Add a paginated read-only stock view to the scoped trade workspace. Preserve branch, location, feature and cost permissions, group thresholds by product and warehouse, and scope expiry to authorized positive traced balances through 30 days. No new model, public file path, posting contract or grant. Check bilingual Chrome flows, PostgreSQL and cross-warehouse denial.
+
+UI-14 · Initial PostgreSQL suite passed 45 tests in 58.90 s. Added unconfigured zero balance coverage and localized product fields. 92 template compiles, scoped workspace GETs, Django check and access checks passed. Final PostgreSQL and Chrome checks in progress.
+
+UI-14 · `python scripts/check_postgres.py --inventory-ui` passed 46 tests in 86.83 s. `python scripts/check_browser.py` passed 35 Chrome checkpoints, including bilingual catalogue, narrow product form, SKU label selection, barcode and QR decoding, warehouse search and movement history. Django startup, 92 template compiles, scoped bilingual requests and Node syntax passed.
+
+Updated catalogue presentation, scoped trading selectors, product and inventory templates, navigation, help, CSS and test scripts. Local demo refreshed at http://127.0.0.1:8003/app/. Anonymous app and platform requests reached login and warehouse API returned 403. No migration, live deployment or physical print claim. Stop before proposed UI-15 people and dues.

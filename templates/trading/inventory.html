@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% block title %}{% if language == 'bn' %}মজুত{% else %}Stock{% endif %}{% endblock %}{% block content %}
+<div class="pagehead"><div><small>{{ ctx.branch.name }}</small><h1>{% if language == 'bn' %}গুদাম অনুযায়ী মজুত{% else %}Stock by warehouse{% endif %}</h1>
+<p class="muted">{% if language == 'bn' %}গুদাম বাছুন। মজুত কখন বদলেছে দেখতে পণ্যের কোডে চাপুন।{% else %}Choose a warehouse. Open an item code to check stock movements.{% endif %}</p></div>
+{% if opening %}<a class="btn" href="{% url 'trade-post' ctx.business.pk ctx.branch.pk 'opening' %}">+ {% if language == 'bn' %}শুরুর মজুত{% else %}Opening stock{% endif %}</a>{% endif %}</div>
+<nav class="buy-tools">
+{% if catalogue %}<a href="{% url 'catalogue' ctx.business.pk %}">{% if language == 'bn' %}পণ্য{% else %}Products{% endif %}</a>{% endif %}
+{% if menu.limits %}<a href="{{ menu.limits }}">{% if language == 'bn' %}মজুতের সীমা ঠিক করুন{% else %}Set stock limits{% endif %}</a>{% endif %}
+{% if corrections %}
+<a href="{% url 'correction-new' ctx.business.pk ctx.branch.pk 'transfer' %}">{% if language == 'bn' %}মাল পাঠান{% else %}Transfer stock{% endif %}</a>
+<a href="{% url 'correction-new' ctx.business.pk ctx.branch.pk 'adjust' %}">{% if language == 'bn' %}মজুত ঠিক করুন{% else %}Adjust stock{% endif %}</a>
+<a href="{% url 'correction-new' ctx.business.pk ctx.branch.pk 'count' %}">{% if language == 'bn' %}মাল গুনুন{% else %}Count stock{% endif %}</a>{% endif %}</nav>
+<form method="get" class="buy-filter">
+<label>{% if language == 'bn' %}কী দেখবেন{% else %}Show{% endif %}<select name="stock"><option value="items">{% if language == 'bn' %}পণ্য অনুযায়ী মজুত{% else %}Stock by item{% endif %}</option>
+{% if alerts %}<option value="low"{% if request.GET.stock == "low" %} selected{% endif %}>{% if language == 'bn' %}কম বা শেষ{% else %}Low or empty{% endif %}</option>{% endif %}
+{% if expiry %}<option value="expiry"{% if request.GET.stock == "expiry" %} selected{% endif %}>{% if language == 'bn' %}মেয়াদের সতর্কতা{% else %}Expiry alerts{% endif %}</option>{% endif %}</select></label>
+<label>{% if language == 'bn' %}গুদাম{% else %}Warehouse{% endif %}<select name="warehouse"><option value="">{% if language == 'bn' %}অনুমতি থাকা সব গুদাম{% else %}All permitted{% endif %}</option>{% for w in locations %}<option value="{{ w.pk }}"{% if request.GET.warehouse == w.pk|stringformat:"s" %} selected{% endif %}>{{ w.name }}</option>{% endfor %}</select></label>
+<label>{% if catalogue %}{% if language == 'bn' %}নাম, কোড বা বারকোড{% else %}Product, SKU or barcode{% endif %}{% else %}SKU{% endif %}<input type="search" name="q" value="{{ request.GET.q }}" maxlength="160" placeholder="{% if language == 'bn' %}যেমন SH-42{% else %}e.g. SH-42{% endif %}"></label>
+<button>{% if language == 'bn' %}মজুত দেখুন{% else %}Check stock{% endif %}</button><a href="?stock=items">{% if language == 'bn' %}সব দেখুন{% else %}Clear filters{% endif %}</a></form>
+{% if request.GET.stock == "low" %}<p>{% if language == 'bn' %}প্রতি গুদামে সব সাইজ ও রং মিলিয়ে হিসাব। সীমা না দিলেও নথিভুক্ত মজুত শূন্য হলে এখানে দেখাবে।{% else %}Totals combine sizes and colours in each warehouse. Zero recorded stock is included without a limit.{% endif %}</p>
+{% elif request.GET.stock == "expiry" %}<p>{% if language == 'bn' %}মেয়াদ পেরিয়েছে বা ৩০ দিনের মধ্যে শেষ হবে এমন মজুত।{% else %}Expired or expiring within 30 days, with stock remaining.{% endif %}</p>{% endif %}
+{% if page == None %}<p role="alert">{% if language == 'bn' %}পণ্যের নাম ও গুদাম মিলিয়ে নিন।{% else %}Check your search and warehouse.{% endif %}</p>
+{% elif page %}<p>{{ page.start_index }}–{{ page.end_index }} / {{ page.paginator.count }}</p>
+<div class="buy-list">{% for row in page %}<article class="buy-row stock-line">
+{% if request.GET.stock == 'low' %}
+<a href="{% url 'catalogue-detail' ctx.business.pk row.product_key %}">{{ row.item }}</a><span>{{ row.place }}</span>
+<strong class="buy-due">{% if language == 'bn' %}আছে{% else %}On hand{% endif %} {{ row.available|floatformat:"-6" }} {{ row.unit }}</strong><span>{% if language == 'bn' %}সীমা{% else %}Limit{% endif %} {{ row.minimum|default_if_none:0|floatformat:"-6" }}</span>
+{% elif request.GET.stock == 'expiry' %}
+<div>{{ row.identity__variant__product__name }}<small>{{ row.identity__variant__sku }} · {{ row.identity__code }}</small></div>
+<span>{{ row.document__warehouse__name }}</span><strong>{% if language == 'bn' %}আছে{% else %}On hand{% endif %} {{ row.remaining|floatformat:"-6" }}</strong>
+<span class="buy-due">{% if row.identity__expiry < today %}{% if language == 'bn' %}মেয়াদ পেরিয়েছে{% else %}Expired{% endif %}{% else %}{% if language == 'bn' %}মেয়াদ শেষ{% else %}Expires{% endif %}{% endif %} {{ row.identity__expiry|date:"Y-m-d" }}</span>
+{% else %}
+<div><a href="{% url 'trade-stock' ctx.business.pk ctx.branch.pk row.pk %}">{{ row.variant.sku }} →</a>
+{% if catalogue %}<small>{{ row.variant.product.name }}{% for s in row.variant.attributes %} · {{ s.option.name }}{% endfor %}</small>{% endif %}</div>
+<span>{{ row.warehouse }}</span><strong>{% if language == 'bn' %}আছে{% else %}On hand{% endif %} {{ row.qty|floatformat:"-6" }}{% if catalogue %} {{ row.variant.product.unit }}{% endif %}</strong>
+<div>{% if language == 'bn' %}মূল্য{% else %}Value{% endif %} ৳ {{ row.value|floatformat:2 }}<small>{% if language == 'bn' %}গড় খরচ{% else %}Average cost{% endif %} ৳ {{ row.average|floatformat:"-6" }}</small></div>
+{% endif %}</article>{% endfor %}</div>
+<nav class="pagehead">{% if page.has_previous %}<a href="{% querystring page=page.previous_page_number %}">← {% if language == 'bn' %}আগের পাতা{% else %}Previous{% endif %}</a>{% endif %}{% if page.has_next %}<a href="{% querystring page=page.next_page_number %}">{% if language == 'bn' %}পরের পাতা{% else %}Next{% endif %} →</a>{% endif %}</nav>
+{% else %}<p class="empty">{% if language == 'bn' %}এই তালিকায় কোনো তথ্য নেই। অন্য গুদাম বাছুন বা সব দেখুন।{% else %}No matching stock records. Try another warehouse or clear the filters.{% endif %}</p>{% endif %}{% endblock %}

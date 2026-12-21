@@ -1,5 +1,7 @@
 # Open issues
 
+UI-14 · Catalogue covers use the existing private JPEG endpoint with lazy loading. No separate thumbnail service or POS image feed. Users with trade access alone retain SKU-based inventory access. Batch expiry needs enabled tracking. Real printers, low-end phones and production-scale inventory query costs remain unverified.
+
 UI-13 · There is no separate external supplier invoice number or file upload in this workflow. The supplier list is a selector, not a full-text search. Target hosting load, physical phone usability and the remaining mixed-language accounting labels need review.
 
 UI-12 · No authorized bulk CSV/XLSX sales-list export contract. Only individual receipt print and Save PDF are offered with pos.print. Check the customer selector and filtered totals at production volume. The return editor still requires separate full localization.

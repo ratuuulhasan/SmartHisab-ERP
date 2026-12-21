@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-21 · UI-14
+
+Updated bilingual product forms and settings, authorized images and per-SKU label selection. Added scoped stock search, low stock, expiry and movement links with existing transfer, adjustment and count workflows. No schema change.
+
 ## 2026-12-21 · UI-13
 
 Added bilingual purchasing history, supplier and date filters, outstanding bill links, order-based receiving and purchase return navigation. Updated supplier forms, purchase detail and ledger links. Existing posting and database schema retained.

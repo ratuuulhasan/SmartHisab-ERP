@@ -425,3 +425,21 @@ button.danger {background:#a1122e;color:white}
     .buy-row {grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
     .buy-row>a {grid-column:1/-1;justify-content:center}
 }
+
+
+/* Product and inventory workspace */
+.item-card {background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;overflow-wrap:anywhere}
+.item-name {display:flex;align-items:center;gap:14px}
+.item-name h3 {margin:0}
+.item-name img,.item-name .ico {object-fit:contain;border-radius:12px;background:var(--wash);color:var(--red);flex:none}
+.item-name .ico {padding:10px;width:48px;height:48px}
+.item-card a {display:inline-flex;align-items:center;min-height:44px}
+.catalog-masters {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px}
+.catalog-masters .item-card {margin:0}
+.catalog-masters ul {max-height:16rem;overflow:auto}
+.catalogue-editor form p {margin:0;min-width:0}
+.catalogue-editor :is(textarea,select[multiple]) {width:100%;min-height:128px}
+.catalogue-editor .helptext {display:block;color:var(--muted);margin:6px 0}
+.catalog-filter>div {min-width:0}
+@media(min-width:1051px){.stock-line {grid-template-columns:1.5fr 1fr 1fr 1fr}}
+@media(max-width:520px){.catalog-filter {grid-template-columns:minmax(0,1fr)}.item-card {padding:12px}}

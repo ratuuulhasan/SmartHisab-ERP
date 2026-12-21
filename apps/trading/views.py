@@ -98,6 +98,9 @@ def branch_documents(ctx):
 @login_required
 def workspace(request, business, branch):
     ctx = services.scope(request.user, request.session, business, branch)
+    if "stock" in request.GET:
+        from .inventory import stock_context
+        return render(request, "trading/inventory.html", stock_context(request, ctx))
     docs = branch_documents(ctx)
     if request.GET.get("purchases") == "1":
         return render(request, "trading/purchases.html", history(request, ctx, docs))

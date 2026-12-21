@@ -1,0 +1,1 @@
+{% if language != 'bn' %}{{ item.get_kind_display }}{% elif item.kind == 'variable' %}সাইজ বা রং আছে{% elif item.kind == 'simple' %}সাধারণ পণ্য{% elif item.kind == 'service' %}সেবা{% else %}প্যাকেজ{% endif %}

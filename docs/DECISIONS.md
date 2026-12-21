@@ -1,5 +1,7 @@
 # Decision record
 
+UI-14 · A variant search selects matching products for low stock. Each product total still includes every size in its warehouse. A recorded zero balance triggers an alert without a threshold. Expiry requires enabled trace tracking, a positive remaining balance and a date up to 30 days ahead. Use the existing private catalogue image route and scoped label queryset.
+
 UI-13 · Present goods receipts and opening payables as supplier bills. Orders alone create no payable. Reuse existing document numbers, not external supplier references. Show the posted original amount and remaining payable separately. Preserve branch and warehouse scope, service validations and posting keys.
 
 UI-12 · Use the existing station with `?sales=1`. Sales exclude collections. Preserve the original invoice total. Current due deducts active collections and return allocations. A return flag is independent of the balance. Settled means zero outstanding, including returns. Use only the existing authorized receipt output.

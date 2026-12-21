@@ -9,7 +9,7 @@
 {% if "payment" in actions_allowed %}<a href="?purchases=1&amp;kind=due">{% if language == 'bn' %}সরবরাহকারীর বাকি দিন{% else %}Pay a supplier{% endif %}</a>{% endif %}
 {% if can_edit %}<a href="{% url 'trade-contact' ctx.business.pk ctx.branch.pk %}?supplier=1">+ {% if language == 'bn' %}সরবরাহকারী যোগ করুন{% else %}Add supplier{% endif %}</a>{% endif %}
 <a href="{{ request.path }}#people">{% if language == 'bn' %}ক্রেতা ও সরবরাহকারী{% else %}Contacts{% endif %}</a>
-<a href="{{ request.path }}#stock">{% if language == 'bn' %}মজুত{% else %}Stock{% endif %}</a>
+<a href="{{ request.path }}?stock=items">{% if language == 'bn' %}মজুত{% else %}Stock{% endif %}</a>
 <a href="{{ request.path }}#purchase-list">{% if language == 'bn' %}সব নথি{% else %}All documents{% endif %}</a></nav>
 <form method="get" class="buy-filter"><input type="hidden" name="purchases" value="1">
 <label>{% if language == 'bn' %}নথি নম্বর{% else %}Document number{% endif %}<input type="number" name="number" min="1" placeholder="{% if language == 'bn' %}যেমন ১২৫{% else %}e.g. 125{% endif %}" value="{{ request.GET.number }}"></label>

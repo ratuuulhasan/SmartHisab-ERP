@@ -1,3 +1,9 @@
-{% extends "base.html" %}{% block title %}{{ title }}{% endblock %}{% block content %}<a href="{% url 'catalogue' ctx.business.pk %}">Product catalogue</a><h1>{{ title }}</h1>
-<p>{{ ctx.business.name }}{% if ctx.branch %} · {{ ctx.branch.name }}{% endif %}</p><section class="catalogue-editor"><form method="post" enctype="multipart/form-data">{% csrf_token %}
-<input type="hidden" name="branch_id" value="{{ ctx.branch.pk }}">{{ form.as_p }}<button>{{ button|default:"Save" }}</button></form></section>{% endblock %}
+{% extends "base.html" %}{% block title %}{{ title }}{% endblock %}{% block content %}
+<a href="{% url 'catalogue' ctx.business.pk %}">← {% if language == 'bn' %}পণ্য{% else %}Products{% endif %}</a><h1>{{ title }}</h1>
+<p>{{ ctx.business.name }}{% if ctx.branch %} · {{ ctx.branch.name }}{% endif %}</p>
+{% if action == 'create' or action == 'variant' %}<p class="muted">{% if language == 'bn' %}প্রতিটি সাইজ ও রঙের জন্য আলাদা কোড দিন। আগে পণ্যের সেটিংস থেকে সাইজ, রং ও একক যোগ করুন।{% else %}Use a different SKU for each size and colour. Add sizes, colours and units in catalogue settings first.{% endif %}</p>
+<a href="{% url 'catalogue-setup' ctx.business.pk %}">{% if language == 'bn' %}পণ্যের সেটিংস{% else %}Catalogue settings{% endif %}</a>
+{% elif form.variants %}<p>{% if language == 'bn' %}পণ্যের কোড বেছে ছাপার আগে লেবেল দেখে নিন। একবারে সর্বোচ্চ ২০০টি লেবেল ছাপা যায়।{% else %}Choose a product code and preview the labels before printing. Maximum 200 labels per batch.{% endif %}</p>{% endif %}
+<section class="catalogue-editor"><form method="post" enctype="multipart/form-data" class="buy-editor">{% csrf_token %}
+<input type="hidden" name="branch_id" value="{{ ctx.branch.pk }}">{{ form.as_p }}
+<button type="submit">{% if button %}{{ button }}{% elif action == 'remove-image' %}{% if language == 'bn' %}ছবি সরান{% else %}Remove image{% endif %}{% else %}{% if language == 'bn' %}সংরক্ষণ করুন{% else %}Save{% endif %}{% endif %}</button></form></section>{% endblock %}
