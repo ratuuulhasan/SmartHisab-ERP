@@ -370,3 +370,34 @@ button.danger {background:#a1122e;color:white}
 }
 @media(prefers-reduced-motion:reduce){summary,summary::after,nav a,select,input,textarea {transition:none}}
 @media print {.toast,.skeleton {display:none!important}#main>h1,#main>.pagehead {position:static!important}}
+
+
+/* UI-10 · Dashboard and warehouse alert settings */
+#overview .date-picker summary {padding:0 12px;background:var(--paper);border:1px solid var(--line);border-radius:var(--control)}
+#overview .date-picker[open] {flex-basis:100%;order:3}
+#overview #date-label {font-variant-numeric:tabular-nums}
+#overview .delta {display:inline-block;color:var(--blue);background:var(--sky);border-radius:6px;padding:1px 6px;margin-left:6px}
+#overview .chart {height:260px}
+#overview .insights section:first-child>a {display:inline-flex;align-items:center;min-height:44px}
+.dash-sections {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:16px}
+.dash-sections section {margin:0}
+.dash-sections h2 {display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.dash-sections h2 svg {color:var(--red)}
+.dash-list {list-style:none;padding:0;margin:12px 0 0}
+.dash-list li,.limit-row {padding:13px 0;display:flex;align-items:center;border-top:1px solid var(--line);gap:10px;justify-content:space-between}
+.dash-list li b {text-align:right;font-size:.93rem;font-variant-numeric:tabular-nums}
+.dash-list small {display:block}
+.dash-list .out,.dash-list .low {background:var(--wash);color:var(--red);padding:4px 9px;border-radius:8px}
+.dash-list .low {background:var(--sky);color:var(--blue)}
+.limit-row {flex-wrap:wrap;justify-content:flex-start;align-items:end}
+.limit-row:target {background:var(--mint);padding-inline:12px;border-radius:10px}
+.limit-row strong {margin-right:auto;align-self:center}
+.limit-row label {margin:0}
+.limit-row input {display:block;width:160px}
+@media(max-width:600px){
+ #overview .insights .chart {height:230px}
+ .limit-row strong {width:100%}
+ .limit-row label,.limit-row input {width:100%}
+ .dash-list li {flex-wrap:wrap}
+ #overview .comparison .delta {display:table;margin:4px 0}
+}

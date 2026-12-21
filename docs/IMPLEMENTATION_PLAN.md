@@ -30,7 +30,7 @@ Each numbered pass ran Django check, loader compilation, guest guards and both l
 ## Deferred contracts
 
 - Cross-module search needs a paginated server selector per entity, audited branch and warehouse filters, entitlement checks on each result and tests for revoked grants. No schema change expected unless search indexes are approved.
-- Low-stock alerts require agreed variant and warehouse thresholds, scoped editing permission, migration and backfill policy, correct available quantities including transfers and tests for returns, negative stock and unit conversion. Best sellers and unified activity require bounded query contracts with dates and returns.
+- UI-10 implemented owner-set limits per product and warehouse across variants, with no backfill. The overview ranks five items by quantity after returns and lists recent postings. See [verification](../PROGRESS.md). Search, thumbnails and payment changes remain separate.
 - POS thumbnails require a private authorized derivative and item response field. Additional mobile tenders need account mapping, clearing, reconciliation and provider verification before settlement. No changes to tender storage.
 - A new logo step, industry defaults or practice sale needs new protected settings or an isolated demo handoff. Preserve progress and migration compatibility. Offline sales, AI, voice and supplier suggestions remain separate reviews for privacy, conflict resolution and replay safety.
 

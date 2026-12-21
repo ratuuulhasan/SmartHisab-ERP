@@ -134,3 +134,18 @@ class JournalTransfer(Owned):
 class PostingEvent(Owned):
     document = models.OneToOneField(Document, on_delete=models.PROTECT)
     created = models.DateTimeField(auto_now_add=True)
+
+
+
+class StockThreshold(Owned):
+    """An optional owner-set limit in the product's stock unit."""
+    product = link("catalogue.Product")
+    warehouse = link(Warehouse)
+    minimum = quantity()
+
+    class Meta(Owned.Meta):
+        constraints = [
+            *Owned.Meta.constraints,
+            models.UniqueConstraint(fields=["warehouse", "product"], name="stock_threshold_once"),
+            models.CheckConstraint(condition=Q(minimum__gte=0), name="stock_threshold_nonnegative"),
+        ]

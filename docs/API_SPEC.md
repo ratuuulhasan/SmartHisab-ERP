@@ -116,3 +116,9 @@ Lists return count, next, previous and results, with stable ID tie-break sorting
 ## Phase 11 industry commands
 
 The published industry action route, payload examples and trace input formats are described in [Industry operations](INDUSTRY.md). The same services enforce access, workflow transitions and idempotency for the HTML workspace and the session API.
+
+## UI-10 branch overview
+
+GET /api/v1/books/{business}/{branch}/reports/overview/ requires ISO start and end, up to 366 days ending no later than today. Selected active branch only. The existing report snapshot and post-read grant checks apply. Only full-branch accounting readers can request it. Reject alternate scopes. Values use decimal strings. Result includes values, currency, today, daily rows [date, sales, purchases, profit] for the last 30 days ending on end, recent posted journal records and an optional today comparison. Optional panels are omitted without access. Receipts require POS and are cashier-scoped for staff. Print paths require print permission. Owner ranking requires catalogue and POS. Contact links require purchasing and trade view. Stock requires catalogue, purchasing, warehouse and corresponding grants. Expiry additionally needs enabled trace stock and its grant.
+
+GET and CSRF POST /books/{business}/{branch}/stock-alerts/?warehouse={id} are owner settings. Filter by q and page. POST product, previous and minimum, or clear=yes to remove that setting. Success redirects back. Invalid values return 400 and stale changes 409. The server re-resolves ownership and write entitlements under the business lock.

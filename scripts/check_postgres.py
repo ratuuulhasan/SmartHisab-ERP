@@ -58,6 +58,10 @@ def main():
                     "tests/test_reporting.py", "tests/test_subscriptions.py", "tests/test_signup.py",
                     "tests/test_integrations.py", "tests/test_warehouse_access.py", "tests/phase22_acceptance.py")
                 return
+            if "--overview" in sys.argv:
+                run(sys.executable, "-m", "pytest", "-q", "tests/test_overview.py", "tests/test_reporting.py",
+                    "tests/test_warehouse_access.py")
+                return
             if "--report-checks" in sys.argv:
                 run(sys.executable, "-m", "pytest", "-q", "tests/test_pos.py", "tests/test_reporting.py",
                     "tests/test_phase18.py", "tests/test_phase15_audit.py", "tests/test_contracts.py",

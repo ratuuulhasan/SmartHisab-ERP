@@ -1,5 +1,7 @@
 # Open issues
 
+UI-10 · Target hosting load and physical phone usability remain unverified. Stock warnings require a balance or saved limit. They do not detect a missing size within a stocked product. Quantity leaders compare base units across products, independent of revenue. Port 8001 may still run older code.
+
 Retail UI · UI-09A. [Feature boundaries](FEATURE_MATRIX.md) include remaining English legacy labels and errors, page-local table controls, limited examples, partial advanced disclosure and manual keyboard, hardware and assistive technology checks. Shop search covers tasks. Stock warnings, unified record lookup, best sellers and new wallets require scoped server work. The home dashboard requests several independent reports. Measure these on the target host. Mobile width probes cannot certify field usability.
 
 **Pilot HOLD · Commercial release NOT READY** · 21 December 2026. F08 is resolved by scope. Eight remain partial (F05, F07, F09, F10, F11, F12, F13, F14) and four blocked (F01, F02, F03, F15). Twelve unresolved, including all seven High P0 gates. No real customer enrollment, trading days, independent acceptance or staging host.

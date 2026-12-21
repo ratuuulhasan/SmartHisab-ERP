@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-21 · UI-10
+
+Added a bilingual branch dashboard with date shortcuts, posted financial trends, outstanding balances, invoices and stock warnings. Owners can save warehouse limits after applying trading.0007_stock_threshold. Existing journal and stock posting remain unchanged.
+
 ## Unreleased · UI-09 · 2026-12-21
 
 Grouped permitted shop tasks, refreshed platform navigation, profile and language controls, improved keyboard handling and sticky headings. Added announcement and accounting dialogs, loading placeholders and theme feedback. Preserved existing URLs, form fields and posting services.

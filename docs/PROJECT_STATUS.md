@@ -1,5 +1,7 @@
 # Project status · 2026-12-21
 
+UI-10 · Local verification on 21 December 2026. `python scripts/check_postgres.py --overview` passed 30 tests in 60.60 s, including cross-tenant, branch, cancellation, empty stock and prior-day comparison cases. `python scripts/check_browser.py` produced 30 Chrome PASS messages including bilingual dashboard, saved limits, chart and receipt navigation. Checks covered 320, 390, 768 and 1366 px. Django check, migration drift, pending migration and both JS syntax checks passed. Only the loopback demo received trading.0007. Prior release holds remain.
+
 Retail UI 0–8 · Local implementation and regression review. See [stage log](IMPLEMENTATION_PLAN.md), [matrix](FEATURE_MATRIX.md) and [verification](TESTING_CHECKLIST.md). Shared workspace and operator shell, guide, scoped task search, posted dashboard, POS and accounting screens updated. No schema changes. UI-09 shared components and navigation implemented locally. See [latest evidence](../PROGRESS.md). UI-09A still needs live device, translation and first-time operator acceptance. All release conditions below still apply.
 
 **Pilot HOLD · Commercial release NOT READY** · 21 December 2026. F08 is resolved by scope. Eight remain partial (F05, F07, F09, F10, F11, F12, F13, F14) and four blocked (F01, F02, F03, F15). Twelve unresolved, including all seven High P0 gates. No real customer enrollment, trading days, independent acceptance or staging host.

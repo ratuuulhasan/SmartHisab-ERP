@@ -9,7 +9,7 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 |UI-02|completed|Local regression for existing dashboard, POS, reports, billing, onboarding and operator paths.|
 |UI-09|completed|Shared design system, navigation groups, panel controls, keyboard and responsive checks. See [progress](../PROGRESS.md).|
 |UI-09A|pending|Validate remaining secondary form translations, assistive technology and staff comprehension on inexpensive devices with actual operators. Record per-screen acceptance.|
-|UI-10|pending|Agree search entities, stock thresholds, best-seller definition, thumbnail and tender contracts in IMPLEMENTATION_PLAN.md before development.|
+|UI-10|completed locally|Branch dashboard, warehouse limits, net best sellers and 30-day expiry. See PROGRESS.md. Search, POS thumbnails and tenders remain separate.|
 |P22-10|completed|Assess pilot entry, document rehearsal and evaluate all 30 commercial areas. See PHASE_22_10_PILOT.md.|
 |P22-10P|blocked|F15 needs independent entry approval, authorized host, consent and a separately approved real cohort. Require signed reconciliations and exit assessment.|
 |P22-09|completed|Local-only staging scope. Verify archive, TLS, separate roles, configuration rejection, static files, migration history and tests. See PHASE_22_9_STAGING.md.|

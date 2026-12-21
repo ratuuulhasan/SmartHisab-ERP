@@ -1,5 +1,7 @@
 # UI acceptance checks
 
+UI-10 · Local verification on 21 December 2026. `python scripts/check_postgres.py --overview` passed 30 tests in 60.60 s, including cross-tenant, branch, cancellation, empty stock and prior-day comparison cases. `python scripts/check_browser.py` produced 30 Chrome PASS messages including bilingual dashboard, saved limits, chart and receipt navigation. Checks covered 320, 390, 768 and 1366 px. Django check, migration drift, pending migration and both JS syntax checks passed.
+
 Each stage uses check, template loader, anonymous home/login/workspace/platform and read-only owner requests across five pages in en and bn. Review layout breakpoints and actual Chrome separately. Preserve field names, POST controls and form errors.
 
 Release verification requires scoped stock, financial and subscription tests on PostgreSQL plus browser smoke. Check real shop usability separately with consent. Include shoe setup, variation purchase, cashier partial sale, size exchange, rent, reports, collections, admin renewal, denied staff and foreign tenant. Check keyboard, 320px, tablet, dark mode, large type, screen reader, printed paper and cheap Android. Automated coverage alone cannot close manual acceptance.

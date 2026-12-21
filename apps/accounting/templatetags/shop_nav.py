@@ -61,6 +61,10 @@ def shop_menu(context):
                 if full:
                     add("wallet", ("Money", "টাকার হিসাব"), ("See cash flow and expenses", "আয় ও খরচ দেখুন"), reverse("books", args=(*pair, "cash")))
                     menu["money_write"] = terms.permits("accounting", "write") and not getattr(context.get("branding"), "maintenance", False)
+                    if ctx.owner and all(terms.permits(name) for name in ("catalogue", "warehouse", "purchasing")):
+                        menu["limits"] = reverse("stock-alerts", args=pair)
+                    if trade and ctx.allows("purchase.receive") and terms.permits("purchasing", "write"):
+                        menu["receive"] = reverse("trade-post", args=(*pair, "receive"))
                     menu["advanced"] = reverse("books", args=(*pair, "trial"))
                     if ctx.allows("books.post") and terms.permits("accounting", "write"):
                         menu["expense"] = reverse("book-action", args=(*pair, "expense"))

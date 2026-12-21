@@ -79,3 +79,7 @@ Logical design ahead of migrations. Primary keys are surrogate IDs. Tenant rows 
 |imports, import_rows, exports, private_files, document_sequences|Bind file owner, business, scope and retention. Unique counter per business/series; allocate under lock.|
 
 Use Decimal quantities and unit costs with at least six fractional places, currency amounts rounded to configured minor units and explicit maximum values validated on input. Index (business, branch, posting_date), (business, warehouse, variant, posted_at), normalized SKU/barcode, open dues and job state/available time. Index actual search patterns after EXPLAIN review. Migration tests insert mismatched children, duplicate normalized codes and invalid journal lines directly. Reconcile stock value/quantity and AR/AP projections against ledgers after migration.
+
+## UI-10 warehouse thresholds
+
+trading.0007_stock_threshold adds trading_stockthreshold (business, warehouse, product, minimum decimal(18,6)). PostgreSQL composite foreign keys bind both referenced rows to the same tenant. Warehouse and product together are unique. Only nonnegative values are valid. No initial rows, stock mutations, scheduled jobs or changes to journal schema. Apply with manage.py migrate before serving the dashboard. On application rollback retain this additive table to preserve owner choices.

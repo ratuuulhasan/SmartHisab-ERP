@@ -19,7 +19,7 @@ from rest_framework.renderers import JSONRenderer
 from apps.trading.models import Contact
 from apps.trading.services import KeyConflict
 from config.api_errors import error_response
-from . import services
+from . import services, overview
 from .chart import chart
 from .forms import LABELS, date_field, form_for
 from .models import Period
@@ -130,6 +130,10 @@ def report_snapshot(view):
                         or (request.GET.get("selected_branch") and not fresh.subscription.permits("branch")
                             and request.GET["selected_branch"] != str(branch))):
                     raise PermissionDenied
+                if kind == "overview" and not exporting and response.status_code == 200:
+                    fresh.require_full_branch()
+                    if not response.dashboard_access <= overview.access(fresh):
+                        raise PermissionDenied
                 if (kind == "employees" and ctx.allows("commissions.manage")
                         and ctx.subscription.permits("commissions")
                         and not (fresh.allows("commissions.manage") and fresh.subscription.permits("commissions"))):
@@ -206,6 +210,8 @@ def api_action(request,business,branch,op):
 @api_view(["GET"])
 @report_snapshot
 def api_report(request,business,branch,kind,ctx):
+    if kind == "overview":
+        return overview.read(ctx, request.query_params)
     if kind not in REPORTS:
         raise Http404
     form,tables = results(ctx,kind,request.query_params,lazy_rows=True,interactive=False)

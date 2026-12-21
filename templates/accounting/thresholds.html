@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load l10n %}
+{% block content %}
+<h1>{% if language == 'bn' %}কম মজুতের সতর্কতা{% else %}Low stock alerts{% endif %}</h1>
+<p>{{ ctx.branch.name }} · {% if language == 'bn' %}গুদাম বাছুন। প্রতিটি পণ্যের সব সাইজ ও রং মিলিয়ে সীমা ঠিক করুন।{% else %}Choose a warehouse. Add the quantities of all sizes and colours together when setting a product limit.{% endif %}</p>
+<p class="muted">{% if language == 'bn' %}মজুত সীমার সমান বা কম হলে হোমে দেখাবে। শুধু মজুত শেষ হলে জানতে চাইলে শূন্য দিন।{% else %}At or below the limit, the product appears on Home. Use zero for empty stock only.{% endif %}</p>
+{% if error %}<p role="alert">{% if error == 'conflict' %}{% if language == 'bn' %}সীমা বদলেছে। আবার লেখার আগে বর্তমান সীমা দেখুন।{% else %}This limit changed. Check the saved amount before editing again.{% endif %}{% else %}{% if language == 'bn' %}শূন্য বা তার বেশি দিন। দশমিকের পরে সর্বোচ্চ ছয় ঘর লিখুন।{% else %}Enter zero or a positive quantity with up to six decimal places.{% endif %}{% endif %}</p>{% endif %}
+{% if warehouse %}
+<form method="get" class="filters">
+<label>{% if language == 'bn' %}গুদাম{% else %}Warehouse{% endif %}<select name="warehouse">{% for w in warehouses %}<option value="{{ w.pk }}" {% if warehouse.pk == w.pk %}selected{% endif %}>{{ w.name }}</option>{% endfor %}</select></label>
+<label>{% if language == 'bn' %}পণ্যের নাম বা কোড{% else %}Product name or SKU{% endif %}<input type="search" name="q" value="{{ search }}" maxlength="120"></label>
+<button>{% if language == 'bn' %}পণ্য দেখুন{% else %}Show products{% endif %}</button></form>
+<section><h2>{{ warehouse.name }}</h2>
+{% for row in page %}
+<form id="product-{{ row.pk }}" class="limit-row" method="post" action="{% querystring warehouse=warehouse.pk %}">
+{% csrf_token %}<input type="hidden" name="product" value="{{ row.pk }}">
+<input type="hidden" name="previous" value="{{ row.limit|default_if_none:''|unlocalize }}">
+<strong>{{ row.name }} · {{ row.unit.name }}</strong>
+<label>{% if language == 'bn' %}সতর্কতার সীমা{% else %}Alert at{% endif %}<input type="number" min="0" step="0.000001" name="minimum" value="{{ row.limit|default_if_none:''|unlocalize }}" placeholder="{% if language == 'bn' %}সীমা নেই{% else %}Not set{% endif %}" required {% if not writable %}disabled{% endif %}></label>
+{% if writable %}<button>{% if language == 'bn' %}সীমা রাখুন{% else %}Save limit{% endif %}</button>{% if row.limit != None %}<button name="clear" value="yes" class="secondary" formnovalidate>{% if language == 'bn' %}সীমা সরান{% else %}Clear limit{% endif %}</button>{% endif %}{% endif %}
+</form>
+{% empty %}<p>{% if language == 'bn' %}মজুত রাখার মতো পণ্য পাওয়া যায়নি।{% else %}No matching stock products.{% endif %}</p>{% endfor %}
+<nav>{% if page.has_previous %}<a href="{% querystring page=page.previous_page_number %}">← {% if language == 'bn' %}আগের পাতা{% else %}Previous{% endif %}</a>{% endif %}
+{% if page.has_next %}<a href="{% querystring page=page.next_page_number %}">{% if language == 'bn' %}পরের পাতা{% else %}Next{% endif %} →</a>{% endif %}</nav>
+</section>{% else %}<p>{% if language == 'bn' %}আগে গুদাম তৈরি করুন।{% else %}Create a warehouse first.{% endif %}</p>{% endif %}
+<a href="{% url 'workspace:home' %}#attention">{% if language == 'bn' %}সতর্কতা দেখুন{% else %}Back to alerts{% endif %} →</a>
+{% endblock %}
