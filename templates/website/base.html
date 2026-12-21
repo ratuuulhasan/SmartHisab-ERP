@@ -15,7 +15,7 @@
 <meta property="og:url" content="{{ seo.canonical }}">
 {% if seo.image %}<meta property="og:image" content="{{ seo.image }}">{% endif %}
 {% else %}<meta name="robots" content="noindex,nofollow">{% endif %}
-{% if favicon %}<link rel="icon" href="{% url 'public:image' favicon.revision %}">{% endif %}
+{% if favicon %}<link rel="icon" href="{% url 'public:image' favicon.revision %}">{% else %}<link rel="icon" type="image/svg+xml" href="{% static 'smarthisab.svg' %}">{% endif %}
 <meta name="htmx-config" content='{"allowEval":false,"allowScriptTags":false,"historyCacheSize":0}'>
 <link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap-grid.min.css' %}">
 <link rel="stylesheet" href="{% static 'website.css' %}">
@@ -27,7 +27,7 @@
 <a class="skip" href="#main">{{ labels.skip_to_content }}</a>
 <header>
 <div class="wrap top">
-<a class="brand" href="{% url 'public:home' %}">{% if logo %}<img class="logo" src="{% url 'public:image' logo.revision %}" alt="">{% else %}<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="currentColor"/><path d="M10 10h15v6H11v9h15M16 7v21m5-21v21" stroke="white" stroke-width="2.5" fill="none" stroke-linejoin="round"/></svg>{% endif %}<span>{{ site_name }}</span></a>
+<a class="brand" href="{% url 'public:home' %}">{% if logo %}<img class="logo" src="{% url 'public:image' logo.revision %}" alt="">{% else %}<img class="brand-mark" src="{% static 'smarthisab.svg' %}" width="36" height="36" alt="">{% endif %}<span>{{ site_name }}</span></a>
 <button id="menu" aria-expanded="false" aria-controls="links" hidden>{{ labels.menu }} ☰</button>
 <nav id="links" aria-label="{{ labels.main }}">
 {% for link in navigation %}

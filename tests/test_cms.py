@@ -92,8 +92,9 @@ def test_rejected_input(editor, kind, slug, fields):
     assert not Revision.objects.exists()
 
 
-def test_published_image_access(editor):
-    url = edit("logo", "site")
+@pytest.mark.parametrize("kind", ["logo", "favicon"])
+def test_published_image_access(editor, kind):
+    url = edit(kind, "site")
     file = BytesIO()
     Image.new("RGB", (100, 100)).save(file, format="PNG")
     upload = SimpleUploadedFile("photo.png", file.getvalue() + b"hidden-trailer")
@@ -104,13 +105,16 @@ def test_published_image_access(editor):
     viewer = Client()
     assert viewer.get(public).status_code == 404
     assert viewer.get(private).status_code == 302
+    assert viewer.get("/").content.count(b"smarthisab.svg") == 2
     assert editor.get(private).status_code == 200
     act(editor, url, 1, "publish")
     image = viewer.get(public)
     assert image["Content-Type"] == "image/png" and b"hidden-trailer" not in image.content
     assert public.encode() in viewer.get("/").content
+    assert viewer.get("/").content.count(b"smarthisab.svg") == 1
     act(editor, url, 2, "withdraw")
     assert viewer.get(public).status_code == 404
+    assert viewer.get("/").content.count(b"smarthisab.svg") == 2
 
 
 def test_blog_and_legal_publication(editor):

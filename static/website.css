@@ -37,7 +37,8 @@ header,.bar,details { border-bottom:1px solid #ece7e9 }
 .top,.closing,.widgets { justify-content:space-between }
 .top { min-height:82px; padding:14px 0 }
 .brand { font-size:1.28rem; font-weight:750; letter-spacing:-.04em; gap:10px; max-width:100% }
-.brand svg,.graph,.industries span { color:var(--accent) }
+.brand-mark { flex:none }
+.graph,.industries span { color:var(--accent) }
 .brand span { flex:1 }
 nav { font-size:.95rem; font-weight:600; gap:clamp(1rem,2.3vw,2rem) }
 button,summary { cursor:pointer; font:inherit }

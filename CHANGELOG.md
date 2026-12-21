@@ -1,5 +1,9 @@
 # Changelog
 
+## UI-24 · Website identity
+
+Added an original crimson shopping bag S logo and favicon as public defaults with CMS override tests. Recorded outstanding usability and release decisions in docs/REMAINING_WORK.md.
+
 ## UI-23 · Self-test preparation
 
 Added a bilingual shoe demo exercise, product-specific accessible descriptions and button names, sold-out feedback and a clearer reset label. Added demo workflow checks for stock, totals and session closure.

@@ -1,5 +1,9 @@
 # Engineering handover · Phase 22.10 · 2026-12-22
 
+UI-24 · Public website logo and favicon verified locally. PostgreSQL --brand-ui passed 22 tests in 39.10s. Chrome loaded the mark and referenced the SVG icon in English and Bangla at 320, 390, 768 and 1366 px. Published CMS overrides and withdrawal tested. Preview http://127.0.0.1:8006/ · no migration or deployment. UI-23 owner reports finishing the demo, with no per-step or staff evidence. See [remaining work](REMAINING_WORK.md). UI-25 cashier workflow proposed.
+
+### Earlier UI-23 preparation
+
 UI-23 · In progress. Owner selected self-test first. Seven disposable PostgreSQL tests passed in 31.81s and Chrome rerun passed 46 checkpoints including the bilingual shoe demo, quantity guard, keyboard sale, second product, stock, reset and end. Bangla demo overflow checked at 320, 390, 768 and 1366 px. No migration. No observed participant results or release approval.
 
 Next step · Use [the exercise](UI_23_SELF_TEST.md) on http://127.0.0.1:8005/demo/ in a private window. Record voluntary A–E feedback before deciding fixes. Existing 8004 left running. UI-09A staff and physical device checks remain pending.

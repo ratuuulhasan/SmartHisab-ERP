@@ -20,7 +20,9 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 |UI-20|completed|Verified local guided owner setup, industry previews, saved and deferred counts, validation and first-sale review.|
 |UI-21|completed|Owner subscription, billing, payment status, documents and support portal verified locally.|
 |UI-22|completed|Local cross-screen regression and polish. 56 PostgreSQL tests and 45 Chrome checkpoints passed. UI-09A remains separate.|
-|UI-23|in-progress|Owner chose self-test first. Collect anonymized A–E results from docs/UI_23_SELF_TEST.md, resolve observed friction and arrange separate consented staff/device checks before closing UI-09A.|
+|UI-23|in-progress|Owner reports demo finished. Per-step outcomes unknown. Staff and physical-device acceptance pending under UI-09A.|
+|UI-24|completed|Public SVG brand and favicon defaults, CMS overrides, responsive checks and remaining work register.|
+|UI-25|pending|Proposed cashier workflow and bilingual usability checks. See REMAINING_WORK.md.|
 |UI-11|completed|Bilingual POS controls, touch and keyboard checkout, permission and receipt regression. Images and wallet accounting require separate backend work.|
 |UI-10|completed locally|Branch dashboard, warehouse limits, net best sellers and 30-day expiry. See PROGRESS.md. Search, POS thumbnails and tenders remain separate.|
 |P22-10|completed|Assess pilot entry, document rehearsal and evaluate all 30 commercial areas. See PHASE_22_10_PILOT.md.|

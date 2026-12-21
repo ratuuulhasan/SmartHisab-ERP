@@ -1,6 +1,6 @@
 # Open issues
 
-UI-23 · Owner has chosen to test first. No observed results yet. The public demo models sample stock and sales only. Physical device, assistive technology, cashier comprehension and real shop acceptance remain unverified.
+UI-23 · Owner reports completing the demo. No step-level observations supplied. The public demo models sample stock and sales only. Physical device, assistive technology, cashier comprehension and real shop acceptance remain unverified.
 
 UI-22 · Real Bangla input methods, screen readers and first-time shop staff on low-cost phones still need observation. Browser emulation checks selected screens only.
 

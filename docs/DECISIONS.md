@@ -1,5 +1,7 @@
 # Decision record
 
+UI-24 · Keep the brand name as live text beside an original scalable shopping bag S. Use a bundled SVG for public defaults only. Preserve platform logo and favicon precedence independently and keep existing CMS image upload restrictions.
+
 UI-23 · Use the existing expiring shoe demo for a self-directed first round. Keep expected values separate from the task prompts. Record only voluntary de-identified results. Leave private workflows and live pilot gates unchanged.
 
 UI-22 · Pass the existing action and edit state to the shared name editor. Keep the bound Django field and scoped hidden values intact. Repaint chart text without reloading data. Ignore Enter during input method composition.
