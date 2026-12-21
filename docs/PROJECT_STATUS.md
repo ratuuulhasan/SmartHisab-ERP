@@ -1,8 +1,12 @@
 # Project status · 2026-12-22
 
+UI-23 · In progress. Owner selected self-test first. Seven disposable PostgreSQL tests passed in 31.81s and Chrome rerun passed 46 checkpoints including the bilingual shoe demo, quantity guard, keyboard sale, second product, stock, reset and end. Bangla demo overflow checked at 320, 390, 768 and 1366 px. No migration. No observed participant results or release approval.
+
+Next step · Use [the exercise](UI_23_SELF_TEST.md) on http://127.0.0.1:8005/demo/ in a private window. Record voluntary A–E feedback before deciding fixes. Existing 8004 left running. UI-09A staff and physical device checks remain pending.
+
 UI-22 · Local checks passed on disposable PostgreSQL (56 tests in 167.34s) and Chrome (45 checkpoints). Django startup, 103 templates, six error renders and JavaScript syntax passed. No migration. Physical device and assistive technology acceptance remain open under UI-09A.
 
-Local preview refreshed at http://127.0.0.1:8004/app/. Public home returned 200, anonymous workspace and operator routes reached login, and anonymous warehouse API returned 403. Proposed next step is UI-23 observed shopkeeper testing after approval.
+Local preview refreshed at http://127.0.0.1:8004/app/. Public home returned 200, anonymous workspace and operator routes reached login, and anonymous warehouse API returned 403.
 
 UI-21 verified locally · Final disposable PostgreSQL --portal-ui run passed 50 tests in 179.77s. Chrome passed 43 checkpoints, including plan selection, the Bangla portal, payment and filtered history at 320, 390, 768 and 1366 px. Django startup, 103 templates and Node syntax passed. No migration or live deployment. Live providers and commercial acceptance remain unverified.
 

@@ -116,6 +116,9 @@ def main():
             if "--simulation" in sys.argv:
                 run(sys.executable, "-m", "pytest", "-qs", "tests/test_business_simulation.py")
                 return
+            if "--demo-ui" in sys.argv:
+                run(sys.executable, "-m", "pytest", "-q", "tests/test_acquisition.py")
+                return
             if "--browser" in sys.argv:
                 run(sys.executable, "-c", "from scripts.check_browser import main; main()")
                 return

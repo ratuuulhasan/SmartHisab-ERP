@@ -1,5 +1,7 @@
 # Decision record
 
+UI-23 · Use the existing expiring shoe demo for a self-directed first round. Keep expected values separate from the task prompts. Record only voluntary de-identified results. Leave private workflows and live pilot gates unchanged.
+
 UI-22 · Pass the existing action and edit state to the shared name editor. Keep the bound Django field and scoped hidden values intact. Repaint chart text without reloading data. Ignore Enter during input method composition.
 
 UI-21 · A separate business-scoped invoice lookup keeps the next action visible regardless of history filters. Pending verification suppresses payment and withdrawal controls. The server still validates each operation. A single invoice form accepts a dropdown selection or a plan card and leaves all pricing to the existing service.

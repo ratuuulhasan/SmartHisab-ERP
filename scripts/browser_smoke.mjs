@@ -95,6 +95,31 @@ try {
     console.log('PASS Chrome mobile keyboard help search and Bengali layout');
     await command('Page.navigate', {url: BASE_URL + '/demo/'}, sessionId);
     await waitFor("Boolean(document.querySelector('#demo-shop button[value=start]'))");
+    await evaluate("document.querySelector('#demo-shop select').value='shoe-store';document.querySelector('button[value=start]').click()");
+    await waitFor("document.querySelector('#demo-item-0')?.textContent.includes('Trainer')");
+    await evaluate("document.querySelector('#menu').click();document.querySelector('#links button[name=language]').click()");
+    await waitFor("document.documentElement.lang==='bn' && document.querySelector('#demo-item-0')?.textContent.includes('স্নিকার')");
+    await inspectRetail('Bangla shoe demo');
+    await evaluate("const qty=document.querySelector('#demo-shop input[name=quantity]');qty.value='11'");
+    assert.ok(await evaluate("document.querySelector('#demo-shop input[name=quantity]').validity.rangeOverflow"));
+    await evaluate("const trainer=document.querySelector('#demo-shop button[value=sell]');trainer.form.elements.quantity.value='2';trainer.focus()");
+    assert.ok(await evaluate("document.activeElement.getAttribute('aria-label').includes('স্নিকার')"));
+    for (const type of ['keyDown','keyUp']) {
+      await command('Input.dispatchKeyEvent',{type,key:'Enter',code:'Enter',windowsVirtualKeyCode:13,text:'\r'},sessionId);
+    }
+    await waitFor("document.querySelector('#demo-shop')?.innerText.includes('BDT 3600.00')");
+    assert.ok(await evaluate("document.querySelector('#demo-item-0').parentElement.innerText.includes('মজুত 8')"));
+    await evaluate("document.querySelectorAll('#demo-shop button[value=sell]')[1].click()");
+    await waitFor("document.querySelector('#demo-shop')?.innerText.includes('BDT 4550.00')");
+    assert.ok(await evaluate("document.querySelector('#demo-item-1').parentElement.innerText.includes('মজুত 9')"));
+    await evaluate("document.querySelector('#demo-shop button[value=reset]').click()");
+    await waitFor("document.querySelector('#demo-shop')?.innerText.includes('BDT 0.00') && [...document.querySelectorAll('#demo-shop input[name=quantity]')].every(i=>i.max==='10')");
+    await evaluate("document.querySelector('#demo-shop button[value=end]').click()");
+    await waitFor("!!document.querySelector('#demo-shop button[value=start]')");
+    await command('Emulation.setDeviceMetricsOverride',{width:360,height:780,deviceScaleFactor:1,mobile:true},sessionId);
+    await evaluate("document.querySelector('#menu').click();document.querySelector('#links button[name=language]').click()");
+    await waitFor("document.documentElement.lang==='en' && !!document.querySelector('#demo-shop button[value=start]')");
+    console.log('PASS Chrome UI-23 shoe demo, Bangla keyboard sale, second item, stock, reset and end');
     await evaluate("document.querySelector('#demo-shop select').value='super-shop';document.querySelector('button[value=start]').click()");
     await waitFor("Boolean(document.querySelector('button[value=sell]'))");
     assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"));

@@ -7,7 +7,7 @@ Status describes scope of the interface. Working denotes existing automated evid
 |Scope|Classification|Boundary|
 |---|---|---|
 |Login, MFA, language switch, owner and branch choice, membership and location enforcement|Existing and working|Keep guarded POSTs and server grants|
-|Website, CMS, verification, pricing, demo, help|Existing and working|Separate public base|
+|Website, CMS, verification, pricing, demo, help|Existing and working|Separate public base. UI-23 sample sales, reset and end are isolated from tenant POS. Human acceptance pending.|
 |Products, variants, units, attributes, labels, imports, opening stock|Existing but needs improvement|Catalogue filter and authorized links|
 |Sales, holds, cash shifts, credit, split tender, receipt, customer payment|Existing but needs improvement|Retain supported payment inputs and idempotency|
 |Purchases, contacts, dues, stock, payments, returns, transfers, adjustments, exchanges|Existing but needs improvement|Scoped trade and corrections workflows|

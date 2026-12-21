@@ -1,5 +1,7 @@
 # Open issues
 
+UI-23 · Owner has chosen to test first. No observed results yet. The public demo models sample stock and sales only. Physical device, assistive technology, cashier comprehension and real shop acceptance remain unverified.
+
 UI-22 · Real Bangla input methods, screen readers and first-time shop staff on low-cost phones still need observation. Browser emulation checks selected screens only.
 
 UI-21 · Invoice and receipt downloads are printable HTML. Live provider approval, real transfers and mail delivery remain external. Some original service errors, provider statuses and administrator-entered instructions remain in their source language.

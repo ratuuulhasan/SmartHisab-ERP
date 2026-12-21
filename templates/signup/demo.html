@@ -9,13 +9,13 @@
 <form method="post" action="{% url 'public:demo-session' %}">{% csrf_token %}
 <input type="hidden" name="store" value="{{ store.pk }}"><input type="hidden" name="version" value="{{ store.version }}">
 <input type="hidden" name="item" value="{{ forloop.counter0 }}">
-<div><strong>{{ product.name }}</strong><br>BDT {{ product.price }} · {% if bn %}মজুত{% else %}In stock{% endif %} {{ product.left }}</div>
-{% if product.left %}<label>{% if bn %}পরিমাণ{% else %}Qty{% endif %} <input name="quantity" required type="number" min="1" max="{{ product.left }}" value="1"></label>
-<button class="btn" name="action" value="sell">{% if bn %}ডেমো বিক্রি{% else %}Simulate sale{% endif %}</button>{% endif %}
+<div><strong id="demo-item-{{ forloop.counter0 }}">{{ product.name }}</strong><br>BDT {{ product.price }} · {% if bn %}মজুত{% else %}In stock{% endif %} {{ product.left }}</div>
+{% if product.left %}<label>{% if bn %}পরিমাণ{% else %}Qty{% endif %} <input aria-describedby="demo-item-{{ forloop.counter0 }}" name="quantity" required type="number" min="1" max="{{ product.left }}" value="1"></label>
+<button class="btn" name="action" value="sell" aria-label="{% if bn %}ডেমো বিক্রি{% else %}Simulate sale{% endif %} · {{ product.name }}">{% if bn %}ডেমো বিক্রি{% else %}Simulate sale{% endif %}</button>{% else %}<strong>{% if bn %}স্টক শেষ{% else %}Sold out{% endif %}</strong>{% endif %}
 </form>{% endfor %}
 <form method="post" action="{% url 'public:demo-session' %}">{% csrf_token %}
 <input type="hidden" name="store" value="{{ store.pk }}"><input type="hidden" name="version" value="{{ store.version }}">
-<button name="action" value="reset">{% if bn %}আবার শুরু করুন{% else %}Reset demo{% endif %}</button>
+<button name="action" value="reset">{% if bn %}ডেমোর বিক্রি মুছুন{% else %}Reset demo sales{% endif %}</button>
 <button name="action" value="end">{% if bn %}শেষ করুন{% else %}End demo{% endif %}</button></form>
 {% else %}
 <p>{% if bn %}১৫ মিনিটের জন্য একটি দোকান বেছে নিন। এখানে কোনো টাকা নেওয়া হয় না।{% else %}Choose a shop for a private 15-minute session. No money changes hands.{% endif %}</p>

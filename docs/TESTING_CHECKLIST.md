@@ -1,5 +1,7 @@
 # UI acceptance checks
 
+UI-23 · Run .venv/Scripts/python.exe scripts/check_postgres.py --demo-ui and .venv/Scripts/python.exe scripts/check_browser.py with CHROME_BIN. Follow [the bilingual owner exercise](UI_23_SELF_TEST.md) in a fresh private session. Collect device class, language, independent or assisted outcomes, observed amounts and first confusion. Treat wrong totals or leakage as stop conditions. Recheck affected tasks before acceptance. No real sales, invitations or identifiers.
+
 UI-22 · Local checks passed on disposable PostgreSQL (56 tests in 167.34s) and Chrome (45 checkpoints). Django startup, 103 templates, six error renders and JavaScript syntax passed. No migration. Physical device and assistive technology acceptance remain open under UI-09A.
 
 - Run .venv/Scripts/python.exe scripts/check_postgres.py --polish-ui for staff navigation, tenant and warehouse scope, dashboard, reporting and onboarding. The warehouse regression checks labels, context, validation and rejection of a different business.

@@ -141,3 +141,14 @@ UI-22 · Local checks passed on disposable PostgreSQL (56 tests in 167.34s) and 
 Local preview refreshed at http://127.0.0.1:8004/app/. Public home returned 200, anonymous workspace and operator routes reached login, and anonymous warehouse API returned 403. Proposed next step is UI-23 observed shopkeeper testing after approval.
 
 Fixed bilingual name forms, task search announcements and composition handling, and live report chart colors. See docs/TESTING_CHECKLIST.md. User change to requirements-dev.txt excluded.
+
+## UI-23 · Owner self-test first · 2026-12-22
+User chose to try the workflow personally. Scope the first round to /demo/ using synthetic shoes. Verify language, keyboard, quantities, totals, stock, reset and end in Chrome and disposable PostgreSQL. No tenant writes, contact or pilot acceptance. Operator evidence is still pending.
+
+UI-23 · Seven PostgreSQL tests passed in 31.81s with --demo-ui. Covered session separation, expiry, sold-out state, rejected excess sale, end and unchanged business/document counts. Demo quantity inputs now reference the item and action labels name the shoe. Chrome and human evidence tracked separately.
+
+UI-23 · Active connections on 8004 left alone. Updated preview on 127.0.0.1:8005/demo/ returned HTTP 200 with shoe-store and start choices. Anonymous workspace and platform redirected to login. Warehouse API returned 403. First Chrome attempt sent incomplete Enter input, corrected the harness to include carriage return.
+
+UI-23 · In progress. Owner selected self-test first. Seven disposable PostgreSQL tests passed in 31.81s and Chrome rerun passed 46 checkpoints including the bilingual shoe demo, quantity guard, keyboard sale, second product, stock, reset and end. Bangla demo overflow checked at 320, 390, 768 and 1366 px. No migration. No observed participant results or release approval.
+
+Next step · Use [the exercise](docs/UI_23_SELF_TEST.md) on http://127.0.0.1:8005/demo/ in a private window. Record voluntary A–E feedback before deciding fixes. Existing 8004 left running. UI-09A staff and physical device checks remain pending.

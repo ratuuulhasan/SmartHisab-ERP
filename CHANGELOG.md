@@ -1,5 +1,9 @@
 # Changelog
 
+## UI-23 · Self-test preparation
+
+Added a bilingual shoe demo exercise, product-specific accessible descriptions and button names, sold-out feedback and a clearer reset label. Added demo workflow checks for stock, totals and session closure.
+
 ## UI-22 · Cross-screen polish
 
 Localized business, branch and warehouse naming. Announce task match counts, avoid opening results while composing text and refresh report tick and legend colors on theme changes. Added browser and PostgreSQL regressions.

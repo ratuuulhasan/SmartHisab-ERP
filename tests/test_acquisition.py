@@ -158,3 +158,23 @@ def test_no_cross_session_lead_link(client, listing):
     assert response.status_code == 302 and Application.objects.count() == 2
     assert not Application.objects.filter(lead__isnull=False).exists()
     assert not Application.objects.filter(campaign="x").exists()
+
+
+def test_shoe_demo_sell_out_and_end(client, listing):
+    store = start(client)
+    before = Business.objects.count(), Document.objects.count()
+    client.post("/language/setlang/", {"language": "bn", "next": "/demo/"})
+    html = client.get("/demo/").content.decode()
+    assert 'aria-describedby="demo-item-0"' in html
+    assert 'aria-label="ডেমো বিক্রি · স্নিকার · ৪০"' in html
+    assert 'aria-label="ডেমো বিক্রি · স্যান্ডেল · ৩৯"' in html
+    assert client.post(DEMO, sell(store, quantity=10)).status_code == 302
+    response = client.get("/demo/")
+    assert "স্টক শেষ" in response.content.decode()
+    assert response.context["total"] == 18000
+    assert [item["left"] for item in response.context["products"]] == [0, 10]
+    store.refresh_from_db()
+    assert client.post(DEMO, sell(store, quantity=1)).status_code == 400
+    assert client.post(DEMO, {"action": "end", "store": store.pk, "version": store.version}).status_code == 302
+    assert not DemoBusiness.objects.filter(pk=store.pk).exists()
+    assert before == (Business.objects.count(), Document.objects.count())
