@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-21 · UI-11
+
+Updated bilingual POS product selection, cart quantity controls, split payment guidance, F2/F4 navigation and shift-close confirmation. Added cashier help and Chrome coverage. No schema or payment provider changes.
+
 ## 2026-12-21 · UI-10
 
 Added a bilingual branch dashboard with date shortcuts, posted financial trends, outstanding balances, invoices and stock warnings. Owners can save warehouse limits after applying trading.0007_stock_threshold. Existing journal and stock posting remain unchanged.

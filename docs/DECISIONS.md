@@ -1,5 +1,7 @@
 # Decision record
 
+UI-11 · The supplied brief lists POS after the dashboard. Use that ordering for this increment. Quick payment actions only populate existing payment fields. F4 moves focus to cash. No shortcut posts a sale. The server still supplies the quote and validates the completed transaction.
+
 UI-10 · Owner decisions on 21 December 2026. Combine sizes for each product within a warehouse. Persist its optional minimum in trading.0007. Show tracked positive balances already expired or expiring within 30 days. Rank using net quantity. Only show percentage changes from positive baselines.
 
 UI-09 uses existing grants and announcements, native dialogs, original SVG symbols and local font fallbacks. Keep the root CSS compatibility colour and configured body colour. No additional accounts, feeds or persistence.

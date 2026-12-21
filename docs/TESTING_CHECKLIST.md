@@ -1,5 +1,7 @@
 # UI acceptance checks
 
+UI-11 · POS frontend locally verified. 56 PostgreSQL tests passed after changes, 31 Chrome checkpoints passed on rerun, 87 templates compiled, bilingual workspace and scoped access checks passed. No migrations. See [progress](../PROGRESS.md). Exercises include quantity changes, filling cash and bank payments, due guidance, F2/F4, empty search recovery, resume, split checkout, receipt PDFs and shift cancellation then approval.
+
 UI-10 · Local verification on 21 December 2026. `python scripts/check_postgres.py --overview` passed 30 tests in 60.60 s, including cross-tenant, branch, cancellation, empty stock and prior-day comparison cases. `python scripts/check_browser.py` produced 30 Chrome PASS messages including bilingual dashboard, saved limits, chart and receipt navigation. Checks covered 320, 390, 768 and 1366 px. Django check, migration drift, pending migration and both JS syntax checks passed.
 
 Each stage uses check, template loader, anonymous home/login/workspace/platform and read-only owner requests across five pages in en and bn. Review layout breakpoints and actual Chrome separately. Preserve field names, POST controls and form errors.

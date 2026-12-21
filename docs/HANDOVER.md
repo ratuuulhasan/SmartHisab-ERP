@@ -1,5 +1,7 @@
 # Engineering handover · Phase 22.10 · 2026-12-21
 
+UI-11 · POS frontend locally verified. 56 PostgreSQL tests passed after changes, 31 Chrome checkpoints passed on rerun, 87 templates compiled, bilingual workspace and scoped access checks passed. No migrations. See [progress](../PROGRESS.md). Current local preview http://127.0.0.1:8002/app/ → select shop and branch → New sale. Port 8000 left active. Refresh static files and restart Django together on any authorized rollout. UI-12 proposed for sales list and receipt navigation.
+
 **UI-10** · Local demo refreshed at http://127.0.0.1:8000/app/. Select an active business and branch as owner and set limits from Home. Other authorized environments need a backup, `python manage.py migrate --plan`, review, `python manage.py migrate`, static collection and app restart together. Roll back by restoring prior code and assets, leaving the additive table intact. See [results](../PROGRESS.md). Verify with real devices before release. UI-11 awaits instruction.
 
 **UI-09 handover** · Use [PROGRESS.md](../PROGRESS.md) for current results. Preview http://127.0.0.1:8000/app/ and http://127.0.0.1:8000/platform/ on the refreshed loopback process. Port 8001 was busy and may have older templates. No schema or dependency changes. After an authorized rollout restart the app and refresh static files together. UI-09A remains manual. No later module authorized.

@@ -1,5 +1,7 @@
 # Open issues
 
+UI-11 · Product lookup supplies text variants and prices without authorized thumbnails. Cash, recorded bank/card, existing store credit and authorized dues remain available. Separate bKash and Nagad tenders need settlement and reconciliation contracts. Physical scanners, printers, budget Android devices and cashier acceptance remain unverified.
+
 UI-10 · Target hosting load and physical phone usability remain unverified. Stock warnings require a balance or saved limit. They do not detect a missing size within a stocked product. Quantity leaders compare base units across products, independent of revenue. Port 8001 may still run older code.
 
 Retail UI · UI-09A. [Feature boundaries](FEATURE_MATRIX.md) include remaining English legacy labels and errors, page-local table controls, limited examples, partial advanced disclosure and manual keyboard, hardware and assistive technology checks. Shop search covers tasks. Stock warnings, unified record lookup, best sellers and new wallets require scoped server work. The home dashboard requests several independent reports. Measure these on the target host. Mobile width probes cannot certify field usability.

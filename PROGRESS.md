@@ -29,3 +29,13 @@ Acceptance requires real daily journal figures matching reports, safe comparison
 UI-10 · Local verification on 21 December 2026. `python scripts/check_postgres.py --overview` passed 30 tests in 60.60 s, including cross-tenant, branch, cancellation, empty stock and prior-day comparison cases. `python scripts/check_browser.py` produced 30 Chrome PASS messages including bilingual dashboard, saved limits, chart and receipt navigation. Checks covered 320, 390, 768 and 1366 px. Django check, migration drift, pending migration and both JS syntax checks passed.
 
 Updated accounting overview, navigation and thresholds, trading schema, dashboard templates and assets, PostgreSQL and Chrome coverage and related contracts. Refreshed only 127.0.0.1:8000. Anonymous app and platform requests land at login and the warehouse API returns 403. No deployment. Physical phones, real operator acceptance and target workload remain open. Stop before UI-11.
+
+## UI-11 · POS workstation · locally verified
+
+Continuing after f2a8c0d with the next key screen in the supplied design brief. Baseline 56 PostgreSQL checks passed in 74.03 s. Scope includes bilingual item search, touch quantity controls, mobile cart navigation, split tender feedback and keyboard access. Keep existing forms, pricing, checkout keys, grants and receipt destinations. No live wallet integration or private image access changes. Verify Chrome scanner, held sale and checkout plus responsive widths.
+
+POS controls and help implemented. Django startup, 87 template compiles, bilingual owner GETs, anonymous and restricted scope checks passed. Node syntax checks clean. Chrome verification in progress.
+
+Post-change PostgreSQL --report-checks passed 56 in 91.07 s. Chrome passed 16 checkpoints then waited for the new close-shift confirmation and timed out after 240 s. Added explicit Chrome cancellation and acceptance handling. Port 8000 has active connections, so the updated loopback preview runs at http://127.0.0.1:8002/app/ with the existing local configuration. Anonymous guards verified.
+
+Final scripts/check_browser.py returned 31 Chrome PASS messages. Verified shift-close cancellation and acceptance, held sale, split tender, 58 mm, 80 mm and A4 PDF dimensions. JS syntax and Django template checks clean. Changes in station, POS labels, CSS, JS, guide, browser test and continuity docs. Physical printer and cashier acceptance pending. UI-12 proposed for sales list and receipts.

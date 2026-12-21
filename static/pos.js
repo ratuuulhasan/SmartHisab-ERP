@@ -12,9 +12,11 @@ async function request(path, data) {
     const response = await fetch(base + path, data === undefined ? {} : {
         method:"POST", headers:{"Content-Type":"application/json","X-CSRFToken":csrf}, body:JSON.stringify(data)
     });
-    const reply = await response.json();
+    const reply = await response.json().catch(() => { throw new Error(tr("Check the connection and retry.")); });
     if (!response.ok) {
-        const error = new Error(reply.fields && Object.keys(reply.fields).length ? JSON.stringify(reply.fields, (_, v) => typeof v === "string" ? tr(v) : v) : tr(reply.detail) || tr("Request failed"));
+        const firstMessage = value => typeof value === "string" ? value :
+            Object.values(value || {}).map(firstMessage).find(Boolean);
+        const error = new Error(tr(firstMessage(reply.fields) || reply.detail || "Check the items and try again."));
         error.definitive = response.status >= 400 && response.status < 500;
         throw error;
     }
@@ -39,10 +41,22 @@ function body() {
             discount:el("discount")?.value || "0", customer:el("customer").value || null, notes:el("notes").value};
 }
 function settlement() {
-    if (!quote) { el("settlement").textContent = ""; return; }
+    for (const id of ["exact", "all-bank", "checkout"]) el(id).disabled = !quote;
+    const note = el("settlement");
+    note.classList.remove("attention");
+    if (!quote) { note.textContent = ""; return; }
+    if (["cash","credit","bank"].some(id => !el(id).validity.valid)) {
+        note.textContent = tr("Check the highlighted amounts.");
+        note.classList.add("attention");
+        el("checkout").disabled = true;
+        return;
+    }
     const cents = value => Math.round(Number(value || 0) * 100);
     const residual = cents(quote.total) - cents(el("cash").value) - cents(el("bank").value) - cents(el("credit").value);
-    el("settlement").textContent = residual < 0 ? tr("Change") + " · " + (-residual / 100).toFixed(2) : tr("Due") + " · " + (residual / 100).toFixed(2);
+    note.classList.toggle("attention", residual > 0);
+    note.textContent = residual === 0 ? tr("Payment matches total") :
+        (residual < 0 ? tr("Change") : tr("Due")) + " · ৳ " + (Math.abs(residual) / 100).toFixed(2);
+    if (residual > 0 && !el("customer").value) note.textContent += " · " + tr("Select a customer for a due sale.");
 }
 async function preview() {
     const version = ++previewVersion;
@@ -69,17 +83,43 @@ function button(label, handler) {
 }
 function renderCart() {
     el("cart").replaceChildren();
+    el("cart-count").textContent = tr("Product lines") + " · " + cart.length;
+    el("jump-count").textContent = cart.length;
     for (const item of cart) {
         const row = document.createElement("div");
         row.className = "pos-item";
         const name = document.createElement("strong");
-        name.textContent = item.name + " · " + item.sku;
+        name.textContent = [item.name, item.options, item.sku].filter(Boolean).join(" · ");
         row.append(name,button(tr("Remove"),() => { cart = cart.filter(x => x !== item); renderCart(); }));
         function field(label, prop, step, min) {
             const wrapper = document.createElement("label"), input = document.createElement("input");
             wrapper.textContent = label; input.type = "number"; input.step = step; input.min = min;
             input.value = item[prop]; input.oninput = () => { item[prop] = input.value; preview(); };
-            wrapper.append(input); row.append(wrapper);
+            input.inputMode = "decimal";
+            input.setAttribute("aria-label", label + " · " + name.textContent);
+            if (prop === "qty") {
+                const group = document.createElement("div");
+                group.className = "pos-step";
+                const stepper = delta => {
+                    const control = button(delta > 0 ? "+" : "−", () => {
+                        const next = Math.round(input.valueAsNumber * 1e6) + delta * 1e6;
+                        if (!Number.isSafeInteger(next) || next <= 0) return;
+                        input.value = String(next / 1e6);
+                        input.dispatchEvent(new Event("input"));
+                    });
+                    control.setAttribute("aria-label", tr(delta > 0 ? "Increase quantity" : "Decrease quantity") + " · " + name.textContent);
+                    return control;
+                };
+                const less = stepper(-1);
+                input.addEventListener("input", () => less.disabled = !(input.valueAsNumber > 1));
+                less.disabled = !(input.valueAsNumber > 1);
+                group.append(less, input, stepper(1));
+                row.append(wrapper, group);
+                wrapper.htmlFor = input.id = "quantity-" + item.variant;
+                wrapper.className = "pos-quantity";
+            } else {
+                wrapper.append(input); row.append(wrapper);
+            }
         }
         field(tr("Quantity"),"qty",".000001",".000001");
         if (station.dataset.discounts === "1") field(tr("Line discount (BDT)"),"discount",".01","0");
@@ -98,12 +138,17 @@ function add(item) {
 }
 async function search() {
     const version = ++searchVersion;
+    el("reset-search").hidden = !el("search").value;
+    el("products").setAttribute("aria-busy", "true");
+    el("products").replaceChildren();
+    el("found").textContent = "";
     try {
         const rows = await request("items/?customer="+encodeURIComponent(el("customer").value)+"&q="+encodeURIComponent(el("search").value));
         if (version !== searchVersion) return;
         const grid = el("products");
         grid.replaceChildren(...rows.map(item => {
             const tile = button(item.name, () => add(item));
+            tile.setAttribute("aria-label", [tr("Add to cart"), item.name, item.options, item.sku, item.price + " BDT"].filter(Boolean).join(" · "));
             const details = document.createElement("small");
             details.textContent = item.sku + " " + item.options;
             const price = document.createElement("strong");
@@ -111,8 +156,13 @@ async function search() {
             tile.append(details, price);
             return tile;
         }));
-        if (!rows.length) grid.textContent = grid.dataset.empty;
-    } catch (error) { show(error.message); }
+        el("found").textContent = rows.length ? tr("Showing") + " · " + rows.length +
+            (rows.length === 40 ? " · " + tr("Search to narrow the list.") : "") : grid.dataset.empty;
+    } catch {
+        if (version === searchVersion) el("found").textContent = tr("Could not load products. Try searching again.");
+    } finally {
+        if (version === searchVersion) el("products").removeAttribute("aria-busy");
+    }
 }
 async function deliver(record) {
     sessionStorage.setItem(pendingKey,JSON.stringify(record));
@@ -138,12 +188,15 @@ el("retry").addEventListener("click",action(() => deliver(JSON.parse(sessionStor
 el("fullscreen").addEventListener("click",action(() => document.fullscreenElement ? document.exitFullscreen() : station.requestFullscreen()));
 for (const form of station.querySelectorAll("[data-action]")) {
     form.addEventListener("submit",action(async () => {
+        if (form.dataset.action === "close" && !confirm(tr("Close this shift? Count the cash first."))) return;
         const data = Object.fromEntries(new FormData(form));
         if (form.dataset.action === "collect") return payment("collect/",data);
         await request(form.dataset.action+"/",data); location.reload();
     }));
 }
 if (el("scan")) {
+    renderCart();
+    el("reset-search").onclick = () => { el("search").value = ""; search(); el("search").focus(); };
     el("search").addEventListener("input",search);
     el("customer").addEventListener("change",search);
     el("scan").addEventListener("submit",event => {
@@ -163,7 +216,13 @@ if (el("scan")) {
     });
     for (const id of ["discount","customer","promotion"]) el(id)?.addEventListener("input",preview);
     for (const id of ["cash","bank","credit"]) el(id).addEventListener("input",settlement);
-    el("exact").onclick = () => { if (quote) {el("credit").value="0"; el("bank").value="0"; el("cash").value=quote.total; settlement();} };
+    function fillAmount(method) {
+        if (!quote) return;
+        for (const id of ["cash","bank","credit"]) el(id).value = id === method ? quote.total : "0";
+        settlement();
+    }
+    el("exact").onclick = () => fillAmount("cash");
+    el("all-bank").onclick = () => fillAmount("bank");
     el("checkout").addEventListener("click",action(async () => {
         if (!quote) throw new Error(tr("Review cart quantities and the calculated total."));
         await payment("checkout/",{...body(),...saved,expected:quote.total,cash:el("cash").value || "0",bank:el("bank").value || "0",credit:el("credit").value || "0"});
@@ -184,6 +243,8 @@ if (el("scan")) {
         renderCart();
     }));
     document.addEventListener("keydown",event => {
+        if (working || event.altKey || event.ctrlKey || event.metaKey || document.querySelector("dialog[open]")) return;
+        if (event.key === "F4") {event.preventDefault(); el("cash").focus(); el("cash").select();}
         if (event.key === "F2") {event.preventDefault(); el("search").focus();}
     });
     search();

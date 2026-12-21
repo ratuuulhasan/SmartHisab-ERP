@@ -19,6 +19,8 @@ Status describes scope of the interface. Working denotes existing automated evid
 
 ## Redesign evidence and exclusions
 
+UI-11 · POS controls use existing lookup, draft, quote, payment and receipt paths. Product photography and individual mobile payment methods remain outside the current POS response and tender contract.
+
 - **Existing and working** in local tests — dashboard API sales, purchases, non-product expenses, net profit, previous-day values, customer and supplier balances, closing stock, posted Cash when present, activity and chart periods. Cash is the ledger balance through today, never a physical drawer count. No substitution when unavailable. Authorized overview requests use the existing report URL and v1 report prefix. UI-10 consolidates the overview response. Refresh after concurrent posting.
 - **Existing but needs improvement** — responsive sidebar, search of permitted destinations, business and branch switching, status announcements, owner billing, setup links, admin work queues, auth and POS. Existing legacy forms, error messages, secondary tables and operator text still have English copy. There is no guarantee of complete translation or one-click completion for every task.
 - **Partially implemented** — guide and tours, field examples, everyday accounting names, high-impact confirmation, inventory and report table controls. Mobile uses a drawer. Tables sort and search only displayed rows. Built-in report exports keep their own server filters and permissions. No new export permissions. Advanced is a disclosure per page. Platform health still needs a separate source.

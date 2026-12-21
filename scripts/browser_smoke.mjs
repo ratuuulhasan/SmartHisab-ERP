@@ -17,12 +17,19 @@ const exited = once(chrome, 'exit');
 const pending = new Map();
 let buffer = '';
 let nextId = 0;
+let shiftDecision = null;
 chrome.stdio[4].setEncoding('utf8').on('data', chunk => {
     buffer += chunk;
     let boundary;
     while ((boundary = buffer.indexOf('\0')) >= 0) {
         const message = JSON.parse(buffer.slice(0, boundary));
         buffer = buffer.slice(boundary + 1);
+        if (message.method === 'Page.javascriptDialogOpening' && shiftDecision !== null) {
+            assert.equal(message.params.type, 'confirm');
+            assert.equal(message.params.message, 'Close this shift? Count the cash first.');
+            command('Page.handleJavaScriptDialog', {accept:shiftDecision}, message.sessionId);
+            shiftDecision = null;
+        }
         const task = pending.get(message.id);
         if (task) {
             pending.delete(message.id);
@@ -339,6 +346,25 @@ try {
     await evaluate("for(let i=0;i<2;i++){document.querySelector('#search').value='000123456789';document.querySelector('#scan').requestSubmit()}");
     await waitFor("document.querySelector('#total')?.textContent.includes('59.85')");
     await inspectRetail('pos');
+    await evaluate("document.querySelector('.pos-step button:last-child').click()");
+    await waitFor("document.querySelector('#total')?.textContent.includes('79.80')");
+    await evaluate("document.querySelector('.pos-step button:first-child').click()");
+    await waitFor("document.querySelector('#total')?.textContent.includes('59.85')");
+    await evaluate("document.querySelector('#all-bank').click()");
+    assert.ok(await evaluate("document.querySelector('#bank').value==='59.85' && document.querySelector('#cash').value==='0'"));
+    await evaluate("document.querySelector('#exact').click()");
+    assert.ok(await evaluate("document.querySelector('#cash').value==='59.85' && document.querySelector('#bank').value==='0'"));
+    for (const [key, id] of [['F4','cash'],['F2','search']]) {
+        await evaluate(`document.dispatchEvent(new KeyboardEvent('keydown',{key:'${key}'}))`);
+        assert.ok(await evaluate(`document.activeElement.id==='${id}'`));
+    }
+    await evaluate("document.querySelector('#cash').value='0';document.querySelector('#cash').dispatchEvent(new Event('input'))");
+    assert.ok(await evaluate("document.querySelector('#settlement').textContent.includes('Select a customer')"));
+    await evaluate("const field=document.querySelector('#search');field.value='no-record-ui11';field.dispatchEvent(new Event('input'))");
+    await waitFor("document.querySelector('#found')?.textContent.includes('No matches')");
+    await evaluate("document.querySelector('#reset-search').click()");
+    await waitFor("document.querySelector('#products button') && document.querySelector('#reset-search').hidden");
+    console.log('PASS Chrome POS quantity controls, tender shortcuts, due guidance, search reset and F2/F4');
     await evaluate("const qty=document.querySelector('#cart input'); qty.value='1'; qty.dispatchEvent(new Event('input'))");
     await waitFor("document.querySelector('#total')?.textContent.includes('19.95')");
     await waitFor("!document.querySelector('#station').inert");
@@ -371,6 +397,12 @@ try {
     }
     await command('Page.navigate', {url:pos},sessionId);
     await waitFor("Boolean(document.querySelector('form[data-action=close]'))");
+    await command('Page.enable', {}, sessionId);
+    shiftDecision = false;
+    await evaluate("const closing=document.querySelector('form[data-action=close]');closing.elements.counted.value='114.95';closing.requestSubmit()");
+    assert.equal(shiftDecision, null);
+    assert.ok(await evaluate("Boolean(document.querySelector('form[data-action=close]'))"));
+    shiftDecision = true;
     await evaluate("const closeForm=document.querySelector('form[data-action=close]'); closeForm.closest('details').open=true; closeForm.elements.counted.value='114.95'; closeForm.requestSubmit()");
     await waitFor("document.body?.innerText.includes('counted 114.95')");
     console.log('PASS Chrome barcode sale, hold/resume, split tender, change, 58mm/80mm/A4 PDF output and shift close');

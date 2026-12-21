@@ -1,5 +1,7 @@
 # Project status · 2026-12-21
 
+UI-11 · POS frontend locally verified. 56 PostgreSQL tests passed after changes, 31 Chrome checkpoints passed on rerun, 87 templates compiled, bilingual workspace and scoped access checks passed. No migrations. See [progress](../PROGRESS.md). UI-12 proposed only. Commercial release remains on hold.
+
 UI-10 · Local verification on 21 December 2026. `python scripts/check_postgres.py --overview` passed 30 tests in 60.60 s, including cross-tenant, branch, cancellation, empty stock and prior-day comparison cases. `python scripts/check_browser.py` produced 30 Chrome PASS messages including bilingual dashboard, saved limits, chart and receipt navigation. Checks covered 320, 390, 768 and 1366 px. Django check, migration drift, pending migration and both JS syntax checks passed. Only the loopback demo received trading.0007. Prior release holds remain.
 
 Retail UI 0–8 · Local implementation and regression review. See [stage log](IMPLEMENTATION_PLAN.md), [matrix](FEATURE_MATRIX.md) and [verification](TESTING_CHECKLIST.md). Shared workspace and operator shell, guide, scoped task search, posted dashboard, POS and accounting screens updated. No schema changes. UI-09 shared components and navigation implemented locally. See [latest evidence](../PROGRESS.md). UI-09A still needs live device, translation and first-time operator acceptance. All release conditions below still apply.
