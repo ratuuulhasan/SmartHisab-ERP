@@ -62,6 +62,11 @@ def main():
                 run(sys.executable, "-m", "pytest", "-q", "tests/test_overview.py", "tests/test_reporting.py",
                     "tests/test_warehouse_access.py")
                 return
+            if "--polish-ui" in sys.argv:
+                run(sys.executable, "-m", "pytest", "-q", "tests/test_staff_ui.py",
+                    "tests/test_tenants.py", "tests/test_warehouse_access.py", "tests/test_reporting.py",
+                    "tests/test_overview.py", "tests/test_onboarding.py")
+                return
             if "--portal-ui" in sys.argv:
                 run(sys.executable, "-m", "pytest", "-q", "tests/test_subscription_portal.py",
                     "tests/test_manual_checkout.py", "tests/test_support_analytics.py",

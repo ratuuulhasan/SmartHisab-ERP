@@ -304,7 +304,12 @@ try {
     await waitFor("document.querySelector('#numbers:not([hidden])') && document.querySelector('.comparison').textContent");
     await evaluate("document.querySelector('#find').click();document.querySelector('#tasks').value='products';document.querySelector('#tasks').dispatchEvent(new Event('input'))");
     assert.equal(await evaluate("document.querySelectorAll('#finder nav a').length"),1);
+    await evaluate("document.querySelector('#tasks').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',isComposing:true,bubbles:true}))");
+    assert.ok(await evaluate("document.querySelector('#finder').open && document.querySelector('#finder [role=status]').textContent==='Matching tasks: 1'"));
+    await evaluate("const q=document.querySelector('#tasks');q.value='zz-no-such-task';q.dispatchEvent(new Event('input'))");
+    assert.ok(await evaluate("!document.querySelector('#finder p').hidden && document.querySelector('#finder nav').childElementCount===0"));
     await evaluate("document.querySelector('#finder').close();document.querySelector('.tour').click()");
+    console.log('PASS Chrome UI-22 composition-safe task search and empty results');
     assert.ok(await evaluate("!!document.querySelector('dialog[open]')"));
     await evaluate("document.querySelector('dialog[open]').close();window.scrollTo(0,0)");
     async function inspectRetail(area) {
@@ -592,6 +597,13 @@ try {
     console.log('PASS Chrome UI-10 custom dates, ranking, invoice link, persistent limit and low stock');
     await command('Page.navigate',{url:books+'reports/dashboard/'},sessionId);
     await waitFor("window.Chart && Chart.getChart('activity')?.data.datasets.length===2");
+    for (const dark of [true,false]) {
+      await evaluate("document.querySelector('#theme').click()");
+      await waitFor(`document.querySelector('#theme').getAttribute('aria-pressed')==='${dark}' &&
+        ['x','y'].every(axis=>Chart.getChart('activity').options.scales[axis].ticks.color===getComputedStyle(document.body).color) &&
+        Chart.getChart('activity').options.plugins.legend.labels.color===getComputedStyle(document.body).color`);
+    }
+    console.log('PASS Chrome UI-22 report chart text follows theme in both directions');
     assert.ok(await evaluate("document.querySelector('.metrics').innerText.includes('Net sales')"));
     await evaluate("const lang=document.querySelector('#language');lang.value='bn';lang.form.requestSubmit()");
     await waitFor("document.documentElement.lang==='bn' && document.querySelector('h1')?.innerText.includes('ড্যাশবোর্ড')");

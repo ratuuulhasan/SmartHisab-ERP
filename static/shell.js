@@ -58,9 +58,12 @@
             results.append(link);
         });
         dialog.querySelector('p').hidden = !!results.childElementCount;
+        dialog.querySelector('[role="status"]').textContent = document.documentElement.lang === 'bn'
+            ? 'মিলেছে ' + results.childElementCount.toLocaleString('bn-BD') + 'টি কাজ'
+            : 'Matching tasks: ' + results.childElementCount;
     }
     input.oninput = filter;
-    input.onkeydown = e => { if (e.key === 'Enter') results.querySelector('a')?.click(); };
+    input.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) results.querySelector('a')?.click(); };
     results.onclick = e => { if (e.target.closest('a')) dialog.close(); };
     const find = document.querySelector('#find');
     find.hidden = false;

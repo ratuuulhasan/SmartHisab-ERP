@@ -130,3 +130,14 @@ UI-21 · First PostgreSQL run passed 49 of 50. Restored the expected provider-sp
 UI-21 · Chrome passed 43 checkpoints. The new owner flow covered plan selection, bilingual rendering, ticket creation, renewal invoice, manual payment and the pending state under the paid filter. Provider-side settlement remains unverified.
 
 UI-21 verified locally · Final disposable PostgreSQL --portal-ui run passed 50 tests in 179.77s. Chrome passed 43 checkpoints, including plan selection, the Bangla portal, payment and filtered history at 320, 390, 768 and 1366 px. Django startup, 103 templates and Node syntax passed. No migration or live deployment. Owner portal available on 127.0.0.1:8004 via the selected business. UI-22 cross-screen accessibility and usability checks proposed only.
+
+## UI-22 · 2026-12-22 · Locally verified
+Targeted bilingual form, keyboard, responsive and theme regression checks on the existing UI-21 baseline. Keep scoped POSTs and account permissions unchanged.
+
+UI-22 · PostgreSQL --polish-ui passed 56 tests in 167.34s including the bilingual warehouse form, invalid submission and denial of a changed business. Startup, 103 templates, six error renders, permission checks and Node syntax passed. Chrome verification followed.
+
+UI-22 · Local checks passed on disposable PostgreSQL (56 tests in 167.34s) and Chrome (45 checkpoints). Django startup, 103 templates, six error renders and JavaScript syntax passed. No migration. Physical device and assistive technology acceptance remain open under UI-09A.
+
+Local preview refreshed at http://127.0.0.1:8004/app/. Public home returned 200, anonymous workspace and operator routes reached login, and anonymous warehouse API returned 403. Proposed next step is UI-23 observed shopkeeper testing after approval.
+
+Fixed bilingual name forms, task search announcements and composition handling, and live report chart colors. See docs/TESTING_CHECKLIST.md. User change to requirements-dev.txt excluded.

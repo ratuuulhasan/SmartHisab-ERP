@@ -1,3 +1,22 @@
-{% extends "base.html" %}{% block content %}<h1>{{ title }}</h1><section><form method="post">{% csrf_token %}
+{% extends "base.html" %}
+{% block title %}{% if action == "warehouse" %}{% if language == 'bn' %}গুদাম{% else %}Warehouse{% endif %}{% elif action == "branch" %}{% if language == 'bn' %}শাখা{% else %}Branch{% endif %}{% else %}{% if language == 'bn' %}ব্যবসা{% else %}Business{% endif %}{% endif %}{% endblock %}
+{% block content %}
+<section class="location-editor">
+<h1>{% if action == "warehouse" %}
+  {% if editing %}{% if language == 'bn' %}গুদামের নাম বদলান{% else %}Rename warehouse{% endif %}{% else %}{% if language == 'bn' %}গুদাম যোগ করুন{% else %}Add a warehouse{% endif %}{% endif %}
+{% elif action == "branch" %}
+  {% if editing %}{% if language == 'bn' %}শাখার নাম বদলান{% else %}Rename branch{% endif %}{% else %}{% if language == 'bn' %}শাখা যোগ করুন{% else %}Add a branch{% endif %}{% endif %}
+{% elif editing %}{% if language == 'bn' %}ব্যবসার নাম বদলান{% else %}Rename business{% endif %}{% else %}{% if language == 'bn' %}নতুন ব্যবসা খুলুন{% else %}Create business{% endif %}{% endif %}</h1>
+<p class="muted">{% if ctx %}{{ ctx.business.name }}{% if action == "warehouse" %} · {{ ctx.branch.name }}{% endif %}
+{% else %}{% if language == 'bn' %}এই ব্যবসার স্টক ও হিসাব আলাদা থাকবে।{% else %}This business will have its own stock and accounts.{% endif %}{% endif %}</p>
+<form method="post">{% csrf_token %}
 <input type="hidden" name="business" value="{{ ctx.business.pk }}"><input type="hidden" name="branch" value="{{ ctx.branch.pk }}">
-{{ form.as_p }}<button>Save</button></form></section>{% endblock %}
+{% if form.errors %}<div role="alert">{% if language == 'bn' %}নামটি দেখে আবার চেষ্টা করুন।{% else %}Check the name and try again.{% endif %}{{ form.non_field_errors }}{{ form.name.errors }}</div>{% endif %}
+<label for="{{ form.name.id_for_label }}">{% if action == "warehouse" %}{% if language == 'bn' %}গুদামের নাম{% else %}Warehouse name{% endif %}{% elif action == "branch" %}{% if language == 'bn' %}শাখার নাম{% else %}Branch name{% endif %}{% else %}{% if language == 'bn' %}ব্যবসার নাম{% else %}Business name{% endif %}{% endif %}</label>
+{{ form.name }}
+<small>{% if action == "warehouse" %}{% if language == 'bn' %}যেমন, দোতলার গুদাম{% else %}For example, Upstairs stockroom{% endif %}{% elif action == "branch" %}{% if language == 'bn' %}যেমন, মিরপুর শাখা{% else %}For example, Mirpur branch{% endif %}{% else %}{% if language == 'bn' %}যেমন, রূপালী সুজ{% else %}For example, Rupali Shoes{% endif %}{% endif %}</small>
+<button>{% if editing %}{% if language == 'bn' %}নতুন নাম সংরক্ষণ করুন{% else %}Save new name{% endif %}{% elif action == "warehouse" %}{% if language == 'bn' %}গুদাম যোগ করুন{% else %}Add warehouse{% endif %}{% elif action == "branch" %}{% if language == 'bn' %}শাখা যোগ করুন{% else %}Add branch{% endif %}{% else %}{% if language == 'bn' %}ব্যবসা খুলুন{% else %}Create business{% endif %}{% endif %}</button>
+<a href="{% url 'workspace:home' %}">{% if language == 'bn' %}বাতিল করুন{% else %}Cancel{% endif %}</a>
+</form>
+</section>
+{% endblock %}

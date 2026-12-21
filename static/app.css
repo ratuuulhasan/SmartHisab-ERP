@@ -694,3 +694,8 @@ main .task-tiles a {padding:16px;align-items:flex-start;gap:12px;font-size:1rem;
  .billing-hub .bill-entry :is(a,button),.billing-hub .bill-sandbox form {max-width:100%}
  .billing-hub .scroll-table {overflow:auto}
 }
+
+.location-editor {max-width:36rem;margin:1rem auto}
+.location-editor :is(label,input:not([type=hidden]),small) {display:block;width:100%}
+.location-editor small {margin:.35rem 0 1.25rem}
+.location-editor form a {display:inline-flex;min-height:44px;align-items:center;padding:0 1rem}

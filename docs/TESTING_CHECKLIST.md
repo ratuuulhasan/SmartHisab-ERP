@@ -1,5 +1,11 @@
 # UI acceptance checks
 
+UI-22 · Local checks passed on disposable PostgreSQL (56 tests in 167.34s) and Chrome (45 checkpoints). Django startup, 103 templates, six error renders and JavaScript syntax passed. No migration. Physical device and assistive technology acceptance remain open under UI-09A.
+
+- Run .venv/Scripts/python.exe scripts/check_postgres.py --polish-ui for staff navigation, tenant and warehouse scope, dashboard, reporting and onboarding. The warehouse regression checks labels, context, validation and rejection of a different business.
+- Set CHROME_BIN to Chrome and run .venv/Scripts/python.exe scripts/check_browser.py. Selected workflows check document overflow at 320, 390, 768 and 1366 px. Verify the drawer, Escape, restricted menus, owner and operator workflows, synthetic composition Enter, empty task results and both chart theme transitions.
+- Manually confirm business and branch renaming, Bangla keyboard candidates, screen reader announcements and tap targets on physical phones. Automated layout checks do not establish WCAG conformance.
+
 UI-21 · Run scripts/check_postgres.py --portal-ui and scripts/check_browser.py with CHROME_BIN. Check foreign owner and staff denial, paid filter with outstanding invoice, no second payment controls during review, pre-approval receipt denial, Bangla downloads, owner preferences and support.
 
 UI-20 · Use scripts/check_postgres.py --setup-ui and scripts/check_browser.py with CHROME_BIN. Verify language switching, preview changes, restricted features, saved branch, invalid inputs, skips, summary, revisit from 12 to 11 reviewed steps and the absence of wizard-generated sales.

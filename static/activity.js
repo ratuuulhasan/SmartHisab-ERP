@@ -3,7 +3,7 @@ const daily = JSON.parse(document.querySelector("#daily-series").textContent);
 const locale = document.documentElement.lang === "bn" ? "bn-BD" : "en-IN";
 const format = new Intl.NumberFormat(locale, {maximumFractionDigits: 2});
 const ink = getComputedStyle(document.body).color;
-new Chart(canvas, {
+const activityChart = new Chart(canvas, {
     type: "bar",
     data: {
         labels: daily.map(row => row[0]),
@@ -18,4 +18,14 @@ new Chart(canvas, {
             x:{ticks:{color:ink, maxTicksLimit:7}},
             y:{beginAtZero:true, ticks:{color:ink, callback:value => "৳ " + format.format(value)}}
         }}
+});
+
+document.querySelector("#theme")?.addEventListener("click", () => {
+    const color = getComputedStyle(document.body).color;
+    const options = activityChart.options;
+    options.color = color;
+    options.plugins.legend.labels.color = color;
+    options.scales.x.ticks.color = color;
+    options.scales.y.ticks.color = color;
+    activityChart.update("none");
 });

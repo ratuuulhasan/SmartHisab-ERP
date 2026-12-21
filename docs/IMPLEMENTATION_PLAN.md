@@ -1,5 +1,7 @@
 # Shop experience implementation log
 
+- UI-22 retained Django NameForm and server scope checks. Verified search composition, empty results, localized setup and live chart palette changes. See TESTING_CHECKLIST.md.
+
 Keep established URLs, session guards and form payloads. Proceed only with a passing startup, template compile and scoped GET check per stage. Use disposable PostgreSQL and Chrome for broader acceptance. Review narrow layouts and keyboard paths, record outstanding checks.
 
 0. Inventory, contracts and baseline. New UI_UX_AUDIT, FEATURE_MATRIX, NAVIGATION_MAP, TESTING_CHECKLIST and this plan. Clean main 0aa0eb8. 77 release gates passed in 107.47s. Prior identical runtime tree from ccf6fcc had 280 rollback tests and 25 Chrome checks. Fresh Django check, 77 HTML compiles, guest guards and owner workspace, products, trade, POS and dashboard GETs in both languages passed.

@@ -141,3 +141,19 @@ def test_postgres_scope_foreign_keys(setup, relation):
             BranchAccess.objects.create(business=shop, membership=member, branch=foreign)
         else:
             BranchAccess.objects.create(business=other, membership=member, branch=foreign)
+
+
+def test_warehouse_editor_language_validation_and_context(client, setup):
+    shop, other, branch, *_ = setup
+    url = "/manage/warehouse/"
+    assert "Add a warehouse" in client.get(url).content.decode()
+    client.post("/language/setlang/", {"language": "bn", "next": "/app/"})
+    html = client.get(url).content.decode()
+    assert 'for="id_name">গুদামের নাম' in html
+    assert "গুদাম যোগ করুন" in html and other.name not in html
+    assert f'name="business" value="{shop.pk}"' in html
+    assert f'name="branch" value="{branch.pk}"' in html
+    invalid = client.post(url, {"business": shop.pk, "branch": branch.pk, "name": " "})
+    assert 'role="alert">নামটি দেখে আবার চেষ্টা করুন।' in invalid.content.decode()
+    assert client.post(url, {"business": other.pk, "branch": branch.pk, "name": "Wrong"}).status_code == 403
+    assert not Warehouse.objects.filter(name="Wrong").exists()

@@ -148,4 +148,4 @@ def manage(request, action, target=None):
     if action in ("member", "role"):
         from .presentation import team_editor
         return render(request, "team_editor.html", {"ctx": ctx, **team_editor(form, action, target)})
-    return render(request, "form.html", {"form": form, "ctx": ctx, "title": f"Manage {action}"})
+    return render(request, "form.html", {"form": form, "ctx": ctx, "action": action, "editing": bool(target or action == "business")})

@@ -1,5 +1,7 @@
 # UI capability register
 
+UI-22 · Existing and improved. Business, branch and warehouse naming now distinguish creation from renaming in both languages. Search reports match counts and ignores Enter during composition. Report chart labels track theme changes. Real keyboard and screen reader trials pending.
+
 Status describes scope of the interface. Working denotes existing automated evidence for core paths only.
 
 |Scope|Classification|Boundary|

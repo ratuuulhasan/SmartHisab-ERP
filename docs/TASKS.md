@@ -19,7 +19,8 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 |UI-19|completed|Verified local staff task cards, grouped role permissions and branch and warehouse assignment forms.|
 |UI-20|completed|Verified local guided owner setup, industry previews, saved and deferred counts, validation and first-sale review.|
 |UI-21|completed|Owner subscription, billing, payment status, documents and support portal verified locally.|
-|UI-22|pending|Proposed accessibility and usability checks across the redesigned workflows. Await instruction.|
+|UI-22|completed|Local cross-screen regression and polish. 56 PostgreSQL tests and 45 Chrome checkpoints passed. UI-09A remains separate.|
+|UI-23|pending|Proposed shopkeeper usability sessions on actual devices under UI-09A. Await authorization and participants.|
 |UI-11|completed|Bilingual POS controls, touch and keyboard checkout, permission and receipt regression. Images and wallet accounting require separate backend work.|
 |UI-10|completed locally|Branch dashboard, warehouse limits, net best sellers and 30-day expiry. See PROGRESS.md. Search, POS thumbnails and tenders remain separate.|
 |P22-10|completed|Assess pilot entry, document rehearsal and evaluate all 30 commercial areas. See PHASE_22_10_PILOT.md.|

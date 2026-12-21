@@ -1,5 +1,7 @@
 # Open issues
 
+UI-22 · Real Bangla input methods, screen readers and first-time shop staff on low-cost phones still need observation. Browser emulation checks selected screens only.
+
 UI-21 · Invoice and receipt downloads are printable HTML. Live provider approval, real transfers and mail delivery remain external. Some original service errors, provider statuses and administrator-entered instructions remain in their source language.
 
 UI-20 · The wizard guides a real owner in BDT and Asia/Dhaka only. It does not provide a practice register or seed products and transactions. Existing stock receipts and active memberships can satisfy their respective checks. Owners still need to verify quantities, prices and staff assignments.

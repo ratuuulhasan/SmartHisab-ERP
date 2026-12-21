@@ -1,5 +1,7 @@
 # Navigation by task
 
+- Ctrl K → type a task → finish text composition → Enter opens the first permitted match. Zero matches leave search open. Escape closes the dialog.
+
 - Public site → existing registration, login, recovery and searchable help. Keep private panels out of indexing.
 - Business home → select business then branch. Daily actions follow the signed-in membership. Search covers allowed destinations. Use native module search for records.
 - Owner → Subscription and support → current term, usage, plan comparison, billing history and tickets. The outstanding invoice stays visible across history filters. Scheduled invoicing does not collect funds.

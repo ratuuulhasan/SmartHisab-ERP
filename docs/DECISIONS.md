@@ -1,5 +1,7 @@
 # Decision record
 
+UI-22 · Pass the existing action and edit state to the shared name editor. Keep the bound Django field and scoped hidden values intact. Repaint chart text without reloading data. Ignore Enter during input method composition.
+
 UI-21 · A separate business-scoped invoice lookup keeps the next action visible regardless of history filters. Pending verification suppresses payment and withdrawal controls. The server still validates each operation. A single invoice form accepts a dropdown selection or a plan card and leaves all pricing to the existing service.
 
 UI-20 · Derive progress from saved and deferred steps, independently of the current step number. Industry guidance is informational. Preview only modules selected by existing template and entitlement logic. Rebind invalid entries only on the same version, step and branch.
