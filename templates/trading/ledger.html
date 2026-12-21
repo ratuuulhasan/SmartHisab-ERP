@@ -1,7 +1,31 @@
-{% extends "base.html" %}{% block content %}
-<h1>{{ party }} · {{ ctx.branch.name }}</h1>{% if party.supplier %}<nav class="buy-tools"><a href="{% url 'trade' ctx.business.pk ctx.branch.pk %}?purchases=1&amp;supplier={{ party.pk }}">{% if language == 'bn' %}কেনাকাটার তালিকা{% else %}Purchase history{% endif %}</a><a href="{% url 'trade' ctx.business.pk ctx.branch.pk %}?purchases=1&amp;kind=due&amp;supplier={{ party.pk }}">{% if language == 'bn' %}বাকি বিল{% else %}Unpaid bills{% endif %}</a></nav><p class="notice">{% if language == 'bn' %}সরবরাহকারীকে দেবেন{% else %}Supplier due{% endif %} · {{ due|floatformat:2 }} BDT</p>{% endif %}
-{% if party.customer %}<p class="notice">{% if language == 'bn' %}এই শাখায় ক্রেতার কাছে পাবেন{% else %}Customer due in branch{% endif %} · {{ receivable|floatformat:2 }} BDT</p><p>{% if language == 'bn' %}পুরো ব্যবসায় বাকির সীমা{% else %}Business credit limit{% endif %} · {{ party.credit_limit }} BDT</p>{% endif %}
-{% if 'store' in credit %}<p>{% if language == 'bn' %}সব শাখা মিলিয়ে ক্রেতার জমা টাকা{% else %}Store credit available across branches{% endif %} · {{ credit.store|floatformat:2 }} BDT</p>{% endif %}
-{% if 'supplier' in credit %}<p>{% if language == 'bn' %}সব শাখা মিলিয়ে সরবরাহকারীর কাছে জমা টাকা{% else %}Supplier credit available across branches{% endif %} · {{ credit.supplier|floatformat:2 }} BDT</p>{% endif %}
-<div class="scroll-table" tabindex="0"><table><thead><tr><th>{% if language == 'bn' %}তারিখ{% else %}Date{% endif %}</th><th>{% if language == 'bn' %}নথি{% else %}Document{% endif %}</th><th>{% if language == 'bn' %}ডেবিট{% else %}Debit{% endif %}</th><th>{% if language == 'bn' %}ক্রেডিট{% else %}Credit{% endif %}</th><th>BDT</th></tr></thead><tbody>
-{% for pair in entries %}<tr><td>{{ pair.document.date }}</td><td><a href="{% url 'trade-doc' ctx.business.pk ctx.branch.pk pair.document.pk %}">{{ pair.document }}</a></td><td>{{ pair.debit }}</td><td>{{ pair.credit }}</td><td>{{ pair.amount }}</td></tr>{% empty %}<tr><td colspan="5">{% if language == 'bn' %}এই শাখায় কোনো লেনদেন নেই।{% else %}No postings in this branch.{% endif %}</td></tr>{% endfor %}</tbody></table></div>{% endblock %}
+{% extends "base.html" %}{% block title %}{{ party.name }}{% endblock %}{% block content %}
+<a href="{% url 'trade' ctx.business.pk ctx.branch.pk %}?people=1">← {% if language == 'bn' %}ক্রেতা ও সরবরাহকারী{% else %}Customers & suppliers{% endif %}</a>
+<header class="pagehead"><div><small>{{ ctx.branch.name }}</small><h1>{{ party }}</h1></div>
+{% if edit %}<a class="btn" href="{% url 'trade-contact-edit' ctx.business.pk ctx.branch.pk party.pk %}?people=1">{% if language == 'bn' %}তথ্য বদলান{% else %}Edit contact{% endif %}</a>{% endif %}</header>
+{% if partial_scope %}<p class="notice">{% if language == 'bn' %}শুধু আপনার অনুমতি থাকা লেনদেন দেখানো হচ্ছে। হিসাব আংশিক হতে পারে।{% else %}Only transactions you can access are included. These balances may be partial.{% endif %}</p>{% endif %}
+<div class="party-balances">
+{% if party.customer %}<section><h2>{% if language == 'bn' %}এই শাখায় পাবেন{% else %}Customer due in branch{% endif %}</h2><strong class="person-in">৳ {{ receivable|floatformat:2 }}</strong>
+<p>{% if language == 'bn' %}পুরো ব্যবসায় বাকির সীমা{% else %}Business credit limit{% endif %} · ৳ {{ party.credit_limit|floatformat:2 }}</p>
+{% if 'store' in credit %}<p>{% if language == 'bn' %}সব শাখা মিলিয়ে ক্রেতার জমা টাকা{% else %}Store credit across branches{% endif %} · ৳ {{ credit.store|floatformat:2 }}</p>{% endif %}
+{% if sales and receivable > 0 %}<p>{% if language == 'bn' %}বিক্রির টাকা নিতে বাকি রসিদ খুলে ‘করণীয়’ বাছুন। শুধু আপনার অনুমতি থাকা রসিদ দেখা যাবে।{% else %}For sales, choose an unpaid invoice and open Options. Only receipts you can access are listed.{% endif %}</p>{% endif %}
+{% if sales %}<nav class="buy-tools"><a href="{% url 'pos' ctx.business.pk ctx.branch.pk %}?sales=1&amp;customer={{ party.pk }}">{% if language == 'bn' %}বিক্রির তালিকা{% else %}Sales history{% endif %}</a>
+{% if receivable > 0 %}<a href="{% url 'pos' ctx.business.pk ctx.branch.pk %}?sales=1&amp;customer={{ party.pk }}&amp;payment=unpaid">{% if language == 'bn' %}বাকি রসিদ{% else %}Unpaid sales{% endif %}</a>{% endif %}</nav>{% endif %}
+</section>{% endif %}
+{% if party.supplier %}<section><h2>{% if language == 'bn' %}সরবরাহকারীকে দেবেন{% else %}Supplier due{% endif %}</h2><strong class="person-out">৳ {{ due|floatformat:2 }}</strong>
+{% if 'supplier' in credit %}<p>{% if language == 'bn' %}সব শাখা মিলিয়ে সরবরাহকারীর কাছে জমা টাকা{% else %}Supplier credit across branches{% endif %} · ৳ {{ credit.supplier|floatformat:2 }}</p>{% endif %}
+<nav class="buy-tools"><a href="{% url 'trade' ctx.business.pk ctx.branch.pk %}?purchases=1&amp;supplier={{ party.pk }}">{% if language == 'bn' %}কেনাকাটার তালিকা{% else %}Purchase history{% endif %}</a>
+<a href="{% url 'trade' ctx.business.pk ctx.branch.pk %}?purchases=1&amp;kind=due&amp;supplier={{ party.pk }}">{% if pay and due > 0 %}{% if language == 'bn' %}বাকি বিল পরিশোধ করুন{% else %}Pay an unpaid bill{% endif %}{% else %}{% if language == 'bn' %}বাকি বিল{% else %}Unpaid bills{% endif %}{% endif %}</a></nav></section>{% endif %}</div>
+<h2>{% if language == 'bn' %}লেনদেনের ইতিহাস{% else %}Transaction history{% endif %}</h2>
+<p class="muted">{% if language == 'bn' %}ফিল্টার শুধু নিচের তালিকায় কাজ করে। ওপরের বাকি সব তারিখের হিসাব মিলিয়ে দেখানো হয়েছে।{% else %}Filters only change the entries below. Current balances above include all dates.{% endif %}</p>
+<form class="buy-filter" method="get"><label>{% if language == 'bn' %}নথি নম্বর{% else %}Document number{% endif %}<input type="number" name="number" min="1" value="{{ request.GET.number }}"></label>
+<label>{% if language == 'bn' %}শুরু{% else %}From{% endif %}<input type="date" name="start" value="{{ request.GET.start }}"></label>
+<label>{% if language == 'bn' %}শেষ{% else %}To{% endif %}<input type="date" name="end" value="{{ request.GET.end }}"></label>
+<button>{% if language == 'bn' %}খুঁজুন{% else %}Find entries{% endif %}</button><a href="{{ request.path }}">{% if language == 'bn' %}সব দেখুন{% else %}Clear filters{% endif %}</a></form>
+{% if entries == None %}<p role="alert">{% if language == 'bn' %}নথি নম্বর আর তারিখ মিলিয়ে নিন।{% else %}Check the document number and date range.{% endif %}</p>
+{% elif entries %}<small>{{ entries.start_index }}–{{ entries.end_index }} / {{ entries.paginator.count }}</small>
+<div class="scroll-table" tabindex="0"><table><thead><tr><th>{% if language == 'bn' %}নথি{% else %}Document{% endif %}</th><th>{% if language == 'bn' %}তারিখ{% else %}Date{% endif %}</th><th>{% if language == 'bn' %}ডেবিট{% else %}Debit{% endif %}</th><th>{% if language == 'bn' %}ক্রেডিট{% else %}Credit{% endif %}</th><th>BDT</th></tr></thead><tbody>
+{% for pair in entries %}<tr><td><a href="{% url 'trade-doc' ctx.business.pk ctx.branch.pk pair.document.pk %}">{% include "trading/kind.html" with kind=pair.document.operation %} #{{ pair.document.pk }}</a>
+{% if allocate and pair.document_id in openings %}<a href="{% url 'book-action' ctx.business.pk ctx.branch.pk 'book_collect' %}?source={{ pair.document.pk }}">{% if language == 'bn' %}আগের বাকি আদায়{% else %}Record opening due payment{% endif %}</a>{% endif %}</td>
+<td>{{ pair.document.date|date:"Y-m-d" }}</td><td>{{ pair.debit }}</td><td>{{ pair.credit }}</td><td>{{ pair.amount }}</td></tr>{% endfor %}</tbody></table></div>
+{% include 'trading/pages.html' with page=entries %}
+{% else %}<p class="empty">{% if language == 'bn' %}লেনদেন পাওয়া যায়নি। তারিখ দেখে নিন বা সব দেখুন।{% else %}No matching entries. Check dates or clear filters.{% endif %}</p>{% endif %}{% endblock %}

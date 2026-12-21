@@ -32,12 +32,23 @@ def station(request,business,branch):
     if request.GET.get("sales") == "1":
         from .history import history
         return render(request, "pos/history.html", history(request, ctx, receipts))
+    selected = None
+    if "collect" in request.GET:
+        if not policy(ctx.business).permits("pos", "write"):
+            raise PermissionDenied
+        key = request.GET["collect"]
+        if not key.isascii() or not key.isdigit() or len(key) > 19 or int(key) >= 2**63:
+            raise Http404
+        selected = get_object_or_404(receipts.select_related("document"), document_id=key, document__operation="sale")
+        selected.balance = outstanding(selected)
+        if selected.balance <= 0:
+            raise Http404
     shifts = own_shifts(ctx,request.user)
     active = shifts.filter(closed=None).first()
     drafts = SavedCart.objects.filter(
         Q(invoice__isnull=True) | Q(invoice__in=ctx.documents(Document.objects.all())),
         business=ctx.business, branch=ctx.branch, cashier=request.user)
-    return render(request,"pos/station.html",{"ctx":ctx,"shift":active,"expected":shift_cash(active) if active else None,
+    return render(request,"pos/station.html",{"ctx":ctx,"selected":selected,"shift":active,"expected":shift_cash(active) if active else None,
         "last":shifts.exclude(closed=None).order_by("-closed").first(), "setup":ctx.allows("pos.setup"),
         "rewards":policy(ctx.business).permits("rewards","write"),
         "can_print":ctx.allows("pos.print"), "discounts":ctx.allows("pos.discount"), "registers":Register.objects.filter(business=ctx.business,warehouse__in=ctx.locations()),

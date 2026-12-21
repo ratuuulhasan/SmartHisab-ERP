@@ -14,7 +14,7 @@ class SalesFilters(forms.Form):
     start = forms.DateField(required=False, input_formats=["%Y-%m-%d"])
     end = forms.DateField(required=False, input_formats=["%Y-%m-%d"])
     payment = forms.ChoiceField(required=False, choices=[
-        ("paid", "Paid"), ("partial", "Partial"), ("due", "Due"), ("returned", "Returned")
+        ("paid", "Paid"), ("partial", "Partial"), ("unpaid", "Outstanding"), ("due", "Due"), ("returned", "Returned")
     ])
     sort = forms.ChoiceField(required=False, choices=[("old", "Oldest"), ("new", "Newest")])
 
@@ -25,7 +25,7 @@ def history(request, ctx, receipts):
         "document__contact__name", "document__contact_id"
     ).values_list("document__contact_id", "document__contact__name").distinct()
     result = {
-        "ctx": ctx, "customers": customers, "can_print": ctx.allows("pos.print"),
+        "ctx": ctx, "customers": customers, "can_collect": policy(ctx.business).permits("pos", "write"), "can_print": ctx.allows("pos.print"),
         "can_return": ctx.allows("correct.request") and policy(ctx.business).permits("corrections", "write"),
     }
     filters = SalesFilters(request.GET)
@@ -60,6 +60,8 @@ def history(request, ctx, receipts):
     )
     if data["payment"] == "paid":
         sales = sales.filter(balance=0)
+    elif data["payment"] == "unpaid":
+        sales = sales.filter(balance__gt=0)
     elif data["payment"] == "partial":
         sales = sales.filter(balance__gt=0, balance__lt=F("document__total"))
     elif data["payment"] == "due":

@@ -16,6 +16,7 @@
 <label>{% if language == 'bn' %}শেষ{% else %}To{% endif %}<input type="date" name="end" value="{{ request.GET.end }}"></label>
 <label>{% if language == 'bn' %}অবস্থা{% else %}Status{% endif %}<select name="payment"><option value="">{% if language == 'bn' %}সব বিক্রি{% else %}All sales{% endif %}</option>
 <option value="paid"{% if request.GET.payment == "paid" %} selected{% endif %}>{% if language == 'bn' %}বাকি নেই{% else %}Settled{% endif %}</option>
+<option value="unpaid"{% if request.GET.payment == "unpaid" %} selected{% endif %}>{% if language == 'bn' %}বাকি আছে{% else %}Any amount due{% endif %}</option>
 <option value="partial"{% if request.GET.payment == "partial" %} selected{% endif %}>{% if language == 'bn' %}কিছু বাকি{% else %}Partly due{% endif %}</option>
 <option value="due"{% if request.GET.payment == "due" %} selected{% endif %}>{% if language == 'bn' %}পুরোটাই বাকি{% else %}Fully due{% endif %}</option>
 <option value="returned"{% if request.GET.payment == "returned" %} selected{% endif %}>{% if language == 'bn' %}ফেরত আছে{% else %}Has returns{% endif %}</option></select></label>
@@ -33,7 +34,8 @@
 {% if row.has_return %}<small>{% if language == 'bn' %}ফেরত আছে{% else %}Has returns{% endif %}</small>{% endif %}</div>
 <div><small>{% if language == 'bn' %}মোট বিক্রি{% else %}Original total{% endif %}</small><b>৳ {{ row.document.total|floatformat:2 }}</b></div>
 <div>{% if row.balance == 0 %}<span class="paid">{% if language == 'bn' %}বাকি নেই{% else %}Settled{% endif %}</span>{% else %}<small>{% if row.balance == row.document.total %}{% if language == 'bn' %}পুরোটাই বাকি{% else %}Fully due{% endif %}{% else %}{% if language == 'bn' %}কিছু বাকি{% else %}Partly due{% endif %}{% endif %}</small><strong class="owed">৳ {{ row.balance|floatformat:2 }}</strong>{% endif %}</div>
-{% if can_print or can_return %}<details><summary>{% if language == 'bn' %}করণীয়{% else %}Options{% endif %}</summary>
+{% if can_print or can_return or can_collect and row.balance > 0 %}<details><summary>{% if language == 'bn' %}করণীয়{% else %}Options{% endif %}</summary>
+{% if can_collect and row.balance > 0 %}<a href="?collect={{ row.document_id }}#collection">{% if language == 'bn' %}বাকি নিন{% else %}Receive payment{% endif %}</a>{% endif %}
 {% if can_print %}<a href="{% url 'pos-receipt' ctx.business.pk ctx.branch.pk row.document_id '80mm' %}">{% if language == 'bn' %}দেখুন ও প্রিন্ট করুন{% else %}View & print{% endif %}</a>
 <a href="{% url 'pos-receipt' ctx.business.pk ctx.branch.pk row.document_id 'a4' %}">{% if language == 'bn' %}A4 / PDF সেভ করুন{% else %}A4 / Save PDF{% endif %}</a>{% endif %}
 {% if can_return %}<a href="{% url 'correction-new' ctx.business.pk ctx.branch.pk 'sale_return' %}?invoice={{ row.document_id }}&amp;store={{ row.document.warehouse_id }}">{% if language == 'bn' %}ফেরতের আবেদন{% else %}Request return{% endif %}</a>{% endif %}

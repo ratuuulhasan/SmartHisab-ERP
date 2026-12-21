@@ -92,6 +92,12 @@ def action(request,business,branch,op):
         raise Http404
     ctx = services.scope(request.user,request.session,business,branch,op)
     form = form_for(ctx,op,request.POST if request.method=="POST" else None)
+    if op == "book_collect" and "source" in request.GET:
+        choices = [(pk, text) for pk, text in form.fields["source"].choices if str(pk) == request.GET["source"]]
+        if not choices:
+            raise Http404
+        form.fields["source"].choices = choices
+        form.initial["source"] = choices[0][0]
     if request.method=="POST":
         try:
             obj = services.command(request.user,request.session,business,branch,op,request.POST)

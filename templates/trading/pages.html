@@ -1,0 +1,3 @@
+<nav class="pagehead" aria-label="{% if language == 'bn' %}পাতা{% else %}Pages{% endif %}">
+{% if page.has_previous %}<a href="{% querystring page=page.previous_page_number %}">← {% if language == 'bn' %}আগের পাতা{% else %}Previous{% endif %}</a>{% endif %}
+{% if page.has_next %}<a href="{% querystring page=page.next_page_number %}">{% if language == 'bn' %}পরের পাতা{% else %}Next{% endif %} →</a>{% endif %}</nav>

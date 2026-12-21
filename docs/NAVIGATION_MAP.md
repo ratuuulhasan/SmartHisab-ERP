@@ -2,6 +2,7 @@
 
 - Public site → existing registration, login, recovery and searchable help. Keep private panels out of indexing.
 - Business home → select business then branch. Daily actions follow the signed-in membership. Search covers allowed destinations. Use native module search for records.
+- People → search name, select roles or outstanding balance → open account. Follow unpaid sales to Options → Receive payment. Supplier bills link to the scoped payment form. Eligible opening receivables use accounting allocation. History can be filtered by date or document.
 - Products → settings, editor, variant → SKU label or stock search. Stock → items, low stock or expiry → select a warehouse and search. Open an item code for movements. Transfer, count and adjustment requests use the corrections workflow.
 - Purchases → New order → Receive goods → Supplier bill → Pay supplier or request return. Filter by supplier, date, document number or type. Supplier ledger links to outstanding bills. Stock, people and all documents remain on the trade workspace.
 - Sell → Sales list (invoice search, current dues, authorized print and return request), POS, shift, receipts and collection. Buy → purchases and payments. Stock → catalogue, balances, corrections. People → contacts and ledgers. Money → posted expenses, income and account transfers. Reports → dashboard and financial statements. Advanced → accounting controls. Settings → business, warehouses and team. Help → guide and owner support.

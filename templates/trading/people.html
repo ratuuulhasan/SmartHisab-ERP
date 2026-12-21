@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% block title %}{% if language == 'bn' %}ক্রেতা ও সরবরাহকারী{% else %}Customers & suppliers{% endif %}{% endblock %}
+{% block content %}
+<div class="pagehead"><div><small>{{ ctx.branch.name }}</small><h1>{% if language == 'bn' %}ক্রেতা ও সরবরাহকারী{% else %}Customers & suppliers{% endif %}</h1>
+<p class="muted">{% if language == 'bn' %}নাম খুললে বিল, টাকা আদায় ও আগের লেনদেন দেখতে পাবেন।{% else %}Open a name to see payments, bills and past transactions.{% endif %}</p></div>
+{% if edit %}<nav class="buy-tools"><a class="btn" href="{% url 'trade-contact' ctx.business.pk ctx.branch.pk %}?people=1&amp;customer=1">+ {% if language == 'bn' %}ক্রেতা{% else %}Customer{% endif %}</a>
+<a href="{% url 'trade-contact' ctx.business.pk ctx.branch.pk %}?people=1&amp;supplier=1">+ {% if language == 'bn' %}সরবরাহকারী{% else %}Supplier{% endif %}</a></nav>{% endif %}</div>
+<nav class="buy-tools"><a href="?people=1">{% if language == 'bn' %}সবাই{% else %}All contacts{% endif %}</a><a href="?people=1&amp;balance=receive">{% if language == 'bn' %}যাঁদের কাছে পাবেন{% else %}Money to collect{% endif %}</a>
+<a href="?people=1&amp;balance=pay">{% if language == 'bn' %}যাঁদের দিতে হবে{% else %}Bills to pay{% endif %}</a></nav>
+<form class="buy-filter" method="get"><input type="hidden" name="people" value="1">
+<label>{% if language == 'bn' %}নাম দিয়ে খুঁজুন{% else %}Search by name{% endif %}<input name="q" type="search" maxlength="160" placeholder="{% if language == 'bn' %}নামের যেকোনো অংশ{% else %}Part of a name{% endif %}" value="{{ request.GET.q }}"></label>
+<label>{% if language == 'bn' %}পরিচিতির ধরন{% else %}Contact type{% endif %}<select name="role"><option value="">{% if language == 'bn' %}সবাই{% else %}Everyone{% endif %}</option>
+<option value="customer"{% if request.GET.role == 'customer' %} selected{% endif %}>{% if language == 'bn' %}ক্রেতা{% else %}Customers{% endif %}</option>
+<option value="supplier"{% if request.GET.role == 'supplier' %} selected{% endif %}>{% if language == 'bn' %}সরবরাহকারী{% else %}Suppliers{% endif %}</option>
+<option value="both"{% if request.GET.role == 'both' %} selected{% endif %}>{% if language == 'bn' %}দুটোই{% else %}Both roles{% endif %}</option></select></label>
+<label>{% if language == 'bn' %}বাকি{% else %}Balance{% endif %}<select name="balance"><option value="">{% if language == 'bn' %}সব{% else %}All{% endif %}</option>
+<option value="receive"{% if request.GET.balance == 'receive' %} selected{% endif %}>{% if language == 'bn' %}পাবেন{% else %}To collect{% endif %}</option>
+<option value="pay"{% if request.GET.balance == 'pay' %} selected{% endif %}>{% if language == 'bn' %}দেবেন{% else %}To pay{% endif %}</option>
+<option value="clear"{% if request.GET.balance == 'clear' %} selected{% endif %}>{% if language == 'bn' %}বাকি নেই{% else %}No dues{% endif %}</option></select></label>
+<button>{% if language == 'bn' %}খুঁজুন{% else %}Find contacts{% endif %}</button><a href="?people=1">{% if language == 'bn' %}সব দেখুন{% else %}Clear filters{% endif %}</a></form>
+<p>{% if partial_scope %}{% if language == 'bn' %}শুধু আপনার অনুমতি থাকা লেনদেন দেখানো হচ্ছে। বাকি টাকার হিসাব আংশিক হতে পারে।{% else %}Only transactions you can access are included. These balances may be partial.{% endif %}{% else %}{% if language == 'bn' %}পুরো ব্যবসার পরিচিতি এখানে আছে। বাকি শুধু এই শাখার।{% else %}Names cover the business. Dues are for this branch only.{% endif %}{% endif %}</p>
+{% if page == None %}<p role="alert">{% if language == 'bn' %}ফিল্টার ঠিক করে আবার চেষ্টা করুন।{% else %}Check the filters and try again.{% endif %}</p>
+{% elif page %}<small>{{ page.start_index }}–{{ page.end_index }} / {{ page.paginator.count }}</small>
+<div class="buy-list">{% for party in page %}<article class="buy-row person-row">
+<div><a href="{% url 'trade-ledger' ctx.business.pk ctx.branch.pk party.pk %}"><strong>{{ party.name }}</strong></a>
+<small>{% if party.customer %}{% if language == 'bn' %}ক্রেতা{% else %}Customer{% endif %}{% endif %}{% if party.supplier %}{% if party.customer %} · {% endif %}{% if language == 'bn' %}সরবরাহকারী{% else %}Supplier{% endif %}{% endif %}</small></div>
+<div>{% if party.customer %}<small>{% if language == 'bn' %}পাবেন{% else %}To collect{% endif %}</small><strong class="person-in">৳ {{ party.receivable|floatformat:2 }}</strong>{% endif %}</div>
+<div>{% if party.supplier %}<small>{% if language == 'bn' %}দেবেন{% else %}To pay{% endif %}</small><strong class="person-out">৳ {{ party.payable|floatformat:2 }}</strong>{% endif %}</div>
+<a href="{% url 'trade-ledger' ctx.business.pk ctx.branch.pk party.pk %}">{% if language == 'bn' %}হিসাব দেখুন{% else %}View account{% endif %} →</a>
+{% if edit %}<a href="{% url 'trade-contact-edit' ctx.business.pk ctx.branch.pk party.pk %}?people=1">{% if language == 'bn' %}সম্পাদনা{% else %}Edit{% endif %}</a>{% endif %}</article>{% endfor %}</div>
+{% include "trading/pages.html" %}
+{% else %}<p class="empty">{% if language == 'bn' %}কাউকে পাওয়া যায়নি। নামের কিছু অংশ লিখুন বা সব দেখুন।{% else %}No matching contacts. Try a shorter name or clear the filters.{% endif %}</p>{% endif %}
+{% endblock %}

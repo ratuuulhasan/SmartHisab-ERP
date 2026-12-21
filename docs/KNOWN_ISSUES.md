@@ -1,5 +1,7 @@
 # Open issues
 
+UI-15 · Accounting account names still follow stored ledger names. On partial warehouse grants visible balances may differ from branch totals. A POS cashier only sees their own eligible receipts, so authorized ledger and receipt totals can differ. Physical phones and high-volume directory query costs remain unverified.
+
 UI-14 · Catalogue covers use the existing private JPEG endpoint with lazy loading. No separate thumbnail service or POS image feed. Users with trade access alone retain SKU-based inventory access. Batch expiry needs enabled tracking. Real printers, low-end phones and production-scale inventory query costs remain unverified.
 
 UI-13 · There is no separate external supplier invoice number or file upload in this workflow. The supplier list is a selector, not a full-text search. Target hosting load, physical phone usability and the remaining mixed-language accounting labels need review.

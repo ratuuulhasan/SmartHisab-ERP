@@ -1,5 +1,7 @@
 # Engineering handover · Phase 22.10 · 2026-12-21
 
+UI-15 · Preview http://127.0.0.1:8003/app/ → choose business and branch → People. Existing trade entry with `?people=1`. Filter dues, select a contact, then open unpaid sales or supplier bills. History filters do not change current balances. No migrations. Restart Django with updated assets on authorized rollout. See [progress](../PROGRESS.md). Proposed UI-16 covers money workflows.
+
 UI-14 · Current preview http://127.0.0.1:8003/app/ → choose business and branch → Products or Stock. Trade query `?stock=items` also supports `low` and `expiry`. Existing warehouse and trace access applies. No migration. Restart Django and refresh static assets together on authorized rollout. See [progress](../PROGRESS.md). Proposed UI-15 covers people and dues.
 
 UI-13 · Preview http://127.0.0.1:8003/app/ → choose business and branch → Purchases. Existing trade route with `?purchases=1`. No migrations. Refresh static files and restart Django together on authorized rollout. See [verification](../PROGRESS.md). UI-14 proposed for stock and products.

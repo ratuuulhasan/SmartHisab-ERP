@@ -65,3 +65,13 @@ UI-14 · Initial PostgreSQL suite passed 45 tests in 58.90 s. Added unconfigured
 UI-14 · `python scripts/check_postgres.py --inventory-ui` passed 46 tests in 86.83 s. `python scripts/check_browser.py` passed 35 Chrome checkpoints, including bilingual catalogue, narrow product form, SKU label selection, barcode and QR decoding, warehouse search and movement history. Django startup, 92 template compiles, scoped bilingual requests and Node syntax passed.
 
 Updated catalogue presentation, scoped trading selectors, product and inventory templates, navigation, help, CSS and test scripts. Local demo refreshed at http://127.0.0.1:8003/app/. Anonymous app and platform requests reached login and warehouse API returned 403. No migration, live deployment or physical print claim. Stop before proposed UI-15 people and dues.
+
+## UI-15 · People and dues · locally verified
+
+Base 368689b. Add read-only directory and ledger navigation within trade.view, following branch_documents and existing warehouse access. Show receivables and payables separately from business-wide credit. Use existing POS cashier scope, supplier bills and authorized accounting forms. Preserve all posting, credit rules and migrations. Verify multi-role contacts, pagination, date filters, reversals, payments, scope denial and bilingual mobile workflows.
+
+UI-15 · 47 PostgreSQL tests passed in 54.02 s. Coverage includes dual balances, restricted locations, cashier ownership, duplicate payment replay, reversed supplier payment, credit validation, opening dues and cancellation. Chrome workflow in progress. Selected collection links keep the document ID read-only.
+
+UI-15 · `python scripts/check_postgres.py --people-ui` passed 47 tests in 54.02 s. The four directory tests passed again with additional assertions for creation and invoice selection in 20.44 s. `python scripts/check_browser.py` passed 36 Chrome checkpoints including bilingual directory, balance filters, statement and supplier bill navigation. Django startup, 94 template compiles, scoped requests and JS syntax passed.
+
+Updated trading selectors, existing POS and accounting form context, shell navigation, templates, help, shared styles, tests and continuity docs. Refreshed http://127.0.0.1:8003/app/. Anonymous workspace and platform went to login, warehouse API returned 403. No migration, live deployment or pilot approval. Stop before proposed UI-16 money workflows.

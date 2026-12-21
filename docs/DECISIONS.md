@@ -1,5 +1,7 @@
 # Decision record
 
+UI-15 · Use the existing business contact directory with separate branch receivable and payable totals. Respect branch_documents and warehouse grants. Display an explicit partial-scope notice. Ledger filters affect history only. Preserve the business-wide credit limit and owner-only credit information. Collection and bill links reuse existing posting services.
+
 UI-14 · A variant search selects matching products for low stock. Each product total still includes every size in its warehouse. A recorded zero balance triggers an alert without a threshold. Expiry requires enabled trace tracking, a positive remaining balance and a date up to 30 days ahead. Use the existing private catalogue image route and scoped label queryset.
 
 UI-13 · Present goods receipts and opening payables as supplier bills. Orders alone create no payable. Reuse existing document numbers, not external supplier references. Show the posted original amount and remaining payable separately. Preserve branch and warehouse scope, service validations and posting keys.

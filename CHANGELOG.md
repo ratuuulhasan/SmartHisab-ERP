@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-21 · UI-15
+
+Added the bilingual customer and supplier directory, separate outstanding balances, contact and credit editing links, filtered ledger pages and invoice-specific payment navigation. No migration or posting changes.
+
 ## 2026-12-21 · UI-14
 
 Updated bilingual product forms and settings, authorized images and per-SKU label selection. Added scoped stock search, low stock, expiry and movement links with existing transfer, adjustment and count workflows. No schema change.

@@ -20,7 +20,8 @@ from config.api_errors import error_response
 from apps.tenants.models import AccessEvent
 from . import services
 from .purchases import history, permissions
-from .models import Balance, Contact, Document, JournalTransfer, Movement
+from .people import directory, statement
+from .models import Balance, Contact, Document, Movement
 
 
 class ContactForm(forms.ModelForm):
@@ -82,11 +83,15 @@ def contact(request, business, branch, pk=None):
     if request.method == "POST":
         form, saved = save_contact(request, business, branch, pk)
         if saved:
+            if request.GET.get("people") == "1":
+                return redirect("trade-ledger", business, branch, form.instance.pk)
             return redirect("trade", business, branch)
     else:
         form = ContactForm(ctx, instance=get_object_or_404(Contact, business=ctx.business, pk=pk) if pk else None)
         if not pk and request.GET.get("supplier") == "1":
             form.initial.update(supplier=True, customer=False)
+        elif not pk and request.GET.get("customer") == "1":
+            form.initial.update(customer=True, supplier=False)
     return render(request, "trading/contact.html", {"form": form,"ctx":ctx})
 
 
@@ -102,6 +107,8 @@ def workspace(request, business, branch):
         from .inventory import stock_context
         return render(request, "trading/inventory.html", stock_context(request, ctx))
     docs = branch_documents(ctx)
+    if request.GET.get("people") == "1":
+        return render(request, "trading/people.html", directory(request, ctx, docs))
     if request.GET.get("purchases") == "1":
         return render(request, "trading/purchases.html", history(request, ctx, docs))
     access = permissions(ctx)
@@ -117,20 +124,14 @@ def ledger(request, business, branch, pk):
     from apps.subscriptions.policy import policy
     ctx = services.scope(request.user, request.session, business, branch)
     party = get_object_or_404(Contact, business=ctx.business, pk=pk)
-    entries = JournalTransfer.objects.filter(document__in=branch_documents(ctx), document__contact=party)
-    entries = entries.select_related("document","debit","credit").order_by("document__date","pk")
-    supplier_due = sum((p.amount if p.credit.name == "Payables" else -p.amount)
-                       for p in entries if "Payables" in (p.debit.name, p.credit.name))
-    receivable = sum((p.amount if p.debit.name == "Receivables" else -p.amount)
-                     for p in entries if "Receivables" in (p.debit.name, p.credit.name))
+    data = statement(request, ctx, party, branch_documents(ctx))
     credit = {}
     if ctx.owner and policy(ctx.business).permits("corrections"):
         if party.customer:
             credit["store"] = -services.contact_debit_balance(party,"Store credit")
         if party.supplier:
             credit["supplier"] = services.contact_debit_balance(party,"Supplier credit")
-    return render(request, "trading/ledger.html", {"ctx":ctx,"party":party,"entries":entries,"due":supplier_due,
-                                                    "receivable":receivable,"credit":credit})
+    return render(request, "trading/ledger.html", {"party": party, "credit": credit, **data})
 
 
 @login_required

@@ -19,6 +19,8 @@ Status describes scope of the interface. Working denotes existing automated evid
 
 ## Redesign evidence and exclusions
 
+UI-15 · Locally verified scoped people directory, separate customer and supplier balances, contact creation and credit editing, filtered ledger and authorized payment navigation. Physical operator acceptance pending.
+
 UI-14 · Local coverage of product setup, variation and label paths, warehouse stock, stock history, product limits and trace expiry. Uses existing corrections forms for transfers, counts and adjustments. Physical print acceptance remains pending.
 
 UI-13 · Locally verified purchase history, partial receipts with freight, supplier payments and remaining dues, supplier ledger navigation and purchase return selection. External invoice capture remains outside this UI.
