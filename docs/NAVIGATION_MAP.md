@@ -2,7 +2,7 @@
 
 - Public site → existing registration, login, recovery and searchable help. Keep private panels out of indexing.
 - Business home → select business then branch. Daily actions follow the signed-in membership. Search covers allowed destinations. Use native module search for records.
-- Sell → POS, shift, receipts and collection. Buy → purchases and payments. Stock → catalogue, balances, corrections. People → contacts and ledgers. Money → posted expenses, income and account transfers. Reports → dashboard and financial statements. Advanced → accounting controls. Settings → business, warehouses and team. Help → guide and owner support.
+- Sell → Sales list (invoice search, current dues, authorized print and return request), POS, shift, receipts and collection. Buy → purchases and payments. Stock → catalogue, balances, corrections. People → contacts and ledgers. Money → posted expenses, income and account transfers. Reports → dashboard and financial statements. Advanced → accounting controls. Settings → business, warehouses and team. Help → guide and owner support.
 - Preserve additional entitled CRM, operations, industry and integration entry points. No job title grants rights.
 - Platform → overview, businesses, packages, payment review, analytics, support, site content, sales and audit. No tenant tools in the operator menu. Django admin remains separate.
 

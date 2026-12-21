@@ -26,14 +26,17 @@ from .services import outstanding, own_shifts, post, scope, shift_cash, snapshot
 @login_required
 def station(request,business,branch):
     ctx = scope(request.user,request.session,business,branch)
+    receipts = Receipt.objects.filter(business=ctx.business, document__in=ctx.documents(Document.objects.all()))
+    if not ctx.owner:
+        receipts = receipts.filter(document__actor=request.user)
+    if request.GET.get("sales") == "1":
+        from .history import history
+        return render(request, "pos/history.html", history(request, ctx, receipts))
     shifts = own_shifts(ctx,request.user)
     active = shifts.filter(closed=None).first()
     drafts = SavedCart.objects.filter(
         Q(invoice__isnull=True) | Q(invoice__in=ctx.documents(Document.objects.all())),
         business=ctx.business, branch=ctx.branch, cashier=request.user)
-    receipts = Receipt.objects.filter(business=ctx.business,document__in=ctx.documents(Document.objects.all()))
-    if not ctx.owner:
-        receipts = receipts.filter(document__actor=request.user)
     return render(request,"pos/station.html",{"ctx":ctx,"shift":active,"expected":shift_cash(active) if active else None,
         "last":shifts.exclude(closed=None).order_by("-closed").first(), "setup":ctx.allows("pos.setup"),
         "rewards":policy(ctx.business).permits("rewards","write"),

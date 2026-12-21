@@ -39,3 +39,11 @@ POS controls and help implemented. Django startup, 87 template compiles, bilingu
 Post-change PostgreSQL --report-checks passed 56 in 91.07 s. Chrome passed 16 checkpoints then waited for the new close-shift confirmation and timed out after 240 s. Added explicit Chrome cancellation and acceptance handling. Port 8000 has active connections, so the updated loopback preview runs at http://127.0.0.1:8002/app/ with the existing local configuration. Anonymous guards verified.
 
 Final scripts/check_browser.py returned 31 Chrome PASS messages. Verified shift-close cancellation and acceptance, held sale, split tender, 58 mm, 80 mm and A4 PDF dimensions. JS syntax and Django template checks clean. Changes in station, POS labels, CSS, JS, guide, browser test and continuity docs. Physical printer and cashier acceptance pending. UI-12 proposed for sales list and receipts.
+
+## UI-12 · Sales list · locally verified
+
+Base 8c83c6b. Reuse the scoped station via ?sales=1. Add read-only page context for invoice number, date, customer, payment, ordering and pagination. Use existing pos.sell and subscription checks, cashier ownership, warehouse filters, pos.print for invoice access and correct.request plus corrections write entitlement for return navigation. No new grant, model, URL, migration, posting service or bulk export. Verify current balances against outstanding(), receipt sizes and scoped returns, cross-user denial, empty and bilingual mobile states.
+
+UI-12 · `python scripts/check_postgres.py --report-checks` passed 58 tests in 126.06 s. `python scripts/check_browser.py` passed 32 Chrome checkpoints, including the English and Bangla sales list at 320, 390, 768 and 1366 px, filters, reset and selected return invoice. Django check, 88 templates, bilingual scoped GETs and Node syntax passed. No migration or deployment.
+
+Changed POS station context, history selector, navigation, sales and receipt templates, return form preselection, CSS, guide, tests and docs. Individual PDF via existing print only. Volume profiling and physical device checks remain. Local preview http://127.0.0.1:8003/app/ because 8002 was busy. UI-13 proposed for purchases.

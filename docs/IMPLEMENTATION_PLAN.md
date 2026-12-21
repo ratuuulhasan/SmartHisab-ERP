@@ -31,6 +31,7 @@ Each numbered pass ran Django check, loader compilation, guest guards and both l
 
 - Cross-module search needs a paginated server selector per entity, audited branch and warehouse filters, entitlement checks on each result and tests for revoked grants. No schema change expected unless search indexes are approved.
 - UI-10 implemented owner-set limits per product and warehouse across variants, with no backfill. The overview ranks five items by quantity after returns and lists recent postings. See [verification](../PROGRESS.md). Search, thumbnails and payment changes remain separate.
+- UI-12 adds a paginated read-only sales view within POS. Reuse the station scope, render original snapshot and current dues separately and leave settlement and posting services unchanged. See [progress](../PROGRESS.md).
 - UI-11 continues the supplied Phase 4 sales experience with the POS station, language labels, help, CSS, JS and Chrome exercises. Preserve original tender fields and request bodies. Next proposed work is the sales list and receipt navigation.
 - POS thumbnails require a private authorized derivative and item response field. Additional mobile tenders need account mapping, clearing, reconciliation and provider verification before settlement. No changes to tender storage.
 - A new logo step, industry defaults or practice sale needs new protected settings or an isolated demo handoff. Preserve progress and migration compatibility. Offline sales, AI, voice and supplier suggestions remain separate reviews for privacy, conflict resolution and replay safety.

@@ -19,6 +19,8 @@ Status describes scope of the interface. Working denotes existing automated evid
 
 ## Redesign evidence and exclusions
 
+UI-12 · Sales list locally verified for owner and cashier scopes, date and payment filters, snapshot invoice amount, current outstanding, return requests and existing individual print/PDF controls. No standalone bulk sales export.
+
 UI-11 · POS controls use existing lookup, draft, quote, payment and receipt paths. Product photography and individual mobile payment methods remain outside the current POS response and tender contract.
 
 - **Existing and working** in local tests — dashboard API sales, purchases, non-product expenses, net profit, previous-day values, customer and supplier balances, closing stock, posted Cash when present, activity and chart periods. Cash is the ledger balance through today, never a physical drawer count. No substitution when unavailable. Authorized overview requests use the existing report URL and v1 report prefix. UI-10 consolidates the overview response. Refresh after concurrent posting.

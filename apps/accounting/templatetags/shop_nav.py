@@ -47,6 +47,9 @@ def shop_menu(context):
             if terms.permits("pos") and ctx.allows("pos.sell"):
                 menu["pos"] = reverse("pos", args=pair)
                 add("cart", ("Sell", "বিক্রি"), ("Open the register and sell", "ক্যাশ খুলে বিক্রি করুন"), menu["pos"])
+                add("invoice", ("Sales list", "বিক্রির তালিকা"), ("Find invoices and check dues", "রসিদ খুঁজুন ও বাকি দেখুন"), menu["pos"] + "?sales=1")
+                if request.path == menu["pos"] and request.GET.get("sales") == "1":
+                    links[-2]["active"], links[-1]["active"] = False, True
             if trade:
                 stock = reverse("trade", args=pair)
                 add("bag", ("Purchases", "কেনাকাটা"), ("Receive stock or pay suppliers", "মাল নিন বা সরবরাহকারীকে টাকা দিন"), stock)
@@ -79,7 +82,7 @@ def shop_menu(context):
     # still use the flat list, so all three surfaces share the same scope.
     sections = [
         (("", ""), ("home",)),
-        (("Daily work", "প্রতিদিনের কাজ"), ("cart", "bag", "tag", "box", "people", "undo")),
+        (("Daily work", "প্রতিদিনের কাজ"), ("cart", "invoice", "bag", "tag", "box", "people", "undo")),
         (("Finances", "টাকার হিসাব"), ("wallet", "chart")),
         (("Manage", "পরিচালনা"), ("card", "settings")),
     ]

@@ -1,5 +1,7 @@
 # Decision record
 
+UI-12 · Use the existing station with `?sales=1`. Sales exclude collections. Preserve the original invoice total. Current due deducts active collections and return allocations. A return flag is independent of the balance. Settled means zero outstanding, including returns. Use only the existing authorized receipt output.
+
 UI-11 · The supplied brief lists POS after the dashboard. Use that ordering for this increment. Quick payment actions only populate existing payment fields. F4 moves focus to cash. No shortcut posts a sale. The server still supplies the quote and validates the completed transaction.
 
 UI-10 · Owner decisions on 21 December 2026. Combine sizes for each product within a warehouse. Persist its optional minimum in trading.0007. Show tracked positive balances already expired or expiring within 30 days. Rank using net quantity. Only show percentage changes from positive baselines.

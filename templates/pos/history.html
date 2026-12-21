@@ -1,0 +1,47 @@
+{% extends "base.html" %}{% load static pos_labels %}
+{% block title %}{% if language == 'bn' %}বিক্রির তালিকা{% else %}Sales list{% endif %}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'pos.css' %}">
+<div class="sales-log">
+<header class="pagehead"><div><small class="muted">{{ ctx.branch.name }} · {% if language == 'bn' %}বিক্রি{% else %}Sales{% endif %}</small>
+<h1>{% if language == 'bn' %}বিক্রির তালিকা{% else %}Sales list{% endif %}</h1>
+<p>{% if language == 'bn' %}রসিদ খুঁজে এখন কত বাকি আছে দেখুন। বাকি আদায়ের রসিদ বিক্রির স্ক্রিনে পাবেন।{% else %}Find an invoice and check what is still owed. Collections are listed separately in POS receipts.{% endif %}</p></div>
+<a class="btn" href="{{ request.path }}">+ {% if language == 'bn' %}বিক্রি করুন{% else %}New sale{% endif %}</a></header>
+<form class="sales-filter" method="get">
+<input type="hidden" name="sales" value="1">
+<label>{% if language == 'bn' %}রসিদ নম্বর{% else %}Invoice number{% endif %}<input name="invoice" type="search" maxlength="48" placeholder="{% if language == 'bn' %}পুরো নম্বর বা কিছু অংশ{% else %}Full number or part{% endif %}" value="{{ request.GET.invoice }}"></label>
+<label>{% if language == 'bn' %}ক্রেতা{% else %}Customer{% endif %}<select name="customer"><option value="">{% if language == 'bn' %}সব ক্রেতা{% else %}All customers{% endif %}</option><option value="0"{% if request.GET.customer == "0" %} selected{% endif %}>{{ "Walk-in"|pos_label }}</option>
+{% for id,name in customers %}<option value="{{ id }}"{% if request.GET.customer == id|stringformat:"s" %} selected{% endif %}>{{ name }} · #{{ id }}</option>{% endfor %}</select></label>
+<label>{% if language == 'bn' %}শুরু{% else %}From{% endif %}<input type="date" name="start" value="{{ request.GET.start }}"></label>
+<label>{% if language == 'bn' %}শেষ{% else %}To{% endif %}<input type="date" name="end" value="{{ request.GET.end }}"></label>
+<label>{% if language == 'bn' %}অবস্থা{% else %}Status{% endif %}<select name="payment"><option value="">{% if language == 'bn' %}সব বিক্রি{% else %}All sales{% endif %}</option>
+<option value="paid"{% if request.GET.payment == "paid" %} selected{% endif %}>{% if language == 'bn' %}বাকি নেই{% else %}Settled{% endif %}</option>
+<option value="partial"{% if request.GET.payment == "partial" %} selected{% endif %}>{% if language == 'bn' %}কিছু বাকি{% else %}Partly due{% endif %}</option>
+<option value="due"{% if request.GET.payment == "due" %} selected{% endif %}>{% if language == 'bn' %}পুরোটাই বাকি{% else %}Fully due{% endif %}</option>
+<option value="returned"{% if request.GET.payment == "returned" %} selected{% endif %}>{% if language == 'bn' %}ফেরত আছে{% else %}Has returns{% endif %}</option></select></label>
+<label>{% if language == 'bn' %}সাজান{% else %}Order{% endif %}<select name="sort"><option value="new">{% if language == 'bn' %}নতুন আগে{% else %}Newest first{% endif %}</option><option value="old"{% if request.GET.sort == "old" %} selected{% endif %}>{% if language == 'bn' %}পুরোনো আগে{% else %}Oldest first{% endif %}</option></select></label>
+<button>{% if language == 'bn' %}বিক্রি খুঁজুন{% else %}Find sales{% endif %}</button><a href="?sales=1">{% if language == 'bn' %}সব দেখুন{% else %}Clear filters{% endif %}</a>
+</form>
+{% if invoices == None %}<p role="alert">{% if language == 'bn' %}ফিল্টারগুলো দেখুন। শুরুর তারিখ শেষ তারিখের পরে হতে পারবে না।{% else %}Check the filters. The start date must come before or on the end date.{% endif %}</p>
+{% elif invoices %}
+<div class="pagehead"><strong>{% if language == 'bn' %}রসিদ{% else %}Invoices{% endif %} · {{ invoices.start_index }}–{{ invoices.end_index }} / {{ invoices.paginator.count }}</strong>
+<small class="muted">{% if language == 'bn' %}বিক্রির সময়ের মোট ও বর্তমান বাকি টাকায়{% else %}Original sale total and current due in BDT{% endif %}</small></div>
+<div class="invoice-list">
+{% for row in invoices %}<article class="invoice-row">
+<div><strong>{{ row.number }}</strong><small>{{ row.document.date|date:"Y-m-d" }} · #{{ row.document_id }}</small></div>
+<div>{% if row.snapshot.customer %}{{ row.snapshot.customer }}{% else %}{{ "Walk-in"|pos_label }}{% endif %}
+{% if row.has_return %}<small>{% if language == 'bn' %}ফেরত আছে{% else %}Has returns{% endif %}</small>{% endif %}</div>
+<div><small>{% if language == 'bn' %}মোট বিক্রি{% else %}Original total{% endif %}</small><b>৳ {{ row.document.total|floatformat:2 }}</b></div>
+<div>{% if row.balance == 0 %}<span class="paid">{% if language == 'bn' %}বাকি নেই{% else %}Settled{% endif %}</span>{% else %}<small>{% if row.balance == row.document.total %}{% if language == 'bn' %}পুরোটাই বাকি{% else %}Fully due{% endif %}{% else %}{% if language == 'bn' %}কিছু বাকি{% else %}Partly due{% endif %}{% endif %}</small><strong class="owed">৳ {{ row.balance|floatformat:2 }}</strong>{% endif %}</div>
+{% if can_print or can_return %}<details><summary>{% if language == 'bn' %}করণীয়{% else %}Options{% endif %}</summary>
+{% if can_print %}<a href="{% url 'pos-receipt' ctx.business.pk ctx.branch.pk row.document_id '80mm' %}">{% if language == 'bn' %}দেখুন ও প্রিন্ট করুন{% else %}View & print{% endif %}</a>
+<a href="{% url 'pos-receipt' ctx.business.pk ctx.branch.pk row.document_id 'a4' %}">{% if language == 'bn' %}A4 / PDF সেভ করুন{% else %}A4 / Save PDF{% endif %}</a>{% endif %}
+{% if can_return %}<a href="{% url 'correction-new' ctx.business.pk ctx.branch.pk 'sale_return' %}?invoice={{ row.document_id }}&amp;store={{ row.document.warehouse_id }}">{% if language == 'bn' %}ফেরতের আবেদন{% else %}Request return{% endif %}</a>{% endif %}
+</details>{% endif %}
+</article>{% endfor %}</div>
+<nav class="pagehead" aria-label="{% if language == 'bn' %}বিক্রির পাতা{% else %}Sales pages{% endif %}">
+{% if invoices.has_previous %}<a href="{% querystring page=invoices.previous_page_number %}">← {% if language == 'bn' %}আগের পাতা{% else %}Previous{% endif %}</a>{% endif %}
+{% if invoices.has_next %}<a href="{% querystring page=invoices.next_page_number %}">{% if language == 'bn' %}পরের পাতা{% else %}Next{% endif %} →</a>{% endif %}</nav>
+{% else %}<div class="empty"><svg class="ico" aria-hidden="true"><use href="#ic-invoice"/></svg>
+<p>{% if language == 'bn' %}কোনো বিক্রি পাওয়া যায়নি। সব দেখুন অথবা নতুন বিক্রি শুরু করুন।{% else %}No matching sales. Clear filters or start a new sale.{% endif %}</p><a href="?sales=1">{% if language == 'bn' %}সব দেখুন{% else %}Clear filters{% endif %}</a></div>{% endif %}
+</div>{% endblock %}

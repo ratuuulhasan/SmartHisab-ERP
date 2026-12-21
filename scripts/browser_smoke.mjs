@@ -395,6 +395,24 @@ try {
         assert.ok(Math.abs(width - ({'58mm':58,'80mm':80,a4:210})[paper]) < 1, paper + ' width ' + width);
         assert.ok(Math.abs(height - (paper === 'a4' ? 297 : 200)) < 1, paper + ' height ' + height);
     }
+    await evaluate("document.querySelector('.print-controls a[href*=sales]').click()");
+    await waitFor("document.querySelector('.invoice-row .paid')");
+    await evaluate("document.querySelector('.invoice-row summary').click()");
+    await inspectRetail('Sales list');
+    await evaluate("document.querySelector('#language').value='bn';document.querySelector('#language').form.requestSubmit()");
+    await waitFor("document.querySelector('.invoice-row .paid')?.textContent.includes('বাকি নেই')");
+    await inspectRetail('Bangla sales list');
+    await evaluate("document.querySelector('#language').value='en';document.querySelector('#language').form.requestSubmit()");
+    await waitFor("document.querySelector('.invoice-row .paid')?.textContent.includes('Settled')");
+    await evaluate("document.querySelector('.sales-filter [name=payment]').value='due';document.querySelector('.sales-filter').requestSubmit()");
+    await waitFor("document.querySelector('.sales-log .empty')");
+    await evaluate("document.querySelector('.sales-filter a').click()");
+    await waitFor("document.querySelector('.invoice-row .paid')");
+    const docId = receiptUrl.split('/invoice/')[1].split('/')[0];
+    await evaluate("document.querySelector('.invoice-row a[href*=sale_return]').click()");
+    await waitFor("document.querySelector('select[name=source]')");
+    assert.equal(await evaluate("document.querySelector('select[name=source]').value"),docId);
+    console.log('PASS Chrome bilingual sales list, paid filter exclusion, reset, mobile widths and selected return invoice');
     await command('Page.navigate', {url:pos},sessionId);
     await waitFor("Boolean(document.querySelector('form[data-action=close]'))");
     await command('Page.enable', {}, sessionId);

@@ -103,3 +103,28 @@
     .pos-jump a {min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:auto;padding:6px;font-size:.91rem}
     #station .shelf,#basket {padding:10px}
 }
+
+
+.sales-filter,.invoice-row {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));
+    align-items:end; gap:14px; padding:18px;
+}
+.sales-filter,.invoice-list {background:var(--paper);border:1px solid var(--line);border-radius:16px;margin:16px 0}
+.sales-filter label,.invoice-row small {display:block}
+.sales-filter :is(input,select) {width:100%;min-width:0;margin-top:5px}
+.sales-filter a,.invoice-row a {display:flex;align-items:center;min-height:44px}
+.invoice-row {grid-template-columns:1.2fr 1.4fr 1fr 1fr 1fr;align-items:center;overflow-wrap:anywhere}
+.invoice-row + .invoice-row {border-top:1px solid var(--line)}
+.invoice-row small {color:var(--muted)}
+.invoice-row .paid {background:var(--mint);color:var(--green);display:inline-block;border-radius:16px;font-weight:650;padding:4px 10px}
+.invoice-row .owed {color:var(--red)}
+.invoice-row summary {color:var(--red);min-height:44px}
+.invoice-row details[open] {background:var(--wash);padding:8px;border-radius:10px}
+@media(max-width:1050px){
+    .invoice-row {grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+    .invoice-row details {grid-column:1/-1}
+    .invoice-row details a {display:inline-flex;margin-inline-end:14px}
+}
+@media(max-width:440px){
+    .sales-filter,.invoice-row {gap:10px;padding:12px}
+}

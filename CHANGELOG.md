@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-21 · UI-12
+
+Added scoped bilingual sales history with invoice search, date and customer filters, balance status, pagination, reprint links and selection of the original invoice on return requests. No migration.
+
 ## 2026-12-21 · UI-11
 
 Updated bilingual POS product selection, cart quantity controls, split payment guidance, F2/F4 navigation and shift-close confirmation. Added cashier help and Chrome coverage. No schema or payment provider changes.

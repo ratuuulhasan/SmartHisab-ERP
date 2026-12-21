@@ -1,5 +1,7 @@
 # Open issues
 
+UI-12 · No authorized bulk CSV/XLSX sales-list export contract. Only individual receipt print and Save PDF are offered with pos.print. Check the customer selector and filtered totals at production volume. The return editor still requires separate full localization.
+
 UI-11 · Product lookup supplies text variants and prices without authorized thumbnails. Cash, recorded bank/card, existing store credit and authorized dues remain available. Separate bKash and Nagad tenders need settlement and reconciliation contracts. Physical scanners, printers, budget Android devices and cashier acceptance remain unverified.
 
 UI-10 · Target hosting load and physical phone usability remain unverified. Stock warnings require a balance or saved limit. They do not detect a missing size within a stocked product. Quantity leaders compare base units across products, independent of revenue. Port 8001 may still run older code.
