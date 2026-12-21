@@ -19,6 +19,8 @@ Status describes scope of the interface. Working denotes existing automated evid
 
 ## Redesign evidence and exclusions
 
+UI-16 · Locally verified money workspace for cash and bank, filtered transaction history, expense and income entry, transfers and manual bank matching. No automated bank feeds or real transfers.
+
 UI-15 · Locally verified scoped people directory, separate customer and supplier balances, contact creation and credit editing, filtered ledger and authorized payment navigation. Physical operator acceptance pending.
 
 UI-14 · Local coverage of product setup, variation and label paths, warehouse stock, stock history, product limits and trace expiry. Uses existing corrections forms for transfers, counts and adjustments. Physical print acceptance remains pending.

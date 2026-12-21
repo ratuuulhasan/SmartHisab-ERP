@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-21 · UI-16
+
+Added a bilingual money workspace with posted cash and bank balances, movement filters, guided income, expense and transfer entry, and statement matching instructions. Kept existing posting, reconciliation and export routes. No migration.
+
 ## 2026-12-21 · UI-15
 
 Added the bilingual customer and supplier directory, separate outstanding balances, contact and credit editing links, filtered ledger pages and invoice-specific payment navigation. No migration or posting changes.

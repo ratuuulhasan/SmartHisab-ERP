@@ -1,5 +1,7 @@
 # UI acceptance checks
 
+UI-16 · `python scripts/check_postgres.py --money-ui` passed 46 tests in 47.54 s including balances, reversals, transfer replay, bank reconciliation and access controls. `python scripts/check_browser.py` passed 37 Chrome checkpoints including money filters, Bangla transfer direction and bank matching form. Django startup, 96 template compiles, scoped requests and JS syntax passed. Responsive widths 320, 390, 768 and 1366 px. Real statement and cash verification remain manual.
+
 UI-15 · `python scripts/check_postgres.py --people-ui` passed 47 tests in 54.02 s. The four directory tests passed again with additional assertions for creation and invoice selection in 20.44 s. `python scripts/check_browser.py` passed 36 Chrome checkpoints including bilingual directory, balance filters, statement and supplier bill navigation. Django startup, 94 template compiles, scoped requests and JS syntax passed. Chrome widths 320, 390, 768 and 1366 px. Duplicate collection and warehouse limits verified on PostgreSQL.
 
 UI-14 · `python scripts/check_postgres.py --inventory-ui` passed 46 tests in 86.83 s. `python scripts/check_browser.py` passed 35 Chrome checkpoints, including bilingual catalogue, narrow product form, SKU label selection, barcode and QR decoding, warehouse search and movement history. Django startup, 92 template compiles, scoped bilingual requests and Node syntax passed. Browser widths were 320, 390, 768 and 1366 px. Physical devices and printer output remain manual.

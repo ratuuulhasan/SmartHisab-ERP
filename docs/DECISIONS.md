@@ -1,5 +1,7 @@
 # Decision record
 
+UI-16 · Use the existing cash report with `?money=1` for full-branch, posted cash and bank history. Display each cash/bank journal pair once. An internal transfer appears under either account but does not count as external inflow or outflow. Current book balances include postings through today independently of history filters. Preserve the unmodified cash flow report route.
+
 UI-15 · Use the existing business contact directory with separate branch receivable and payable totals. Respect branch_documents and warehouse grants. Display an explicit partial-scope notice. Ledger filters affect history only. Preserve the business-wide credit limit and owner-only credit information. Collection and bill links reuse existing posting services.
 
 UI-14 · A variant search selects matching products for low stock. Each product total still includes every size in its warehouse. A recorded zero balance triggers an alert without a threshold. Expiry requires enabled trace tracking, a positive remaining balance and a date up to 30 days ahead. Use the existing private catalogue image route and scoped label queryset.

@@ -67,7 +67,9 @@ def shop_menu(context):
                 add("chart", ("Reports", "রিপোর্ট"), ("Compare sales and purchases", "বিক্রি ও কেনাকাটা মিলিয়ে দেখুন"), menu["dashboard"])
                 full = ctx.full_branch()
                 if full:
-                    add("wallet", ("Money", "টাকার হিসাব"), ("See cash flow and expenses", "আয় ও খরচ দেখুন"), reverse("books", args=(*pair, "cash")))
+                    menu["money"] = reverse("books", args=(*pair, "cash")) + "?money=1"
+                    add("wallet", ("Money", "টাকার হিসাব"), ("See cash flow and expenses", "আয় ও খরচ দেখুন"), menu["money"])
+                    links[-1]["active"] = request.path == menu["money"].split("?")[0] and request.GET.get("money") == "1"
                     menu["money_write"] = terms.permits("accounting", "write") and not getattr(context.get("branding"), "maintenance", False)
                     if ctx.owner and all(terms.permits(name) for name in ("catalogue", "warehouse", "purchasing")):
                         menu["limits"] = reverse("stock-alerts", args=pair)
@@ -102,6 +104,9 @@ def shop_menu(context):
 
 # Retain the original report name alongside these everyday labels.
 CAPTIONS = {
+    "Record expense": ("Record expense", "খরচ লিখুন"),
+    "Record other income": ("Record other income", "অন্যান্য আয় লিখুন"),
+    "Transfer between cash and bank": ("Record a cash or bank transfer", "ক্যাশ ও ব্যাংকের মধ্যে স্থানান্তর লিখুন"),
     "Trial balance": ("Account totals check", "হিসাবের দুই পাশ মিলিয়ে দেখুন"),
     "Profit and loss": ("Profit report", "লাভ কত হলো"),
     "Balance sheet": ("What you own and owe", "কী আছে, কত দেনা"),

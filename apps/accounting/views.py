@@ -19,7 +19,7 @@ from rest_framework.renderers import JSONRenderer
 from apps.trading.models import Contact
 from apps.trading.services import KeyConflict
 from config.api_errors import error_response
-from . import services, overview
+from . import services, overview, money
 from .chart import chart
 from .forms import LABELS, date_field, form_for
 from .models import Period
@@ -92,6 +92,9 @@ def action(request,business,branch,op):
         raise Http404
     ctx = services.scope(request.user,request.session,business,branch,op)
     form = form_for(ctx,op,request.POST if request.method=="POST" else None)
+    guidance = money.guide(ctx, op, form)
+    if op == "account" and request.GET.get("category") in ("expense", "income"):
+        form.initial.update(kind=request.GET["category"], flow="operating")
     if op == "book_collect" and "source" in request.GET:
         choices = [(pk, text) for pk, text in form.fields["source"].choices if str(pk) == request.GET["source"]]
         if not choices:
@@ -107,7 +110,7 @@ def action(request,business,branch,op):
             from django.urls import reverse
             return redirect(reverse("books",args=[business,branch,"bank" if op=="reconcile" else "ledger"])+f"?saved={obj.pk}")
     return render(request,"accounting/form.html",{"ctx":ctx,"title":LABELS[op],"form":form,
-        "confirm_final":op in {"lock","close","reconcile"}})
+        **guidance, "confirm_final":op in {"lock","close","reconcile"}})
 
 
 def report_snapshot(view):
@@ -136,6 +139,8 @@ def report_snapshot(view):
                         or (request.GET.get("selected_branch") and not fresh.subscription.permits("branch")
                             and request.GET["selected_branch"] != str(branch))):
                     raise PermissionDenied
+                if kind == "cash" and not exporting and request.GET.get("money") == "1":
+                    fresh.require_full_branch()
                 if kind == "overview" and not exporting and response.status_code == 200:
                     fresh.require_full_branch()
                     if not response.dashboard_access <= overview.access(fresh):
@@ -160,6 +165,8 @@ def report_snapshot(view):
 def books(request,business,branch,kind,ctx):
     if kind not in REPORTS:
         raise Http404
+    if kind == "cash" and request.GET.get("money") == "1":
+        return render(request, "accounting/money.html", money.workspace(ctx, request.GET))
     filters,tables = results(ctx,kind,request.GET,lazy_rows=True)
     actions = {k:v for k,v in LABELS.items() if ctx.owner or
                (k=="reconcile" and ctx.allows("books.bank")) or (k not in services.SETUP|{"reconcile"} and ctx.allows("books.post"))}

@@ -1,5 +1,7 @@
 # Open issues
 
+UI-16 · Cash and bank are posted ledger balances. Physical cash counts and live bank balances require independent comparison. Reconciliation uses manual statement lines. No live bank connection or money movement. Stored account names stay verbatim. High-volume performance and real operator acceptance remain unverified.
+
 UI-15 · Accounting account names still follow stored ledger names. On partial warehouse grants visible balances may differ from branch totals. A POS cashier only sees their own eligible receipts, so authorized ledger and receipt totals can differ. Physical phones and high-volume directory query costs remain unverified.
 
 UI-14 · Catalogue covers use the existing private JPEG endpoint with lazy loading. No separate thumbnail service or POS image feed. Users with trade access alone retain SKU-based inventory access. Batch expiry needs enabled tracking. Real printers, low-end phones and production-scale inventory query costs remain unverified.

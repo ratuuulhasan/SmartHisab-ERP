@@ -75,3 +75,13 @@ UI-15 · 47 PostgreSQL tests passed in 54.02 s. Coverage includes dual balances,
 UI-15 · `python scripts/check_postgres.py --people-ui` passed 47 tests in 54.02 s. The four directory tests passed again with additional assertions for creation and invoice selection in 20.44 s. `python scripts/check_browser.py` passed 36 Chrome checkpoints including bilingual directory, balance filters, statement and supplier bill navigation. Django startup, 94 template compiles, scoped requests and JS syntax passed.
 
 Updated trading selectors, existing POS and accounting form context, shell navigation, templates, help, shared styles, tests and continuity docs. Refreshed http://127.0.0.1:8003/app/. Anonymous workspace and platform went to login, warehouse API returned 403. No migration, live deployment or pilot approval. Stop before proposed UI-16 money workflows.
+
+## UI-16 · Money · locally verified
+
+Base 4135e01. Extend the existing cash report with a read-only branch workspace behind books.view, accounting entitlement, full warehouse scope and report_snapshot. Keep original reports and exports. Separate posted cash, bank and internal transfers. Guide existing expense, income, transfer and reconciliation forms without new operations, calculations in JS or schema changes. Test balances, filters, reversals, access and bilingual browser navigation.
+
+UI-16 · Initial disposable PostgreSQL --money-ui run passed 46 tests in 47.54 s. Django startup, 96 template compiles, scoped and bilingual GET checks and Node syntax passed. Checking narrow Chrome money views, transfer direction and statement matching.
+
+UI-16 · `python scripts/check_postgres.py --money-ui` passed 46 tests in 47.54 s including balances, reversals, transfer replay, bank reconciliation and access controls. `python scripts/check_browser.py` passed 37 Chrome checkpoints including money filters, Bangla transfer direction and bank matching form. Django startup, 96 template compiles, scoped requests and JS syntax passed.
+
+Changed accounting presentation and money selector, navigation, forms and help, shared styles, verification scripts and continuity docs. Refreshed http://127.0.0.1:8003/app/. Anonymous workspace and platform reached login, warehouse API returned 403. No schema or live deployment changes. Physical cash checks, statement review and operator acceptance remain manual. Stop before proposed UI-17 reports.
