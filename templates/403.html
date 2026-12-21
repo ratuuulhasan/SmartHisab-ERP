@@ -1,6 +1,6 @@
 {% load i18n static %}{% get_current_language as language %}<!doctype html>
-<html lang="{{ language }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>403 · SmartHisab ERP</title><link rel="stylesheet" href="{% static 'app.css' %}"></head>
-<body><main><section class="empty"><p>SmartHisab ERP · 403</p><h1>{% if language == 'bn' %}এই কাজের অনুমতি নেই{% else %}You don’t have access{% endif %}</h1>
+<html lang="{{ language }}"><head>{% include 'site_icon.html' with revision=branding.site_icon %}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>403 · SmartHisab ERP</title><link rel="stylesheet" href="{% static 'app.css' %}"><script src="{% static 'theme-init.js' %}"></script></head>
+<body><main><section class="empty">{% include "brand_mark.html" with revision=branding.site_logo %}<p>SmartHisab ERP · 403</p><h1>{% if language == 'bn' %}এই কাজের অনুমতি নেই{% else %}You don’t have access{% endif %}</h1>
 <p>{% if language == 'bn' %}দোকান ও শাখা মিলিয়ে নিন। মালিককে আপনার অনুমতি দেখতে বলুন।{% else %}Check your shop and branch. Ask the owner to review your access.{% endif %}</p><a class="btn" href="{% url 'workspace:home' %}">{% if language == 'bn' %}দোকানে ফিরুন{% else %}Open workspace{% endif %}</a>
 <a class="plain" href="{% url 'public:help' %}">{% if language == 'bn' %}সহায়তা কেন্দ্র{% else %}Help center{% endif %}</a></section></main></body></html>

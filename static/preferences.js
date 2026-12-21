@@ -9,6 +9,7 @@ if (toggle) {
     function showTheme() {
         document.documentElement.dataset.theme = dark ? "dark" : "light";
         toggle.setAttribute("aria-pressed", String(dark));
+        toggle.title = dark ? toggle.dataset.light : toggle.dataset.dark;
     }
     showTheme();
     toggle.hidden = false;

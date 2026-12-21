@@ -1,5 +1,7 @@
 # Shop experience implementation log
 
+- UI-25 · Cashier and shared header. Preserve the 40-result lookup, server-calculated pricing, credit limits, checkout keys, journal posting and warehouse grants. Share branding via published references only. Retain physical device and operator acceptance separately.
+
 - UI-22 retained Django NameForm and server scope checks. Verified search composition, empty results, localized setup and live chart palette changes. See TESTING_CHECKLIST.md.
 
 Keep established URLs, session guards and form payloads. Proceed only with a passing startup, template compile and scoped GET check per stage. Use disposable PostgreSQL and Chrome for broader acceptance. Review narrow layouts and keyboard paths, record outstanding checks.

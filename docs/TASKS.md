@@ -24,7 +24,8 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 |UI-22|completed|Local cross-screen regression and polish. 56 PostgreSQL tests and 45 Chrome checkpoints passed. UI-09A remains separate.|
 |UI-23|in-progress|Owner reports demo finished. Per-step outcomes unknown. Staff and physical-device acceptance pending under UI-09A.|
 |UI-24|completed|Public SVG brand and favicon defaults, CMS overrides, responsive checks and remaining work register.|
-|UI-25|pending|Proposed cashier workflow and bilingual usability checks. See REMAINING_WORK.md.|
+|UI-25|completed|Local cashier workflow, option picker, guarded partial payment, common logo, one-click language and shared theme. Physical acceptance separate under UI-09A.|
+|UI-26|pending|Proposed private product thumbnails and size/color stock matrix. Confirm authorization scope before new data contracts.|
 |UI-11|completed|Bilingual POS controls, touch and keyboard checkout, permission and receipt regression. Images and wallet accounting require separate backend work.|
 |UI-10|completed locally|Branch dashboard, warehouse limits, net best sellers and 30-day expiry. See PROGRESS.md. Search, POS thumbnails and tenders remain separate.|
 |P22-10|completed|Assess pilot entry, document rehearsal and evaluate all 30 commercial areas. See PHASE_22_10_PILOT.md.|

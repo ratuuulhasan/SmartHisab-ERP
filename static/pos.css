@@ -128,3 +128,11 @@
 @media(max-width:440px){
     .sales-filter,.invoice-row {gap:10px;padding:12px}
 }
+
+#variant-picker {display:flex;gap:6px;flex-direction:column;margin:.8rem 0;font-weight:600}
+#variant-choice {width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}
+#products button[hidden],#variant-picker[hidden],#choose-customer[hidden] {display:none}
+.pos-option {display:inline-block;max-width:100%;overflow-wrap:anywhere;padding:3px 9px;border-radius:8px;color:var(--blue);background:var(--sky);font-weight:700}
+#choose-customer {width:100%;margin-bottom:8px;min-height:44px}
+#customer {scroll-margin-block:7rem}
+#checkout:disabled {cursor:not-allowed}

@@ -1,5 +1,7 @@
 # UI acceptance checks
 
+UI-25 · Run scripts/check_postgres.py --cashier-ui, then --brand-ui, then scripts/check_browser.py with CHROME_BIN. Use disposable PostgreSQL only. Verify posted stock, journal and receipt effects, duplicate checkout, customer collection, size exchange, branch denial, draft resumption, bilingual language switching, theme persistence and CMS publish/withdraw. Physical print acceptance is separate.
+
 UI-23 · Run .venv/Scripts/python.exe scripts/check_postgres.py --demo-ui and .venv/Scripts/python.exe scripts/check_browser.py with CHROME_BIN. Follow [the bilingual owner exercise](UI_23_SELF_TEST.md) in a fresh private session. Collect device class, language, independent or assisted outcomes, observed amounts and first confusion. Treat wrong totals or leakage as stop conditions. Recheck affected tasks before acceptance. No real sales, invitations or identifiers.
 
 UI-22 · Local checks passed on disposable PostgreSQL (56 tests in 167.34s) and Chrome (45 checkpoints). Django startup, 103 templates, six error renders and JavaScript syntax passed. No migration. Physical device and assistive technology acceptance remain open under UI-09A.

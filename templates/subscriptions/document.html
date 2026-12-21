@@ -1,8 +1,8 @@
 {% load i18n books_ui %}{% get_current_language as language %}<!doctype html>
-<html lang="{{ language }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{{ language }}"><head>{% include 'site_icon.html' with revision=branding.site_icon %}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SmartHisab · {% if language == 'bn' %}বিল{% else %}Invoice{% endif %} #{{ invoice.pk }}</title>
 <style>body{font:1rem/1.6 system-ui;max-width:42rem;margin:5% auto;padding:1rem;overflow-wrap:anywhere}h1{color:#b51030;border-bottom:2px solid}dl{display:grid;grid-template-columns:1fr 1fr;gap:10px}dd{text-align:right;margin:0;font-variant-numeric:tabular-nums}dt:last-of-type,dd:last-child{font-weight:bold;border-top:1px solid;padding-top:8px}@media print{body{margin:0}}</style>
-</head><body><strong>SmartHisab ERP · {% if language == 'bn' %}সাবস্ক্রিপশন{% else %}Subscription{% endif %}</strong>
+</head><body>{% include "brand_mark.html" with revision=branding.site_logo %}<strong>SmartHisab ERP · {% if language == 'bn' %}সাবস্ক্রিপশন{% else %}Subscription{% endif %}</strong>
 <h1>{% if payment %}{% if language == 'bn' %}পেমেন্টের রসিদ{% else %}Payment receipt{% endif %} #{{ payment.pk }}{% else %}{% if language == 'bn' %}বিল{% else %}Invoice{% endif %} #{{ invoice.pk }}{% endif %}</h1>
 <p>{{ invoice.billed_to|default:invoice.business.name }} · {% if language == 'bn' %}ব্যবসা{% else %}Business{% endif %} #{{ invoice.business_id }}</p>
 {% if invoice.billing_address %}<p>{{ invoice.billing_address }}</p>{% endif %}

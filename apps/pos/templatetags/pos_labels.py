@@ -3,6 +3,15 @@ from django.utils.translation import get_language
 
 register = template.Library()
 BN = {
+    "Filter options in these results": "দেখানো পণ্যের ধরন বাছুন",
+    "Wait for the current action to finish.": "চলতি কাজ শেষ হওয়া পর্যন্ত অপেক্ষা করুন।",
+    "Save the cart or finish the sale before switching language.": "ভাষা বদলানোর আগে কার্ট সংরক্ষণ করুন অথবা বিক্রি শেষ করুন।",
+    "All options": "সব ধরন",
+    "Choose customer": "গ্রাহক বাছুন",
+    "Record sale with due": "বাকিসহ বিক্রি নিশ্চিত করুন",
+    "Only full payment is allowed for your role.": "আপনার অনুমতিতে পুরো টাকা নিয়ে বিক্রি করতে হবে।",
+    "Choose a customer to use store credit.": "জমা টাকা ব্যবহার করতে গ্রাহক বাছুন।",
+    "Bank and store credit together cannot exceed the total.": "ব্যাংক ও জমা টাকা মিলিয়ে মোট দামের বেশি নেওয়া যাবে না।",
     "Search": "খুঁজুন",
     "Payment": "টাকা নিন",
     "Clear search": "খোঁজা মুছুন",

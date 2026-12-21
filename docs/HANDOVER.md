@@ -1,5 +1,11 @@
 # Engineering handover · Phase 22.10 · 2026-12-22
 
+UI-25 · Cashier and shared navigation verified locally. Disposable PostgreSQL --cashier-ui passed 21 tests in 87.82s and --brand-ui passed 22 in 93.42s. Chrome passed 49 checkpoints on rerun. A draft test initially set input values without dispatching the input event. Corrected the harness and verified the payment and receipt. Django startup, 106 templates, six error renders, role checks and Node syntax passed. Follow-up login label verified via bilingual Django GETs and a narrow Chrome screenshot. No migration, live deployment or customer acceptance.
+
+Preview http://127.0.0.1:8008/ with /app/ and /platform/. Use the new port because earlier previews keep old code. Refresh templates, workers and static assets together when authorized. UI-26 proposed next for private product images and stock by size and color. UI-09A device and operator evidence remains pending.
+
+### Previous login policy change
+
 AUTH-01 · Optional MFA for staff and platform administrators verified locally. Active membership policy or an enrolled factor still requires verification. Password-only operator accounts carry higher risk. PostgreSQL --mfa passed 27 tests in 150.66s. Chrome passed 47 checkpoints including direct operator login then voluntary enrollment. No schema change or live deployment. Use http://127.0.0.1:8007/accounts/login/?next=/platform/ for the updated local demo. Older workers retain previous code. Reauthenticate after privilege changes. Review operator protection under F05 before live use.
 
 UI-24 · Public website logo and favicon verified locally. PostgreSQL --brand-ui passed 22 tests in 39.10s. Chrome loaded the mark and referenced the SVG icon in English and Bangla at 320, 390, 768 and 1366 px. Published CMS overrides and withdrawal tested. Preview http://127.0.0.1:8006/ · no migration or deployment. UI-23 owner reports finishing the demo, with no per-step or staff evidence. See [remaining work](REMAINING_WORK.md). UI-25 cashier workflow proposed.

@@ -1,6 +1,7 @@
 {% load static i18n books_ui shop_nav %}{% get_current_language as language %}{% shop_menu as menu %}<!doctype html>
 <html lang="{{ language }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}{{ "Workspace"|ui }}{% endblock %} · SmartHisab ERP</title>
+{% include "site_icon.html" with revision=branding.site_icon %}<script src="{% static 'theme-init.js' %}"></script>
 <link rel="stylesheet" href="{% static 'app.css' %}"><script defer src="{% static 'preferences.js' %}"></script><script defer src="{% static 'shell.js' %}"></script><script defer src="{% static 'password.js' %}"></script></head>
 <body class="{% if menu.operator %}operator {% endif %}{% if menu %}panel{% else %}guest{% endif %}" style="--primary:{{ branding.color|default:'#B5173A' }}">
 {% include 'shop_icons.html' %}<a class="skip" href="#main">{{ "Skip to content"|ui }}</a>
@@ -23,10 +24,11 @@
 <input type="hidden" name="business" value="{{ menu.ctx.business.pk }}"><label for="branch">{{ "Active branch"|ui }}</label><select name="id" id="branch" required>
 <option value="">{{ "Choose branch"|ui }}</option>{% for b in menu.branches %}<option value="{{ b.pk }}" {% if b.pk == menu.ctx.branch.pk %}selected{% endif %}>{{ b.name }}</option>{% endfor %}</select><button>{{ "Open branch"|ui }}</button></form></div></details>{% endif %}
 {% else %}{% include 'shop_brand.html' %}{% endif %}
-<details class="locale pop"><summary aria-label="{{ 'Language'|ui }}"><svg class="ico" aria-hidden="true"><use href="#ic-globe"/></svg>{% if language == 'bn' %}বাংলা{% else %}EN{% endif %}</summary><div><form class="lang" method="post" action="{% url 'set_language' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
-<label for="language">{{ "Language"|ui }}</label><select name="language" id="language"><option value="en" lang="en" {% if language == 'en' %}selected{% endif %}>English</option><option value="bn" lang="bn" {% if language == 'bn' %}selected{% endif %}>বাংলা</option></select><button>{{ "Apply"|ui }}</button></form></div></details>
-
-<button type="button" class="plain" title="{{ 'Dark theme'|ui }}" id="theme" hidden aria-label="{{ 'Dark theme'|ui }}" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#ic-moon"/></svg><svg class="ico" aria-hidden="true"><use href="#ic-sun"/></svg></button>
+<form class="locale lang" method="post" action="{% url 'set_language' %}">{% csrf_token %}
+<input type="hidden" name="next" value="{{ request.get_full_path }}">
+<input type="hidden" id="language" name="language" value="{% if language == 'bn' %}en{% else %}bn{% endif %}">
+<button type="submit" class="plain" aria-label="{% if language == 'bn' %}English ভাষায় দেখুন{% else %}Switch to বাংলা{% endif %}"><svg class="ico" aria-hidden="true"><use href="#ic-globe"/></svg>{% if language == 'bn' %}<span lang="en">English</span>{% else %}<span lang="bn">বাংলা</span>{% endif %}</button></form>
+{% include 'theme_control.html' %}
 {% if menu and not menu.operator %}<a class="plain news-link" href="{{ menu.home }}#news" aria-label="{% if language == 'bn' %}ঘোষণা{% else %}Announcements{% endif %}"><svg class="ico" aria-hidden="true"><use href="#ic-bell"/></svg></a><a class="plain guide-link" href="{{ menu.home }}#guide" aria-label="{% if language == 'bn' %}সহায়তা{% else %}Help{% endif %}"><svg class="ico" aria-hidden="true"><use href="#ic-help"/></svg></a>{% endif %}
 </header>
 {% if menu %}<dialog id="finder" aria-labelledby="finder-label"><form method="dialog"><button class="plain" aria-label="{% if language == 'bn' %}বন্ধ করুন{% else %}Close{% endif %}">×</button></form><label id="finder-label" for="tasks">{% if language == 'bn' %}কোন কাজটি করতে চান?{% else %}Where do you want to go?{% endif %}</label><input type="search" id="tasks" autocomplete="off" autofocus><small role="status"></small><nav aria-labelledby="finder-label"></nav><p hidden>{% if language == 'bn' %}মেলেনি। অন্য শব্দ লিখুন।{% else %}No matching tasks. Try another word.{% endif %}</p></dialog>{% endif %}

@@ -112,7 +112,11 @@ def test_published_image_access(editor, kind):
     assert image["Content-Type"] == "image/png" and b"hidden-trailer" not in image.content
     assert public.encode() in viewer.get("/").content
     assert viewer.get("/").content.count(b"smarthisab.svg") == 1
+    for path in ("/accounts/login/", "/platform/"):
+        browser = viewer if path == "/accounts/login/" else editor
+        assert public.encode() in browser.get(path).content
     act(editor, url, 2, "withdraw")
+    assert public.encode() not in viewer.get("/accounts/login/").content
     assert viewer.get(public).status_code == 404
     assert viewer.get("/").content.count(b"smarthisab.svg") == 2
 

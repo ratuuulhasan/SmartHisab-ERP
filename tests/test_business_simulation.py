@@ -180,8 +180,25 @@ def exercise(client, stores, listing, sector):
     first = checkout(3,"29.70","29.70",discount="1.50" if sector=="wholesale" else "3")
     assert D(first.snapshot["lines"][0]["price"]) == (D("9.50") if sector=="wholesale" else 10)
     assert D(first.snapshot["lines"][0]["tax"]) == D("2.70")
-    due = checkout(2,"22","0")
-    assert outstanding(due)==22
+    if sector == "shoe":
+        login(client, till)
+        station = f"/pos/{b.pk}/{br.pk}/"
+        assert b'data-can-credit="1"' in client.get(station).content
+        api = "/api/v1" + station
+        items = client.get(api+"items/", {"q": "shoe"}).json()
+        assert {row["variant"]: set(row["options"].split(", ")) for row in items} == {
+            a.pk: {"42", "Black"}, other.pk: {"40", "Red"}}
+        payload = sale(shift, a, customer=c.pk, lines=[line(a, 2)], expected="22", cash="5")
+        result = client.post(api+"checkout/", payload, content_type="application/json").json()
+        assert D(result["total"]) == 22 and D(result["due"]) == 17
+        assert client.get(result["url"]).status_code == 200
+        assert client.post(api+"checkout/", payload, content_type="application/json").json() == result
+        from apps.pos.models import Receipt
+        due = Receipt.objects.get(document_id=result["id"])
+        assert outstanding(due) == 17
+    else:
+        due = checkout(2,"22","0")
+        assert outstanding(due)==22
     split = checkout(2,"22","10",bank="12")
     req = approved(till,reviewer,"sale_return",[line(a,1)],source=first.document_id,payout="cash")
     assert step(till,"post",req,shift=shift.pk).document.total==D("9.90")
@@ -201,7 +218,7 @@ def exercise(client, stores, listing, sector):
     assert step(shop,"receive",req,branch=dest.branch).document.total==10
     step(shop,"post",approved(shop,reviewer,"adjust",[line(a,-1)]))
     book(shop,"expense",debit="Rent",credit="Cash",amount=3)
-    post(*context(till),"collection",dict(shift=shift.pk,invoice=due.document_id,cash="12",key=str(uuid4())))
+    post(*context(till),"collection",dict(shift=shift.pk,invoice=due.document_id,cash="7" if sector=="shoe" else "12",key=str(uuid4())))
     assert outstanding(due)==10
     extra = specialized(client,shop,till,shift,sector)
     drawer = D("41.80")+11*extra  # separate company cash expense is outside the shift

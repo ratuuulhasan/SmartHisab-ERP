@@ -66,6 +66,9 @@ try {
     assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"));
     await evaluate("document.querySelector('#menu').click()");
     assert.ok(await evaluate("!document.querySelector('#links').hidden"));
+    await evaluate("document.querySelector('#theme').click()");
+    assert.ok(await evaluate("document.documentElement.dataset.theme==='dark' && document.querySelector('#theme').title.includes('light') && document.querySelector('.brand-mark').naturalWidth===64"));
+    await evaluate("document.querySelector('#theme').click()");
     await evaluate("document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))");
     assert.ok(await evaluate("document.querySelector('#links').hidden"));
     await evaluate("document.querySelector('.industries a').click()");
@@ -201,6 +204,41 @@ try {
     await evaluate("document.querySelector('header form').requestSubmit()");
     await waitFor("Boolean(document.querySelector('#id_password'))");
     console.log('PASS Chrome mobile onboarding, pause, resume, branch reuse, optional skips and Bangla summary');
+    assert.ok(await evaluate("document.querySelector('.brand-mark')?.naturalWidth===64 && document.querySelector('.locale button').innerText.includes('বাংলা')"));
+    await evaluate("document.querySelector('#theme').click();document.querySelector('.locale button').click()");
+    await waitFor("document.documentElement.lang==='bn' && document.documentElement.dataset.theme==='dark' && document.querySelector('.locale button')?.innerText.includes('English')");
+    await evaluate("document.querySelector('#theme').click();document.querySelector('.locale button').click()");
+    await waitFor("document.documentElement.lang==='en' && document.documentElement.dataset.theme==='light' && !!document.querySelector('#id_username')");
+    console.log('PASS Chrome shared logo, one-click language switch and theme persistence');
+    await evaluate(`document.querySelector('#id_username').value='cashier@example.invalid';document.querySelector('#id_password').value=${JSON.stringify(TEST_PASSWORD)};document.querySelector('#id_password').form.requestSubmit()`);
+    await waitFor("Boolean(document.querySelector('#business'))");
+    await evaluate(`document.querySelector('#business').value=${JSON.stringify(FOREIGN_BUSINESS)};document.querySelector('#business').form.requestSubmit()`);
+    await waitFor("Boolean(document.querySelector('#branch'))");
+    await evaluate("const shoeBranch=document.querySelector('#branch');shoeBranch.selectedIndex=1;shoeBranch.form.requestSubmit()");
+    await waitFor("Boolean(document.querySelector('#rail a[href^=\"/pos/\"]'))");
+    assert.ok(await evaluate("!document.querySelector('#rail a[href^=\"/platform/\"]')"));
+    await command('Page.navigate',{url:BASE_URL+'/pos/'+FOREIGN_BUSINESS+'/'+process.env.SHOE_BRANCH+'/'},sessionId);
+    await waitFor("Boolean(document.querySelector('form[data-action=open]'))");
+    await evaluate("const till=document.querySelector('form[data-action=open]');till.elements.opening.value='0';till.requestSubmit()");
+    await waitFor("document.querySelector('#variant-choice')?.options.length===3");
+    await evaluate("const size=document.querySelector('#variant-choice');size.value='42';size.dispatchEvent(new Event('change'))");
+    assert.ok(await evaluate("document.querySelectorAll('#products button:not([hidden])').length===1 && document.querySelector('#products button:not([hidden])').innerText.includes('SH-42')"));
+    await evaluate("document.querySelector('#products button:not([hidden])').click()");
+    await waitFor("document.querySelector('#total')?.innerText.includes('25.00')");
+    await evaluate("const tender=document.querySelector('#cash');tender.value='10';tender.dispatchEvent(new Event('input'));document.querySelector('#choose-customer').click()");
+    assert.ok(await evaluate("document.activeElement.id==='customer' && document.querySelector('#checkout').disabled"));
+    await evaluate("const buyer=document.querySelector('#customer');buyer.selectedIndex=1;buyer.dispatchEvent(new Event('input'));buyer.dispatchEvent(new Event('change'))");
+    await waitFor("!document.querySelector('#checkout').disabled && document.querySelector('#checkout').innerText.includes('15.00')");
+    await evaluate("document.querySelector('.bar .locale button').click()");
+    assert.ok(await evaluate("document.querySelector('#status').textContent.includes('Save the cart') && document.querySelector('#cash').value==='10'"));
+    await inspectRetail('cashier partial payment');
+    await evaluate("document.querySelector('#checkout').click()");
+    await waitFor("document.querySelector('.receipt')?.innerText.includes('15.00')");
+    await command('Page.navigate',{url:BASE_URL+'/app/'},sessionId);
+    await waitFor("Boolean(document.querySelector('.profile form'))");
+    await evaluate("document.querySelector('.profile form').requestSubmit()");
+    await waitFor("Boolean(document.querySelector('#id_password'))");
+    console.log('PASS Chrome cashier branch, shoe size filter, partial payment, customer focus and receipt');
     await command('Page.navigate', {url: BASE_URL + '/'}, sessionId);
     await waitFor("document.querySelector('#menu')?.hidden === false");
     await command('Emulation.setDeviceMetricsOverride', {width: 1366, height: 850, deviceScaleFactor: 1, mobile: false}, sessionId);
@@ -342,6 +380,14 @@ try {
         await command('Emulation.setDeviceMetricsOverride',{width,height:880,deviceScaleFactor:1,mobile:width<800},sessionId);
         await delay(260);
         assert.ok(await evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth"),area+' overflow at '+width);
+        assert.ok(await evaluate(`(()=>{
+          const lang = document.querySelector('.bar .locale button');
+          if (!lang) return true;
+          const theme = document.querySelector('.bar #theme').getBoundingClientRect();
+          const switcher = lang.getBoundingClientRect();
+          return switcher.height >= 44 && theme.height >= 44 && switcher.right <= theme.left + 1 &&
+            document.querySelector('.brand .brand-mark')?.naturalWidth === 64;
+        })()`),area+' navigation at '+width);
       }
       await command('Emulation.clearDeviceMetricsOverride',{},sessionId);
     }
@@ -485,6 +531,8 @@ try {
     await waitFor("document.querySelector('#total')?.textContent.includes('59.85')");
     await evaluate("document.querySelector('#all-bank').click()");
     assert.ok(await evaluate("document.querySelector('#bank').value==='59.85' && document.querySelector('#cash').value==='0'"));
+    await evaluate("const over=document.querySelector('#bank'); over.value='60';over.dispatchEvent(new Event('input'))");
+    assert.ok(await evaluate("document.querySelector('#checkout').disabled && document.querySelector('#settlement').innerText.includes('cannot exceed')"));
     await evaluate("document.querySelector('#exact').click()");
     assert.ok(await evaluate("document.querySelector('#cash').value==='59.85' && document.querySelector('#bank').value==='0'"));
     for (const [key, id] of [['F4','cash'],['F2','search']]) {
@@ -506,7 +554,7 @@ try {
     await evaluate("document.querySelector('[data-draft]').click()");
     await waitFor("document.querySelector('#total')?.textContent.includes('19.95')");
     await waitFor("!document.querySelector('#station').inert");
-    await evaluate("document.querySelector('#bank').value='5'; document.querySelector('#cash').value='20'; document.querySelector('#checkout').click()");
+    await evaluate("document.querySelector('#bank').value='5'; document.querySelector('#cash').value='20'; document.querySelector('#cash').dispatchEvent(new Event('input')); document.querySelector('#checkout').click()");
     await waitFor("document.querySelector('.receipt')?.textContent.includes('Change 5.05')");
     const receiptUrl = await evaluate("location.href");
     async function evidence(name) {

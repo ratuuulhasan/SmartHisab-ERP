@@ -1,5 +1,7 @@
 # UI capability register
 
+UI-25 · Improved. POS filters the current authorized lookup (maximum 40 results) by displayed combinations, with the SKU still visible. Incomplete payment requires an authorized cashier and customer. Website, app, login and operator use the same published logo and icon slots per language with the bundled bag S fallback. Shop receipts retain merchant identity. Paper layouts remain light.
+
 UI-22 · Existing and improved. Business, branch and warehouse naming now distinguish creation from renaming in both languages. Search reports match counts and ignores Enter during composition. Report chart labels track theme changes. Real keyboard and screen reader trials pending.
 
 Status describes scope of the interface. Working denotes existing automated evidence for core paths only.

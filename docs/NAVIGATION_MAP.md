@@ -1,5 +1,8 @@
 # Navigation by task
 
+- Header → বাংলা / English switches directly. On phones open Menu on the public website. Moon / sun toggles a shared light or dark preference. Finish or hold a POS cart first.
+- POS → search → filter displayed options → select SKU → enter amounts → choose customer when leaving a balance → confirm the amount due → receipt when allowed.
+
 - Ctrl K → type a task → finish text composition → Enter opens the first permitted match. Zero matches leave search open. Escape closes the dialog.
 
 - Public site → existing registration, login, recovery and searchable help. Keep private panels out of indexing.

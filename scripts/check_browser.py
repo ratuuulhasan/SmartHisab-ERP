@@ -48,6 +48,34 @@ def main():
         WarehouseAccess.objects.create(business=first, branch=branch, assignment=assignment,
                                        warehouse=Warehouse.objects.get(branch=branch))
         other = open_business(User.objects.create_user("other@example.invalid"), "Private shop")
+        # Independent cashier fixture for variant selection and partial checkout.
+        from apps.catalogue.models import Attribute, Option, Product, Selection, Variant
+        from apps.pos.models import Register
+        from apps.trading.models import Contact
+        from apps.trading.services import post
+        from django.utils import timezone
+        from uuid import uuid4
+        outlet = Branch.objects.create(business=other, name="Shoe outlet")
+        depot = Warehouse.objects.create(business=other, branch=outlet, name="Shoe room")
+        Register.objects.create(business=other, warehouse=depot, name="Shoe till")
+        seller = User.objects.create_user("cashier@example.invalid", password)
+        role = Role.objects.create(business=other, name="Seller", grants=["pos.sell", "pos.print", "pos.credit"])
+        seller_link = Membership.objects.create(business=other, user=seller, role=role)
+        access = BranchAccess.objects.create(business=other, membership=seller_link, branch=outlet)
+        WarehouseAccess.objects.create(business=other, branch=outlet, assignment=access, warehouse=depot)
+        Contact.objects.create(business=other, name="Test buyer", customer=True, credit_limit=100)
+        pairs = Unit.objects.create(business=other, name="Pair", dimension="count")
+        shoes = Product.objects.create(business=other, name="Walking shoe", unit=pairs, kind="variable")
+        size = Attribute.objects.create(business=other, name="Size")
+        stock = []
+        for value in ("40", "42"):
+            option = Option.objects.create(business=other, attribute=size, name=value)
+            variant = Variant.objects.create(business=other, product=shoes, retail=25,
+                                             sku="SH-"+value, barcode="000"+value, combination=str(option.pk))
+            Selection.objects.create(business=other, variant=variant, option=option)
+            stock.append({"variant": variant.pk, "qty": "2", "unit_cost": "10"})
+        post(other.owner, {"business": other.pk, "branch": outlet.pk}, other.pk, outlet.pk, "opening",
+             {"date": timezone.localdate().isoformat(), "key": str(uuid4()), "warehouse": depot.pk, "lines": stock})
         from django.conf import settings
         from apps.signup.models import Offer
         from apps.website.services import change
@@ -67,7 +95,7 @@ def main():
                                env=dict(os.environ, BASE_URL=f"http://127.0.0.1:{server.server_port}",
                                         MFA_TEST_PYTHON=sys.executable, PROFILE=str(Path(work) / "chrome"), TEST_PASSWORD=password,
                                         TEST_MAIL=str(settings.EMAIL_FILE_PATH),
-                                        OWN_BUSINESS=str(first.pk), FOREIGN_BUSINESS=str(other.pk)))
+                                        OWN_BUSINESS=str(first.pk), FOREIGN_BUSINESS=str(other.pk), SHOE_BRANCH=str(outlet.pk)))
             finally:
                 server.shutdown()
                 worker.join()

@@ -1,0 +1,1 @@
+{% load static %}<link rel="icon" {% if revision %}href="{% url 'public:image' revision %}"{% else %}type="image/svg+xml" href="{% static 'smarthisab.svg' %}"{% endif %}>

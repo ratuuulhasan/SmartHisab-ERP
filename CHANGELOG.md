@@ -1,5 +1,9 @@
 # Changelog
 
+## UI-25 · Cashier workflow and navigation
+
+Show variant combinations and remaining dues, direct staff to customer selection, and prevent incomplete or excessive non-cash submissions. Share the website logo and favicon with app and operator layouts. Add one-click language controls, shared theme preferences and a language-change guard for open carts.
+
 ## AUTH-01 · Login policy
 
 Staff and platform administrators can choose MFA unless an active business policy requires it. Keep challenges for enrolled accounts. Require reauthentication on staff or superuser status changes. Existing privileged sessions sign in again after upgrade.

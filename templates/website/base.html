@@ -15,7 +15,7 @@
 <meta property="og:url" content="{{ seo.canonical }}">
 {% if seo.image %}<meta property="og:image" content="{{ seo.image }}">{% endif %}
 {% else %}<meta name="robots" content="noindex,nofollow">{% endif %}
-{% if favicon %}<link rel="icon" href="{% url 'public:image' favicon.revision %}">{% else %}<link rel="icon" type="image/svg+xml" href="{% static 'smarthisab.svg' %}">{% endif %}
+{% include "site_icon.html" with revision=favicon.revision %}<script src="{% static 'theme-init.js' %}"></script><script defer src="{% static 'preferences.js' %}"></script>
 <meta name="htmx-config" content='{"allowEval":false,"allowScriptTags":false,"historyCacheSize":0}'>
 <link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap-grid.min.css' %}">
 <link rel="stylesheet" href="{% static 'website.css' %}">
@@ -27,14 +27,15 @@
 <a class="skip" href="#main">{{ labels.skip_to_content }}</a>
 <header>
 <div class="wrap top">
-<a class="brand" href="{% url 'public:home' %}">{% if logo %}<img class="logo" src="{% url 'public:image' logo.revision %}" alt="">{% else %}<img class="brand-mark" src="{% static 'smarthisab.svg' %}" width="36" height="36" alt="">{% endif %}<span>{{ site_name }}</span></a>
+<a class="brand" href="{% url 'public:home' %}">{% include "brand_mark.html" with revision=logo.revision %}<span>{{ site_name }}</span></a>
 <button id="menu" aria-expanded="false" aria-controls="links" hidden>{{ labels.menu }} ☰</button>
 <nav id="links" aria-label="{{ labels.main }}">
 {% for link in navigation %}
 <a href="{% url 'public:'|add:link.destination %}">{{ link.title }}</a>
 {% endfor %}
+{% include 'theme_control.html' %}
 <form action="{% url 'set_language' %}" method="post">{% csrf_token %}
-<input type="hidden" name="next" value="{% if key == 'post' %}{% url 'public:blog' %}{% else %}{{ request.path }}{% endif %}">
+<input type="hidden" name="next" value="{% if key == 'post' %}{% url 'public:blog' %}{% else %}{{ request.get_full_path }}{% endif %}">
 <button name="language" value="{% if bn %}en{% else %}bn{% endif %}">{% if bn %}English{% else %}বাংলা{% endif %}</button>
 </form>
 {% if user.is_authenticated %}<a class="btn" href="{% url 'workspace:home' %}">{{ labels.open_app }} ↗</a>

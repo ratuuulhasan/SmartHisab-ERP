@@ -204,6 +204,7 @@ def test_credit_price_scope_and_stock_checks(shop,counter,client):
     session.update(ctx[1])
     session.save()
     api = f"/api/v1/pos/{ctx[2]}/{ctx[3]}/"
+    assert b'data-can-credit="0"' in client.get(f"/pos/{ctx[2]}/{ctx[3]}/").content
     assert client.post(api+"checkout/",sale(shift,a),content_type="application/json").status_code == 404
     assert client.post(api+"preview/",{"lines":[{"variant":a.pk,"qty":1,"discount":1}]},content_type="application/json").status_code == 403
     assert client.get(api+"items/",{"barcode":a.barcode}).json()[0]["variant"] == a.pk

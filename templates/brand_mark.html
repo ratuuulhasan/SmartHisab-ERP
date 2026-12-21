@@ -1,0 +1,1 @@
+{% load static %}<img class="brand-mark" src="{% if revision %}{% url 'public:image' revision %}{% else %}{% static 'smarthisab.svg' %}{% endif %}" alt="" width="36" height="36" style="object-fit:contain">

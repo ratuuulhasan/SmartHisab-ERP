@@ -119,3 +119,31 @@ footer nav { margin-top:24px; color:#ede7ef }
 .promise .ico {width:52px;height:52px;margin-bottom:28px}
 button.reveal {background:none;color:inherit;padding:.45rem 0;border:0;cursor:pointer;min-height:44px}
 @media(max-width:720px){.auth,.signup-shell {grid-template-columns:100%;margin:0}.promise .ico {display:none}.promise p {margin:0;font-size:.94rem}}
+
+
+/* Public navigation follows the workspace preference. */
+.top .brand-mark {flex:none}
+#links {gap:clamp(.5rem,1vw,1rem)}
+#links :is(button,.btn) {display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+#links #theme {width:44px;padding:0}
+#links #theme[hidden],#theme svg:last-child,[data-theme=dark] #theme svg:first-child {display:none}
+[data-theme=dark] #theme svg:last-child {display:block}
+#links :is(#theme,button[name=language]):hover {border-color:currentColor}
+@media(max-width:960px) {
+ #links:not([hidden]) {display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center}
+ #links a {grid-column:1/-1}
+ #links form button {width:100%}
+}
+@media screen {
+ html[data-theme=dark] {color-scheme:dark;--paper:#182233;--line:#39465b;--muted:#bcc9dd;--ink:#f2f5fb}
+ [data-theme=dark] body {background:#101724;color:var(--ink)}
+ [data-theme=dark] :is(header,.screen,.plan,.signup,.demo-shop,.auth,.signup-shell,.industries a,button,.outline,.skip,blockquote,.tint,.workflow li:before) {background:var(--paper);color:var(--ink);border-color:var(--line)}
+ [data-theme=dark] .hero {background:linear-gradient(120deg,#101724,#241a2a);border-color:var(--line)}
+ [data-theme=dark] :is(p,figcaption,.bar) {color:var(--muted)}
+ [data-theme=dark] :is(.eyebrow,.number,.more,em,.errorlist,.graph,.industries span,.workflow li:before) {color:#ffacbf}
+ [data-theme=dark] :is(input:not([type=checkbox]),select,textarea) {background:#101724;color:var(--ink);border-color:#8496af}
+ [data-theme=dark] :is(.intro article,.number,.demo-shop form,.workflow li) {border-color:var(--line)}
+ [data-theme=dark] .promise p {color:#fff1f5}
+ [data-theme=dark] :focus-visible {outline:3px solid #accaff;outline-offset:3px}
+ [data-theme=dark] .barcode {background-color:white}
+}

@@ -1,5 +1,7 @@
 # Decision record
 
+UI-25 · Read published CMS logo and favicon identifiers in the current language for the workspace. Keep fallbacks for error pages and maintain independent merchant identity on printed receipts. Language posts through Django with CSRF. Protect unsaved carts from a language reload. No new payment methods or ledger calculations.
+
 AUTH-01 · Owner chose optional MFA for staff and platform administrators across environments, superseding P22-03 role enforcement. Existing device verification, business policy, rate limits, recovery and platform permissions remain in force. Old privileged sessions require fresh sign-in.
 
 UI-24 · Keep the brand name as live text beside an original scalable shopping bag S. Use a bundled SVG for public defaults only. Preserve platform logo and favicon precedence independently and keep existing CMS image upload restrictions.

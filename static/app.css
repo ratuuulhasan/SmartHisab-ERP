@@ -699,3 +699,33 @@ main .task-tiles a {padding:16px;align-items:flex-start;gap:12px;font-size:1rem;
 .location-editor :is(label,input:not([type=hidden]),small) {display:block;width:100%}
 .location-editor small {margin:.35rem 0 1.25rem}
 .location-editor form a {display:inline-flex;min-height:44px;align-items:center;padding:0 1rem}
+
+
+/* Shared brand, language and appearance controls */
+.brand-mark {flex:none;display:block}
+.promise .brand-mark {width:64px;height:64px;padding:8px;background:white;border-radius:16px}
+.bar .locale {display:flex;align-items:center;margin:0}
+.bar .locale button.plain,.bar #theme.plain {border:1px solid var(--line);background:var(--canvas);color:var(--ink);gap:6px;min-height:44px}
+.bar .locale button.plain {padding:0 12px;font-size:.93rem}
+.bar #theme.plain {width:44px;padding:0}
+.bar :is(.locale button.plain,#theme.plain):hover {background:var(--wash);color:var(--red);border-color:currentColor}
+.bar .locale button.plain:focus-visible,.bar #theme:focus-visible {outline:3px solid var(--blue);outline-offset:2px}
+.bar a.brand:hover {text-decoration:none}
+@media(max-width:740px) {
+ .bar .locale .ico {display:none}
+ .bar .locale button.plain {font-size:.86rem;padding:0 7px}
+ .guest .bar {gap:6px;display:flex}
+ .guest .bar a.brand {width:auto;flex:1;min-width:0;font-size:1rem;gap:7px}
+ .guest .bar .brand-mark {width:31px;height:31px}
+ .promise .brand-mark {display:none}
+ .panel .bar .locale {grid-column:3;grid-row:1}
+ .panel .bar #theme {grid-column:4;grid-row:1}
+}
+@media(max-width:425px) {
+ .panel .bar {grid-template-columns:44px 44px minmax(68px,1fr) 44px 44px 44px}
+}
+@media(max-width:308px) {
+ .panel .bar {grid-template-columns:44px 44px minmax(68px,1fr) 44px 44px}
+ .panel .bar .profile {grid-column:5}
+ .panel .bar .news-link {display:none}
+}

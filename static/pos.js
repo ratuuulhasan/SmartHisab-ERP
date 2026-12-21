@@ -43,6 +43,10 @@ function body() {
 function settlement() {
     for (const id of ["exact", "all-bank", "checkout"]) el(id).disabled = !quote;
     const note = el("settlement");
+    const choose = el("choose-customer");
+    const pay = el("checkout");
+    choose.hidden = true;
+    pay.textContent = tr("Complete sale");
     note.classList.remove("attention");
     if (!quote) { note.textContent = ""; return; }
     if (["cash","credit","bank"].some(id => !el(id).validity.valid)) {
@@ -52,11 +56,33 @@ function settlement() {
         return;
     }
     const cents = value => Math.round(Number(value || 0) * 100);
-    const residual = cents(quote.total) - cents(el("cash").value) - cents(el("bank").value) - cents(el("credit").value);
+    const credit = cents(el("credit").value);
+    const nonCash = cents(el("bank").value) + credit;
+    const residual = cents(quote.total) - cents(el("cash").value) - nonCash;
+    const customer = el("customer").value;
+    if (nonCash > cents(quote.total) || (credit && !customer)) {
+        note.textContent = nonCash > cents(quote.total)
+            ? tr("Bank and store credit together cannot exceed the total.")
+            : tr("Choose a customer to use store credit.");
+        note.classList.add("attention");
+        choose.hidden = nonCash > cents(quote.total);
+        pay.disabled = true;
+        return;
+    }
     note.classList.toggle("attention", residual > 0);
     note.textContent = residual === 0 ? tr("Payment matches total") :
         (residual < 0 ? tr("Change") : tr("Due")) + " · ৳ " + (Math.abs(residual) / 100).toFixed(2);
-    if (residual > 0 && !el("customer").value) note.textContent += " · " + tr("Select a customer for a due sale.");
+    if (residual <= 0) return;
+    if (station.dataset.canCredit !== "1") {
+        note.textContent += " · " + tr("Only full payment is allowed for your role.");
+        pay.disabled = true;
+    } else if (!customer) {
+        note.textContent += " · " + tr("Select a customer for a due sale.");
+        choose.hidden = false;
+        pay.disabled = true;
+    } else {
+        pay.textContent = tr("Record sale with due") + " · ৳ " + (residual / 100).toFixed(2);
+    }
 }
 async function preview() {
     const version = ++previewVersion;
@@ -138,6 +164,10 @@ function add(item) {
 }
 async function search() {
     const version = ++searchVersion;
+    const picker = el("variant-choice");
+    el("variant-picker").hidden = true;
+    picker.replaceChildren(new Option(tr("All options"), ""));
+    picker.onchange = null;
     el("reset-search").hidden = !el("search").value;
     el("products").setAttribute("aria-busy", "true");
     el("products").replaceChildren();
@@ -150,14 +180,33 @@ async function search() {
             const tile = button(item.name, () => add(item));
             tile.setAttribute("aria-label", [tr("Add to cart"), item.name, item.options, item.sku, item.price + " BDT"].filter(Boolean).join(" · "));
             const details = document.createElement("small");
-            details.textContent = item.sku + " " + item.options;
+            details.textContent = item.sku;
+            if (item.options) {
+                const badge = document.createElement("span");
+                badge.className = "pos-option";
+                badge.textContent = item.options;
+                tile.append(badge);
+            }
             const price = document.createElement("strong");
             price.textContent = "৳ " + item.price;
             tile.append(details, price);
             return tile;
         }));
-        el("found").textContent = rows.length ? tr("Showing") + " · " + rows.length +
-            (rows.length === 40 ? " · " + tr("Search to narrow the list.") : "") : grid.dataset.empty;
+        const options = [...new Set(rows.map(row => row.options).filter(Boolean))];
+        for (const value of options) picker.add(new Option(value, value));
+        el("variant-picker").hidden = !options.length || rows.length < 2;
+        picker.onchange = () => {
+            let visible = 0;
+            rows.forEach((row, index) => {
+                const match = !picker.value || row.options === picker.value;
+                grid.children[index].hidden = !match;
+                if (match) visible++;
+            });
+            el("found").textContent = rows.length ? tr("Showing") + " · " + visible +
+                (rows.length === 40 ? " · " + tr("Search to narrow the list.") : "") : grid.dataset.empty;
+            grid.scrollTop = 0;
+        };
+        picker.onchange();
     } catch {
         if (version === searchVersion) el("found").textContent = tr("Could not load products. Try searching again.");
     } finally {
@@ -195,9 +244,17 @@ for (const form of station.querySelectorAll("[data-action]")) {
     }));
 }
 if (el("scan")) {
+    document.querySelector(".bar .locale")?.addEventListener("submit", event => {
+        if (!cart.length && !working && !queuedScans) return;
+        event.preventDefault();
+        show(working || queuedScans ? tr("Wait for the current action to finish.") :
+            tr("Save the cart or finish the sale before switching language."));
+        el("status").scrollIntoView({block:"center"});
+    });
     renderCart();
     el("reset-search").onclick = () => { el("search").value = ""; search(); el("search").focus(); };
     el("search").addEventListener("input",search);
+    el("choose-customer").onclick = () => el("customer").focus();
     el("customer").addEventListener("change",search);
     el("scan").addEventListener("submit",event => {
         event.preventDefault();

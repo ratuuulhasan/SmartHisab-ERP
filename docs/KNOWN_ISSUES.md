@@ -1,5 +1,7 @@
 # Open issues
 
+UI-25 · Option choices reflect only the current 40 lookup results. Narrow by name or SKU for more. Cart must be held or completed before language switching. Physical phone, printer and staff observation remain unverified. Error pages can fall back to the bundled mark when branding context is unavailable.
+
 AUTH-01 · High risk for privileged accounts without MFA. A compromised password can expose platform controls. Strongly recommend voluntary enrollment and independent review under F05 before production use.
 
 UI-23 · Owner reports completing the demo. No step-level observations supplied. The public demo models sample stock and sales only. Physical device, assistive technology, cashier comprehension and real shop acceptance remain unverified.
