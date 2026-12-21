@@ -1,5 +1,7 @@
 # Decision record
 
+UI-09 uses existing grants and announcements, native dialogs, original SVG symbols and local font fallbacks. Keep the root CSS compatibility colour and configured body colour. No additional accounts, feeds or persistence.
+
 Retail UI · Use the tenant context supplied to the template, policy and existing grants for navigation. Omit scope-dependent shortcuts when context is missing. Keep operator tools on platform routes. No changes to business rules, posting, subscription enforcement or persistence. Advanced accounting is progressive disclosure. Render existing API amounts with locale formatting. Keep closing cash separate from counted register cash. Reuse the 12-step wizard and avoid synthetic merchant transactions. Original SVGs, system font fallbacks and existing Chart.js add no packages.
 
 ## P22-08-R1 · 21 December 2026

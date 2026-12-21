@@ -1,6 +1,6 @@
 # Project status · 2026-12-21
 
-Retail UI 0–8 · Local implementation and regression review. See [stage log](IMPLEMENTATION_PLAN.md), [matrix](FEATURE_MATRIX.md) and [verification](TESTING_CHECKLIST.md). Shared workspace and operator shell, guide, scoped task search, posted dashboard, POS and accounting screens updated. No schema changes. UI-09 remains open for observed usability, translation and accessibility acceptance. All release conditions below still apply.
+Retail UI 0–8 · Local implementation and regression review. See [stage log](IMPLEMENTATION_PLAN.md), [matrix](FEATURE_MATRIX.md) and [verification](TESTING_CHECKLIST.md). Shared workspace and operator shell, guide, scoped task search, posted dashboard, POS and accounting screens updated. No schema changes. UI-09 shared components and navigation implemented locally. See [latest evidence](../PROGRESS.md). UI-09A still needs live device, translation and first-time operator acceptance. All release conditions below still apply.
 
 **Pilot HOLD · Commercial release NOT READY** · 21 December 2026. F08 is resolved by scope. Eight remain partial (F05, F07, F09, F10, F11, F12, F13, F14) and four blocked (F01, F02, F03, F15). Twelve unresolved, including all seven High P0 gates. No real customer enrollment, trading days, independent acceptance or staging host.
 

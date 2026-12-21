@@ -1,0 +1,22 @@
+<dialog id="confirm-action" aria-labelledby="confirm-title" aria-describedby="confirm-effect">
+  <form method="dialog">
+    <div class="dialog-mark"><svg class="ico" aria-hidden="true"><use href="#ic-shield"/></svg></div>
+    <h2 id="confirm-title">{% if language == 'bn' %}আগে মিলিয়ে নিন{% else %}Check before continuing{% endif %}</h2>
+    <p id="confirm-effect"></p>
+    <div class="dialog-buttons">
+      <button value="cancel" class="secondary" autofocus>{% if language == 'bn' %}ফিরে যান{% else %}Go back{% endif %}</button>
+      <button value="confirm" class="danger"></button>
+    </div>
+  </form>
+</dialog>
+{% if menu and not menu.operator and request.path == menu.home %}
+<dialog id="announcements" aria-labelledby="announcements-title">
+  <form method="dialog"><button class="plain" aria-label="{% if language == 'bn' %}বন্ধ করুন{% else %}Close{% endif %}"><svg class="ico" aria-hidden="true"><use href="#ic-close"/></svg></button></form>
+  <h2 id="announcements-title"><svg class="ico" aria-hidden="true"><use href="#ic-bell"/></svg> {% if language == 'bn' %}ঘোষণা{% else %}Announcements{% endif %}</h2>
+  {% for item in announcements %}
+  <article><small>{{ item.created|date:"SHORT_DATE_FORMAT" }}</small><h3>{{ item.title }}</h3><p>{{ item.body }}</p></article>
+  {% empty %}
+  <div class="empty"><svg class="ico" aria-hidden="true"><use href="#ic-bell"/></svg><p>{% if language == 'bn' %}নতুন কোনো ঘোষণা নেই। ঘোষণা এলে এখানে দেখবেন।{% else %}You're up to date. New announcements will appear here.{% endif %}</p></div>
+  {% endfor %}
+</dialog>
+{% endif %}

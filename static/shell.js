@@ -3,24 +3,40 @@
     if (!rail) return;
     const drawer = document.querySelector('#drawer');
     const veil = document.querySelector('#veil');
+    const close = rail.querySelector('#close-rail');
+    const background = document.querySelectorAll('.bar, #main, .skip');
     const narrow = matchMedia('(max-width: 960px)');
     function show(open) {
         document.body.classList.toggle('rail-open', open);
         drawer.setAttribute('aria-expanded', String(open));
         rail.inert = !open;
         veil.hidden = !open || !narrow.matches;
+        background.forEach(el => el.inert = !veil.hidden);
+        document.body.classList.toggle('drawer-active', !veil.hidden);
+        close.hidden = !narrow.matches;
+        if (!veil.hidden) close.focus();
     }
     show(!narrow.matches);
     narrow.addEventListener('change', () => show(!narrow.matches));
     drawer.hidden = false;
     drawer.onclick = () => {
         show(rail.inert);
-        if (!rail.inert) rail.querySelector('a').focus();
+        if (!rail.inert && !narrow.matches) rail.querySelector('a').focus();
     };
-    veil.onclick = () => { show(false); drawer.focus(); };
+    close.onclick = veil.onclick = () => { show(false); drawer.focus(); };
     rail.addEventListener('click', e => {
         if (narrow.matches && e.target.closest('a')) show(false);
     });
+    const news = document.querySelector('#announcements');
+    const bell = document.querySelector('.news-link');
+    if (bell && news?.showModal) {
+        bell.setAttribute('aria-haspopup','dialog');
+        bell.addEventListener('click', e => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+            e.preventDefault();
+            news.showModal();
+        });
+    }
     const heading = document.querySelector('main h1');
     const crumb = document.querySelector('.crumb');
     if (heading && crumb) crumb.append('  /  ' + heading.textContent);
@@ -52,11 +68,15 @@
     document.addEventListener('keydown', e => {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && !document.querySelector('dialog[open]')) {
             e.preventDefault();
+            if (!veil.hidden) veil.click();
             find.click();
         }
         if (e.key === 'Escape' && !document.querySelector('dialog[open]')) {
             if (!veil.hidden) veil.click();
-            document.querySelectorAll('details.pop[open]').forEach(p => p.open = false);
+            document.querySelectorAll('details.pop[open]').forEach(p => {
+                p.open = false;
+                p.querySelector('summary').focus();
+            });
         }
     });
     document.addEventListener('click', e => document.querySelectorAll('details.pop[open]').forEach(p => {
@@ -167,9 +187,30 @@
     dialog.onclose=()=>tour.scrollIntoView({block:'nearest'});
 })();
 
-document.querySelectorAll('form[data-confirm]').forEach(form=>{
-    form.addEventListener('submit',event=>{
-        if (!window.confirm(form.dataset.confirm)) event.preventDefault();
+// Return through the original form, including browser validation and its submitter.
+const confirmation = document.querySelector('#confirm-action');
+document.querySelectorAll('form[data-confirm]').forEach(form => {
+    let approved = false;
+    form.addEventListener('submit', event => {
+        if (approved || event.defaultPrevented) return;
+        if (!confirmation?.showModal) {
+            if (!window.confirm(form.dataset.confirm)) event.preventDefault();
+            return;
+        }
+        event.preventDefault();
+        if (confirmation.open) return;
+        const button = event.submitter || form.querySelector('button[type=submit]');
+        confirmation.returnValue = '';
+        confirmation.querySelector('#confirm-effect').textContent = form.dataset.confirm;
+        confirmation.querySelector('.danger').textContent = button.textContent;
+        confirmation.onclose = () => {
+            button.focus();
+            if (confirmation.returnValue !== 'confirm') return;
+            approved = true;
+            try { form.requestSubmit(button); }
+            finally { approved = false; }
+        };
+        confirmation.showModal();
     });
 });
 
@@ -199,3 +240,10 @@ document.querySelectorAll('form[data-confirm]').forEach(form=>{
         input.setAttribute('aria-describedby',[input.getAttribute('aria-describedby'),note.id].filter(Boolean).join(' '));
     });
 })();
+
+if ('ResizeObserver' in window) {
+    const bar = document.querySelector('.bar');
+    if (bar) new ResizeObserver(() => {
+        document.documentElement.style.setProperty('--bar-height', bar.offsetHeight + 'px');
+    }).observe(bar);
+}

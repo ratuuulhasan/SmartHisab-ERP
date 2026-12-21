@@ -71,6 +71,20 @@ def shop_menu(context):
         if ctx.owner:
             add("card", ("Subscription", "সাবস্ক্রিপশন"), ("Plan, invoices and support", "প্যাকেজ, বিল ও সহায়তা"), reverse("billing", args=[business]))
     add("settings", ("Settings", "সেটিংস"), ("Choose your shop and branch", "দোকান ও শাখা বেছে নিন"), home + "#settings")
+    # Group only destinations already admitted above. Search and the guide
+    # still use the flat list, so all three surfaces share the same scope.
+    sections = [
+        (("", ""), ("home",)),
+        (("Daily work", "প্রতিদিনের কাজ"), ("cart", "bag", "tag", "box", "people", "undo")),
+        (("Finances", "টাকার হিসাব"), ("wallet", "chart")),
+        (("Manage", "পরিচালনা"), ("card", "settings")),
+    ]
+    by_icon = {item["icon"]: item for item in links}
+    menu["groups"] = []
+    for heading, icons in sections:
+        items = [by_icon[key] for key in icons if key in by_icon]
+        if items:
+            menu["groups"].append((heading[bn], items))
     return menu
 
 

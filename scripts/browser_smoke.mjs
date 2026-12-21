@@ -263,6 +263,29 @@ try {
       await command('Emulation.clearDeviceMetricsOverride',{},sessionId);
     }
     await inspectRetail('home');
+    await command('Emulation.setDeviceMetricsOverride', {width:360,height:750,deviceScaleFactor:1,mobile:true},sessionId);
+    await waitFor("document.querySelector('#rail').inert");
+    await evaluate("document.querySelector('#drawer').click()");
+    assert.ok(await evaluate("document.activeElement.id==='close-rail' && document.querySelector('#main').inert"));
+    async function escapePanel() {
+        for (const type of ['keyDown','keyUp']) {
+            await command('Input.dispatchKeyEvent',{type,key:'Escape',code:'Escape',windowsVirtualKeyCode:27},sessionId);
+        }
+    }
+    await escapePanel();
+    assert.ok(await evaluate("document.activeElement.id==='drawer' && !document.querySelector('#main').inert"));
+    await evaluate("document.querySelector('.news-link').click()");
+    assert.ok(await evaluate("document.querySelector('#announcements').open"));
+    await escapePanel();
+    await waitFor("!document.querySelector('#announcements').open");
+    await evaluate("document.querySelector('.profile summary').click()");
+    assert.ok(await evaluate("document.querySelector('.profile[open] form').action.endsWith('/logout/')"));
+    await escapePanel();
+    await evaluate("document.querySelector('#theme').click()");
+    assert.ok(await evaluate("document.documentElement.dataset.theme==='dark' && !document.querySelector('#feedback').hidden"));
+    await evaluate("document.querySelector('#theme').click()");
+    await command('Emulation.clearDeviceMetricsOverride',{},sessionId);
+    console.log('PASS Chrome UI-09 drawer focus, Escape, announcements, profile and theme feedback');
     await evaluate("if(document.querySelector('#rail').inert) document.querySelector('#drawer').click()");
     assert.ok(await evaluate("!document.querySelector('#rail').inert"));
     await evaluate("document.querySelector('#drawer').click()");
@@ -364,6 +387,15 @@ try {
     await waitFor("Boolean(document.querySelector('#id_code'))");
     await evaluate("const f=document.querySelector('#id_code').form; f.elements.code.value='5490'; f.elements.name.value='Shop supplies'; f.elements.kind.value='expense'; f.requestSubmit()");
     await waitFor("document.querySelector('h1')?.textContent==='General ledger'");
+    await command('Page.navigate',{url:books+'actions/archive/'},sessionId);
+    await waitFor("document.querySelector('#id_account')?.options.length>0");
+    await evaluate("document.querySelector('#id_account').form.requestSubmit()");
+    await waitFor("document.querySelector('#confirm-action').open");
+    assert.ok(await evaluate("document.activeElement.value==='cancel'"));
+    await escapePanel();
+    await waitFor("!document.querySelector('#confirm-action').open");
+    assert.ok(await evaluate("location.pathname.endsWith('/actions/archive/') && document.querySelector('#id_account').value==='Shop supplies'"));
+    console.log('PASS Chrome UI-09 accounting cancellation preserves selection');
     await command('Page.navigate',{url:books+'actions/expense/'},sessionId);
     await waitFor("Boolean(document.querySelector('#id_debit'))");
     await evaluate("const f=document.querySelector('#id_debit').form; f.elements.debit.value='Shop supplies'; f.elements.credit.value='Bank'; f.elements.amount.value='7.25'; f.elements.reason.value='Packaging'; f.requestSubmit()");
@@ -454,6 +486,7 @@ try {
     await waitFor("Boolean(document.querySelector('#id_decision'))");
     await evaluate("document.querySelector('#id_decision').value='approve';document.querySelector('#id_reason').value='Isolated statement matched';document.querySelector('#id_reason').form.requestSubmit()");
     await waitFor("document.body.innerText.includes('Verified collections') && document.body.innerText.includes('BDT 99.00')");
+    await inspectRetail('operator');
     console.log('PASS Chrome owner payment submission and independent operator settlement');
     await command('Page.navigate', {url: BASE_URL + '/platform/support/'}, sessionId);
     await waitFor("Boolean(document.querySelector('a[href^=\"/platform/ticket/\"]'))");

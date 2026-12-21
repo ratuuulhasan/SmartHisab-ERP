@@ -7,7 +7,8 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 |UI-00|completed|Audit, feature classification, sitemap and baseline at 0aa0eb8.|
 |UI-01|completed|Shared navigation, separate operator presentation and scoped home. See IMPLEMENTATION_PLAN.md and TESTING_CHECKLIST.md.|
 |UI-02|completed|Local regression for existing dashboard, POS, reports, billing, onboarding and operator paths.|
-|UI-09|pending|Validate keyboard, secondary form language and staff comprehension on inexpensive devices in an isolated demo. Record per-screen acceptance.|
+|UI-09|completed|Shared design system, navigation groups, panel controls, keyboard and responsive checks. See [progress](../PROGRESS.md).|
+|UI-09A|pending|Validate remaining secondary form translations, assistive technology and staff comprehension on inexpensive devices with actual operators. Record per-screen acceptance.|
 |UI-10|pending|Agree search entities, stock thresholds, best-seller definition, thumbnail and tender contracts in IMPLEMENTATION_PLAN.md before development.|
 |P22-10|completed|Assess pilot entry, document rehearsal and evaluate all 30 commercial areas. See PHASE_22_10_PILOT.md.|
 |P22-10P|blocked|F15 needs independent entry approval, authorized host, consent and a separately approved real cohort. Require signed reconciliations and exit assessment.|

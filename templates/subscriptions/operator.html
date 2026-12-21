@@ -2,11 +2,13 @@
 {% block navigation %}
 <nav aria-label="{% if language == 'bn' %}প্ল্যাটফর্ম{% else %}Platform{% endif %}">
 <a href="{% url 'platform:dashboard' %}" {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %}><svg class="ico" aria-hidden="true"><use href="#ic-home"/></svg>{% if language == 'bn' %}এক নজরে{% else %}Overview{% endif %}</a>
+<div class="nav-label">{% if language == 'bn' %}ব্যবসা ও বিল{% else %}Accounts{% endif %}</div>
 <a href="{% url 'platform:dashboard' %}#businesses" ><svg class="ico" aria-hidden="true"><use href="#ic-store"/></svg>{% if language == 'bn' %}ব্যবসা{% else %}Businesses{% endif %}</a>
 <a href="{% url 'platform:dashboard' %}#plans" ><svg class="ico" aria-hidden="true"><use href="#ic-card"/></svg>{% if language == 'bn' %}প্যাকেজ ও কুপন{% else %}Plans & coupons{% endif %}</a>
 <a href="{% url 'platform:dashboard' %}#payments" ><svg class="ico" aria-hidden="true"><use href="#ic-wallet"/></svg>{% if language == 'bn' %}পেমেন্ট যাচাই{% else %}Payment review{% endif %}</a>
 <a href="{% url 'platform:support' %}" {% if request.resolver_match.url_name == 'support' %}aria-current="page"{% endif %}><svg class="ico" aria-hidden="true"><use href="#ic-help"/></svg>{% if language == 'bn' %}সহায়তার অনুরোধ{% else %}Support tickets{% endif %}</a>
 <a href="{% url 'platform:analytics' %}" {% if request.resolver_match.url_name == 'analytics' %}aria-current="page"{% endif %}><svg class="ico" aria-hidden="true"><use href="#ic-chart"/></svg>{% if language == 'bn' %}সাবস্ক্রিপশনের হিসাব{% else %}Subscription analytics{% endif %}</a>
+<div class="nav-label">{% if language == 'bn' %}ওয়েবসাইট ও বিক্রি{% else %}Publishing & sales{% endif %}</div>
 <a href="{% url 'platform:website' %}" {% if request.resolver_match.url_name == 'website' %}aria-current="page"{% endif %}><svg class="ico" aria-hidden="true"><use href="#ic-book"/></svg>{% if language == 'bn' %}ওয়েবসাইটের লেখা{% else %}Website content{% endif %}</a>
 <a href="{% url 'platform:offers' %}" {% if request.resolver_match.url_name == 'offers' %}aria-current="page"{% endif %}><svg class="ico" aria-hidden="true"><use href="#ic-tag"/></svg>{% if language == 'bn' %}প্রকাশিত মূল্য{% else %}Public pricing{% endif %}</a>
 <a href="{% url 'platform:sales' %}" {% if request.resolver_match.url_name == 'sales' %}aria-current="page"{% endif %}><svg class="ico" aria-hidden="true"><use href="#ic-people"/></svg>{% if language == 'bn' %}আগ্রহী ক্রেতা ও রেফারেল{% else %}Sales leads & referrals{% endif %}</a>

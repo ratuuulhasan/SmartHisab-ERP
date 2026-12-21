@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · UI-09 · 2026-12-21
+
+Grouped permitted shop tasks, refreshed platform navigation, profile and language controls, improved keyboard handling and sticky headings. Added announcement and accounting dialogs, loading placeholders and theme feedback. Preserved existing URLs, form fields and posting services.
+
 ## Unreleased · Retail workspace · 2026-12-21
 
 Added role-aware navigation, light-default and dark themes, task search, bilingual guides, onboarding progress and tours. Refreshed authentication, scoped reports and charts, purchasing, POS, catalogue, customer and platform screens. Added local browser layout and data checks and friendly error pages. See [UI acceptance](docs/TESTING_CHECKLIST.md) for limitations. No migrations.
