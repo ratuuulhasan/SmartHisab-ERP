@@ -1,5 +1,7 @@
 # Phase 22.9 · Local staging rehearsal
 
+**Historical archive only.** The e0fba86 ZIP predates the P22-08-R1 privacy change. Never use that archive with real records. See [current handover](HANDOVER.md).
+
 P22-09 · 21 December 2026 · **Local staging preparation verified. Hosted staging blocked. Commercial release NOT READY.** The owner confirmed there is no cPanel staging host and requested local work only. No remote deployment, customer data, pilot or production changes.
 
 ## Artifact and provenance

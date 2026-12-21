@@ -5,6 +5,7 @@ import json
 
 from django.apps import apps
 from django.core.serializers.json import DjangoJSONEncoder
+from django.db.models import Case, F, Value, When
 
 from apps.accounting.exports import buffered_response
 
@@ -51,7 +52,7 @@ FIELDS = {
     "subscriptions.Account": "business_id cancelled state next_check renewal_price_id renewal_lead_days invoice_due",
     "subscriptions.Coverage": "id business_id edition_id kind starts ends",
     "subscriptions.Invoice": "id billing_address change_kind setup_fee billed_to plan_label business_id price_id coupon_code subtotal discount total currency status created coverage_id",
-    "subscriptions.Payment": "id method evidence invoice_id reference amount currency status submitted_by_id reviewed_by_id reviewed_at reason",
+    "subscriptions.Payment": "id method invoice_id reference amount currency status submitted_by_id reviewed_by_id reviewed_at",
     "subscriptions.MeterEvent": "id business_id coverage_id resource delta",
     "subscriptions.BillingProfile": "business_id name address email_reminders reminder_days",
     "subscriptions.ConfirmedRefund": "id payment_id reference amount recorded_by_id recorded",
@@ -139,8 +140,15 @@ def download(business, legacy):
                 stream.write(b",")
             stream.write(encode(label) + b":[")
             binary = any(model._meta.get_field(f).get_internal_type() == "BinaryField" for f in fields.split())
-            for number, row in enumerate(rows.order_by("pk").values(*fields.split()).iterator(
-                    chunk_size=1 if binary else 128)):
+            projection = rows.order_by("pk").values(*fields.split())
+            if label == "subscriptions.Payment":
+                # Match the billing portal. Approval notes and proof are operator-only.
+                projection = projection.annotate(owner_reason=Case(
+                    When(status="rejected", then=F("reason")), default=Value("")
+                ))
+            for number, row in enumerate(projection.iterator(chunk_size=1 if binary else 128)):
+                if label == "subscriptions.Payment":
+                    row["reason"] = row.pop("owner_reason")
                 if number:
                     stream.write(b",")
                 for key, value in row.items():

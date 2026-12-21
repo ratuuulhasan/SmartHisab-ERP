@@ -87,7 +87,7 @@ subscriptions.ExpiryNotice,Excluded,,0,All
 subscriptions.Invoice,Projected,business_id,16,key
 subscriptions.MeterEvent,Projected,business_id,5,key
 subscriptions.Package,Excluded,,0,All
-subscriptions.Payment,Projected,invoice__business_id,12,evidence_hash
+subscriptions.Payment,Projected,invoice__business_id,10,evidence evidence_hash reason
 subscriptions.PlatformSettings,Excluded,,0,All
 subscriptions.Price,Excluded,,0,All
 subscriptions.Reply,Projected,ticket__business_id,7,

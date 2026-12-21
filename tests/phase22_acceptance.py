@@ -1,5 +1,6 @@
 """Phase 22.8 release checks run via --release-gates. See docs/PHASE_22_FINAL_REPORT.md."""
 import base64
+import json
 from datetime import timedelta
 from uuid import uuid4
 
@@ -8,7 +9,8 @@ from django.db import connection
 from django.utils import timezone
 
 from apps.subscriptions import billing
-from apps.subscriptions.models import Ticket
+from apps.subscriptions.models import Event, Ticket
+from tests.mfa_fixtures import verified_session
 from apps.tenants.services import open_business
 from tests.test_manual_checkout import checkout, proof
 from tests.test_subscriptions import make_shop, select, set_end
@@ -46,6 +48,42 @@ def test_operator_verification_note_stays_private(audited_export):
     content, payment = audited_export
     included = payment.reason.encode() in content
     assert not included, "Owner export contains operator verification note"
+
+
+@pytest.mark.parametrize("streamed", [False, True])
+@pytest.mark.parametrize("decision", ["pending", "verified", "rejected"])
+def test_owner_payment_projection(client, monkeypatch, streamed, decision):
+    admin, owner, shop, invoice = checkout()
+    other = open_business(owner, "Separate company")
+    other_bill = billing.issue(owner, other.pk, invoice.price_id, uuid4())
+    billing.submit(owner, other.pk, other_bill.pk, "OTHER-SHOP", other_bill.total, other_bill.currency)
+    payment = billing.submit(owner, shop.pk, invoice.pk, "OWN-REF", invoice.total,
+                             invoice.currency, method="bank", evidence=proof())
+    if decision != "pending":
+        billing.review(admin, payment.pk, decision == "verified",
+                       "Public rejection" if decision == "rejected" else "Private matched deposit")
+    payment.refresh_from_db()
+    assert payment.status == decision
+    select(client, owner, shop)
+    assert client.get(f"/billing/{other.pk}/export/").status_code == 403
+    if streamed:
+        monkeypatch.setattr("apps.accounting.exports.BUFFER_LIMIT", 1)
+    export = client.get(f"/billing/{shop.pk}/export/")
+    assert export.status_code == 200 and export.streaming is streamed
+    assert "no-store" in export["Cache-Control"]
+    content = b"".join(export.streaming_content) if streamed else export.content
+    assert b"Private matched deposit" not in content and b"OTHER-SHOP" not in content
+    rows = json.loads(content)["tables"]["subscriptions.Payment"]
+    assert len(rows) == 1 and rows[0]["id"] == payment.pk
+    assert rows[0]["reference"] == "OWN-REF" and rows[0]["status"] == decision
+    assert not {"evidence", "evidence_hash", "owner_reason"}.intersection(rows[0])
+    assert rows[0]["reason"] == ("Public rejection" if decision == "rejected" else "")
+    assert Event.objects.filter(business=shop, action="workspace.export").count() == 1
+    verified_session(client, admin)
+    proof_response = client.get(f"/platform/proof/{payment.pk}/")
+    assert proof_response.status_code == 200 and "no-store" in proof_response["Cache-Control"]
+    assert proof_response.content == bytes(payment.evidence)
+    assert Event.objects.filter(business=shop, action="payment.proof_view").count() == 1
 
 
 @pytest.mark.parametrize("permitted", [False, True])

@@ -14,7 +14,7 @@ This table supersedes earlier build-specific decisions below. **Local** means pa
 |2|Branch and warehouse|Partial|Warehouse assignments, revocation and both ends of transfers have local tests. Rehearse the real staff matrix on the approved host.|
 |3|Authentication|Partial|Local privileged MFA, reset and recovery tests. Verify devices, operator custody, session expiry and proxy cache behavior.|
 |4|Plans and limits|Partial|Sale usage, quota and duplicate checks exist. Approve actual package scope and exercise each enabled limit before signup.|
-|5|Subscription payments|Failed|Separate manual approval and renewals work in fixtures. Approval evidence appears in owner exports. Resolve P22-08-R1. F02 settlement is unverified.|
+|5|Subscription payments|Partial|Approval evidence now excluded in local retests. F02 settlement and independent verification remain open.|
 |6|Expiry|Local|Synthetic grace and expired POS denial and independent export-policy tests. Confirm host reminders and support escalation.|
 |7|Products|Partial|Variants and customer group pricing exercised. Verify retained catalogue, industry settings and sample imports with the store.|
 |8|Inventory|Local|Movement, quantity, valuation and Stock control reconciled for all six fixtures. Require signed physical opening and daily counts.|
@@ -27,8 +27,8 @@ This table supersedes earlier build-specific decisions below. **Local** means pa
 |15|Receivables and payables|Local|Each fixture ended with BDT 10 customer due and zero supplier due. Verify independent aging and signed cutover totals.|
 |16|Reports|Partial|Synthetic profit, stock and balance sheets reconciled. Verify F09 filters, definitions and exception categories independently.|
 |17|Tax and rounding|Partial|Fixture tax, landed cost and refund examples exercised. Require finance acceptance of discounts, input and output VAT and rounding.|
-|18|Import and export|Failed|P22-08-R1 exposes payment proof and approval notes. Verify role-appropriate output, all statuses, streaming and populated imports after remediation.|
-|19|Uploads|Failed|Direct proof access rejects the owner. Export still contains the normalized image. Review every delivery path and private alias.|
+|18|Import and export|Partial|Payment redaction passed buffered and streamed cases for all three statuses. Confirm field inventory, recovery and permissions independently.|
+|19|Uploads|Partial|Proof stays restricted to operator review in local fixtures. Verify every delivery path and private alias on the candidate host.|
 |20|API authorization|Partial|Local session and permission tests cover scoped routes. Approve external credential lifecycle or keep external access disabled.|
 |21|Webhooks|Partial|Sandbox verification, mismatches and replay tests exist. F02 requires live provider acceptance or enforced exclusions.|
 |22|Recovery|Partial|Local restored data and JPEG hash checked. Require encrypted matched offsite restore, recovery time and cutoff proof and exact-build rollback.|
@@ -43,7 +43,7 @@ This table supersedes earlier build-specific decisions below. **Local** means pa
 
 ### Commercial authorization
 
-- [ ] Security lead records a passing retest of both export assertions plus independent isolation review. Current result **failed**.
+- [ ] Security lead records a passing retest of both export assertions plus independent isolation review. Local retest passed. Independent review is still pending.
 - [ ] Operations completes the [deployment checklist](PRODUCTION_DEPLOYMENT_CHECKLIST.md) including monitoring, backup and rollback on an authorized target. Currently **blocked**.
 - [ ] Product, finance and integration owners sign accepted scope, settlement evidence and accounting rules. Retained F12 workflows require independent acceptance. Currently **unverified**.
 - [ ] Qualified reviewers approve applicable customer terms, refund, privacy and retention policies, licenses and support commitments. Currently **unverified**.

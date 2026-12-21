@@ -22,7 +22,7 @@ P14-07 · Restrict preferences, history and cancellation requests to the active 
 
 P14-06 · Restrict sandbox to a designated business, authenticated owner and fixed HTTPS provider hosts. Authenticate notification bytes before processing, bind references to the merchant and invoice and recheck scope at reconciliation. Require separate relay secrets and prevent credential logging. See [provider limitations](SUBSCRIPTION_SANDBOX.md).
 
-P14-05 · Active selected owners submit only through configured methods. The independent superuser compares to an external statement. Serve normalized proof only through the audited platform guard with no-store. PostgreSQL limits verified references, invoice settlements and evidence hashes. Never log evidence or enter credentials in review notes.
+P14-05 · Active selected owners submit only through configured methods. The independent superuser compares to an external statement. Serve normalized proof only through the audited platform guard with no-store. Owner exports exclude proof bytes, hashes and approval notes. Emit a reason only for a rejected payment and an empty string for other states. PostgreSQL limits verified references, invoice settlements and evidence hashes. Never log evidence or enter credentials in review notes.
 
 P14-04 · Resolve current membership, owner, active tenant, saved locations and subscription writes on the server. Require the corresponding feature to save or revisit optional tasks. Compare the submitted branch and version under lock. Persist setup audit events atomically.
 

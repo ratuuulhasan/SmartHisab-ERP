@@ -9,7 +9,8 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 |P22-09|completed|Local-only staging scope. Verify archive, TLS, separate roles, configuration rejection, static files, migration history and tests. See PHASE_22_9_STAGING.md.|
 |P22-09H|blocked|F01 and F03 need a separately authorized staging target, private cPanel access, PostgreSQL TLS, domain, mail sink, cron monitoring and recovery owner. No host available. P22-08-R1 still blocks exposure.|
 |P22-08|completed|Reaudit all 13 findings on 607f1fa. Publish PHASE_22_FINAL_REPORT.md and inventory. NOT READY. The review is complete and remediation remains open.|
-|P22-08-R1|pending|High P0 under F03 and F05. Before exposure restrict payment export fields to owner-authorized values, preserve public rejection reasons and receipts, verify statuses, permissions, expired exports, multi-business and streaming behavior. Require passing --release-gates and security review. Separate remediation scope.|
+|P22-08-R1|completed|Local fix only. Omit payment proof, hashes and approval notes and preserve public rejection reasons. All 77 release gates passed including six additional status and delivery cases.|
+|P22-08-R1A|blocked|Independent security review of the corrected build and hosted retest required under F03 and F05. Provide authorized environment and reviewer evidence before exposure.|
 |P22-07|completed|Local PostgreSQL regression, accounting migration round trip, rollback and Chrome workflows. See PHASE_22_7_REGRESSION.md. External acceptance remains under P22-06.|
 |P22-07-R1|completed|Use calendar month end in target reporting. Verify 9999-12 renders and 2026-13 returns 400.|
 |P22-06|in-progress|Recover local controls and retained F12 workflows, verify migrations and regressions. Track unresolved acceptance in PHASE_22_6_EVIDENCE.md.|
