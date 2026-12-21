@@ -598,3 +598,53 @@ main .task-tiles a {padding:16px;align-items:flex-start;gap:12px;font-size:1rem;
  .team-save {justify-content:space-between}
  .permission-list fieldset {padding:8px}
 }
+
+/* UI-20 · Guided shop setup */
+.setup-flow {max-width:1100px;margin:auto;overflow-wrap:anywhere}
+.setup-home>div {flex:1 1 340px;min-width:0}
+.setup-home h2 {margin:.25rem 0}
+.setup-home label,.setup-flow label[for=reviewed],.setup-flow small,.setup-home small {font-size:.9rem;color:var(--muted);font-weight:450}
+.setup-home progress,.setup-flow progress {display:block;margin:.5rem 0;width:100%;height:9px}
+.setup-flow .setup-card {padding:0;border:0;gap:8px}
+.setup-flow .setup-card a,.setup-flow .setup-action a {display:inline-flex;min-height:44px;align-items:center;font-weight:600}
+.setup-head,.setup-buttons {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.setup-head h1,.setup-head p {margin:0}
+.setup-head {margin-bottom:16px}
+.setup-status {padding:5px 12px;background:var(--sky);color:var(--blue);border-radius:24px;font-size:.9rem;font-weight:600}
+.setup-flow .setup-intro {border-inline-start:4px solid var(--primary);margin-top:8px}
+.setup-flow .wizard {grid-template-columns:minmax(0,1.6fr) minmax(290px,1fr)}
+.setup-flow .setup-action>p:first-child,.setup-checklist h2 {margin-top:0}
+.setup-checklist li {flex-wrap:nowrap;gap:8px}
+.setup-checklist li::before {flex:none}
+.setup-checklist li>span {flex:1;min-width:0}
+.setup-checklist small {display:block;font-size:.81rem}
+.setup-checklist ol {margin-bottom:0}
+.setup-checklist .deferred {background:var(--canvas);margin:6px 0}
+.setup-checklist li button {padding:.45rem .65rem}
+.setup-flow .setup-action :is(input:not([type=checkbox]),select) {width:100%;max-width:100%}
+.setup-flow .setup-action label {font-weight:600}
+.setup-flow .setup-action .helptext {margin-top:6px;color:var(--muted)}
+.setup-examples>div,.setup-example {padding:16px;background:var(--sky);border-radius:12px;margin-block:16px;border-inline-start:3px solid var(--blue)}
+.setup-example p,.setup-examples p {margin:.4rem 0}
+.setup-ready {background:var(--mint);color:var(--green);padding:14px;border-radius:10px}
+.setup-buttons {justify-content:flex-start;margin:.8rem 0}
+.setup-next {border-top:1px solid var(--line);padding-top:14px;margin-bottom:0;color:var(--muted)}
+.setup-summary {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.setup-summary dt {color:var(--muted)}
+.setup-summary dd {margin:0;font-weight:600}
+.setup-action .sale-steps {padding:0;list-style:none}
+.setup-action .sale-steps li {counter-increment:none;border-bottom:1px solid var(--line);display:block;padding:12px 0}
+.setup-action .sale-steps li::before {display:none}
+@media(max-width:800px){
+ .setup-flow .wizard {grid-template-columns:100%;gap:0}
+ .setup-flow .setup-checklist {margin-top:0}
+ .setup-home .btn {width:100%;justify-content:center}
+}
+@media(max-width:480px){
+ .setup-flow .wizard section,.setup-flow .setup-intro {padding:14px}
+ .setup-buttons button {width:100%;justify-content:center}
+ .setup-buttons {gap:0}
+ .setup-checklist li {flex-wrap:wrap}
+ .setup-checklist li>span {min-width:96px}
+ .setup-head {gap:8px}
+}

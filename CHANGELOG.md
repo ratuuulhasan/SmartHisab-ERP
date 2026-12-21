@@ -1,5 +1,10 @@
 # Changelog
 
+## UI-20 · Guided shop setup
+
+- Added bilingual industry previews, first-sale guidance, clearer location, stock and staff checks and a responsive setup checklist.
+- Corrected progress after reopening deferred tasks and retained recoverable form errors. No posting, subscription or schema changes.
+
 ## UI-19 · Staff workspace and team access
 
 - Added bilingual task cards based on staff access, role and warehouse guidance, an owner directory and grouped permission choices.

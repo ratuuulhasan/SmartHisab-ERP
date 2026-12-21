@@ -7,6 +7,7 @@ from django.views.decorators.http import require_http_methods
 from apps.pos.models import Register
 from apps.tenants.context import switch_branch
 from .forms import TITLES, step_form, tr
+from .guidance import guide, previews
 from .services import OPTIONAL, advance, evidence, needs_switch, scope
 
 
@@ -33,7 +34,16 @@ def wizard(request, business):
     ready = False
     registers = []
     if not switch and allowed and step <= 12:
-        form = step_form(ctx, progress)
+        # Keep submitted values only for the same step and branch. Never replay a stale form.
+        same_step = (
+            error and request.POST.get("action") == "save"
+            and request.POST.get("step") == str(step)
+            and request.POST.get("version") == str(progress.version)
+            and request.POST.get("branch") == str(request.session.get("branch") or "")
+        )
+        form = step_form(ctx, progress, request.POST if same_step else None)
+        if same_step and not form.is_valid():
+            error = tr("Check the marked fields and try again.", "চিহ্নিত ঘরগুলো ঠিক করে আবার চেষ্টা করুন।")
         ready = evidence(ctx, progress)
         if step == 6:
             registers = Register.objects.filter(business=ctx.business, warehouse=progress.warehouse)
@@ -44,6 +54,9 @@ def wizard(request, business):
     ]
     return render(request, "onboarding/wizard.html", {
         "ctx": ctx, "progress": progress, "step": step, "optional": step in OPTIONAL,
+        "examples": previews(ctx, terms, form.fields["industry"]) if step == 2 and form is not None else [],
+        "guide": guide(progress.template) if progress.template else None,
+        "next_title": next((name for n, name, done, skipped, _ in checklist if n > step and not done and not skipped), None),
         "checklist": checklist, "form": form, "error": error, "switch": switch,
         "title": tr(*TITLES[step - 1]) if step <= 12 else tr("Setup summary", "সেটআপের সারাংশ"),
         "reviewed": len(progress.completed) + len(progress.skipped),

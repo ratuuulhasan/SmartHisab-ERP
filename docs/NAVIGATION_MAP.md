@@ -2,6 +2,7 @@
 
 - Public site → existing registration, login, recovery and searchable help. Keep private panels out of indexing.
 - Business home → select business then branch. Daily actions follow the signed-in membership. Search covers allowed destinations. Use native module search for records.
+- Owner → Getting started → current setup step → save or defer optional steps → summary. Use Shop settings → Review setup to reopen eligible deferred steps. Return from product, stock or staff entry via Home → Resume setup.
 - Staff → My tasks → permitted sales, purchasing, inventory, people, review and finance links. Choose a branch from the top bar. Owner → Team & roles → create role → assign a registered member to branches and warehouses.
 - Platform Admin → Overview → business search and access, payment review, tickets, plans and activity. Subscription analytics → verified payments and external refund records. Administration → announcements and platform settings. Workspace switching still requires membership.
 - Reports → sales and purchases → daily breakdown. Select a date shortcut or branch and custom dates. Use Advanced accounting for account totals, assets and liabilities, ledger and reconciliations. What is this? opens contextual help.

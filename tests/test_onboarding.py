@@ -73,7 +73,10 @@ def test_complete_resume_and_revisit(client, configured_trial):
     submit(client, url, currency="USD", timezone="Asia/Dhaka", status=400)
     submit(client, url, currency="BDT", timezone="Asia/Dhaka")
     submit(client, url, name="Front", prefix="TEST")
-    submit(client, url, rate="101", status=400)
+    invalid = submit(client, url, rate="101", status=400)
+    assert invalid.context["form"]["rate"].value() == "101"
+    assert invalid.context["form"].errors.get("rate")
+    assert Progress.objects.get().step == 7
     submit(client, url, rate="7.5", inclusive="on")
     submit(client, url, confirm="on")
     for _ in range(3):
@@ -88,6 +91,12 @@ def test_complete_resume_and_revisit(client, configured_trial):
     assert ControlAccount.objects.count() == 2 and not Document.objects.exists()
     submit(client, url, action="revisit", target=9)
     assert Progress.objects.get().step == 9
+    home = client.get("/app/")
+    assert home.context["setup_reviewed"] == 11 and home.context["setup_skipped"] == 2
+    assert b'id="home-progress" max="12" value="11"' in home.content
+    step = client.get(url)
+    assert b"shirts by piece" in step.content and b"For shoes" not in step.content
+    assert not step.context["next_title"]
     submit(client, url, action="skip")
     assert Progress.objects.get().step == 13
 
@@ -121,7 +130,8 @@ def test_scope_stale_and_revocation(client, shop):
     assert Client(enforce_csrf_checks=True).post(url, {}).status_code == 403
     submit(client, url, action="skip", status=403)
     submit(client, url, name="First")
-    submit(client, url, name="Overwrite", step=1, version=0, status=400)
+    stale = submit(client, url, name="Overwrite", step=1, version=0, status=400)
+    assert not stale.context["form"].is_bound and b"Overwrite" not in stale.content
     submit(client, url, industry="mobile")
     submit(client, url, location=other.pk, status=400)
     assert Progress.objects.get().branch_id is None
@@ -183,3 +193,34 @@ def test_concurrent_step(configured_trial):
         outcomes = list(pool.map(lambda _: write(), range(2)))
     assert outcomes.count(None) == 1 and Branch.objects.count() == 1
     assert Progress.objects.get().step == 4
+
+
+def test_bilingual_setup_previews_and_restricted_tools(client, configured_trial):
+    from apps.industry.templates import TYPES
+    from apps.onboarding.guidance import GUIDES
+
+    assert set(GUIDES) == set(TYPES)
+    edition = Edition.objects.create(package=Package.objects.create(name="Basic shops"), revision=1,
+                                     features=["business", "branch", "warehouse"], trial_days=5)
+    owner = User.objects.create_user("setup-preview@example.invalid")
+    business = open_business(owner, "Basic", trial_edition=edition)
+    url = enter(client, owner, business)
+    submit(client, url, name="Basic")
+    client.post("/language/setlang/", {"language": "bn", "next": url})
+    response = client.get(url)
+    assert all(not card["tools"] for card in response.context["examples"])
+    assert "জুতার দোকান" in response.content.decode()
+    assert not Unit.objects.exists() and not Settings.objects.exists()
+    submit(client, url, industry="electronics")
+    submit(client, url, name="Main")
+    submit(client, url, name="Store")
+    submit(client, url, currency="BDT", timezone="Asia/Dhaka")
+    for _ in range(6):
+        page = client.get(url)
+        assert not page.context["allowed"] and b'value="save"' not in page.content
+        submit(client, url, action="skip")
+    assert b'href="/pos/' not in client.get(url).content
+    submit(client, url)
+    summary = client.get(url)
+    assert b'value="revisit"' not in summary.content and b'href="/pos/' not in summary.content
+    assert not Document.objects.exists() and not Unit.objects.exists()

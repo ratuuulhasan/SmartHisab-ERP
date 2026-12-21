@@ -1,5 +1,7 @@
 # Decision record
 
+UI-20 · Derive progress from saved and deferred steps, independently of the current step number. Industry guidance is informational. Preview only modules selected by existing template and entitlement logic. Rebind invalid entries only on the same version, step and branch.
+
 UI-19 · Derive staff task cards from authorized navigation rather than job title text. Use existing member field choices as checkboxes and group all Grant values without selecting implied permissions. Scope changes remain validated and applied by the existing service.
 
 UI-18 · Dashboard counts are independent of capped previews. Show historical gross verified collections per currency and separate them from 30-day collections net of recorded refunds. Preserve original payment and trial form values, operator checks and business mutations. Confirmation dialogs assist operators and confer no access.

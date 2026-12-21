@@ -19,6 +19,8 @@ Status describes scope of the interface. Working denotes existing automated evid
 
 ## Redesign evidence and exclusions
 
+- UI-20 · Owner setup shows bilingual examples for all 14 existing business types, plan-aware industry previews, saved and deferred progress, stock and staff evidence guidance and a non-posting first-sale walkthrough.
+
 - UI-19 · Staff home reflects granted tasks. Owner team directory and grouped permission forms reuse existing roles and memberships. Cashier, manager and accountant are configurable job descriptions, never trusted security roles.
 
 - UI-18 improves platform oversight, business search, terms, payment review, plans, support and analytics. Directory status shows business access. The latest started term can be historical. See the business details for effective subscription policy. No business creation timestamp exists in the Business model.

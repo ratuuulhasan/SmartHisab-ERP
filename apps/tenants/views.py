@@ -32,7 +32,11 @@ def home(request):
             from apps.onboarding.services import eligible
             if eligible(ctx, terms):
                 progress = Progress.objects.filter(business=ctx.business).first()
-                data["setup_step"] = progress.step if progress else 1
+                from apps.onboarding.forms import TITLES, tr
+                step = progress.step if progress else 1
+                data.update(setup_step=step, setup_title=tr(*TITLES[step - 1]) if step <= 12 else "",
+                            setup_reviewed=len(progress.completed) + len(progress.skipped) if progress else 0,
+                            setup_skipped=len(progress.skipped) if progress else 0)
             from apps.engagement.services import available
             data["engagement_read"] = ctx.branch and bool(available(ctx))
             from apps.industry.policy import visible, can_setup

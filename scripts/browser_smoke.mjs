@@ -145,13 +145,31 @@ try {
     await waitFor("Boolean(document.querySelector('#business'))");
     await evaluate("document.querySelector('.setup-card a').click()");
     await waitFor("document.querySelector('#setup-step [name=step]')?.value === '2'");
+    await waitFor("document.querySelectorAll('[data-industry-tip]:not([hidden])').length===1");
+    for (const kind of ['grocery','electronics','shoe']) {
+        await evaluate(`{const select=document.querySelector('#id_industry');select.value='${kind}';select.dispatchEvent(new Event('change'))}`);
+        assert.equal(await evaluate("document.querySelector('[data-industry-tip]:not([hidden])').dataset.industryTip"),kind);
+    }
+    await inspectRetail('shop type previews');
     for (let step = 2; step <= 12; step++) {
+        if (step===9) assert.ok(await evaluate("document.querySelector('.setup-example')?.innerText.includes('each pair')"));
+        if (step===12) assert.ok(await evaluate("document.querySelector('.setup-action')?.innerText.includes('practice sale')"));
         const action = step >= 6 && step < 12 ? 'skip' : 'save';
         await evaluate(`document.querySelector('#setup-step button[value=${action}]').click()`);
         await waitFor(`document.querySelector('#reviewed')?.value === ${step}`);
     }
     await evaluate("document.querySelector('#language').value='bn';document.querySelector('#language').form.requestSubmit()");
     await waitFor("document.documentElement.lang === 'bn' && document.querySelector('#reviewed')?.value === 12");
+    await inspectRetail('Bangla setup summary');
+    await evaluate("document.querySelector('#checklist input[name=target][value=\"9\"]').form.querySelector('button').click()");
+    await waitFor("document.querySelector('#reviewed')?.value===11 && document.querySelector('.setup-example')?.innerText.includes('জুতার দোকান')");
+    await evaluate("document.querySelector('.setup-card a').click()");
+    await waitFor("document.querySelector('#home-progress')?.value===11");
+    await evaluate("document.querySelector('.setup-home a').click()");
+    await waitFor("document.querySelector('#setup-step [name=step]')?.value==='9'");
+    await evaluate("document.querySelector('#setup-step button[value=skip]').click()");
+    await waitFor("document.querySelector('#reviewed')?.value===12");
+    console.log('PASS Chrome industry previews, first-sale warning and Bangla revisit progress');
     assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"));
     await evaluate("document.querySelector('#language').value='en';document.querySelector('#language').form.requestSubmit()");
     await waitFor("document.documentElement.lang === 'en' && document.querySelector('#reviewed')?.value === 12");

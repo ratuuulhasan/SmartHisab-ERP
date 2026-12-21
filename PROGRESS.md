@@ -112,3 +112,10 @@ UI-19 checks · Django startup, 100 templates and read-only isolation checks pas
 UI-19 · Chrome passed 41 checkpoints. Second PostgreSQL pass had 48 passes and a setup error because the new test attempted to edit an immutable published edition. Replaced that fixture with a separate limited package and business. No billing protections changed.
 
 UI-19 verified locally · PostgreSQL --staff-ui passed 49 tests in 40.51s with an independent limited plan. Chrome passed 41 checkpoints including owner access forms, location choices, confirmation dismissal and restricted staff navigation at four widths. Django check, 100 templates and JavaScript syntax passed. No migration or deployment. Refreshed http://127.0.0.1:8004/app/ with protected routes verified. Staff device acceptance remains manual. UI-20 guided onboarding and industry setup proposed only.
+
+## UI-20 · verified locally
+Reuse the 12-step owner wizard, authorized industry templates, existing evidence checks and versioned writes. Correct progress when revisiting skipped steps, tailor guidance and verify safe first-sale review. Keep the pre-existing requirements-dev.txt edit out of this change.
+
+UI-20 · PostgreSQL --setup-ui passed 25 tests in 66.20s, covering signup, industry, onboarding and the business simulation. Startup, 100 template compiles, scope checks and JavaScript syntax passed. Browser acceptance pending.
+
+UI-20 verified locally · PostgreSQL --setup-ui passed 25 tests in 66.20s including the six-business simulation. Chrome passed 42 checkpoints including dynamic previews, first-sale warning, Bangla summary, pause and revisit counts. Setup previews and summary were checked at 320, 390, 768 and 1366 px. Django startup, 100 templates and Node syntax passed. No migration or deployment. Local UI refreshed at http://127.0.0.1:8004/app/. Anonymous requests to workspace and platform reached login and warehouse API returned 403. UI-21 customer subscription, billing and support experience proposed only.

@@ -1,5 +1,7 @@
 # Open issues
 
+UI-20 · The wizard guides a real owner in BDT and Asia/Dhaka only. It does not provide a practice register or seed products and transactions. Existing stock receipts and active memberships can satisfy their respective checks. Owners still need to verify quantities, prices and staff assignments.
+
 UI-19 · Assignments require a registered active account. The role editor lists grant capabilities independently of plan availability. Entitlements and warehouse scope still constrain effective access. No invitation flow or automatic role presets were added. Some server validation messages remain English.
 
 UI-18 · Overview lists the first 50 pending payments and open tickets with independent counts and the latest 30 events. Additional payments are accessible via business history. No creation-date estimates, weekly activity statistics, backup status or server monitoring were added. Some underlying configuration field labels, service messages, feature codes and event names remain English.

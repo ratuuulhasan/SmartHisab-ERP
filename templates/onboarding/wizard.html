@@ -1,55 +1,78 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% load static %}
 {% block title %}{{ title }}{% endblock %}
 {% block content %}
+<div class="setup-flow">
 <div class="setup-card">
 <strong>{{ ctx.business.name }}{% if ctx.branch %} · {{ ctx.branch.name }}{% endif %}</strong>
-<a href="{% url 'workspace:home' %}">{% if bn %}বিরতি নিন ও ফিরে যান{% else %}Pause and return to workspace{% endif %}</a>
+<a href="{% url 'workspace:home' %}">← {% if step == 13 %}{% if language == 'bn' %}ব্যবসায় ফিরুন{% else %}Back to workspace{% endif %}{% else %}{% if language == 'bn' %}বিরতি নিয়ে হোমে ফিরুন{% else %}Pause and return to workspace{% endif %}{% endif %}</a>
 </div>
-<section class="setup-intro"><p class="eyebrow">{% if language == 'bn' %}দোকানের সেটআপ{% else %}Shop setup{% endif %}{% if step < 13 %} · {{ step }}/12{% endif %}</p><h1>{{ title }}</h1>
-{% if error %}<p role="alert" class="errorlist">{{ error }}</p>{% endif %}
-<label for="reviewed">{{ reviewed }}/12 {% if bn %}ধাপ পর্যালোচিত{% else %}steps reviewed{% endif %}</label>
-<progress id="reviewed" value="{{ reviewed }}" max="12"></progress></section>
+<section class="setup-intro">
+<div class="setup-head"><div>
+<p class="eyebrow">{% if language == 'bn' %}দোকান সাজান{% else %}Shop setup{% endif %}{% if step < 13 %} · {{ step }}/12{% endif %}</p>
+<h1>{{ title }}</h1></div>
+{% if step < 13 %}<span class="setup-status">{% if optional %}{% if language == 'bn' %}পরে করতে পারবেন{% else %}Optional{% endif %}{% elif step == 12 %}{% if language == 'bn' %}নির্দেশিকা{% else %}Guide{% endif %}{% else %}{% if language == 'bn' %}জরুরি ধাপ{% else %}Required{% endif %}{% endif %}</span>{% endif %}</div>
+<label for="reviewed">{{ reviewed }}/12 {% if language == 'bn' %}ধাপ দেখা হয়েছে{% else %}steps reviewed{% endif %} · {{ progress.completed|length }} {% if language == 'bn' %}সম্পন্ন{% else %}completed{% endif %} · {{ progress.skipped|length }} {% if language == 'bn' %}পরে করবেন{% else %}for later{% endif %}</label>
+<progress id="reviewed" value="{{ reviewed }}" max="12"></progress>
+</section>
 <div class="wizard">
-<section>
+<section class="setup-action">
+{% if error %}<p role="alert" class="errorlist">{{ error }}</p>{% endif %}
 {% if switch %}
-<p>{% if bn %}চালিয়ে যেতে আগের শাখায় ফিরুন{% else %}Continue in the saved branch{% endif %} · {{ progress.branch.name }}</p>
+<h2>{% if language == 'bn' %}আগের শাখায় ফিরে যান{% else %}Continue in the saved branch{% endif %}</h2>
+<p>{{ progress.branch.name }} · {% if language == 'bn' %}যেখানে থেমেছিলেন সেখান থেকে শুরু করতে এই শাখা খুলুন।{% else %}Switch back to continue where you left off.{% endif %}</p>
 <form method="post">{% include "onboarding/token.html" %}
-<button name="action" value="resume">{% if bn %}শাখা খুলুন{% else %}Switch to saved branch{% endif %}</button></form>
+<button name="action" value="resume">{% if language == 'bn' %}আগের শাখা খুলুন{% else %}Switch to saved branch{% endif %}</button></form>
 {% elif step == 13 %}
-<h2>{% if bn %}পর্যালোচনা শেষ{% else %}Setup reviewed{% endif %}</h2>
-<p>{{ progress.completed|length }} {% if bn %}সম্পন্ন{% else %}completed{% endif %} · {{ progress.skipped|length }} {% if bn %}বাদ দেওয়া হয়েছে{% else %}skipped{% endif %}</p>
-<p>{{ progress.branch.name }} · {{ progress.warehouse.name }} · BDT · Asia/Dhaka</p>
-<a href="{% url 'workspace:home' %}">{% if bn %}ব্যবসায় ফিরুন{% else %}Open workspace{% endif %} →</a>
+<h2>{% if language == 'bn' %}সব ধাপ দেখা হয়েছে{% else %}Setup reviewed{% endif %}</h2>
+<dl class="setup-summary">
+<dt>{% if language == 'bn' %}ব্যবসার ধরন{% else %}Business type{% endif %}</dt><dd>{{ guide.name }}</dd>
+<dt>{% if language == 'bn' %}শাখা{% else %}Branch{% endif %}</dt><dd>{{ progress.branch.name }}</dd>
+<dt>{% if language == 'bn' %}গুদাম{% else %}Warehouse{% endif %}</dt><dd>{{ progress.warehouse.name }}</dd>
+<dt>{% if language == 'bn' %}মুদ্রা ও সময় অঞ্চল{% else %}Currency and time zone{% endif %}</dt><dd>BDT · Asia/Dhaka</dd>
+</dl>
+{% if progress.skipped %}<p class="notice">{% if language == 'bn' %}পরে করার জন্য রাখা কাজগুলো এখনও বাকি। তালিকা থেকে চালু ধাপ আবার খুলুন। পরে দোকানের সেটিংস থেকেও এখানে ফিরতে পারবেন।{% else %}Items marked for later are unfinished. Reopen available steps from your checklist or return here from Shop settings.{% endif %}</p>{% endif %}
+<nav><a href="{% url 'workspace:home' %}">{% if language == 'bn' %}ব্যবসায় ফিরুন{% else %}Open workspace{% endif %} →</a>
+{% if pos %}<a href="{% url 'pos' ctx.business.pk ctx.branch.pk %}">{% if language == 'bn' %}বিক্রির পেজ খুলুন{% else %}Open point of sale{% endif %} →</a>{% endif %}</nav>
 {% else %}
-{% if allowed %}
-{% include "onboarding/help.html" %}
-{% else %}
-<p>{% if bn %}এই সুবিধা আপনার প্যাকেজে নেই। ধাপটি এড়িয়ে যান।{% else %}This feature is outside your plan. Skip this step to continue.{% endif %}</p>
-{% endif %}
+{% if allowed %}{% include "onboarding/help.html" %}
+{% else %}<p class="notice">{% if language == 'bn' %}এই সুবিধা আপনার প্যাকেজে নেই। এগিয়ে যেতে ‘পরে করব’ বাছুন।{% else %}Your plan does not include this feature. Skip this step to continue.{% endif %}</p>{% endif %}
 <form method="post" id="setup-step">{% include "onboarding/token.html" %}
-{% if allowed %}{{ form.as_p }}
-{% if ready %}<button name="action" value="save">
-{% if step == 12 %}{% if bn %}শেষ করুন{% else %}Finish review{% endif %}
-{% else %}{% if bn %}সংরক্ষণ করে এগিয়ে যান{% else %}Save and continue{% endif %}{% endif %}
-</button>{% elif step >= 9 %}<p>{% if bn %}কাজ শেষে এখানে ফিরে যাচাই করুন।{% else %}Return after completing the task to check again.{% endif %} <a href="{{ request.path }}">{% if bn %}যাচাই{% else %}Refresh{% endif %}</a></p>{% endif %}
+{% if allowed %}
+{{ form.as_p }}
+{% if examples %}
+<div aria-live="polite" class="setup-examples">
+{% for item in examples %}<div data-industry-tip="{{ item.key }}">
+<strong>{{ item.name }}</strong><p>{{ item.tip }}</p>
+{% if item.tools %}<small>{% if language == 'bn' %}প্যাকেজের সুবিধা{% else %}Included tools{% endif %} · {{ item.tools|join:" · " }}</small>{% endif %}
+</div>{% endfor %}</div>
+<script defer src="{% static 'setup-guide.js' %}"></script>
 {% endif %}
-{% if optional %}<button class="later" name="action" value="skip" formnovalidate>{% if bn %}পরে করব{% else %}Skip for now{% endif %}</button>{% endif %}
-</form>
-<p><small>{% if bn %}শুধু সংরক্ষিত ধাপগুলো পরের বার থাকবে।{% else %}Only saved steps carry over when you leave.{% endif %}</small></p>
+{% if step >= 9 and step <= 11 %}
+{% if ready %}<p class="setup-ready">✓ {% if step == 9 %}{% if language == 'bn' %}সক্রিয় পণ্যের ভ্যারিয়েন্ট পাওয়া গেছে।{% else %}Found an active product with a variant.{% endif %}{% elif step == 10 %}{% if language == 'bn' %}এই গুদামে আগেই মাল এসেছে। আরও যোগ করার আগে মিলিয়ে নিন।{% else %}Stock has already entered this warehouse. Check before adding more.{% endif %}{% else %}{% if language == 'bn' %}সক্রিয় কর্মী আছেন। তাঁর দায়িত্ব, শাখা ও গুদাম আলাদা করে মিলিয়ে নিন।{% else %}An active team member exists. Check their role and locations separately.{% endif %}{% endif %}</p>
+{% else %}<p>{% if language == 'bn' %}কাজ সংরক্ষণ করে হোমে ফিরুন। তারপর ‘সেটআপ চালিয়ে যান’ চাপুন।{% else %}After saving there, return through Home → Resume setup.{% endif %} <a href="{{ request.path }}">{% if language == 'bn' %}আবার যাচাই করুন{% else %}Check again{% endif %}</a></p>{% endif %}
+{% endif %}
+{% endif %}
+<div class="setup-buttons">
+{% if allowed and ready %}<button name="action" value="save">
+{% if step == 12 %}{% if language == 'bn' %}নির্দেশিকা পড়া শেষ{% else %}Finish review{% endif %}{% elif step >= 9 %}{% if language == 'bn' %}নিশ্চিত করে এগিয়ে যান{% else %}Confirm and continue{% endif %}{% else %}{% if language == 'bn' %}সংরক্ষণ করে এগিয়ে যান{% else %}Save and continue{% endif %}{% endif %} →</button>{% endif %}
+{% if optional %}<button class="secondary" name="action" value="skip" formnovalidate>{% if language == 'bn' %}পরে করব{% else %}Skip for now{% endif %}</button>{% endif %}
+</div></form>
+<small>{% if language == 'bn' %}বিরতি নিলে শুধু সংরক্ষিত ধাপগুলো থাকবে।{% else %}Only saved steps carry over when you leave.{% endif %}</small>
+<p class="setup-next">{% if language == 'bn' %}এরপর{% else %}Next{% endif %} · {% if next_title %}{{ next_title }}{% else %}{% if language == 'bn' %}সেটআপের সারাংশ{% else %}Setup summary{% endif %}{% endif %}</p>
 {% endif %}
 </section>
-<section>
-<h2>{% if bn %}সব ধাপ{% else %}Your checklist{% endif %}</h2>
+<section class="setup-checklist" id="checklist">
+<h2>{% if language == 'bn' %}কাজের তালিকা{% else %}Your checklist{% endif %}</h2>
 <ol>
 {% for number,name,done,skipped,revisit in checklist %}
-<li class="{% if done %}done{% elif skipped %}deferred{% endif %}" {% if number == step %}aria-current="step"{% endif %}>{{ name }}
-{% if done %} · {% if bn %}সম্পন্ন{% else %}Done{% endif %}{% elif skipped %} · {% if bn %}পরে{% else %}Skipped{% endif %}{% endif %}
+<li class="{% if done %}done{% elif skipped %}deferred{% endif %}" {% if number == step %}aria-current="step"{% endif %}>
+<span>{{ name }}{% if done %}<small>{% if language == 'bn' %}সম্পন্ন{% else %}Done{% endif %}</small>{% elif skipped %}<small>{% if language == 'bn' %}পরে করবেন{% else %}For later{% endif %}</small>{% elif number == step %}<small>{% if language == 'bn' %}এখন এখানে{% else %}Current step{% endif %}</small>{% endif %}</span>
 {% if revisit and not switch %}
 <form method="post">{% include "onboarding/token.html" %}<input type="hidden" name="target" value="{{ number }}">
-<button class="secondary" name="action" value="revisit">{% if bn %}আবার খুলুন{% else %}Revisit{% endif %}</button></form>
+<button class="secondary" name="action" value="revisit">{% if language == 'bn' %}আবার খুলুন{% else %}Revisit{% endif %}</button></form>
 {% endif %}</li>
 {% endfor %}
 </ol>
 </section>
-</div>
+</div></div>
 {% endblock %}

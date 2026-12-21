@@ -1,5 +1,9 @@
 # Engineering handover · Phase 22.10 · 2026-12-22
 
+UI-20 verified locally · PostgreSQL --setup-ui passed 25 tests in 66.20s including the six-business simulation. Chrome passed 42 checkpoints including dynamic previews, first-sale warning, Bangla summary, pause and revisit counts. Setup previews and summary were checked at 320, 390, 768 and 1366 px. Django startup, 100 templates and Node syntax passed. No migration or deployment.
+
+Open http://127.0.0.1:8004/app/ as an eligible owner. Choose Start setup, Resume setup or Shop settings → Review setup. Updates cover onboarding guidance and views, tenant workspace context, setup templates, CSS and preview JavaScript, onboarding tests, smoke runners and owner docs. Run .venv/Scripts/python.exe scripts/check_postgres.py --setup-ui and .venv/Scripts/python.exe scripts/check_browser.py with CHROME_BIN. Refresh static files and workers together when promoted. Existing requirements-dev.txt edit excluded. Await UI-21 instruction.
+
 UI-19 verified locally · PostgreSQL --staff-ui passed 49 tests in 40.51s with an independent limited plan. Chrome passed 41 checkpoints including owner access forms, location choices, confirmation dismissal and restricted staff navigation at four widths. Django check, 100 templates and JavaScript syntax passed. No migration or deployment.
 
 Open http://127.0.0.1:8004/app/#team as an authorized owner. Use registered staff accounts. Staff see My tasks after selecting their business and branch. Changes cover shop_nav, tenant presentation and management rendering, workspace, team and guide templates, app.css, test_staff_ui and test runners. Run .venv/Scripts/python.exe scripts/check_postgres.py --staff-ui and .venv/Scripts/python.exe scripts/check_browser.py with CHROME_BIN. Refresh workers and static files together when promoted. Await UI-20 authorization.

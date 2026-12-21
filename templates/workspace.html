@@ -5,9 +5,14 @@
 <button hidden type="button" class="secondary tour" data-tour="home">{% if language == 'bn' %}ঘুরে দেখুন{% else %}Take a tour{% endif %}</button>
 {% if menu.pos %}<a class="btn" href="{{ menu.pos }}"><svg class="ico" aria-hidden="true"><use href="#ic-plus"/></svg>{% if language == 'bn' %}বিক্রি করুন{% else %}New sale{% endif %}</a>{% endif %}</div>
 {% if ctx and not ctx.branch and branch_read %}<p class="notice">{% if language == 'bn' %}আজকের কাজ দেখতে উপরে শাখা বেছে নিন।{% else %}Open a branch above to see your daily tasks.{% endif %}</p>{% endif %}
-{% if setup_step and setup_step < 13 %}<section class="setup-card"><strong>{% if language == 'bn' %}দোকান সাজান{% else %}Getting started{% endif %} · {{ setup_step }}/12</strong>
-<progress max="12" value="{{ setup_step|add:'-1' }}" aria-label="{% if language == 'bn' %}কতটা হয়েছে{% else %}Setup progress{% endif %}"></progress>
-<a href="{% url 'workspace:setup' ctx.business.pk %}">{% if setup_step == 1 %}{% if language == 'bn' %}শুরু করুন{% else %}Start setup{% endif %}{% else %}{% if language == 'bn' %}বাকি কাজ শেষ করুন{% else %}Resume setup{% endif %}{% endif %} →</a></section>{% endif %}
+{% if setup_step and setup_step < 13 %}
+<section class="setup-card setup-home">
+<div><small>{% if language == 'bn' %}দোকান সাজান{% else %}Getting started{% endif %} · {% if language == 'bn' %}ধাপ{% else %}Step{% endif %} {{ setup_step }}/12</small>
+<h2>{{ setup_title }}</h2>
+<label for="home-progress">{% if language == 'bn' %}দেখা হয়েছে{% else %}Steps reviewed{% endif %} · {{ setup_reviewed }}/12{% if setup_skipped %} · {% if language == 'bn' %}পরে করবেন{% else %}For later{% endif %} {{ setup_skipped }}{% endif %}</label>
+<progress id="home-progress" max="12" value="{{ setup_reviewed }}"></progress></div>
+<a class="btn" href="{% url 'workspace:setup' ctx.business.pk %}">{% if setup_step == 1 %}{% if language == 'bn' %}শুরু করুন{% else %}Start setup{% endif %}{% else %}{% if language == 'bn' %}সেটআপ চালিয়ে যান{% else %}Resume setup{% endif %}{% endif %} →</a></section>
+{% endif %}
 {% if ctx and not ctx.owner %}{% include "staff_tasks.html" %}{% endif %}
 {% if menu.dashboard and full_branch %}{% include "shop_dashboard.html" %}{% endif %}
 {% if ctx.owner %}<section id="tools"><h2>{% if language == 'bn' %}দোকানের কাজ{% else %}Shop tools{% endif %}</h2><nav>{% if operations_links %}{% for key,label in operations_links.items %}<a href="{% url 'operations' ctx.business.pk ctx.branch.pk key %}">{{ label|ui }}</a> {% endfor %}{% endif %}

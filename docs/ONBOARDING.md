@@ -2,7 +2,7 @@
 
 ## Owner setup · P14-04
 
-Sign in at /app/ as the business owner, select the business and choose Open business. Under Business setup choose Start setup, Resume setup or Review setup. The plan must permit business, branch and warehouse writes. An expired or restricted account must regain those permissions first. Progress belongs to the business across logins. Save each step before leaving. If another branch is selected, confirm the return to the saved branch.
+Sign in at /app/ as the business owner, select the business and choose Open business. Use the Getting started card to start or resume setup. Once reviewed, use Shop settings → Review setup to revisit deferred steps. The plan must permit business, branch and warehouse writes. An expired or restricted account must regain those permissions first. Progress belongs to the business across logins. Save each step before leaving. If another branch is selected, confirm the return to the saved branch.
 
 1. Confirm the business name.
 2. Keep the current industry settings or deliberately apply a template. Modules are limited to the edition. Service requires traceability. With catalogue access, starter units include Each, plus Kilogram and Litre for groceries and super shops or Metre for clothing. Existing unit names are reused.
@@ -16,6 +16,8 @@ Sign in at /app/ as the business owner, select the business and choose Open busi
 10. Record opening stock through the inventory workflow. Confirmation requires a positive movement in this warehouse. This can include prior receipts.
 11. Add staff through team management. Confirmation requires an active non-owner member with an active user.
 12. Review first-sale guidance. No sample sale, journal or stock is posted by the wizard.
+
+The dashboard shows the current step separately from steps reviewed. The reviewed count includes deferred steps. Reopening one removes it from that count until confirmed or deferred again. Invalid form entries remain on the same step only if the branch and version still match.
 
 Steps 6–11 can be skipped. Revisit skipped items from the summary after gaining the corresponding permission. Refresh after completing linked work. Completed steps are historical confirmations. Manage subsequent changes in the appropriate module.
 
