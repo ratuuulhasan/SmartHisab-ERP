@@ -25,7 +25,7 @@ def test_return_values_and_language(shop):
             html = render_page("corrections/form.html", {
                 "ctx": ctx, "label": "Sales return", "is_sale": True, "is_return": True,
             })
-            assert heading in html
+            assert f"<title>{heading} · SmartHisab ERP</title>" in html
             for code in ("resellable", "damaged", "scrap"):
                 assert f'value="{code}"' in html
 
@@ -60,3 +60,42 @@ def test_cms_kind_is_distinct_from_posting(db):
     with override("bn"):
         html = render_page("website/manage.html", {"collections": ["post"]})
         assert 'value="post">ব্লগ লেখা' in html
+
+
+def test_application_pages_have_specific_titles():
+    from pathlib import Path
+    from django.conf import settings
+    from django.template.loader import get_template
+
+    root = Path(settings.BASE_DIR) / "templates"
+    pages = list(root.rglob("*.html"))
+    assert pages
+    for path in pages:
+        name = path.relative_to(root).as_posix()
+        get_template(name)
+        source = path.read_text(encoding="utf-8")
+        if name == "subscriptions/operator.html" or "website/base.html" in source:
+            continue
+        if "{% extends " in source:
+            assert "{% block title %}" in source, name
+
+
+def test_message_actions_preserve_restricted_choices(db):
+    from apps.integrations.views import Action
+
+    form = Action()
+    form.fields["action"].choices = [("message-failed", "message-failed")]
+    form.fields["provider"].choices = [("messaging", "messaging")]
+    form.fields["remote"].label = "Message evidence reference"
+    form.fields["target"].help_text = "Uncertain delivery ID"
+    with override("bn"):
+        html = render_page("integrations/workspace.html", {"form": form, "messages_only": True})
+        assert "বার্তার প্রমাণের রেফারেন্স" in html
+        assert 'value="message-failed">বার্তা পাঠানো যায়নি' in html
+        assert 'value="messaging">বার্তা পাঠানোর সেবা' in html
+        assert 'value="payment"' not in html
+    with override("en"):
+        html = render_page("integrations/workspace.html", {"form": form, "messages_only": True})
+        assert "Run selected action" in html
+        assert "Message evidence reference" in html
+        assert 'value="payment"' not in html

@@ -26,6 +26,7 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 |UI-24|completed|Public SVG brand and favicon defaults, CMS overrides, responsive checks and remaining work register.|
 |UI-25|completed|Local cashier workflow, option picker, guarded partial payment, common logo, one-click language and shared theme. Physical acceptance separate under UI-09A.|
 |UI-26|completed|Private product photos and warehouse stock views verified locally. 31 PostgreSQL tests and 50 Chrome checkpoints passed. Physical devices remain under UI-09A.|
+|UI-30|completed|Local quality review and targeted fixes. See [scope and remaining gaps](UI_30_QUALITY_REVIEW.md). Physical acceptance stays under UI-29.|
 |UI-29|in-progress|Chrome touch and keyboard checks passed. Physical phone, soft keyboard, scanner and consenting cashier observations pending. Follow [cashier test](UI_29_CASHIER_TEST.md) in an isolated test shop. No device acceptance or release approval.|
 |UI-28|completed|Responsive shell, forms, tables and POS shortcuts. See PROGRESS.md for dimensions and limitations.|
 |UI-27|completed|Secondary forms and plain-language labels. See PROGRESS.md for test coverage and remaining language gaps.|

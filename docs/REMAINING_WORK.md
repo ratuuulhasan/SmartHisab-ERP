@@ -1,9 +1,10 @@
 # SmartHisab ERP · Remaining work · 22 December 2026
 
-**Commercial release NOT READY. Pilot HOLD.** This summary uses the latest [release tracker](PHASE_22_ISSUE_TRACKER.md), [feature matrix](FEATURE_MATRIX.md) and UI evidence through UI-24. No new full release audit. Issue counts are release decisions, not a completion percentage.
+**Commercial release NOT READY. Pilot HOLD.** This summary uses the latest [release tracker](PHASE_22_ISSUE_TRACKER.md), [feature matrix](FEATURE_MATRIX.md) and UI evidence through UI-30. No new full release audit. Issue counts are release decisions, not a completion percentage.
 
 ## Product and usability
 
+- UI-30 · See the [quality review](UI_30_QUALITY_REVIEW.md) for localized titles, task navigation and physical acceptance limits.
 - UI-29 · Physical phone, soft keyboard, scanner and consenting cashier observations pending. Follow [cashier test](UI_29_CASHIER_TEST.md) in an isolated test shop. No device acceptance or release approval.
 - UI-23 owner reports finishing the sample demo. No per-step outcomes, help level, device or timings were supplied. Leave staff comprehension, physical phone, assistive technology and production POS acceptance open.
 - UI-24 public website brand mark and favicon verified locally. CMS overrides retain precedence. No trademark clearance implied.

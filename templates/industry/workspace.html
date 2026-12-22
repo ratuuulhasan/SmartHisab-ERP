@@ -1,7 +1,11 @@
-{% extends "base.html" %}{% load shop_text %}{% load books_ui %}{% block content %}
+{% extends "base.html" %}{% load shop_text %}{% load books_ui %}{% block title %}{% if title %}{{ title|ui|shop_text }}{% else %}{{ "Industry operations"|ui }}{% endif %}{% endblock %}
+{% block content %}
 <h1>{{ "Industry operations"|ui }} · {{ ctx.branch }}</h1>
 <nav>{% for op,label in actions %}<a href="{% url 'industry-action' ctx.business.pk ctx.branch.pk op %}">{{ label|ui|shop_text }}</a> {% endfor %}</nav>
-{% if form %}<h2>{{ title|ui|shop_text }}</h2><form method="post">{% csrf_token %}{{ form|shop_form }}<button>{{ "Submit"|ui }}</button></form>{% endif %}
+{% if form %}<h2>{{ title|ui|shop_text }}</h2><form method="post">{% csrf_token %}{{ form|shop_form }}<button>
+{% if title == "Business type and modules" %}{% if language == 'bn' %}ব্যবসার সেটিংস রাখুন{% else %}Save business settings{% endif %}
+{% elif title == "Configure variant tracking" %}{% if language == 'bn' %}পণ্য শনাক্তের সেটিংস রাখুন{% else %}Save tracking settings{% endif %}
+{% else %}{{ title|ui|shop_text }}{% endif %}</button></form>{% endif %}
 {% if rules %}<h2>{{ "Tracked variants"|ui }}</h2><ul>{% for r in rules %}<li>#{{ r.variant_id }} {{ r.variant.sku }} · {{ r.mode|shop_text }} · {{ r.warranty_days }} {{ "days"|shop_text }}</li>{% endfor %}</ul>{% endif %}
 {% if expiry %}<h2>{{ "Expired or due within 30 days"|ui }}</h2><ul>{% for lot in expiry %}<li>{{ lot.document__warehouse__name }} · {{ lot.identity__variant__sku }} · {{ lot.identity__code }} · {{ lot.identity__expiry }} · {{ lot.remaining }}</li>{% endfor %}</ul>{% endif %}
 {% if traces != None %}<form method="get"><label>{{ "Batch / serial / IMEI"|shop_text }} <input name="code" value="{{ request.GET.code }}"></label><button>{{ "Search"|shop_text }}</button></form>

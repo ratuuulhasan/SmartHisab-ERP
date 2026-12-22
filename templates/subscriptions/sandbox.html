@@ -1,4 +1,5 @@
-{% extends "subscriptions/operator.html" %}{% load shop_text %}{% block content %}
+{% extends "subscriptions/operator.html" %}{% load shop_text %}{% block title %}{{ "Sandbox reconciliation"|shop_text }}{% endblock %}
+{% block content %}
 <h1>{{ "Sandbox reconciliation"|shop_text }}</h1>
 <p>{{ "Test transactions only. No subscription coverage or revenue is granted."|shop_text }}</p>
 {% for row in page %}

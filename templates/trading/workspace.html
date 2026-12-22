@@ -1,4 +1,5 @@
-{% extends "base.html" %}{% block content %}
+{% extends "base.html" %}{% block title %}{% if language == 'bn' %}মজুত ও কেনাকাটা{% else %}Stock and purchasing{% endif %}{% endblock %}
+{% block content %}
 <h1>{% if language == 'bn' %}মজুত ও কেনাকাটা{% else %}Stock and purchasing{% endif %} · {{ ctx.branch.name }}</h1>
 <p class="muted">{% if language == 'bn' %}কাজ বেছে নিন। মজুতের ইতিহাস দেখতে পণ্যের কোডে চাপুন।{% else %}Choose a task or open an item to see its stock history.{% endif %}</p><nav>{% for op,label in actions %}<a href="{% url 'trade-post' ctx.business.pk ctx.branch.pk op %}">{% include "trading/kind.html" with kind=op %}</a> {% endfor %}</nav>
 <nav><a href="?stock=items">{% if language == 'bn' %}মজুত দেখুন{% else %}Check stock{% endif %}</a><a href="?people=1">{% if language == 'bn' %}ক্রেতা ও সরবরাহকারী{% else %}Customers & suppliers{% endif %}</a><a href="?purchases=1">{% if language == 'bn' %}আগের কেনাকাটা{% else %}Purchase history{% endif %}</a></nav>

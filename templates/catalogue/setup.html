@@ -1,4 +1,5 @@
-{% extends "base.html" %}{% block content %}
+{% extends "base.html" %}{% block title %}{% if language == 'bn' %}পণ্যের সেটিংস{% else %}Catalogue settings{% endif %}{% endblock %}
+{% block content %}
 <a href="{% url 'catalogue' ctx.business.pk %}">← {% if language == 'bn' %}পণ্যের তালিকা{% else %}Product catalogue{% endif %}</a><h1>{% if language == 'bn' %}পণ্যের সেটিংস{% else %}Catalogue settings{% endif %}</h1>
 <p>{% if language == 'bn' %}জুতার জন্য ‘সাইজ’ নামে বৈশিষ্ট্য তৈরি করুন। তারপর ৪০ ও ৪১-এর মতো মান দিন। একইভাবে রং যোগ করুন।{% else %}For shoes, create a Size attribute and add options like 40 and 41. Repeat for Colour.{% endif %}</p>
 <div class="catalog-masters">{% for key, rows in tables %}<section class="item-card"><h2>{% if key == 'category' %}{% if language == 'bn' %}বিভাগ{% else %}Categories{% endif %}{% elif key == 'brand' %}{% if language == 'bn' %}ব্র্যান্ড{% else %}Brands{% endif %}{% elif key == 'unit' %}{% if language == 'bn' %}একক{% else %}Units{% endif %}{% elif key == 'attribute' %}{% if language == 'bn' %}বৈশিষ্ট্য{% else %}Attributes{% endif %}{% elif key == 'option' %}{% if language == 'bn' %}বৈশিষ্ট্যের মান{% else %}Options{% endif %}{% else %}{% if language == 'bn' %}দামের তালিকা{% else %}Price groups{% endif %}{% endif %}</h2>

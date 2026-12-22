@@ -4,6 +4,7 @@ from django.utils.translation import get_language
 register = template.Library()
 # Translate interface labels only. Product names, account names and customer data remain verbatim.
 BN = {
+    "Category":"বিভাগ",
     "Activation":"চালু করুন", "Renewal":"নবায়ন", "Upgrade":"সুবিধা বাড়ান",
     "Downgrade":"সুবিধা কমান", "Plan change":"প্যাকেজ বদল", "usage_units":"এই মেয়াদে POS বিক্রি",
     "Billing and expiry reminders":"বিল ও মেয়াদের অনুস্মারক", "Request subscription cancellation":"সাবস্ক্রিপশন বাতিলের আবেদন",

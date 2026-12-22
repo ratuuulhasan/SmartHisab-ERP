@@ -10,7 +10,15 @@
 {% elif op == "prepare" %}<p>{{ "Enter an approved monthly salary, allowances and deductions in BDT. Exclude commissions. Two independent reviewers must approve."|shop_text }}</p>
 {% elif op == "produce" %}<p>{{ "Check the recipe and warehouse. Posting consumes materials and adds finished stock immediately."|shop_text }}</p>{% endif %}
 <form method="post">{% csrf_token %}{{ form|shop_form }}
-<button>{{ "Submit"|ui }}</button></form>
+<button>
+{% if op == "staff" %}{% if language == 'bn' %}কর্মীর তথ্য রাখুন{% else %}Save employee profile{% endif %}
+{% elif op == "attendance" %}{% if language == 'bn' %}হাজিরা রাখুন{% else %}Save attendance{% endif %}
+{% elif op == "target" %}{% if language == 'bn' %}বিক্রির লক্ষ্য রাখুন{% else %}Save sales target{% endif %}
+{% elif op == "prepare" %}{% if language == 'bn' %}বেতনের হিসাব যাচাই করতে পাঠান{% else %}Send payroll for review{% endif %}
+{% elif op == "review" %}{% if language == 'bn' %}বেতনের সিদ্ধান্ত নথিভুক্ত করুন{% else %}Record payroll decision{% endif %}
+{% elif op == "recipe" %}{% if language == 'bn' %}উপকরণের তালিকা রাখুন{% else %}Save materials list{% endif %}
+{% elif op == "produce" %}{% if language == 'bn' %}উৎপাদন হিসাবে যোগ করুন{% else %}Post production{% endif %}
+{% else %}{{ title|ui|shop_text }}{% endif %}</button></form>
 {% endif %}
 {% if op == "target" %}<form method="get"><label>{{ "View month"|shop_text }} <input type="month" name="month" required></label><button>{{ "Filter"|shop_text }}</button></form>{% endif %}
 <div class="scroll-table" role="region" aria-label="{{ title|ui|shop_text }}" tabindex="0"><table>

@@ -1,4 +1,5 @@
 {% extends "base.html" %}{% load shop_text %}
+{% block title %}{{ "Shift variances"|shop_text }}{% endblock %}
 {% block content %}
 <h1>{{ "Shift variances"|shop_text }} · {{ ctx.branch.name }}</h1>
 <nav><a href="{% url 'pos-variances' ctx.business.pk ctx.branch.pk %}">{{ "Pending"|shop_text }}</a>

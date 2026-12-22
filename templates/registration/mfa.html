@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}SmartHisab · MFA{% endblock %}
+{% block title %}{% if bn %}দুই ধাপে যাচাই{% else %}Two-step verification{% endif %}{% endblock %}
 {% block content %}
 <h1>{% if bn %}দুই ধাপে যাচাই{% else %}Two-step verification{% endif %}</h1>
 {% if invalid %}<p role="alert">{% if bn %}যাচাই হয়নি। নতুন কোড বা সঠিক পাসওয়ার্ড দিন।{% else %}Verification failed. Check your password or use a fresh code.{% endif %}</p>{% endif %}

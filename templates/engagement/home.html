@@ -1,4 +1,5 @@
-{% extends "base.html" %}{% load books_ui %}{% block content %}<h1>{{ "Customer engagement"|ui }}</h1><p>{{ ctx.business.name }} · {{ ctx.branch.name }}</p>
+{% extends "base.html" %}{% load books_ui %}{% block title %}{{ "Customer engagement"|ui }}{% endblock %}
+{% block content %}<h1>{{ "Customer engagement"|ui }}</h1><p>{{ ctx.business.name }} · {{ ctx.branch.name }}</p>
 <nav>{% for op,label in actions.items %}<a href="{% url 'crm-action' ctx.business.pk ctx.branch.pk op %}">{{ label|ui }}</a>{% endfor %}</nav>
 {% if profiles %}<section><h2>{{ "Customer profiles"|ui }}</h2><ul>{% for p in profiles %}<li><a href="{% url 'crm-action' ctx.business.pk ctx.branch.pk 'profile' %}?profile={{ p.pk }}">{{ p.contact }}</a> · {{ p.group|default:"—" }}</li>{% endfor %}</ul>{% if profiles.has_previous %}<a href="?profiles={{ profiles.previous_page_number }}">{{ "Previous"|ui }}</a>{% endif %} {% if profiles.has_next %}<a href="?profiles={{ profiles.next_page_number }}">{{ "Next"|ui }}</a>{% endif %}</section>{% endif %}
 {% if wallets %}<form method="get"><label>{{ "Customer wallet"|ui }} <select name="wallet">{% for p in wallets %}<option value="{{ p.pk }}">{{ p.contact }}</option>{% endfor %}</select></label><button>{{ "View balance"|ui }}</button></form>{% endif %}

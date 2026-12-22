@@ -1,3 +1,4 @@
-{% extends "base.html" %}{% load shop_text %}{% block content %}<h1>{{ "Start physical count"|shop_text }}</h1><form method="get">
+{% extends "base.html" %}{% load shop_text %}{% block title %}{{ "Start physical count"|shop_text }}{% endblock %}
+{% block content %}<h1>{{ "Start physical count"|shop_text }}</h1><form method="get">
 <label>{{ "Warehouse"|shop_text }} <select name="warehouse" required>{% for w in locations %}<option value="{{ w.pk }}">{{ w }}</option>{% endfor %}</select></label>
 <button>{{ "Open count sheet"|shop_text }}</button></form>{% endblock %}

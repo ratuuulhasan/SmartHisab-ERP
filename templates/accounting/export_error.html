@@ -1,1 +1,2 @@
-{% extends "base.html" %}{% load shop_text %}{% block content %}<h1>{{ "Invalid report filters"|shop_text }}</h1>{{ filters.errors }}{% endblock %}
+{% extends "base.html" %}{% load shop_text %}{% block title %}{{ "Invalid report filters"|shop_text }}{% endblock %}
+{% block content %}<h1>{{ "Invalid report filters"|shop_text }}</h1>{{ filters.errors }}{% endblock %}

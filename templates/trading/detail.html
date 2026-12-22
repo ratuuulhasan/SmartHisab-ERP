@@ -1,4 +1,5 @@
-{% extends "base.html" %}{% block content %}
+{% extends "base.html" %}{% block title %}{% include "trading/kind.html" with kind=doc.operation %}{% endblock %}
+{% block content %}
 <a href="{% url 'trade' ctx.business.pk ctx.branch.pk %}?purchases=1">← {% if language == 'bn' %}কেনাকাটা{% else %}Purchases{% endif %}</a>
 <h1>{% include "trading/kind.html" with kind=doc.operation %} #{{ doc.pk }}</h1>
 <p>{{ doc.date|date:"Y-m-d" }} · {{ ctx.branch.name }} · {{ doc.warehouse|default:"" }}

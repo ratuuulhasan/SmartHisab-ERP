@@ -1,4 +1,5 @@
-{% extends "base.html" %}{% load shop_text %}{% load static %}{% block content %}<h1>{{ label|shop_text }} · {{ ctx.branch }}</h1>{% if error %}<p role="alert">{{ error|shop_error }}</p>{% endif %}
+{% extends "base.html" %}{% load shop_text %}{% load static %}{% block title %}{{ label|shop_text }}{% endblock %}
+{% block content %}<h1>{{ label|shop_text }} · {{ ctx.branch }}</h1>{% if error %}<p role="alert">{{ error|shop_error }}</p>{% endif %}
 <form method="post">{% csrf_token %}<input type="hidden" name="key" value="{{ key }}"><label>{{ "Reason"|shop_text }} <input name="reason" maxlength="300" required></label>
 {% if token %}<input type="hidden" name="cutoff_token" value="{{ token }}">{% endif %}
 {% load industry_ui %}{% trace_fields ctx as traced %}{% if traced %}{% include "industry/tracking.html" %}{% if kind == 'exchange' %}<label>{{ "Replacement stock identifiers"|shop_text }} <textarea name="replacement_tracking" maxlength="16000"></textarea></label>{% endif %}{% endif %}

@@ -67,7 +67,25 @@
             : 'Matching tasks: ' + results.childElementCount;
     }
     input.oninput = filter;
-    input.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) results.querySelector('a')?.click(); };
+    dialog.addEventListener('keydown', e => {
+        if (e.isComposing || e.keyCode === 229 || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+        if (e.target === input && e.key === 'Enter') {
+            if (input.value.trim()) results.querySelector('a')?.click();
+            return;
+        }
+        if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+        const down = e.key === 'ArrowDown';
+        let target;
+        if (e.target === input) {
+            target = down ? results.firstElementChild : results.lastElementChild;
+        } else if (results.contains(e.target)) {
+            target = (down ? e.target.nextElementSibling : e.target.previousElementSibling) || input;
+        }
+        if (target) {
+            e.preventDefault();
+            target.focus();
+        }
+    });
     results.onclick = e => { if (e.target.closest('a')) dialog.close(); };
     const find = document.querySelector('#find');
     find.hidden = false;

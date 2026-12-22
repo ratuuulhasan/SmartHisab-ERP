@@ -411,6 +411,12 @@ try {
     assert.equal(await evaluate("document.querySelectorAll('#finder nav a').length"),1);
     await evaluate("document.querySelector('#tasks').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',isComposing:true,bubbles:true}))");
     assert.ok(await evaluate("document.querySelector('#finder').open && document.querySelector('#finder [role=status]').textContent==='Matching tasks: 1'"));
+    for(const key of ['ArrowDown','ArrowUp']) {
+        await command('Input.dispatchKeyEvent',{type:'keyDown',key,code:key},sessionId);
+        await command('Input.dispatchKeyEvent',{type:'keyUp',key,code:key},sessionId);
+        assert.ok(await evaluate(key==='ArrowDown' ? "document.activeElement.matches('#finder nav a')" : "document.activeElement.id==='tasks'"));
+    }
+    console.log('PASS Chrome UI-30 keyboard task selection and return to search');
     await evaluate("const q=document.querySelector('#tasks');q.value='zz-no-such-task';q.dispatchEvent(new Event('input'))");
     assert.ok(await evaluate("!document.querySelector('#finder p').hidden && document.querySelector('#finder nav').childElementCount===0"));
     await evaluate("document.querySelector('#finder').close();document.querySelector('.tour').click()");
@@ -697,8 +703,11 @@ try {
     await waitFor("Number(document.querySelector('[name=qty]')?.value) === 1");
     await evaluate("const reason=document.querySelector('[name=reason]');reason.value='Customer returned item';reason.form.elements.payout.value='bank';reason.form.requestSubmit()");
     await waitFor("document.querySelector('h1')?.textContent.startsWith('বিক্রি করা পণ্য ফেরত #')");
+    assert.ok(await evaluate("document.title.startsWith('বিক্রি করা পণ্য ফেরত #')"));
+    console.log('PASS Chrome UI-30 Bangla return document title');
     await evaluate("document.querySelector('.locale button').click()");
     await waitFor("document.documentElement.lang==='en' && document.querySelector('h1')?.textContent.startsWith('Sales return #')");
+    assert.ok(await evaluate("document.title.startsWith('Sales return #')"));
     console.log('PASS Chrome UI-27 bilingual return submission');
     const returnUrl = await evaluate('location.href');
     const books = pos.replace('/pos/', '/books/');

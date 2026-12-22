@@ -1,4 +1,5 @@
-{% extends "subscriptions/operator.html" %}{% load shop_text %}{% block content %}
+{% extends "subscriptions/operator.html" %}{% load shop_text %}{% block title %}{% if language == 'bn' %}ক্রেতার সঙ্গে যোগাযোগ{% else %}Sales follow-up{% endif %}{% endblock %}
+{% block content %}
 <a href="{% url 'platform:sales' %}">{{ "All inquiries"|shop_text }}</a>
 <h1>{{ lead.business_name }}</h1><section><h2>{{ lead.get_kind_display|shop_text }} · {{ lead.get_status_display|shop_text }}</h2>
 <p>{{ lead.name }} · {{ lead.email }}</p><p>{{ "Contact consent"|shop_text }} {{ lead.consent_at }} · {{ "Source"|shop_text }} {{ lead.source }}</p>

@@ -1,5 +1,6 @@
 {% extends request.resolver_match.namespace|yesno:"subscriptions/operator.html,base.html" %}{% load shop_text %}
-{% load books_ui %}{% block content %}
+{% load books_ui %}{% block title %}{% if language == 'bn' %}সহায়তার অনুরোধ{% else %}Support ticket{% endif %}{% endblock %}
+{% block content %}
 {% if owner_pk %}<a href="{% url 'billing' owner_pk %}">{% if language == 'bn' %}সাবস্ক্রিপশন ও সহায়তা{% else %}Subscription and support{% endif %}</a>{% else %}<a href="{% url 'platform:support' %}">{% if language == 'bn' %}সহায়তার অনুরোধ{% else %}Support tickets{% endif %}</a>{% endif %}
 <h1>{{ ticket.subject }}</h1>
 <p>{{ ticket.business.name }} · {{ ticket.get_category_display|ui }} · {{ ticket.get_priority_display|ui }} · {{ ticket.closed|yesno:"Closed,Open"|ui }}</p>

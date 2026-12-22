@@ -1,4 +1,5 @@
-{% extends "base.html" %}{% block content %}
+{% extends "base.html" %}{% block title %}{% if language == 'bn' %}পরিচিতি ও বাকির সীমা{% else %}Contact and credit settings{% endif %}{% endblock %}
+{% block content %}
 <a href="{% url 'trade' ctx.business.pk ctx.branch.pk %}?people=1">← {% if language == 'bn' %}ক্রেতা ও সরবরাহকারী{% else %}Customers & suppliers{% endif %}</a>
 <h1>{% if language == 'bn' %}পরিচিতি ও বাকির সীমা{% else %}Contact and credit settings{% endif %}</h1>
 <p>{% if language == 'bn' %}যাঁর কাছ থেকে মাল কেনেন তিনি সরবরাহকারী। যাঁর কাছে বিক্রি করেন তিনি ক্রেতা। দুটোই বেছে নিতে পারেন।{% else %}Choose how you work with this person. You can select both roles.{% endif %}</p>

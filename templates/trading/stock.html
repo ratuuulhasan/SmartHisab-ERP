@@ -1,4 +1,5 @@
-{% extends "base.html" %}{% block content %}
+{% extends "base.html" %}{% block title %}{% if language == 'bn' %}মজুতের পরিবর্তন{% else %}Stock movements{% endif %}{% endblock %}
+{% block content %}
 <a href="{% url 'trade' ctx.business.pk ctx.branch.pk %}?stock=items&amp;warehouse={{ balance.warehouse_id }}">← {% if language == 'bn' %}গুদামের মজুত{% else %}Warehouse stock{% endif %}</a>
 <h1>{{ balance.variant }} · {{ balance.warehouse }}</h1>
 <p>{% if language == 'bn' %}মজুত কেন বদলেছে জানতে নথিতে চাপুন।{% else %}Open a document to see why stock changed.{% endif %}</p>

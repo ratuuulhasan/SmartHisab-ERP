@@ -1,5 +1,7 @@
 # Decision record
 
+UI-30 · Use server-rendered task titles. Keep private customer and support content out of new titles. Task search navigates existing permitted links and leaves composition keystrokes to the input method.
+
 UI-29 · Keep scan focus for barcode and keyboard workflows. Avoid focusing the search input on product taps. Simulated input and real operator acceptance are recorded separately.
 
 UI-28 · Use the counter's available inline size for POS columns because the sidebar changes usable width. The page scrolls in ordinary use, fullscreen retains its own scrolling. Measure the top bar and remove the offset on short screens.

@@ -232,3 +232,18 @@ UI-28 baseline 0b49f12. Separate human device evidence from browser checks. POS 
 UI-29 · In progress. Touch and pen product selection no longer forces POS search focus. Keyboard barcode entry still prepares the next scan. Chrome 55 checkpoints passed, including simulated 390×844 tile selection and quantity changes (25 → 50 → 25), partial payment and remaining stock, plus barcode text and Enter. PostgreSQL --variant-ui 31 passed in 99.35s. No migration.
 
 Physical phone, soft keyboard, scanner and consenting cashier observations pending. Follow [cashier test](docs/UI_29_CASHIER_TEST.md) in an isolated test shop. No device acceptance or release approval. Continue UI-29 with an authorized device and operator, record anonymized observations and retest defects. Loopback preview 8011 serves the updated POS script. Run scripts/check_browser.py and scripts/check_postgres.py --variant-ui via the venv.
+
+
+## UI-30 · In progress
+Baseline 4289ff7. Scanned 107 tracked templates for generic titles, fixed English copy, empty actions and form labels. Prioritize descriptive browser tabs, keyboard task navigation, bilingual instructions and explicit actions. Keep UI-29 operator and hardware evidence separate.
+
+
+UI-30 · 33 new page title blocks, bilingual task finder keyboard hints and arrow navigation, explicit industry actions and translated integration choices. Added template and restricted option tests and Chrome keyboard and title assertions. Syntax passed. Disposable Chrome and PostgreSQL suites running.
+
+
+UI-30 · Chrome passed 57 checkpoints including arrow-key navigation, IME-safe Enter, empty results, localized return document title and prior UI-29 cashier flows. UI-30 preview 8012 check and migrate --check clear, 107 templates compiled. Home 200, anonymous app and platform login redirects, warehouse API 403. Selected default palette ratios in docs/UI_30_QUALITY_REVIEW.md.
+
+
+UI-30 · Local quality review. Added 33 page titles, bilingual task search hints, keyboard selection, explicit action labels and scoped messaging translations. PostgreSQL 99 passed in 241.18s, Chrome 57 checkpoints passed. Django checks and migrate --check clear. All 107 templates compiled. Both changed JavaScript files passed Node syntax checks.
+
+Read [UI-30 review](docs/UI_30_QUALITY_REVIEW.md). Continue the pending [UI-29 cashier test](docs/UI_29_CASHIER_TEST.md) when an authorized device and operator are available. Commercial release NOT READY.

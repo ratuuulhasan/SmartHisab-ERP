@@ -1,4 +1,5 @@
 {% extends "base.html" %}{% load l10n %}
+{% block title %}{% if language == 'bn' %}কম মজুতের সতর্কতা{% else %}Low stock alerts{% endif %}{% endblock %}
 {% block content %}
 <h1>{% if language == 'bn' %}কম মজুতের সতর্কতা{% else %}Low stock alerts{% endif %}</h1>
 <p>{{ ctx.branch.name }} · {% if language == 'bn' %}গুদাম বাছুন। প্রতিটি পণ্যের সব সাইজ ও রং মিলিয়ে সীমা ঠিক করুন।{% else %}Choose a warehouse. Add the quantities of all sizes and colours together when setting a product limit.{% endif %}</p>

@@ -1,4 +1,5 @@
-{% extends "subscriptions/operator.html" %}{% load shop_text %}{% block content %}
+{% extends "subscriptions/operator.html" %}{% load shop_text %}{% block title %}{{ "Sales leads &amp; referrals"|shop_text }}{% endblock %}
+{% block content %}
 <h1>{{ "Sales leads &amp; referrals"|shop_text }}</h1>
 <section><h2>{{ "Verified website trials"|shop_text }}</h2>
 <p>{{ totals.trials }} {{ "started"|shop_text }} · {{ totals.paid }} {{ "converted"|shop_text }} · {% if totals.rate != None %}{{ totals.rate }}%{% else %}{{ "No cohort yet"|shop_text }}{% endif %}</p>

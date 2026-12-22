@@ -1,4 +1,5 @@
-{% extends "base.html" %}{% load static industry_ui %}{% block content %}
+{% extends "base.html" %}{% load static industry_ui %}{% block title %}{% include "trading/kind.html" with kind=op %}{% endblock %}
+{% block content %}
 <a href="{% url 'trade' ctx.business.pk ctx.branch.pk %}?purchases=1">← {% if language == 'bn' %}কেনাকাটা{% else %}Purchases{% endif %}</a>
 <h1>{% include "trading/kind.html" with kind=op %} · {{ ctx.branch.name }}</h1>
 {% if op == "order" %}<p>{% if language == 'bn' %}সরবরাহকারী ও গুদাম বাছুন। মাল বুঝে নেওয়ার পর মজুত বাড়বে।{% else %}Choose the supplier and warehouse. Stock changes only when you receive the goods.{% endif %}</p>

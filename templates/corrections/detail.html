@@ -1,4 +1,5 @@
-{% extends "base.html" %}{% load shop_text %}{% block content %}<a href="{% url 'corrections' ctx.business.pk ctx.branch.pk %}">{{ "Returns and stock control"|shop_text }}</a>
+{% extends "base.html" %}{% load shop_text %}{% block title %}{{ label|shop_text }} #{{ row.pk }}{% endblock %}
+{% block content %}<a href="{% url 'corrections' ctx.business.pk ctx.branch.pk %}">{{ "Returns and stock control"|shop_text }}</a>
 <h1>{{ label|shop_text }} #{{ row.pk }}</h1><p>{{ row.state|shop_text }} · {{ row.reason }}</p><p>{{ row.warehouse }} {% if row.destination %}→ {{ row.destination }}{% endif %}{% if row.source %} · {{ "Original document #"|shop_text }}{{ row.source_id }}{% endif %}</p>
 <ul>{% for l in row.payload.lines %}<li>{{ "Variant #"|shop_text }}{{ l.variant }} · {{ "Quantity"|shop_text }} {{ l.qty }} {{ l.disposition|shop_text }}{% if l.book %} · {{ "Book quantity"|shop_text }} {{ l.book }}{% endif %}</li>{% endfor %}</ul>
 {% if row.payload.payout %}<p>{{ "Requested settlement"|shop_text }} · {{ row.payload.payout|shop_text }}</p>{% endif %}{% if row.payload.replacement %}<p>{{ "Replacement total"|shop_text }} · {{ row.payload.replacement.expected }} {{ "BDT"|shop_text }}</p>{% for l in row.payload.replacement.lines %}<p>{{ "Replacement variant #"|shop_text }}{{ l.variant }} · {{ l.qty }}</p>{% endfor %}{% endif %}

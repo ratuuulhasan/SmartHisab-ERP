@@ -772,3 +772,22 @@ main .task-tiles a {padding:16px;align-items:flex-start;gap:12px;font-size:1rem;
  #rail .rail-head .brand {min-height:52px}
  .bar .pop>div {max-height:calc(100dvh - var(--bar-height,110px) - 12px)}
 }
+
+
+/* Keep task search visible while scrolling a long permission-scoped menu. */
+#finder[open] {display:flex;flex-direction:column;gap:8px;overflow:auto}
+#finder form[method=dialog] {position:absolute;top:8px;right:8px;margin:0}
+#finder-label {padding-inline-end:44px;min-height:36px}
+#finder input {flex-shrink:0}
+#finder nav {min-height:min(72px,20dvh);overflow-y:auto;overscroll-behavior:contain;margin:0;align-content:start;padding:5px}
+#finder nav a {flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}
+#finder nav a:focus-visible {background:var(--wash);color:var(--red)}
+#finder nav:empty {display:none}
+#finder #finder-tip {color:var(--muted)}
+@media(max-height:500px){
+ #finder[open] {max-height:96dvh;padding:10px;gap:4px}
+ #finder #finder-tip {display:none}
+}
+@media(max-width:520px){
+ #finder nav a small {width:100%;margin:0}
+}

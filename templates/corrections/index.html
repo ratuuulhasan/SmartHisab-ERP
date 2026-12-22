@@ -1,4 +1,5 @@
-{% extends "base.html" %}{% load shop_text %}{% block content %}
+{% extends "base.html" %}{% load shop_text %}{% block title %}{% if language == 'bn' %}ফেরত ও মজুত সংশোধন{% else %}{{ "Returns and stock control"|shop_text }}{% endif %}{% endblock %}
+{% block content %}
 <h1>{% if language == 'bn' %}ফেরত ও মজুত সংশোধন{% else %}{{ "Returns and stock control"|shop_text }}{% endif %} · {{ ctx.branch }}</h1>
 <p class="muted">{% if language == 'bn' %}ফেরত বা বদলের জন্য আগের চালানটি কাছে রাখুন।{% else %}{{ "For a return or exchange, keep the original invoice handy."|shop_text }}{% endif %}</p><nav>{% for key,label in kinds %}<a href="{% url 'correction-new' ctx.business.pk ctx.branch.pk key %}">{{ label|shop_text }}</a> {% endfor %}</nav>
 <h2>{{ "In transit"|shop_text }}</h2>{% for a in transit %}<p><a href="{% url 'correction-detail' ctx.business.pk ctx.branch.pk a.request_id %}">{{ "Transfer #"|shop_text }}{{ a.request_id }}</a> · {{ a.request.warehouse }} → {{ a.request.destination }} · {{ a.document.total }} {{ "BDT"|shop_text }}</p>

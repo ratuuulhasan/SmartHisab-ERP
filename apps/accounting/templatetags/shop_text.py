@@ -6,6 +6,23 @@ from django.utils.translation import get_language
 register = template.Library()
 
 BN = {
+    "Action": "কী করতে চান",
+    "Message evidence reference": "বার্তার প্রমাণের রেফারেন্স",
+    "Uncertain delivery ID": "যে বার্তা পৌঁছেছে কি না নিশ্চিত নন তার নম্বর",
+    "messaging": "বার্তা পাঠানোর সেবা",
+    "ERP product, contact, receipt or review job ID": "ERP-তে পণ্য, পরিচিতি, রসিদ বা যাচাইয়ের কাজের নম্বর",
+    "WooCommerce customer ID or message evidence reference": "WooCommerce ক্রেতার নম্বর বা বার্তার প্রমাণের রেফারেন্স",
+    "connect": "সংযোগ দিন",
+    "disable": "বন্ধ করুন",
+    "enable": "চালু করুন",
+    "publish": "পণ্য প্রকাশ করুন",
+    "customer": "ক্রেতার তথ্য মিলিয়ে নিন",
+    "payment": "পেমেন্টের অনুরোধ করুন",
+    "shipment": "পণ্য পাঠানোর অনুরোধ করুন",
+    "reconcile": "লেনদেন মিলিয়ে দেখুন",
+    "retry": "আবার চেষ্টা করুন",
+    "message-accepted": "সেবাদাতা বার্তা গ্রহণ করেছেন",
+    "message-failed": "বার্তা পাঠানো যায়নি",
     "Employee profiles": "কর্মীদের তথ্য",
     "Attendance": "হাজিরা",
     "Monthly sales targets": "মাসের বিক্রির লক্ষ্য",
@@ -457,10 +474,12 @@ def shop_form(form):
     for key, field in form.fields.items():
         local = copy(field)
         local.label = shop_text(form[key].label)
+        if key == "target" and "action" in form.fields:
+            local.label = "যে রেকর্ডের কাজ করবেন তার নম্বর"
         if key == "target" and isinstance(field, forms.DecimalField):
             local.label = "বিক্রির লক্ষ্য"
         local.help_text = shop_text(field.help_text)
-        if (key in {"kind", "flow", "status", "sector", "modules", "mode", "state", "decision", "tender"}
+        if (key in {"action", "provider", "kind", "flow", "status", "sector", "modules", "mode", "state", "decision", "tender"}
                 and isinstance(field, forms.ChoiceField) and not isinstance(field, forms.ModelChoiceField)):
             local.widget = copy(field.widget)
             local.choices = [(code, shop_text(label)) for code, label in field.choices]
