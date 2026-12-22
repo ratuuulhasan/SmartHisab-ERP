@@ -1,5 +1,7 @@
 # Changelog
 
+UI-27 · Secondary forms and shop language. 23 templates cover returns, exchanges, stock counts, shift differences, industry operations, money, password reset, support, offers, sales leads and website editing. Fixed text and selected validation messages use the current interface language. Browser options retain original codes. No migration, accounting, permission or URL changes. PostgreSQL 57 passed in 134.00s, Chrome 51 checkpoints passed including bilingual return submission, startup and migration checks clear, 107 templates compiled.
+
 ## UI-26 · Product imagery and warehouse stock
 
 Added private JPEG thumbnails, independent option filters and register stock to POS. Product detail now shows a warehouse-filtered stock matrix with SKU drill-down and a flat view for other products. No schema or posting changes.

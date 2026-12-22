@@ -1,1 +1,1 @@
-{% extends "base.html" %}{% block content %}<h1>{{ business }}</h1><p>Authorized support summary · {{ purpose }}</p><dl><dt>Branches</dt><dd>{{ branches }}</dd><dt>Warehouses</dt><dd>{{ warehouses }}</dd></dl>{% endblock %}
+{% extends "base.html" %}{% load shop_text %}{% block content %}<h1>{{ business }}</h1><p>{{ "Authorized support summary"|shop_text }} · {{ purpose }}</p><dl><dt>{{ "Branches"|shop_text }}</dt><dd>{{ branches }}</dd><dt>{{ "Warehouses"|shop_text }}</dt><dd>{{ warehouses }}</dd></dl>{% endblock %}

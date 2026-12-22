@@ -568,7 +568,7 @@ try {
     await waitFor("document.querySelector('#total')?.textContent.includes('19.95')");
     await waitFor("!document.querySelector('#station').inert");
     await evaluate("document.querySelector('#save').closest('details').open=true; document.querySelector('#label').value='Held for customer'; document.querySelector('#save').click()");
-    await waitFor("Boolean(document.querySelector('[data-draft]'))");
+    await waitFor("document.readyState==='complete' && Boolean(document.querySelector('[data-draft]'))");
     await evaluate("document.querySelector('[data-draft]').click()");
     await waitFor("document.querySelector('#total')?.textContent.includes('19.95')");
     await waitFor("!document.querySelector('#station').inert");
@@ -626,10 +626,16 @@ try {
     const corrections = pos.replace('/pos/','/corrections/');
     await command('Page.navigate',{url:corrections+'new/sale_return/'},sessionId);
     await waitFor("Boolean(document.querySelector('#eligible:enabled'))");
+    await evaluate("document.querySelector('.locale button').click()");
+    await waitFor("document.documentElement.lang==='bn' && document.querySelector('#eligible:enabled')?.textContent.includes('ফেরতযোগ্য')");
+    assert.ok(await evaluate("document.querySelector('[name=disposition]').value==='resellable' && document.querySelector('[name=disposition] option').textContent.includes('বিক্রি')"));
     await evaluate("document.querySelector('#eligible').click()");
     await waitFor("Number(document.querySelector('[name=qty]')?.value) === 1");
     await evaluate("const reason=document.querySelector('[name=reason]');reason.value='Customer returned item';reason.form.elements.payout.value='bank';reason.form.requestSubmit()");
-    await waitFor("document.querySelector('h1')?.textContent.startsWith('Sales return #')");
+    await waitFor("document.querySelector('h1')?.textContent.startsWith('বিক্রি করা পণ্য ফেরত #')");
+    await evaluate("document.querySelector('.locale button').click()");
+    await waitFor("document.documentElement.lang==='en' && document.querySelector('h1')?.textContent.startsWith('Sales return #')");
+    console.log('PASS Chrome UI-27 bilingual return submission');
     const returnUrl = await evaluate('location.href');
     const books = pos.replace('/pos/', '/books/');
     await command('Page.navigate',{url:books+'actions/account/'},sessionId);
@@ -708,9 +714,9 @@ try {
     assert.ok(await evaluate("document.querySelector('.report-guide dialog[open] .guide-copy')?.innerText.includes('Credit sales')"));
     await evaluate("document.querySelector('.report-guide dialog button').click()");
     await evaluate("document.querySelector('#report-filters nav a').click()");
-    await waitFor("location.search.includes('start=') && document.querySelector('#id_start').value===document.querySelector('#id_end').value");
+    await waitFor("location.search.includes('start=') && Boolean(document.querySelector('#id_start')?.value) && document.querySelector('#id_start').value===document.querySelector('#id_end')?.value");
     await evaluate("document.querySelector('#report-filters a[href*=advanced]').click()");
-    await waitFor("document.querySelector('#advanced').open");
+    await waitFor("document.querySelector('#advanced')?.open");
     await evaluate("document.querySelector('#advanced a[href*=trial]').click()");
     await waitFor("location.pathname.endsWith('/trial/') && document.querySelector('.reports-ui .metrics')?.innerText.includes('Closing Dr')");
     assert.ok(await evaluate("document.querySelector('.reports-ui .export a')?.href.includes('start=')"));

@@ -1,5 +1,7 @@
 # UI acceptance checks
 
+UI-27 · Switch to Bangla on returns, load eligible stock, submit resellable and switch back on the same document. Verify CMS post type, nested errors, escaping, stable values and bound form labels. PostgreSQL 57 passed in 134.00s, Chrome 51 checkpoints passed including bilingual return submission, startup and migration checks clear, 107 templates compiled.
+
 UI-26 · Run scripts/check_postgres.py --variant-ui and scripts/check_browser.py with CHROME_BIN. Verify image access, isolated subscription, selection grants, active branch and warehouse scope, zero vs absent variants, accurate on-hand and POS checkout. Confirm the customer-facing receipt and stock matrix agree after a shoe sale.
 
 UI-25 · Run scripts/check_postgres.py --cashier-ui, then --brand-ui, then scripts/check_browser.py with CHROME_BIN. Use disposable PostgreSQL only. Verify posted stock, journal and receipt effects, duplicate checkout, customer collection, size exchange, branch denial, draft resumption, bilingual language switching, theme persistence and CMS publish/withdraw. Physical print acceptance is separate.

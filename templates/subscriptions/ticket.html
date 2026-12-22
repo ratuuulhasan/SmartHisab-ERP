@@ -1,4 +1,4 @@
-{% extends request.resolver_match.namespace|yesno:"subscriptions/operator.html,base.html" %}
+{% extends request.resolver_match.namespace|yesno:"subscriptions/operator.html,base.html" %}{% load shop_text %}
 {% load books_ui %}{% block content %}
 {% if owner_pk %}<a href="{% url 'billing' owner_pk %}">{% if language == 'bn' %}সাবস্ক্রিপশন ও সহায়তা{% else %}Subscription and support{% endif %}</a>{% else %}<a href="{% url 'platform:support' %}">{% if language == 'bn' %}সহায়তার অনুরোধ{% else %}Support tickets{% endif %}</a>{% endif %}
 <h1>{{ ticket.subject }}</h1>
@@ -7,5 +7,5 @@
 {{ r.body|linebreaks }}
 {% if r.has_file %}<a href="{% if owner_pk %}{% url 'billing-attachment' owner_pk ticket.pk r.pk %}{% else %}{% url 'platform:attachment' ticket.pk r.pk %}{% endif %}">{% if language == 'bn' %}ছবি নামান{% else %}Download image{% endif %} #{{ r.pk }}</a>{% endif %}</section>{% endfor %}
 {% if ticket.closed %}<p>{% if language == 'bn' %}টিকিট বন্ধ হয়েছে।{% else %}Ticket closed.{% endif %}</p>{% else %}
-<form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button>{% if language == 'bn' %}উত্তর পাঠান{% else %}Reply{% endif %}</button></form>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form|shop_form }}<button>{% if language == 'bn' %}উত্তর পাঠান{% else %}Reply{% endif %}</button></form>
 <form method="post" data-confirm="{% if language == 'bn' %}টিকিট বন্ধ করলে আর উত্তর দেওয়া যাবে না। বন্ধ করবেন?{% else %}Close this ticket and stop replies?{% endif %}">{% csrf_token %}<button name="close" value="1">{% if language == 'bn' %}টিকিট বন্ধ করুন{% else %}Close ticket{% endif %}</button></form>{% endif %}{% endblock %}

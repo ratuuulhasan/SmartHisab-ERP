@@ -1,5 +1,7 @@
 # Decision record
 
+UI-27 · Keep display translations separate from POST codes. Use a render copy for labels and selected static choices. Never translate model choices or free text. Distinguish posting a transaction from a blog post.
+
 UI-26 · Reuse stored normalized JPEGs. Derive thumbnails on demand, with no public media path or extra stored copy. Sum Decimal balances within the same scope as stock cards. Keep empty combinations distinct from zero inventory. Fall back to a SKU table for inconsistent axes, more than 24 columns or over 2,000 intersections.
 
 UI-25 · Read published CMS logo and favicon identifiers in the current language for the workspace. Keep fallbacks for error pages and maintain independent merchant identity on printed receipts. Language posts through Django with CSRF. Protect unsaved carts from a language reload. No new payment methods or ledger calculations.

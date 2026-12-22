@@ -1,28 +1,28 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% load shop_text %}
 {% block content %}
-<h1>Shift variances · {{ ctx.branch.name }}</h1>
-<nav><a href="{% url 'pos-variances' ctx.business.pk ctx.branch.pk %}">Pending</a>
-<a href="{% url 'pos-variances' ctx.business.pk ctx.branch.pk %}?status=approved">Approved</a></nav>
-<p>Approval records a review only. Post any necessary accounting correction separately.</p>
+<h1>{{ "Shift variances"|shop_text }} · {{ ctx.branch.name }}</h1>
+<nav><a href="{% url 'pos-variances' ctx.business.pk ctx.branch.pk %}">{{ "Pending"|shop_text }}</a>
+<a href="{% url 'pos-variances' ctx.business.pk ctx.branch.pk %}?status=approved">{{ "Approved"|shop_text }}</a></nav>
+<p>{{ "Approval records a review only. Post any necessary accounting correction separately."|shop_text }}</p>
 {% if row %}
 <section>
-<h2>{{ row.register }} · Shift #{{ row.pk }}</h2>
+<h2>{{ row.register }} · {{ "Shift #"|shop_text }}{{ row.pk }}</h2>
 <p>{{ row.cashier }} · {{ row.closed }}</p>
-<p>Expected {{ row.expected }} · Counted {{ row.counted }} · Difference {{ row.variance }} BDT</p>
-{% if row.approval %}<p>Approved by {{ row.approval.reviewer }} · {{ row.approval.reviewed }}</p>
-{% else %}<form method="post">{% csrf_token %}{{ form.as_p }}<button>Approve variance</button></form>{% endif %}
+<p>{{ "Expected"|shop_text }} {{ row.expected }} · {{ "Counted"|shop_text }} {{ row.counted }} · {{ "Difference"|shop_text }} {{ row.variance }} {{ "BDT"|shop_text }}</p>
+{% if row.approval %}<p>{{ "Approved by"|shop_text }} {{ row.approval.reviewer }} · {{ row.approval.reviewed }}</p>
+{% else %}<form method="post">{% csrf_token %}{{ form|shop_form }}<button>{{ "Approve variance"|shop_text }}</button></form>{% endif %}
 </section>
 {% else %}
 {% for shift in rows %}
-<section><h2>{{ shift.register }} · Shift #{{ shift.pk }}</h2>
+<section><h2>{{ shift.register }} · {{ "Shift #"|shop_text }}{{ shift.pk }}</h2>
 <p>{{ shift.cashier }} · {{ shift.closed }}</p>
-<p>Expected {{ shift.expected }} · Counted {{ shift.counted }} · Difference {{ shift.variance }} BDT</p>
+<p>{{ "Expected"|shop_text }} {{ shift.expected }} · {{ "Counted"|shop_text }} {{ shift.counted }} · {{ "Difference"|shop_text }} {{ shift.variance }} {{ "BDT"|shop_text }}</p>
 {% if history %}<p>{{ shift.approval.reviewer }} · {{ shift.approval.reviewed }} · {{ shift.approval.reason }}</p>
-{% elif shift.cashier_id == user.pk %}<p>Another reviewer must approve your shift.</p>
-{% elif writable %}<a href="{% url 'pos-review' ctx.business.pk ctx.branch.pk shift.pk %}">Review shift #{{ shift.pk }}</a>{% endif %}
+{% elif shift.cashier_id == user.pk %}<p>{{ "Another reviewer must approve your shift."|shop_text }}</p>
+{% elif writable %}<a href="{% url 'pos-review' ctx.business.pk ctx.branch.pk shift.pk %}">{{ "Review shift #"|shop_text }}{{ shift.pk }}</a>{% endif %}
 </section>
-{% empty %}<p>No matching variances.</p>{% endfor %}
-{% if rows.has_previous %}<a href="{% querystring page=rows.previous_page_number %}">Previous</a>{% endif %}
-{% if rows.has_next %}<a href="{% querystring page=rows.next_page_number %}">Next</a>{% endif %}
+{% empty %}<p>{{ "No matching variances."|shop_text }}</p>{% endfor %}
+{% if rows.has_previous %}<a href="{% querystring page=rows.previous_page_number %}">{{ "Previous"|shop_text }}</a>{% endif %}
+{% if rows.has_next %}<a href="{% querystring page=rows.next_page_number %}">{{ "Next"|shop_text }}</a>{% endif %}
 {% endif %}
 {% endblock %}

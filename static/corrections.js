@@ -1,3 +1,4 @@
+const returnBangla = document.documentElement.lang === "bn";
 for (const section of document.querySelectorAll("[data-lines]")) {
     const add = section.querySelector("[data-add]");
     add.addEventListener("click", () => {
@@ -6,7 +7,7 @@ for (const section of document.querySelectorAll("[data-lines]")) {
         for (const field of line.querySelectorAll("input")) field.value = "";
         const remove = document.createElement("button");
         remove.type = "button";
-        remove.textContent = "Remove line";
+        remove.textContent = returnBangla ? "এই সারি সরান" : "Remove line";
         remove.onclick = () => line.remove();
         line.append(remove);
         section.insertBefore(line, add);
@@ -35,9 +36,11 @@ fill?.addEventListener("click", async () => {
             row.querySelector("[name=variant]").value = item.variant;
             row.querySelector("[name=qty]").value = item.qty;
         });
-        status.textContent = result.lines.length ? "Quantities loaded. Reduce them for a partial return." : "Fully returned.";
-    } catch (error) {
-        status.textContent = error.message;
+        status.textContent = result.lines.length
+            ? (returnBangla ? "পরিমাণ এসেছে। আংশিক ফেরতের জন্য পরিমাণ কমান।" : "Quantities loaded. Reduce them for a partial return.")
+            : (returnBangla ? "সব পণ্য আগেই ফেরত এসেছে।" : "Fully returned.");
+    } catch {
+        status.textContent = returnBangla ? "মূল চালান আনা যায়নি। আবার চেষ্টা করুন।" : "Could not load original lines. Try again.";
     } finally {
         fill.disabled = false;
     }

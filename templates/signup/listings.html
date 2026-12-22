@@ -1,19 +1,19 @@
-{% extends "subscriptions/operator.html" %}
-{% block title %}Public pricing{% endblock %}
+{% extends "subscriptions/operator.html" %}{% load shop_text %}
+{% block title %}{{ "Public pricing"|shop_text }}{% endblock %}
 {% block content %}
-<h1>Public pricing</h1>
+<h1>{{ "Public pricing"|shop_text }}</h1>
 {% if form %}
 <h2>{{ edition }}</h2>
-<p>Public listing displays all billing cycles, features, limits and grace days for this exact edition. New revisions require separate approval.</p>
-<form method="post">{% csrf_token %}{{ form.as_p }}<button>Save public offer</button></form>
+<p>{{ "Public listing displays all billing cycles, features, limits and grace days for this exact edition. New revisions require separate approval."|shop_text }}</p>
+<form method="post">{% csrf_token %}{{ form|shop_form }}<button>{{ "Save public offer"|shop_text }}</button></form>
 {% else %}
-<p>Publish terms under Website content in each signup language. For trials, include branch and warehouse access with room for an owner, a branch and a warehouse.</p>
-<p>Once a public offer is configured, manual business creation no longer starts an automatic trial. Existing trials keep their original terms.</p>
-<a href="{% url 'platform:configure' 'plan' %}">Publish a package revision</a>
+<p>{{ "Publish terms under Website content in each signup language. For trials, include branch and warehouse access with room for an owner, a branch and a warehouse."|shop_text }}</p>
+<p>{{ "Once a public offer is configured, manual business creation no longer starts an automatic trial. Existing trials keep their original terms."|shop_text }}</p>
+<a href="{% url 'platform:configure' 'plan' %}">{{ "Publish a package revision"|shop_text }}</a>
 {% for row in editions %}
 <section><h2>{{ row }}</h2>
-<p>{% if not row.sellable %}Retired{% elif row.offer.visible %}Listed{% else %}Private{% endif %} · {{ row.trial_days }} trial days</p>
-{% if row.sellable %}<a href="{% url 'platform:offer' row.pk %}">Manage listing and defaults</a>{% endif %}
-</section>{% empty %}<p>No packages yet.</p>{% endfor %}
+<p>{% if not row.sellable %}{{ "Retired"|shop_text }}{% elif row.offer.visible %}{{ "Listed"|shop_text }}{% else %}{{ "Private"|shop_text }}{% endif %} · {{ row.trial_days }} {{ "trial days"|shop_text }}</p>
+{% if row.sellable %}<a href="{% url 'platform:offer' row.pk %}">{{ "Manage listing and defaults"|shop_text }}</a>{% endif %}
+</section>{% empty %}<p>{{ "No packages yet."|shop_text }}</p>{% endfor %}
 {% endif %}
 {% endblock %}

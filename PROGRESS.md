@@ -180,3 +180,29 @@ UI-26 · Verified locally. POS displays authorized product photos, independent o
 PostgreSQL --variant-ui passed 31 tests in 79.67s. Chrome rerun passed 50 checkpoints after guarding document readiness in the billing test. Verified 4 to 3 pairs after a size 42 sale, including 1 pair left in the selected SKU. Django check, migrate --check, 107 templates and JS syntax passed. Earlier test fixture attempted to rewrite a published edition. Replaced it with a separate limited trial without changing protection.
 
 Local preview http://127.0.0.1:8009/app/ · Products → Stock by option, or open a POS shift. Repeat with .venv/Scripts/python.exe scripts/check_postgres.py --variant-ui and .venv/Scripts/python.exe scripts/check_browser.py with CHROME_BIN set. Next proposed task UI-27 is secondary Bangla translations and simpler wording.
+
+
+## UI-27 · In progress
+Localize secondary forms and return guidance. Preserve submitted codes, merchant text and financial rules. Verify bilingual return in Chrome and run PostgreSQL regression checks.
+
+
+UI-27 · Added fixed-copy localization to 23 templates, including return actions, stock identifiers, shift differences, CMS and password reset. Added browser round trip and focused PostgreSQL suite. JS syntax and whitespace checked. Verification pending.
+
+
+UI-27 · First suite 55 passed, two new rendering tests lacked request context. The brand lookup also needs database access and the return template needs a shop. Added request and PostgreSQL fixtures. First Chrome run stopped at held sale resume after 28 checkpoints. Wait for reload completion before clicking Resume, preserving expected amounts.
+
+
+UI-27 · Local 8010 startup, check, migrate --check and 107 templates passed. Home 200, anonymous app and platform 302 to login, anonymous warehouse API 403. Second Chrome run passed held sale and bilingual return, then stopped in a report-date assertion during navigation. Wait for populated date before comparing. Intermediate PG run 56 passed, one missing business fixture (already added for next run).
+
+
+UI-27 · Final PostgreSQL language-ui run passed 57/57 in 134.00s. Disposable cluster stopped. Chrome rerun pending.
+
+
+UI-27 · Secondary forms and shop language. 23 templates cover returns, exchanges, stock counts, shift differences, industry operations, money, password reset, support, offers, sales leads and website editing. Fixed text and selected validation messages use the current interface language. Browser options retain original codes. No migration, accounting, permission or URL changes. PostgreSQL 57 passed in 134.00s, Chrome 51 checkpoints passed including bilingual return submission, startup and migration checks clear, 107 templates compiled.
+
+Merchant names, authored content, identifiers and references stay as entered. Unmapped validation messages, some operation headings and dynamic statuses can still appear in English. Native password hints and real-device readability need human review. Local evidence does not approve a commercial release.
+
+Local http://127.0.0.1:8010/app/ and /platform/. Run .venv/Scripts/python.exe scripts/check_postgres.py --language-ui and .venv/Scripts/python.exe scripts/check_browser.py with Chrome. Next proposed UI-28 mobile and tablet usability review awaits authorization.
+
+
+Chrome note · ZXing logged a reader miss before the thermal QR decoded and matched the expected value. Physical printer and scanner checks remain separate.
