@@ -1,5 +1,7 @@
 # UI capability register
 
+UI-28 · Responsive shop and platform shell, compact counter navigation and scrollable secondary tables. Chrome viewport emulation does not verify physical Android or iOS keyboards, older browsers, handheld scanners or real staff acceptance. No release approval.
+
 UI-27 · Secondary interface localization verified for selected workflows. Merchant names, authored content, identifiers and references stay as entered. Unmapped validation messages, some operation headings and dynamic statuses can still appear in English. Native password hints and real-device readability need human review. Local evidence does not approve a commercial release.
 
 UI-26 · Product photos use the first current product image for each variant. POS supports independent attribute filters, matching SKU and register on-hand quantity where authorized. Catalogue supports a two-axis view with permitted warehouse filtering and a SKU fallback for other shapes. Stock is a read-time snapshot.

@@ -206,3 +206,20 @@ Local http://127.0.0.1:8010/app/ and /platform/. Run .venv/Scripts/python.exe sc
 
 
 Chrome note · ZXing logged a reader miss before the thermal QR decoded and matched the expected value. Physical printer and scanner checks remain separate.
+
+
+## UI-28 · In progress
+Responsive retail and admin shell, POS navigation, tables and forms. UI-27 baseline 431669f. Preserve local requirements-dev.txt. Check scroll targets and drawer on short screens, tablet width and small laptop, in addition to existing bilingual Chrome and PostgreSQL checks.
+
+
+UI-28 · Added compact drawer through 1100px, sticky menu exit, short-height header, responsive POS using available counter width and fullscreen-specific scrolling, touch-friendly return rows and named table regions. Node syntax checks passed. Added UI-28 Chrome scenarios for drawer focus and navigation target visibility. Browser and PostgreSQL checks underway.
+
+
+UI-28 · PostgreSQL --variant-ui 31 passed in 91.07s. Preview 8011 system and migration checks clear, 107 templates compiled. Anonymous home 200, business and platform login redirects 302, warehouse API 403.
+
+
+UI-28 · Mobile and tablet layout. Drawer through 1100px, reachable close button and compact low-height header. POS uses counter width for layout and keeps Products, Cart and Payment links below the bar. Return fieldsets, keyboard scrolling for import, industry and CMS tables, and touch sizing improved. No business rules, database or permission changes. PostgreSQL 31 passed in 91.07s, Chrome 53 checkpoints passed including drawer focus and visible POS anchors. POS sizes 320×568, 740×360, 768×1024, 1024×768 and 1280×720. Startup, migration and 107 template checks passed.
+
+Chrome viewport emulation does not verify physical Android or iOS keyboards, older browsers, handheld scanners or real staff acceptance. No release approval.
+
+Local http://127.0.0.1:8011/app/ and /platform/. Run .venv/Scripts/python.exe scripts/check_postgres.py --variant-ui and .venv/Scripts/python.exe scripts/check_browser.py with Chrome. Next proposed UI-29 physical device and cashier usability checks await approval.

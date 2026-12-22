@@ -5,7 +5,7 @@
     const veil = document.querySelector('#veil');
     const close = rail.querySelector('#close-rail');
     const background = document.querySelectorAll('.bar, #main, .skip');
-    const narrow = matchMedia('(max-width: 960px)');
+    const narrow = matchMedia('(max-width: 1100px)');
     function show(open) {
         document.body.classList.toggle('rail-open', open);
         drawer.setAttribute('aria-expanded', String(open));
@@ -17,7 +17,11 @@
         if (!veil.hidden) close.focus();
     }
     show(!narrow.matches);
-    narrow.addEventListener('change', () => show(!narrow.matches));
+    narrow.addEventListener('change', () => {
+        const leavingMenu = narrow.matches && rail.contains(document.activeElement);
+        show(!narrow.matches);
+        if (leavingMenu) drawer.focus({preventScroll:true});
+    });
     drawer.hidden = false;
     drawer.onclick = () => {
         show(rail.inert);

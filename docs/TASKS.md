@@ -26,6 +26,7 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 |UI-24|completed|Public SVG brand and favicon defaults, CMS overrides, responsive checks and remaining work register.|
 |UI-25|completed|Local cashier workflow, option picker, guarded partial payment, common logo, one-click language and shared theme. Physical acceptance separate under UI-09A.|
 |UI-26|completed|Private product photos and warehouse stock views verified locally. 31 PostgreSQL tests and 50 Chrome checkpoints passed. Physical devices remain under UI-09A.|
+|UI-28|completed|Responsive shell, forms, tables and POS shortcuts. See PROGRESS.md for dimensions and limitations.|
 |UI-27|completed|Secondary forms and plain-language labels. See PROGRESS.md for test coverage and remaining language gaps.|
 |UI-11|completed|Bilingual POS controls, touch and keyboard checkout, permission and receipt regression. Images and wallet accounting require separate backend work.|
 |UI-10|completed locally|Branch dashboard, warehouse limits, net best sellers and 30-day expiry. See PROGRESS.md. Search, POS thumbnails and tenders remain separate.|

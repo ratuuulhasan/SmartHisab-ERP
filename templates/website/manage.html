@@ -16,11 +16,11 @@
 </section>
 <section>
 <h2>{{ "Content library"|shop_text }}</h2>
-<table><thead><tr><th>{{ "Type"|shop_text }}</th><th>{{ "Item"|shop_text }}</th><th>{{ "Status"|shop_text }}</th></tr></thead><tbody>
+<div class="scroll-table" role="region" tabindex="0" aria-label="{{ "Content library"|shop_text }}"><table><thead><tr><th>{{ "Type"|shop_text }}</th><th>{{ "Item"|shop_text }}</th><th>{{ "Status"|shop_text }}</th></tr></thead><tbody>
 {% for key,item in items %}
 <tr><td>{{ key.0|content_kind|capfirst }}</td><td><a href="{% url 'platform:website-edit' locale key.0 key.1 %}">{{ key.1 }}{% if item.title %} · {{ item.title }}{% endif %}</a></td>
 <td>{% if item.published %}{{ "Published"|shop_text }}{% elif not item.draft %}{{ "Default"|shop_text }}{% endif %}{% if item.draft %} {{ "Draft"|shop_text }}{% endif %}</td></tr>
 {% endfor %}
-</tbody></table>
+</tbody></table></div>
 </section>
 {% endblock %}

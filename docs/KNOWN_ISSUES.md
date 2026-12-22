@@ -1,5 +1,7 @@
 # Open issues
 
+UI-28 · Chrome viewport emulation does not verify physical Android or iOS keyboards, older browsers, handheld scanners or real staff acceptance. No release approval.
+
 UI-27 · Merchant names, authored content, identifiers and references stay as entered. Unmapped validation messages, some operation headings and dynamic statuses can still appear in English. Native password hints and real-device readability need human review. Local evidence does not approve a commercial release.
 
 UI-26 · Product-level photos only. POS filters the current lookup page (up to 40 results). Narrow by name or SKU before filtering. Quantities are not reservations. No derived balance for combos or services. No physical terminal or high-volume image-load certification.

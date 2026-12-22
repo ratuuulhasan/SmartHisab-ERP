@@ -1,7 +1,9 @@
 .pos-heading,.pos-grid,.pos-item,#products {display:grid;gap:.7rem}
 .pos-heading {grid-template-columns:1fr auto auto;align-items:center}
 .pos-grid {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-#station {background:white;padding:1rem;overflow:auto}
+#station {container:counter / inline-size;--counter-offset:var(--bar-height,72px)}
+#station:fullscreen {overflow:auto;--counter-offset:0px}
+@media(max-height:520px){#station {--counter-offset:0px}}
 #station section,#station details {padding:.8rem;border:1px solid #ddd;border-radius:.4rem;margin:.5rem 0}
 #station label {display:block;margin:.5rem 0}
 #station button {cursor:pointer}
@@ -92,14 +94,17 @@
 #settlement.attention {color:var(--red)}
 #checkout:hover:enabled {filter:brightness(.92)}
 #status:not(:empty) {background:var(--wash);padding:12px;border-radius:10px;overflow-wrap:anywhere}
-@media(min-width:901px){
+@container counter (width > 840px){
     #products {max-height:62vh;overflow-y:auto;padding:4px}
-    #station .shelf {position:sticky;top:8px}
+    #station .shelf {position:sticky;top:calc(var(--counter-offset) + 8px);align-self:start}
 }
-@media(max-width:900px){
+@container counter (width <= 840px){
     #station .pos-grid {grid-template-columns:minmax(0,1fr)}
     #products {max-height:36vh;overflow-y:auto;padding:4px;grid-template-columns:repeat(auto-fill,minmax(min(100%,116px),1fr))}
-    .pos-jump {display:flex;position:sticky;top:0;z-index:2;background:var(--paper);padding:6px 0;gap:4px}
+    .pos-jump {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:sticky;top:var(--counter-offset);
+        z-index:6;background:var(--paper);padding:5px;gap:4px;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+    .pos-jump a {overflow-wrap:anywhere;min-width:0}
+    #station :is(#search,#basket,#cash,#collection,#customer) {scroll-margin-top:76px}
     .pos-jump a {min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:auto;padding:6px;font-size:.91rem}
     #station .shelf,#basket {padding:10px}
 }

@@ -409,7 +409,21 @@ try {
       }
       await command('Emulation.clearDeviceMetricsOverride',{},sessionId);
     }
+    async function resizeShop(width,height) {
+        await command('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<900},sessionId);
+        await delay(280);
+        assert.ok(await evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth'), 'shop width '+width);
+    }
     await inspectRetail('home');
+    for(const [width,height] of [[1024,768],[740,360],[320,568]]) {
+        await resizeShop(width,height);
+        await waitFor("document.querySelector('#rail').inert");
+        await evaluate("document.querySelector('#drawer').click(); document.querySelector('#rail').scrollTop=9999");
+        await waitFor("document.querySelector('#main').inert && document.querySelector('#close-rail').getBoundingClientRect().top>=0");
+        await evaluate("document.querySelector('#close-rail').click()");
+        await waitFor("!document.querySelector('#main').inert && document.activeElement.id==='drawer'");
+    }
+    console.log('PASS Chrome UI-28 tablet and short-screen drawer close and focus');
     await command('Emulation.setDeviceMetricsOverride', {width:360,height:750,deviceScaleFactor:1,mobile:true},sessionId);
     await waitFor("document.querySelector('#rail').inert");
     await evaluate("document.querySelector('#drawer').click()");
@@ -543,6 +557,25 @@ try {
     await evaluate("for(let i=0;i<2;i++){document.querySelector('#search').value='000123456789';document.querySelector('#scan').requestSubmit()}");
     await waitFor("document.querySelector('#total')?.textContent.includes('59.85')");
     await inspectRetail('pos');
+    for(const [width,height] of [[320,568],[768,1024],[740,360],[1024,768],[1280,720]]) {
+        await resizeShop(width,height);
+        const compact = await evaluate("getComputedStyle(document.querySelector('.pos-jump')).display!=='none'");
+        assert.equal(compact,width<900,'counter columns at '+width);
+        if (!compact) continue;
+        for(const id of ['basket','cash','search']) {
+            await evaluate(`document.querySelector('.pos-jump a[href="#${id}"]').click()`);
+            await delay(350);
+            assert.ok(await evaluate(`(()=>{
+                const link=document.querySelector('.pos-jump a[href="#${id}"]');
+                const rect=link.getBoundingClientRect();
+                const target=document.getElementById('${id}').getBoundingClientRect();
+                return rect.height>=44 && link.contains(document.elementFromPoint(rect.x+12,rect.y+15))
+                    && target.top>=rect.bottom && target.top<innerHeight-32;
+            })()`),'reachable '+id+' at '+width);
+        }
+    }
+    await command('Emulation.clearDeviceMetricsOverride',{},sessionId);
+    console.log('PASS Chrome UI-28 reachable products, basket and payment after scrolling and rotation');
     await evaluate("document.querySelector('.pos-step button:last-child').click()");
     await waitFor("document.querySelector('#total')?.textContent.includes('79.80')");
     await evaluate("document.querySelector('.pos-step button:first-child').click()");
