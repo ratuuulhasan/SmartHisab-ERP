@@ -729,3 +729,20 @@ main .task-tiles a {padding:16px;align-items:flex-start;gap:12px;font-size:1rem;
  .panel .bar .profile {grid-column:5}
  .panel .bar .news-link {display:none}
 }
+
+
+.matrix-heading,.matrix-filter {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.matrix-heading :is(h2,p) {margin:0}
+.matrix-heading p {color:var(--muted)}
+.matrix-total {background:var(--mint);color:var(--green);padding:10px 16px;border-radius:12px}
+.matrix-total strong {display:block;font-size:1.25rem}
+.matrix-filter {margin:18px 0;justify-content:flex-start}
+.matrix-filter select {min-width:0;max-width:100%;flex:1 1 170px}
+.stock-matrix table {font-variant-numeric:tabular-nums}
+.stock-matrix :is(th,td) {text-align:center;min-width:78px;padding:8px}
+.stock-matrix th:first-child {text-align:left}
+.stock-matrix tbody a {display:inline-flex;min-height:44px;min-width:44px;align-items:center;justify-content:center;padding:6px 10px;border-radius:10px;background:var(--sky);color:var(--blue)}
+.stock-matrix tbody .zero {color:var(--red);background:var(--wash)}
+.item-card:target {outline:3px solid var(--blue);scroll-margin-top:9rem}
+
+.item-card a.matrix-link {display:inline-flex;align-items:center;min-height:44px;padding:6px 12px;background:var(--sky);color:var(--blue);border-radius:10px;margin-inline-end:10px}

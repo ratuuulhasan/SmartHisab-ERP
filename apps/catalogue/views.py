@@ -18,8 +18,8 @@ from .models import Product, ProductImage, PriceRule, Unit, Variant
 from .selectors import Filters, products, selling_price, variants
 
 
-def flags(ctx):
-    plan = policy(ctx.business)
+def flags(ctx, plan=None):
+    plan = plan or policy(ctx.business)
     write = plan.permits("catalogue", "write")
     return {"can_edit": write and ctx.allows("product.edit"), "can_price": write and ctx.allows("product.price"),
             "can_labels": plan.permits("catalogue", "export") and ctx.allows("product.label"),
@@ -43,8 +43,11 @@ def listing(request, business_id):
             item.display_price = selling_price(item)
     params = request.GET.copy()
     params.pop("page", None)
-    return render(request, "catalogue/list.html", {"ctx":ctx, "filter":present(form), "page":page,
-                  "query":params.urlencode(), **flags(ctx)})
+    from .stock import can_read_stock
+    plan = policy(ctx.business)
+    stock_links = can_read_stock(ctx, plan) and ctx.locations().exists()
+    return render(request, "catalogue/list.html", {"ctx":ctx, "filter":present(form), "page":page, "stock_links":stock_links,
+                  "query":params.urlencode(), **flags(ctx, plan)})
 
 
 @login_required
@@ -57,8 +60,11 @@ def detail(request, business_id, pk):
     rules = PriceRule.objects.filter(business=ctx.business, variant__product=product).select_related("variant","group","branch")
     from django.db.models import Q
     rules = rules.filter(Q(branch__isnull=True) | Q(branch=ctx.branch)).order_by("variant__sku","starts")
-    return render(request, "catalogue/detail.html", {"ctx":ctx, "product":product, "items":items, "rules":rules,
-        "parts":product.components.select_related("variant"), "images":product.images.defer("jpeg"), **flags(ctx)})
+    from .stock import matrix
+    plan = policy(ctx.business)
+    stock = matrix(ctx, product, items, plan, request.GET.get("warehouse"))
+    return render(request, "catalogue/detail.html", {"ctx":ctx, "product":product, "items":items, "rules":rules, "stock":stock,
+        "parts":product.components.select_related("variant"), "images":product.images.filter(business=ctx.business).defer("jpeg"), **flags(ctx, plan)})
 
 
 @login_required
@@ -132,7 +138,16 @@ def editor(request, business_id, action, target=None):
 def image(request, business_id, pk):
     ctx = services.context(request.user, request.session, business_id)
     row = services.fetch(ProductImage, ctx, pk)
-    response = HttpResponse(bytes(row.jpeg), content_type="image/jpeg")
+    data = bytes(row.jpeg)
+    if request.GET.get("size") == "pos":
+        from io import BytesIO
+        from PIL import Image
+        with Image.open(BytesIO(data), formats=["JPEG"]) as photo:
+            photo.thumbnail((240, 180))
+            output = BytesIO()
+            photo.save(output, "JPEG", quality=82)
+            data = output.getvalue()
+    response = HttpResponse(data, content_type="image/jpeg")
     response["X-Content-Type-Options"] = "nosniff"
     return response
 

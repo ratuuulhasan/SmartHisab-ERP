@@ -3,7 +3,7 @@ from collections.abc import Mapping
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.paginator import Paginator
-from django.db.models import Q
+from django.db.models import OuterRef, Q
 from django.http import Http404
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
@@ -11,7 +11,8 @@ from rest_framework import serializers
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
-from apps.catalogue.models import Product
+from apps.catalogue.models import Product, ProductImage
+from apps.catalogue.stock import can_read_stock, on_hand, options
 from apps.catalogue.selectors import selling_price, variants
 from apps.subscriptions.policy import policy
 from apps.trading.models import Contact, Document
@@ -72,8 +73,29 @@ def lookup(request,business,branch):
         rows = rows.filter(barcode__iexact=code.strip())
     elif query := request.query_params.get("q","").strip():
         rows = rows.filter(Q(product__name__icontains=query[:160])|Q(sku__icontains=query[:160])|Q(barcode=query[:160]))
-    return Response([{"variant":v.pk,"sku":v.sku,"name":v.product.name,"price":str(selling_price(v)),
-                      "options":", ".join(s.option.name for s in v.attributes)} for v in rows[:40]])
+    plan = policy(ctx.business)
+    photos = ctx.allows("product.view") and plan.permits("catalogue", "read")
+    if photos:
+        covers = ProductImage.objects.filter(business=ctx.business, product_id=OuterRef("product_id"))
+        rows = rows.annotate(cover=covers.order_by("pk").values("pk")[:1])
+    items = list(rows[:40])
+    amounts = {}
+    if items and can_read_stock(ctx, plan):
+        warehouse = own_shifts(ctx, request.user).filter(
+            closed=None, register__business=ctx.business
+        ).values_list("register__warehouse_id", flat=True).first()
+        if warehouse:
+            amounts = on_hand(ctx, items, warehouse)
+    results = []
+    for v in items:
+        item = {"variant": v.pk, "sku": v.sku, "name": v.product.name, "price": str(selling_price(v)),
+                "options": ", ".join(s.option.name for s in v.attributes), "choices": options(v)}
+        if photos and v.cover:
+            item["thumbnail"] = reverse("catalogue-image", args=[business, v.cover]) + "?size=pos"
+        if v.pk in amounts:
+            item["on_hand"] = format(amounts[v.pk], ".6f").rstrip("0").rstrip(".")
+        results.append(item)
+    return Response(results, headers={"Cache-Control": "private, no-store"})
 
 
 @api_view(["GET"])

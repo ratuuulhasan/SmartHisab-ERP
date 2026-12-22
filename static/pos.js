@@ -162,12 +162,55 @@ function add(item) {
     else cart.push({...item,qty:"1",discount:"0"});
     renderCart(); el("search").focus();
 }
+function filterOptions(rows, picker, grid) {
+    // Filter only this authorized page. Never infer a SKU from an option label.
+    const axes = new Map();
+    for (const row of rows) for (const [name, value] of row.choices) {
+        if (!axes.has(name)) axes.set(name, new Set());
+        axes.get(name).add(value);
+    }
+    const controls = new Map();
+    el("variant-picker").hidden = !axes.size || rows.length < 2;
+    if (rows.length < 2) axes.clear();
+    for (const [name, values] of axes) {
+        const select = controls.size ? document.createElement("select") : picker;
+        if (select === picker) el("axis-name").textContent = tr(name);
+        else {
+            const label = document.createElement("label");
+            label.textContent = tr(name);
+            select.setAttribute("aria-controls", "products");
+            label.append(select);
+            el("more-options").append(label);
+        }
+        select.replaceChildren(new Option(tr("All"), ""));
+        for (const value of [...values].sort((a,b) => a.localeCompare(b, undefined, {numeric:true}))) {
+            select.add(new Option(value, value));
+        }
+        controls.set(name, select);
+        select.onchange = apply;
+    }
+    function apply() {
+        let visible = 0;
+        const matches = (row, name, value) => !value || row.choices.some(([axis, item]) => axis === name && item === value);
+        rows.forEach((row, index) => {
+            const match = [...controls].every(([name, select]) => matches(row, name, select.value));
+            grid.children[index].hidden = !match;
+            if (match) visible++;
+        });
+        el("found").textContent = !visible && rows.length ? tr("No matching combination. Choose All or change an option.") : visible ? tr("Showing") + " · " + visible +
+            (rows.length === 40 ? " · " + tr("Search to narrow the list.") : "") : grid.dataset.empty;
+        grid.scrollTop = 0;
+    }
+    apply();
+}
+
 async function search() {
     const version = ++searchVersion;
     const picker = el("variant-choice");
     el("variant-picker").hidden = true;
     picker.replaceChildren(new Option(tr("All options"), ""));
     picker.onchange = null;
+    el("more-options").replaceChildren();
     el("reset-search").hidden = !el("search").value;
     el("products").setAttribute("aria-busy", "true");
     el("products").replaceChildren();
@@ -179,6 +222,16 @@ async function search() {
         grid.replaceChildren(...rows.map(item => {
             const tile = button(item.name, () => add(item));
             tile.setAttribute("aria-label", [tr("Add to cart"), item.name, item.options, item.sku, item.price + " BDT"].filter(Boolean).join(" · "));
+            if (item.thumbnail) {
+                const photo = document.createElement("img");
+                photo.alt = "";
+                photo.loading = "lazy";
+                photo.decoding = "async";
+                photo.className = "pos-photo";
+                photo.addEventListener("error", () => photo.remove());
+                photo.src = item.thumbnail;
+                tile.prepend(photo);
+            }
             const details = document.createElement("small");
             details.textContent = item.sku;
             if (item.options) {
@@ -189,24 +242,19 @@ async function search() {
             }
             const price = document.createElement("strong");
             price.textContent = "৳ " + item.price;
-            tile.append(details, price);
+            tile.append(details);
+            if (item.on_hand !== undefined) {
+                const stock = document.createElement("small");
+                stock.className = "pos-stock";
+                if (item.on_hand === "0") stock.classList.add("zero");
+                stock.textContent = item.on_hand === "0" ? tr("Out of stock") : tr("Register stock") + " · " + item.on_hand;
+                tile.setAttribute("aria-label", tile.getAttribute("aria-label") + " · " + stock.textContent);
+                tile.append(stock);
+            }
+            tile.append(price);
             return tile;
         }));
-        const options = [...new Set(rows.map(row => row.options).filter(Boolean))];
-        for (const value of options) picker.add(new Option(value, value));
-        el("variant-picker").hidden = !options.length || rows.length < 2;
-        picker.onchange = () => {
-            let visible = 0;
-            rows.forEach((row, index) => {
-                const match = !picker.value || row.options === picker.value;
-                grid.children[index].hidden = !match;
-                if (match) visible++;
-            });
-            el("found").textContent = rows.length ? tr("Showing") + " · " + visible +
-                (rows.length === 40 ? " · " + tr("Search to narrow the list.") : "") : grid.dataset.empty;
-            grid.scrollTop = 0;
-        };
-        picker.onchange();
+        filterOptions(rows, picker, grid);
     } catch {
         if (version === searchVersion) el("found").textContent = tr("Could not load products. Try searching again.");
     } finally {

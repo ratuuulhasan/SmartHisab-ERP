@@ -1,5 +1,7 @@
 # Navigation by task
 
+- Products → product name or Stock by option → choose a warehouse and show stock → select a quantity to jump to the matching SKU. For POS open a shift and filter the current product results by size, color or other available options.
+
 - Header → বাংলা / English switches directly. On phones open Menu on the public website. Moon / sun toggles a shared light or dark preference. Finish or hold a POS cart first.
 - POS → search → filter displayed options → select SKU → enter amounts → choose customer when leaving a balance → confirm the amount due → receipt when allowed.
 

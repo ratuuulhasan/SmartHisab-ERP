@@ -2,7 +2,19 @@ from django import template
 from django.utils.translation import get_language
 
 register = template.Library()
+@register.filter
+def units(value):
+    return format(value, ".6f").rstrip("0").rstrip(".")
+
+
 BN = {
+    "Register stock": "এই গুদামে মজুত",
+    "Out of stock": "মজুত নেই",
+    "Size": "সাইজ",
+    "Color": "রং",
+    "Colour": "রং",
+    "All": "সব",
+    "No matching combination. Choose All or change an option.": "এই ধরনটি পাওয়া যায়নি। সব বাছুন বা অন্য ধরন দেখুন।",
     "Filter options in these results": "দেখানো পণ্যের ধরন বাছুন",
     "Wait for the current action to finish.": "চলতি কাজ শেষ হওয়া পর্যন্ত অপেক্ষা করুন।",
     "Save the cart or finish the sale before switching language.": "ভাষা বদলানোর আগে কার্ট সংরক্ষণ করুন অথবা বিক্রি শেষ করুন।",

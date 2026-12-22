@@ -1,5 +1,7 @@
 # UI acceptance checks
 
+UI-26 · Run scripts/check_postgres.py --variant-ui and scripts/check_browser.py with CHROME_BIN. Verify image access, isolated subscription, selection grants, active branch and warehouse scope, zero vs absent variants, accurate on-hand and POS checkout. Confirm the customer-facing receipt and stock matrix agree after a shoe sale.
+
 UI-25 · Run scripts/check_postgres.py --cashier-ui, then --brand-ui, then scripts/check_browser.py with CHROME_BIN. Use disposable PostgreSQL only. Verify posted stock, journal and receipt effects, duplicate checkout, customer collection, size exchange, branch denial, draft resumption, bilingual language switching, theme persistence and CMS publish/withdraw. Physical print acceptance is separate.
 
 UI-23 · Run .venv/Scripts/python.exe scripts/check_postgres.py --demo-ui and .venv/Scripts/python.exe scripts/check_browser.py with CHROME_BIN. Follow [the bilingual owner exercise](UI_23_SELF_TEST.md) in a fresh private session. Collect device class, language, independent or assisted outcomes, observed amounts and first confusion. Treat wrong totals or leakage as stop conditions. Recheck affected tasks before acceptance. No real sales, invitations or identifiers.

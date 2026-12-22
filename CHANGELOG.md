@@ -1,5 +1,9 @@
 # Changelog
 
+## UI-26 · Product imagery and warehouse stock
+
+Added private JPEG thumbnails, independent option filters and register stock to POS. Product detail now shows a warehouse-filtered stock matrix with SKU drill-down and a flat view for other products. No schema or posting changes.
+
 ## UI-25 · Cashier workflow and navigation
 
 Show variant combinations and remaining dues, direct staff to customer selection, and prevent incomplete or excessive non-cash submissions. Share the website logo and favicon with app and operator layouts. Add one-click language controls, shared theme preferences and a language-change guard for open carts.

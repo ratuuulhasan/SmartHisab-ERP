@@ -165,3 +165,18 @@ UI-25 · Additional owner request covers logo consistency, navigation, theme and
 UI-25 · Cashier and shared navigation verified locally. Disposable PostgreSQL --cashier-ui passed 21 tests in 87.82s and --brand-ui passed 22 in 93.42s. Chrome passed 49 checkpoints on rerun. A draft test initially set input values without dispatching the input event. Corrected the harness and verified the payment and receipt. Django startup, 106 templates, six error renders, role checks and Node syntax passed. Follow-up login label verified via bilingual Django GETs and a narrow Chrome screenshot. No migration, live deployment or customer acceptance.
 
 Preview http://127.0.0.1:8008/ with /app/ and /platform/. Use the new port because earlier previews keep old code. Refresh templates, workers and static assets together when authorized. UI-26 proposed next for private product images and stock by size and color. UI-09A device and operator evidence remains pending.
+
+## UI-26 · Locally verified
+Scope approved for POS thumbnails, variant selection and stock by warehouse. Reuse the existing private normalized image endpoint and product.view with catalogue read, never enable for POS alone. Require trade.view and purchasing read for balances, use current branch assignments and only the cashier's open till warehouse in POS. No grant, migration, pricing or posting changes. Verify separation and stock accuracy before publishing.
+
+UI-26 · Resumed at verification from c66d178 and the existing uncommitted UI-26 changes. First run passed 29 tests and correctly rejected a fixture update to immutable published billing history. A separate limited trial now tests feature gates. Rechecking the interrupted run and local preview. Existing requirements-dev.txt edit remains excluded.
+
+UI-26 · PostgreSQL --variant-ui passed 31 tests in 79.67s using the revised POS-only plan. Local 8009 demo restored without data changes. Django check, 107 template loads and migrate --check passed. Home returned 200, app and platform returned login redirects, warehouse API denied anonymous access (403). Node syntax checks passed. Chrome run pending.
+
+UI-26 · The new Chrome scenario passed private photo loading, the bilingual warehouse matrix, size/color checkout and the stock drop from four to three pairs. The wider run stopped on the subscription reference check immediately after redirect. Made the affected browser polling conditions tolerate an absent body during navigation. Kept all expected values and restarted the suite.
+
+UI-26 · Verified locally. POS displays authorized product photos, independent option filters and register stock. Product detail shows a warehouse-filtered matrix, with a flat SKU view for other combinations. No migration or deployment. Physical phone and live cashier acceptance remain pending.
+
+PostgreSQL --variant-ui passed 31 tests in 79.67s. Chrome rerun passed 50 checkpoints after guarding document readiness in the billing test. Verified 4 to 3 pairs after a size 42 sale, including 1 pair left in the selected SKU. Django check, migrate --check, 107 templates and JS syntax passed. Earlier test fixture attempted to rewrite a published edition. Replaced it with a separate limited trial without changing protection.
+
+Local preview http://127.0.0.1:8009/app/ · Products → Stock by option, or open a POS shift. Repeat with .venv/Scripts/python.exe scripts/check_postgres.py --variant-ui and .venv/Scripts/python.exe scripts/check_browser.py with CHROME_BIN set. Next proposed task UI-27 is secondary Bangla translations and simpler wording.

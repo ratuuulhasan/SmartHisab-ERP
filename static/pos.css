@@ -136,3 +136,13 @@
 #choose-customer {width:100%;margin-bottom:8px;min-height:44px}
 #customer {scroll-margin-block:7rem}
 #checkout:disabled {cursor:not-allowed}
+
+
+.option-filters {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr));gap:0 12px}
+#more-options {display:contents}
+.option-filters select {display:block;max-width:100%;margin-top:5px}
+.option-filters label {min-width:0;font-size:.92rem}
+#products .pos-photo {width:100%;height:106px;object-fit:contain;background:white;border-radius:9px}
+#products .pos-stock {color:var(--green);font-weight:600;font-size:.8rem}
+#products .pos-stock.zero {color:var(--red)}
+@media(max-width:440px){#products .pos-photo {height:80px}}

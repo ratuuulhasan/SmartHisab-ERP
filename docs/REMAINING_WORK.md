@@ -6,9 +6,9 @@
 
 - UI-23 owner reports finishing the sample demo. No per-step outcomes, help level, device or timings were supplied. Leave staff comprehension, physical phone, assistive technology and production POS acceptance open.
 - UI-24 public website brand mark and favicon verified locally. CMS overrides retain precedence. No trademark clearance implied.
-- UI-25 local cashier, branding and navigation checks passed. Browser evidence covers partial checkout and receipt. PostgreSQL simulation covers size exchange, collection, stock, journals and access denial. Observe a consenting cashier on a low-cost device before acceptance. UI-26 proposed for private product imagery and stock by size and color.
+- UI-25 local cashier, branding and navigation checks passed. Browser evidence covers partial checkout and receipt. PostgreSQL simulation covers size exchange, collection, stock, journals and access denial. Observe a consenting cashier on a low-cost device before acceptance. UI-26 adds product photos, grouped filters and read-only warehouse balances. Confirm usability and photo transfer performance on low-cost phones.
 - Follow up on English-only secondary forms, guided help, field examples, confirmations, report tables and other browsers. Test actual 58/80 mm printouts and A4. Document which actions are page-only.
-- Scope decisions before new backend work include cross-record search, private POS photos, separate wallet reconciliation, bulk sales exports and additional shop presets. Plan these separately. Offline sales, voice and AI are future options.
+- Scope decisions before new backend work include cross-record search, separate wallet reconciliation, bulk sales exports and additional shop presets. Plan these separately. Offline sales, voice and AI are future options.
 
 ## Seven high-priority release gates
 

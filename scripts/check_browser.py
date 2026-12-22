@@ -49,7 +49,7 @@ def main():
                                        warehouse=Warehouse.objects.get(branch=branch))
         other = open_business(User.objects.create_user("other@example.invalid"), "Private shop")
         # Independent cashier fixture for variant selection and partial checkout.
-        from apps.catalogue.models import Attribute, Option, Product, Selection, Variant
+        from apps.catalogue.models import Attribute, Option, Product, ProductImage, Selection, Variant
         from apps.pos.models import Register
         from apps.trading.models import Contact
         from apps.trading.services import post
@@ -59,7 +59,7 @@ def main():
         depot = Warehouse.objects.create(business=other, branch=outlet, name="Shoe room")
         Register.objects.create(business=other, warehouse=depot, name="Shoe till")
         seller = User.objects.create_user("cashier@example.invalid", password)
-        role = Role.objects.create(business=other, name="Seller", grants=["pos.sell", "pos.print", "pos.credit"])
+        role = Role.objects.create(business=other, name="Seller", grants=["pos.sell", "pos.print", "pos.credit", "product.view", "trade.view"])
         seller_link = Membership.objects.create(business=other, user=seller, role=role)
         access = BranchAccess.objects.create(business=other, membership=seller_link, branch=outlet)
         WarehouseAccess.objects.create(business=other, branch=outlet, assignment=access, warehouse=depot)
@@ -67,12 +67,20 @@ def main():
         pairs = Unit.objects.create(business=other, name="Pair", dimension="count")
         shoes = Product.objects.create(business=other, name="Walking shoe", unit=pairs, kind="variable")
         size = Attribute.objects.create(business=other, name="Size")
+        from io import BytesIO
+        from PIL import Image
+        photo = BytesIO()
+        Image.new("RGB", (480, 360), "#B5173A").save(photo, "JPEG")
+        ProductImage.objects.create(business=other, product=shoes, jpeg=photo.getvalue(), alt="Test image")
+        color = Attribute.objects.create(business=other, name="Color")
         stock = []
-        for value in ("40", "42"):
+        for value, shade in (("40", "Blue"), ("42", "Black")):
             option = Option.objects.create(business=other, attribute=size, name=value)
             variant = Variant.objects.create(business=other, product=shoes, retail=25,
                                              sku="SH-"+value, barcode="000"+value, combination=str(option.pk))
             Selection.objects.create(business=other, variant=variant, option=option)
+            tone = Option.objects.create(business=other, attribute=color, name=shade)
+            Selection.objects.create(business=other, variant=variant, option=tone)
             stock.append({"variant": variant.pk, "qty": "2", "unit_cost": "10"})
         post(other.owner, {"business": other.pk, "branch": outlet.pk}, other.pk, outlet.pk, "opening",
              {"date": timezone.localdate().isoformat(), "key": str(uuid4()), "warehouse": depot.pk, "lines": stock})
@@ -95,7 +103,8 @@ def main():
                                env=dict(os.environ, BASE_URL=f"http://127.0.0.1:{server.server_port}",
                                         MFA_TEST_PYTHON=sys.executable, PROFILE=str(Path(work) / "chrome"), TEST_PASSWORD=password,
                                         TEST_MAIL=str(settings.EMAIL_FILE_PATH),
-                                        OWN_BUSINESS=str(first.pk), FOREIGN_BUSINESS=str(other.pk), SHOE_BRANCH=str(outlet.pk)))
+                                        OWN_BUSINESS=str(first.pk), FOREIGN_BUSINESS=str(other.pk), SHOE_BRANCH=str(outlet.pk),
+                                        SHOE_PRODUCT=str(shoes.pk)))
             finally:
                 server.shutdown()
                 worker.join()

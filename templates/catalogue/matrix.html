@@ -1,0 +1,26 @@
+{% load pos_labels %}
+<section id="variant-stock" class="stock-matrix" aria-labelledby="stock-title">
+<div class="matrix-heading"><div><h2 id="stock-title">{% if language == 'bn' %}ধরন অনুযায়ী মজুত{% else %}Stock by option{% endif %}</h2>
+<p>{{ ctx.branch.name }} · {% if stock.warehouse %}{{ stock.warehouse.name }}{% else %}{% if language == 'bn' %}অনুমোদিত সব গুদাম{% else %}All permitted warehouses{% endif %}{% endif %}</p></div>
+<div class="matrix-total">{% if language == 'bn' %}মোট মজুত{% else %}On hand{% endif %} <strong>{{ stock.total|units }} {{ product.unit }}</strong></div></div>
+<form method="get" action="#variant-stock" class="matrix-filter">
+<label for="matrix-warehouse">{% if language == 'bn' %}গুদাম{% else %}Warehouse{% endif %}</label>
+<select name="warehouse" id="matrix-warehouse">
+<option value="">{% if language == 'bn' %}অনুমোদিত সব গুদাম{% else %}All permitted warehouses{% endif %}</option>
+{% for w in stock.warehouses %}<option value="{{ w.pk }}"{% if w.pk == stock.warehouse.pk %} selected{% endif %}>{{ w.name }}</option>{% endfor %}
+</select><button>{% if language == 'bn' %}মজুত দেখুন{% else %}Show stock{% endif %}</button></form>
+{% if stock.rows %}<p class="muted">{% if language == 'bn' %}পণ্যের কোড দেখতে সংখ্যায় চাপুন। ড্যাশ মানে এই ধরনটি তালিকায় নেই।{% else %}Choose a quantity to find its SKU. A dash means this option is not listed.{% endif %}</p>{% endif %}
+<div class="scroll-table" role="region" tabindex="0" aria-labelledby="stock-title">
+<table><thead><tr>
+{% if stock.rows %}<th scope="col">{{ stock.axes.0|pos_label }} / {{ stock.axes.1|pos_label }}</th>
+{% for column in stock.columns %}<th scope="col">{{ column }}</th>{% endfor %}
+<th scope="col">{% if language == 'bn' %}মোট{% else %}Total{% endif %}</th>
+{% else %}<th scope="col">{% if language == 'bn' %}পণ্যের কোড{% else %}Product code{% endif %}</th><th scope="col">{% if language == 'bn' %}ধরন{% else %}Options{% endif %}</th><th scope="col">{% if language == 'bn' %}মজুত{% else %}On hand{% endif %}</th>{% endif %}
+</tr></thead><tbody>
+{% for label, cells, total in stock.rows %}<tr><th scope="row">{{ label }}</th>
+{% for item in cells %}<td>{% if item %}<a href="#sku-{{ item.pk }}" class="{% if not item.on_hand %}zero{% endif %}" title="{{ item.sku }}" aria-label="{{ item.on_hand|units }} · {{ item.sku }}">{{ item.on_hand|units }}</a>{% else %}—{% endif %}</td>{% endfor %}
+<td><strong>{{ total|units }}</strong></td></tr>{% endfor %}
+{% for item in stock.flat %}<tr><th scope="row"><a href="#sku-{{ item.pk }}">{{ item.sku }}</a></th>
+<td>{% for s in item.attributes %}{{ s.option.attribute.name|pos_label }} · {{ s.option.name }}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</td>
+<td><strong>{{ item.on_hand|units }}</strong></td></tr>{% endfor %}
+</tbody></table></div></section>

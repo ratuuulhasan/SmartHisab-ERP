@@ -1,5 +1,7 @@
 # UI capability register
 
+UI-26 · Product photos use the first current product image for each variant. POS supports independent attribute filters, matching SKU and register on-hand quantity where authorized. Catalogue supports a two-axis view with permitted warehouse filtering and a SKU fallback for other shapes. Stock is a read-time snapshot.
+
 UI-25 · Improved. POS filters the current authorized lookup (maximum 40 results) by displayed combinations, with the SKU still visible. Incomplete payment requires an authorized cashier and customer. Website, app, login and operator use the same published logo and icon slots per language with the bundled bag S fallback. Shop receipts retain merchant identity. Paper layouts remain light.
 
 UI-22 · Existing and improved. Business, branch and warehouse naming now distinguish creation from renaming in both languages. Search reports match counts and ignores Enter during composition. Report chart labels track theme changes. Real keyboard and screen reader trials pending.
@@ -43,10 +45,10 @@ UI-13 · Locally verified purchase history, partial receipts with freight, suppl
 
 UI-12 · Sales list locally verified for owner and cashier scopes, date and payment filters, snapshot invoice amount, current outstanding, return requests and existing individual print/PDF controls. No standalone bulk sales export.
 
-UI-11 · POS controls use existing lookup, draft, quote, payment and receipt paths. Product photography and individual mobile payment methods remain outside the current POS response and tender contract.
+UI-11 · POS controls use existing lookup, draft, quote, payment and receipt paths. UI-26 adds product photography. Individual mobile payment methods still require a separate tender contract.
 
 - **Existing and working** in local tests — dashboard API sales, purchases, non-product expenses, net profit, previous-day values, customer and supplier balances, closing stock, posted Cash when present, activity and chart periods. Cash is the ledger balance through today, never a physical drawer count. No substitution when unavailable. Authorized overview requests use the existing report URL and v1 report prefix. UI-10 consolidates the overview response. Refresh after concurrent posting.
 - **Existing but needs improvement** — responsive sidebar, search of permitted destinations, business and branch switching, status announcements, owner billing, setup links, admin work queues, auth and POS. Existing legacy forms, error messages, secondary tables and operator text still have English copy. There is no guarantee of complete translation or one-click completion for every task.
 - **Partially implemented** — guide and tours, field examples, everyday accounting names, high-impact confirmation, inventory and report table controls. Mobile uses a drawer. Tables sort and search only displayed rows. Built-in report exports keep their own server filters and permissions. No new export permissions. Advanced is a disclosure per page. Platform health still needs a separate source.
-- **Missing and requires backend development** — verified all-record search, fine-grained mobile wallet reconciliation, private product thumbnail data for POS, and additional business presets requested outside onboarding. See [contracts](IMPLEMENTATION_PLAN.md).
+- **Missing and requires backend development** — verified all-record search, fine-grained mobile wallet reconciliation, and additional business presets requested outside onboarding. See [contracts](IMPLEMENTATION_PLAN.md).
 - **Future enhancement** — voice, offline and AI need separate safety reviews. No operational simulation in merchant accounts.

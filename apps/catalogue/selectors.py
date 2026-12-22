@@ -42,8 +42,9 @@ def variants(ctx, group=None, quantity=Decimal(1), at=None):
     rules = rules.filter(Q(ends__isnull=True) | Q(ends__gt=at))
     rules = rules.filter(Q(branch__isnull=True) | Q(branch=ctx.branch), Q(group__isnull=True) | Q(group=group))
     # Explicit decisions do not depend on backend-specific NULL sort order.
-    options = Selection.objects.select_related("option__attribute").order_by("option__attribute__name")
-    return Variant.objects.filter(business=ctx.business).select_related("product").order_by("sku").prefetch_related(
+    options = Selection.objects.filter(business=ctx.business, option__business=ctx.business,
+                                       option__attribute__business=ctx.business).select_related("option__attribute").order_by("option__attribute__name")
+    return Variant.objects.filter(business=ctx.business, product__business=ctx.business).select_related("product").order_by("sku").prefetch_related(
         Prefetch("rules", queryset=rules, to_attr="applicable_rules"),
         Prefetch("selections", queryset=options, to_attr="attributes"))
 

@@ -117,6 +117,10 @@ def main():
             if "--simulation" in sys.argv:
                 run(sys.executable, "-m", "pytest", "-qs", "tests/test_business_simulation.py")
                 return
+            if "--variant-ui" in sys.argv:
+                run(sys.executable, "-m", "pytest", "-q", "tests/test_variant_stock.py",
+                    "tests/test_pos.py", "tests/test_catalogue.py", "tests/test_warehouse_access.py")
+                return
             if "--cashier-ui" in sys.argv:
                 run(sys.executable, "-m", "pytest", "-q", "tests/test_pos.py", "tests/test_history.py",
                     "tests/test_business_simulation.py", "tests/test_warehouse_access.py")

@@ -1,5 +1,7 @@
 # Open issues
 
+UI-26 · Product-level photos only. POS filters the current lookup page (up to 40 results). Narrow by name or SKU before filtering. Quantities are not reservations. No derived balance for combos or services. No physical terminal or high-volume image-load certification.
+
 UI-25 · Option choices reflect only the current 40 lookup results. Narrow by name or SKU for more. Cart must be held or completed before language switching. Physical phone, printer and staff observation remain unverified. Error pages can fall back to the bundled mark when branding context is unavailable.
 
 AUTH-01 · High risk for privileged accounts without MFA. A compromised password can expose platform controls. Strongly recommend voluntary enrollment and independent review under F05 before production use.
