@@ -4,6 +4,7 @@
 
 ## Product and usability
 
+- UI-29 · Physical phone, soft keyboard, scanner and consenting cashier observations pending. Follow [cashier test](UI_29_CASHIER_TEST.md) in an isolated test shop. No device acceptance or release approval.
 - UI-23 owner reports finishing the sample demo. No per-step outcomes, help level, device or timings were supplied. Leave staff comprehension, physical phone, assistive technology and production POS acceptance open.
 - UI-24 public website brand mark and favicon verified locally. CMS overrides retain precedence. No trademark clearance implied.
 - UI-25 local cashier, branding and navigation checks passed. Browser evidence covers partial checkout and receipt. PostgreSQL simulation covers size exchange, collection, stock, journals and access denial. Observe a consenting cashier on a low-cost device before acceptance. UI-26 adds product photos, grouped filters and read-only warehouse balances. Confirm usability and photo transfer performance on low-cost phones.

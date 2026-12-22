@@ -1,5 +1,7 @@
 # Decision record
 
+UI-29 · Keep scan focus for barcode and keyboard workflows. Avoid focusing the search input on product taps. Simulated input and real operator acceptance are recorded separately.
+
 UI-28 · Use the counter's available inline size for POS columns because the sidebar changes usable width. The page scrolls in ordinary use, fullscreen retains its own scrolling. Measure the top bar and remove the offset on short screens.
 
 UI-27 · Keep display translations separate from POST codes. Use a render copy for labels and selected static choices. Never translate model choices or free text. Distinguish posting a transaction from a blog post.

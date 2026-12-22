@@ -53,6 +53,20 @@ try {
         assert.ok(!answer.exceptionDetails, answer.exceptionDetails?.text);
         return answer.result.value;
     }
+    async function tap(selector) {
+        const query = JSON.stringify(selector);
+        await evaluate(`document.querySelector(${query}).scrollIntoView({block:'center',inline:'center'})`);
+        await delay(220);
+        const point = await evaluate(`(()=>{
+            const target=document.querySelector(${query});
+            const box=target.getBoundingClientRect();
+            const x=box.left+box.width/2, y=box.top+box.height/2;
+            return box.width>=44 && box.height>=44 && target.contains(document.elementFromPoint(x,y)) ? {x,y} : null;
+        })()`);
+        assert.ok(point, 'reachable touch target '+selector);
+        await command('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]},sessionId);
+        await command('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]},sessionId);
+    }
     async function waitFor(expression) {
         for (let attempt = 0; attempt < 100; attempt++) {
             if (await evaluate(expression)) return;
@@ -237,8 +251,18 @@ try {
     assert.ok(await evaluate("document.querySelector('.pos-stock').textContent.includes('2') && document.querySelector('#axis-name').textContent==='Size'"));
     await evaluate("const size=document.querySelector('#variant-choice');size.value='42';size.dispatchEvent(new Event('change'));const shade=document.querySelector('#more-options select');shade.value='Black';shade.dispatchEvent(new Event('change'))");
     assert.ok(await evaluate("document.querySelectorAll('#products button:not([hidden])').length===1 && document.querySelector('#products button:not([hidden])').innerText.includes('SH-42')"));
-    await evaluate("document.querySelector('#products button:not([hidden])').click()");
+    await resizeShop(390,844);
+    await command('Emulation.setTouchEmulationEnabled',{enabled:true},sessionId);
+    await tap('#products button:not([hidden])');
     await waitFor("document.querySelector('#total')?.innerText.includes('25.00')");
+    assert.ok(await evaluate("document.activeElement.id!=='search' && document.querySelector('#jump-count').textContent==='1'"));
+    await tap('.pos-step button:last-child');
+    await waitFor("document.querySelector('#total')?.innerText.includes('50.00')");
+    await tap('.pos-step button:first-child');
+    await waitFor("document.querySelector('#total')?.innerText.includes('25.00')");
+    await command('Emulation.setTouchEmulationEnabled',{enabled:false},sessionId);
+    await command('Emulation.clearDeviceMetricsOverride',{},sessionId);
+    console.log('PASS Chrome UI-29 simulated shoe tile tap and quantity taps without stealing search focus');
     await evaluate("const tender=document.querySelector('#cash');tender.value='10';tender.dispatchEvent(new Event('input'));document.querySelector('#choose-customer').click()");
     assert.ok(await evaluate("document.activeElement.id==='customer' && document.querySelector('#checkout').disabled"));
     await evaluate("const buyer=document.querySelector('#customer');buyer.selectedIndex=1;buyer.dispatchEvent(new Event('input'));buyer.dispatchEvent(new Event('change'))");
@@ -552,7 +576,14 @@ try {
     await command('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true},sessionId);
     assert.ok(await evaluate("document.documentElement.scrollWidth <= 390 && getComputedStyle(document.querySelector('.pos-grid')).gridTemplateColumns.split(' ').length === 1"));
     await command('Emulation.clearDeviceMetricsOverride',{},sessionId);
-    await evaluate("document.querySelector('#search').value='000123456789'; document.querySelector('#scan').requestSubmit()");
+    await evaluate("document.querySelector('#search').focus()");
+    await command('Input.insertText',{text:'000123456789'},sessionId);
+    for(const type of ['keyDown','keyUp']) {
+        await command('Input.dispatchKeyEvent',{type,key:'Enter',code:'Enter',windowsVirtualKeyCode:13,
+            ...(type==='keyDown'?{text:'\r'}:{})},sessionId);
+    }
+    await waitFor("document.querySelector('#total')?.textContent.includes('19.95') && document.activeElement.id==='search' && !document.activeElement.value");
+    console.log('PASS Chrome UI-29 keyboard barcode and Enter keep search ready');
     await waitFor("document.querySelector('#total')?.textContent.includes('19.95')");
     await evaluate("for(let i=0;i<2;i++){document.querySelector('#search').value='000123456789';document.querySelector('#scan').requestSubmit()}");
     await waitFor("document.querySelector('#total')?.textContent.includes('59.85')");

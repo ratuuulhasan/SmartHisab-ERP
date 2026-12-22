@@ -223,3 +223,12 @@ UI-28 · Mobile and tablet layout. Drawer through 1100px, reachable close button
 Chrome viewport emulation does not verify physical Android or iOS keyboards, older browsers, handheld scanners or real staff acceptance. No release approval.
 
 Local http://127.0.0.1:8011/app/ and /platform/. Run .venv/Scripts/python.exe scripts/check_postgres.py --variant-ui and .venv/Scripts/python.exe scripts/check_browser.py with Chrome. Next proposed UI-29 physical device and cashier usability checks await approval.
+
+
+## UI-29 · In progress
+UI-28 baseline 0b49f12. Separate human device evidence from browser checks. POS add() currently focuses search even after touching a product. Exercise touch selection, quantity adjustment and keyboard barcode entry on isolated data. Preserve requirements-dev.txt.
+
+
+UI-29 · In progress. Touch and pen product selection no longer forces POS search focus. Keyboard barcode entry still prepares the next scan. Chrome 55 checkpoints passed, including simulated 390×844 tile selection and quantity changes (25 → 50 → 25), partial payment and remaining stock, plus barcode text and Enter. PostgreSQL --variant-ui 31 passed in 99.35s. No migration.
+
+Physical phone, soft keyboard, scanner and consenting cashier observations pending. Follow [cashier test](docs/UI_29_CASHIER_TEST.md) in an isolated test shop. No device acceptance or release approval. Continue UI-29 with an authorized device and operator, record anonymized observations and retest defects. Loopback preview 8011 serves the updated POS script. Run scripts/check_browser.py and scripts/check_postgres.py --variant-ui via the venv.

@@ -156,11 +156,12 @@ function renderCart() {
     }
     preview();
 }
-function add(item) {
+function add(item, focusSearch = true) {
     const existing = cart.find(row => row.variant === item.variant);
     if (existing) existing.qty = (Math.round(Number(existing.qty)*1000000)+1000000)/1000000 + "";
     else cart.push({...item,qty:"1",discount:"0"});
-    renderCart(); el("search").focus();
+    renderCart();
+    if (focusSearch) el("search").focus();
 }
 function filterOptions(rows, picker, grid) {
     // Filter only this authorized page. Never infer a SKU from an option label.
@@ -220,7 +221,9 @@ async function search() {
         if (version !== searchVersion) return;
         const grid = el("products");
         grid.replaceChildren(...rows.map(item => {
-            const tile = button(item.name, () => add(item));
+            // Touch selection should not summon the search keyboard over the cart.
+            const tile = button(item.name, event => add(item, event.pointerType !== "touch" &&
+                event.pointerType !== "pen" && !event.sourceCapabilities?.firesTouchEvents));
             tile.setAttribute("aria-label", [tr("Add to cart"), item.name, item.options, item.sku, item.price + " BDT"].filter(Boolean).join(" · "));
             if (item.thumbnail) {
                 const photo = document.createElement("img");
