@@ -247,3 +247,17 @@ UI-30 · Chrome passed 57 checkpoints including arrow-key navigation, IME-safe E
 UI-30 · Local quality review. Added 33 page titles, bilingual task search hints, keyboard selection, explicit action labels and scoped messaging translations. PostgreSQL 99 passed in 241.18s, Chrome 57 checkpoints passed. Django checks and migrate --check clear. All 107 templates compiled. Both changed JavaScript files passed Node syntax checks.
 
 Read [UI-30 review](docs/UI_30_QUALITY_REVIEW.md). Continue the pending [UI-29 cashier test](docs/UI_29_CASHIER_TEST.md) when an authorized device and operator are available. Commercial release NOT READY.
+
+
+## UI-31 · In progress
+Baseline 8274388. Reconcile 40 catalogue modules and 10 public/portal areas against current routes, controls and test evidence. Keep historical results distinct, preserve local requirements-dev.txt, never exercise production data. No release approval.
+
+UI-31 · Resumed 24 Dec. No retained suite result or running process from the interruption. Continued the unfinished PostgreSQL run with per-suite outcome counts. Indexed 142 patterns including 29 API routes and 115 application models without connecting to a customer database. Reconciling checks against current tests and UI-30 Chrome evidence.
+
+UI-31 · 150 draft rows in docs/UI_31_FEATURES.csv. No pending row is a pass. Static check passed for 1,460 candidates, 99 distinct literal route names, 2 dynamic CMS destinations, 142 route patterns and 115 application models. Prior UI-30 browser evidence reused for unchanged frontend. Awaiting the isolated PostgreSQL result.
+
+UI-31 · Initial PostgreSQL 333 passed, 2 failed (615.28s). All 790 role crawl GETs returned 200. Six fixture reconciliations passed. The owner receipt test reused an unsaved staff flag after its negative self-review check. Reloaded the real role and kept the session guard unchanged. Public language return now strips tracking and stale lang parameters on website pages. Added focused regression coverage.
+
+UI-31 · First targeted rerun passed all 48 tests in 75.35s, including both prior failures. Kept help and blog navigation state in an explicit public language return context. Checking final pagination and query encoding regression. No authentication logic or migration changes.
+
+UI-31 · 24 December 2026 · [Results](docs/UI_31_VERIFICATION.md). 150 checks across 40 modules and 10 site/portal areas. 113 verified locally, 20 partial, 5 missing, 8 unverified, 4 excluded by scope. Local preview http://127.0.0.1:8013/. Initial PostgreSQL run across 49 test files including Phase 22 acceptance: 333 passed and 2 failed in 615.28s. After fixes, all 48 targeted tests passed in 75.35s and again in 77.68s after preserving pagination. No second full run. Django checks, schema drift, fresh migration and pending migration checks passed. P22-08-R1A independent export and access review is pending. UI-29 physical cashier testing also remains open. No pilot or release approval.

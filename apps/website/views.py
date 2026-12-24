@@ -1,3 +1,5 @@
+from urllib.parse import quote, urlencode
+
 from django.core.paginator import Paginator
 from django.conf import settings as django_settings
 from django.db.models import Q
@@ -37,6 +39,18 @@ def page(request, key="home", industry=None, feature=None, post=None):
         if key == "demo":
             from apps.signup.demo import summary
             context.update(summary(request))
+        # Preserve only the filters used by the destination. An explicit lang
+        # would override the new cookie and tracking values must stay out of HTML.
+        filters = {}
+        if context["search"]:
+            filters["q"] = context["search"]
+        if key == "blog" and request.GET.get("category"):
+            filters["category"] = request.GET["category"]
+        if key in ("help", "blog") and request.GET.get("page", "").isdecimal():
+            filters["page"] = request.GET["page"]
+        context["language_next"] = request.path
+        if filters:
+            context["language_next"] += "?" + urlencode(filters, quote_via=quote)
         context["seo"] = seo.metadata(request, context)
         response = render(request, "website/page.html", context)
         response.public_page = bool(context["seo"])

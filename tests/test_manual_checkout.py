@@ -58,6 +58,10 @@ def test_statement_review_and_documents(client):
     user.is_superuser = True
     with pytest.raises(PermissionDenied):
         billing.review(user, payment.pk, True, "Self")
+    # The simulated self-review privilege was never persisted. Login must
+    # capture the actual owner role, or the session guard invalidates it.
+    user.refresh_from_db()
+    assert not user.is_superuser
     verified_session(client, admin)
     client.post("/language/setlang/", {"language": "bn", "next": review})
     screen = client.get(review).content.decode()
@@ -72,6 +76,7 @@ def test_statement_review_and_documents(client):
     assert Coverage.objects.filter(kind="paid").count() == 1
     select(client, user, shop)
     receipt = client.get(docs + "receipt/")
+    assert receipt.status_code == 200
     assert b"ABC-1" in receipt.content and "attachment" in receipt["Content-Disposition"]
     assert b"private statement" not in client.get(f"/billing/{shop.pk}/").content
     renewal = billing.issue(user, shop.pk, invoice.price_id, uuid4())

@@ -1,5 +1,7 @@
 # Shop experience implementation log
 
+[UI-31 feature verification](UI_31_VERIFICATION.md) · Completed local evidence mapping for 40 modules and ten public/portal areas. P22-08-R1A independent export and access review is pending. UI-29 physical cashier testing also remains open. No pilot or release approval.
+
 UI-30 · Local quality review. Added 33 page titles, bilingual task search hints, keyboard selection, explicit action labels and scoped messaging translations. PostgreSQL 99 passed in 241.18s, Chrome 57 checkpoints passed. Django checks and migrate --check clear. All 107 templates compiled. Both changed JavaScript files passed Node syntax checks. Read [UI-30 review](UI_30_QUALITY_REVIEW.md). Continue the pending [UI-29 cashier test](UI_29_CASHIER_TEST.md) when an authorized device and operator are available. Commercial release NOT READY.
 
 UI-29 · In progress. Touch and pen product selection no longer forces POS search focus. Keyboard barcode entry still prepares the next scan. Chrome 55 checkpoints passed, including simulated 390×844 tile selection and quantity changes (25 → 50 → 25), partial payment and remaining stock, plus barcode text and Enter. PostgreSQL --variant-ui 31 passed in 99.35s. No migration. Continue UI-29 with an authorized device and operator, record anonymized observations and retest defects. Loopback preview 8011 serves the updated POS script. Run scripts/check_browser.py and scripts/check_postgres.py --variant-ui via the venv.

@@ -1,4 +1,6 @@
-# Engineering handover · Phase 22.10 · 2026-12-22
+# Engineering handover · Phase 22.10 · 2026-12-24
+
+[UI-31 feature verification](UI_31_VERIFICATION.md) · Initial PostgreSQL run across 49 test files including Phase 22 acceptance: 333 passed and 2 failed in 615.28s. After fixes, all 48 targeted tests passed in 75.35s and again in 77.68s after preserving pagination. No second full run. Django checks, schema drift, fresh migration and pending migration checks passed. No application or schema changes. Check snapshots with python -m scripts.ui_inventory --check and repeat the isolated test run only if needed with python scripts/check_postgres.py --feature-audit. P22-08-R1A independent export and access review is pending. UI-29 physical cashier testing also remains open. No pilot or release approval.
 
 UI-30 · Local quality review. Added 33 page titles, bilingual task search hints, keyboard selection, explicit action labels and scoped messaging translations. PostgreSQL 99 passed in 241.18s, Chrome 57 checkpoints passed. Django checks and migrate --check clear. All 107 templates compiled. Both changed JavaScript files passed Node syntax checks. Local preview http://127.0.0.1:8012/app/ and /platform/. No migration. Run scripts/check_postgres.py --final-ui and scripts/check_browser.py with the project interpreter. Read [UI-30 review](UI_30_QUALITY_REVIEW.md). Continue the pending [UI-29 cashier test](UI_29_CASHIER_TEST.md) when an authorized device and operator are available. Commercial release NOT READY.
 

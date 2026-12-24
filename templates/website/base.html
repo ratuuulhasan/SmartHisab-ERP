@@ -35,7 +35,7 @@
 {% endfor %}
 {% include 'theme_control.html' %}
 <form action="{% url 'set_language' %}" method="post">{% csrf_token %}
-<input type="hidden" name="next" value="{% if key == 'post' %}{% url 'public:blog' %}{% else %}{{ request.get_full_path }}{% endif %}">
+<input type="hidden" name="next" value="{% if key == 'post' %}{% url 'public:blog' %}{% elif language_next %}{{ language_next }}{% else %}{{ request.get_full_path }}{% endif %}">
 <button name="language" value="{% if bn %}en{% else %}bn{% endif %}">{% if bn %}English{% else %}বাংলা{% endif %}</button>
 </form>
 {% if user.is_authenticated %}<a class="btn" href="{% url 'workspace:home' %}">{{ labels.open_app }} ↗</a>

@@ -35,6 +35,21 @@ def test_discovery_and_canonical_origin(client, settings):
     assert b"schema.org/WebSite" in html and b"private-code" not in html
 
 
+def test_public_language_return_drops_tracking_and_old_language(client, settings):
+    settings.PUBLIC_ORIGIN = "https://primary.example"
+    home = client.get("/?lang=bn&ref=private-code")
+    assert b'name="next" value="/"' in home.content
+    assert b"private-code" not in home.content
+    switched = client.post("/language/setlang/", {"language": "en", "next": "/"}, follow=True)
+    assert switched["Content-Language"] == "en"
+    help_page = client.get("/help/?lang=en&q=receipts%20%26%20tax&ref=private-code")
+    assert b'name="next" value="/help/?q=receipts%20%26%20tax"' in help_page.content
+    assert b"private-code" not in help_page.content
+    paged = client.get("/help/?q=stock&page=2&lang=bn&ref=private-code")
+    assert b'name="next" value="/help/?q=stock&amp;page=2"' in paged.content
+    assert b"private-code" not in paged.content
+
+
 def test_published_only_sitemap(client):
     admin, _, _, _ = make_shop()
     def edit(kind, action, version, **data):

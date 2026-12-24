@@ -36,6 +36,37 @@ def main():
                 f"CREATE ROLE phase_one LOGIN CREATEDB PASSWORD '{password}';", text=True)
             run("createdb", "-O", "phase_one", "phase_one")
             env.update(PGDATABASE="phase_one", PGUSER="phase_one", PGPASSWORD=password)
+            if "--feature-audit" in sys.argv:
+                from collections import Counter
+                from xml.etree import ElementTree
+
+                run(sys.executable, "manage.py", "check")
+                run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")
+                run(sys.executable, "manage.py", "migrate", "--noinput", "--verbosity", "0")
+                run(sys.executable, "manage.py", "migrate", "--check")
+                report = Path(temp) / "results.xml"
+                try:
+                    suites = sorted((ROOT / "tests").glob("test_*.py"))
+                    run(sys.executable, "-m", "pytest", "-qs", "--tb=short", "--junitxml", report,
+                        *suites, "tests/phase22_acceptance.py")
+                finally:
+                    # Only aggregate outcomes leave the disposable database directory.
+                    if report.is_file():
+                        outcomes = Counter()
+                        for case in ElementTree.parse(report).iter("testcase"):
+                            status = next((node.tag for node in case
+                                           if node.tag in {"error", "failure", "skipped"}), "passed")
+                            module = case.get("classname", "collection").removeprefix("tests.").split(".")[0]
+                            outcomes[module, status] += 1
+                        for (module, status), count in sorted(outcomes.items()):
+                            print("FEATURE_TEST", module, status, count)
+                return
+            if "--feature-recheck" in sys.argv:
+                run(sys.executable, "-m", "pytest", "-q", "--tb=short",
+                    "tests/test_manual_checkout.py", "tests/test_phase14_release.py",
+                    "tests/test_website.py", "tests/test_cms.py", "tests/test_acquisition.py",
+                    "tests/test_mfa.py")
+                return
             if "--regression" in sys.argv:
                 run(sys.executable, "-m", "pytest", "-q", "tests/test_phase22_regression.py")
                 return

@@ -1,5 +1,7 @@
 # Open issues
 
+[UI-31 feature verification](UI_31_VERIFICATION.md) · F14 remains partial. Dynamic links, conditional control combinations, external integrations and real devices need separate evidence. P22-08-R1A independent export and access review is pending. UI-29 physical cashier testing also remains open. No pilot or release approval.
+
 UI-30 · Dynamic validation copy, assistive technology, physical input, non-Chrome browsers and custom palette checks remain partial. Read [UI-30 review](UI_30_QUALITY_REVIEW.md). Continue the pending [UI-29 cashier test](UI_29_CASHIER_TEST.md) when an authorized device and operator are available. Commercial release NOT READY.
 
 UI-29 · Physical phone, soft keyboard, scanner and consenting cashier observations pending. Follow [cashier test](UI_29_CASHIER_TEST.md) in an isolated test shop. No device acceptance or release approval.

@@ -1,5 +1,7 @@
 # Decision record
 
+UI-31 · Preserve historical check IDs and distinguish locally verified workflows from partial, missing, unverified and excluded scope. Keep physical device acceptance and independent release gates separate.
+
 UI-30 · Use server-rendered task titles. Keep private customer and support content out of new titles. Task search navigates existing permitted links and leaves composition keystrokes to the input method.
 
 UI-29 · Keep scan focus for barcode and keyboard workflows. Avoid focusing the search input on product taps. Simulated input and real operator acceptance are recorded separately.
