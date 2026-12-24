@@ -5,7 +5,7 @@ from apps.trading.services import ACCOUNTS
 CODES = {"Payroll expense":"5310", "Payroll deductions payable":"2230", "Production clearing":"1320",
          "Cash":"1000","Bank":"1010","Receivables":"1100","Stock":"1200",
          "Stock in transit":"1210","Quarantine":"1220","Supplier credit":"1300",
-         "Return clearing":"1310","Payables":"2000","Output tax":"2100","Store credit":"2200",
+         "Input VAT":"1350","Return clearing":"1310","Payables":"2000","Output tax":"2100","Store credit":"2200",
          "Opening equity":"3000","Sales":"4000","Stock gain":"4100","Cost of goods sold":"5000",
          "Stock loss":"5100","Purchase variance":"5200","Gift card liability":"2210",
          "Commission payable":"2220","Commission expense":"5210","Loyalty rewards":"5220"}

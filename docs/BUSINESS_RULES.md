@@ -1,5 +1,7 @@
 # Posting and commercial rules
 
+UI-32 · [Purchase receipt terms](UI_32_PURCHASES.md) govern per-line discount, untaxed capitalized freight, recoverable input VAT and cumulative rounding on returns.
+
 ## Payroll, production and reporting · P22-06
 
 [Phase 22.6 evidence](PHASE_22_6_EVIDENCE.md) defines posting day, segregation, material rounding, scope and report cutoffs. Fixture controls include gross 115, withheld 7, net 108 and expense 115, plus production value 10 with stock and ledger both 22. Shipment and delivery are excluded.

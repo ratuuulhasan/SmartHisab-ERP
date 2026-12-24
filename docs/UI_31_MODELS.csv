@@ -108,7 +108,7 @@ trading.Contact,trading_contact,"id, business, name, customer, supplier, supplie
 trading.ControlAccount,trading_controlaccount,"id, business, name, kind"
 trading.Document,trading_document,"id, business, branch, warehouse, contact, source, actor, operation, key, digest, date, created, currency, total, landed"
 trading.JournalTransfer,trading_journaltransfer,"id, business, document, debit, credit, amount"
-trading.Movement,trading_movement,"id, business, document, warehouse, variant, qty, value, unit_cost, freight"
+trading.Movement,trading_movement,"id, business, document, warehouse, variant, qty, value, unit_cost, freight, purchase_terms"
 trading.OrderLine,trading_orderline,"id, business, document, variant, qty, unit_cost"
 trading.PostingEvent,trading_postingevent,"id, business, document, created"
 trading.StockThreshold,trading_stockthreshold,"id, business, product, warehouse, minimum"

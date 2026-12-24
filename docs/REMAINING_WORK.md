@@ -1,5 +1,7 @@
 # SmartHisab ERP · Remaining work · 24 December 2026
 
+UI-32 update · Baseline 17.3 verified locally. 29.3 now partial, with recoverable activity separate from sales tax. Next specify grouping by rate and handling of legacy receipts. Other UI-31 findings remain as recorded.
+
 [UI-31 feature verification](UI_31_VERIFICATION.md) · 150 checks across 40 modules and 10 site/portal areas. 113 verified locally, 20 partial, 5 missing, 8 unverified, 4 excluded by scope. Local preview http://127.0.0.1:8013/. P22-08-R1A independent export and access review is pending. UI-29 physical cashier testing also remains open. No pilot or release approval.
 
 **Commercial release NOT READY. Pilot HOLD.** This summary uses the latest [release tracker](PHASE_22_ISSUE_TRACKER.md), [feature matrix](FEATURE_MATRIX.md) and UI evidence through UI-31. No new full release audit. Issue counts are release decisions, not a completion percentage.

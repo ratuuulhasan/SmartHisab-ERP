@@ -1,5 +1,9 @@
 # Changelog
 
+## UI-32 · 2026-12-24
+
+Added receipt line discounts, recoverable input VAT on net merchandise, adjusted stock cost, return allocation and separate VAT report activity. Requires trading.0008_purchase_terms before serving requests.
+
 UI-31 · Added [feature evidence](docs/UI_31_VERIFICATION.md), application route, model and control snapshots and a disposable PostgreSQL verification command. Initial PostgreSQL run across 49 test files including Phase 22 acceptance: 333 passed and 2 failed in 615.28s. After fixes, all 48 targeted tests passed in 75.35s and again in 77.68s after preserving pagination. No second full run. Django checks, schema drift, fresh migration and pending migration checks passed.
 
 UI-30 · Local quality review. Added 33 page titles, bilingual task search hints, keyboard selection, explicit action labels and scoped messaging translations. PostgreSQL 99 passed in 241.18s, Chrome 57 checkpoints passed. Django checks and migrate --check clear. All 107 templates compiled. Both changed JavaScript files passed Node syntax checks.

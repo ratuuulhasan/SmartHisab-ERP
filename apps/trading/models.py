@@ -113,6 +113,7 @@ class Movement(Owned):
     # A capitalized receipt can carry up to 18 integer digits of value on one millionth of a unit.
     unit_cost = models.DecimalField(max_digits=31, decimal_places=6, default=0)
     freight = amount()
+    purchase_terms = models.JSONField(null=True, editable=False)
 
     class Meta(Owned.Meta):
         constraints = [*Owned.Meta.constraints,

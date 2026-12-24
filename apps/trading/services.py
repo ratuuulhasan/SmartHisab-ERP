@@ -16,6 +16,7 @@ from apps.accounting.calendar import require_open
 from apps.subscriptions.policy import require_access
 from apps.tenants.context import resolve
 from apps.tenants.models import AccessEvent
+from .purchase_terms import price_receipt
 from .models import ControlAccount, Balance, Contact, Document, JournalTransfer, Movement, OrderLine, PostingEvent
 
 GRANTS = {"order": "purchase.order", "receive": "purchase.receive", "payment": "purchase.pay",
@@ -27,7 +28,7 @@ LABELS = {"order": "Purchase order", "receive": "Receive goods", "payment": "Sup
 ACCOUNTS = {"Payroll expense":"expense", "Payroll deductions payable":"liability",
             "Production clearing":"asset", "Stock": "asset", "Cash": "asset", "Bank": "asset", "Receivables": "asset",
             "Payables": "liability", "Opening equity": "equity", "Sales": "income",
-            "Output tax": "liability", "Cost of goods sold": "expense",
+            "Input VAT": "asset", "Output tax": "liability", "Cost of goods sold": "expense",
             "Return clearing": "asset", "Store credit": "liability", "Supplier credit": "asset",
             "Stock in transit": "asset", "Quarantine": "asset", "Stock loss": "expense",
             "Stock gain": "income", "Purchase variance": "expense",
@@ -59,13 +60,20 @@ def scope(user, session, business, branch, grant="trade.view", write=False):
     return ctx
 
 
+def percentage():
+    return serializers.DecimalField(max_digits=7, decimal_places=4, min_value=0, max_value=100, required=False)
+
+
 class LineInput(serializers.Serializer):
+    discount = serializers.DecimalField(max_digits=20, decimal_places=2, min_value=0, required=False)
+    discount_percent = percentage()
     variant = serializers.IntegerField(min_value=1)
     qty = serializers.DecimalField(max_digits=18, decimal_places=6, min_value=Decimal(".000001"))
     unit_cost = serializers.DecimalField(max_digits=18, decimal_places=6, min_value=0, required=False)
 
 
 class Command(serializers.Serializer):
+    vat_rate = percentage()
     tracking = serializers.CharField(max_length=16000, required=False)
     key = serializers.UUIDField()
     date = serializers.DateField()
@@ -88,7 +96,7 @@ def validated(operation, raw):
     form.is_valid(raise_exception=True)
     data = form.validated_data
     required = FIELDS[operation] | {"date","key"}
-    allowed = required | ({"landed"} if operation == "receive" else set())
+    allowed = required | ({"landed", "vat_rate"} if operation == "receive" else set())
     if operation in ("opening", "receive"):
         allowed.add("tracking")
     if required - data.keys() or set(raw) - allowed:
@@ -97,8 +105,17 @@ def validated(operation, raw):
         raise ValidationError("Future posting dates are unavailable.")
     if "lines" in data:
         expected = {"variant","qty"} if operation == "receive" else {"variant","qty","unit_cost"}
-        if any(set(line) != expected for line in raw["lines"]):
+        optional = {"discount", "discount_percent"} if operation == "receive" else set()
+        if any(set(line) - optional != expected for line in raw["lines"]):
             raise ValidationError("Check each line's quantity and price fields.")
+        # Explicit zero adjustments must replay the original legacy request.
+        if operation == "receive":
+            if not data.get("vat_rate"):
+                data.pop("vat_rate", None)
+            for line in data["lines"]:
+                for field in optional:
+                    if not line.get(field):
+                        line.pop(field, None)
         data["lines"].sort(key=lambda line: line["variant"])
         if len({row["variant"] for row in data["lines"]}) != len(data["lines"]):
             raise ValidationError("Combine duplicate variants on one line.")
@@ -145,7 +162,7 @@ def entry(doc, debit, credit, value):
                                        credit=account(credit), amount=value)
 
 
-def move(doc, variant, qty, value, unit_cost, freight):
+def move(doc, variant, qty, value, unit_cost, freight, terms=None):
     balances = Balance.objects.select_for_update()
     balance, _ = balances.get_or_create(business=doc.business, warehouse=doc.warehouse, variant=variant)
     balance.qty += qty
@@ -154,7 +171,7 @@ def move(doc, variant, qty, value, unit_cost, freight):
         raise ValidationError("Invalid resulting stock balance.")
     balance.save(update_fields=["qty","value"])
     movement = Movement.objects.create(business=doc.business, document=doc, warehouse=doc.warehouse, variant=variant,
-                            qty=qty, value=value, unit_cost=unit_cost, freight=freight)
+                            qty=qty, value=value, unit_cost=unit_cost, freight=freight, purchase_terms=terms)
     from apps.industry.tracking import allocate
     allocate(doc, variant, qty, movement)
 
@@ -218,13 +235,16 @@ def _post(user, session, business, branch, operation, raw):
         raise ValidationError("Select a purchase order.")
     total = data.get("amount", 0)
     freight = data.get("landed", 0)
-    lines = []
+    lines, terms, vat = [], {}, Decimal(0)
     if "lines" in data:
         lines = purchase_lines(ctx, operation, data, source)
-        subtotal = money(sum(row[3] for row in lines))
+        if operation == "receive":
+            lines, terms, subtotal, vat = price_receipt(data, lines, money)
+        else:
+            subtotal = money(sum(row[3] for row in lines))
         if freight and not subtotal:
             raise ValidationError("Freight requires a positive merchandise subtotal.")
-        total = money(subtotal + freight)
+        total = money(subtotal + freight + vat)
     if operation == "payment":
         check_allocation_date(source, data["date"])
     if operation == "payment" and (source.operation not in {"receive","opening_ap"} or total > account_due(source)):
@@ -261,12 +281,13 @@ def _post(user, session, business, branch, operation, raw):
         cumulative += value
         target = money(freight * cumulative / subtotal) if freight else 0
         share = target - allocated
-        move(doc, variant, qty, value + share, cost, share)
+        move(doc, variant, qty, value + share, cost, share, terms.get(variant.pk))
         allocated = target
     if operation == "opening":
         entry(doc, "Stock", "Opening equity", total)
     elif operation == "receive":
-        entry(doc, "Stock", "Payables", total)
+        entry(doc, "Stock", "Payables", total - vat)
+        entry(doc, "Input VAT", "Payables", vat)
     elif operation == "payment":
         entry(doc, "Payables", data["account"], total)
     elif operation == "opening_ap":

@@ -28,7 +28,11 @@ def allocate(req):
     if source.followups.filter(operation="reverse").exists():
         raise ValidationError("The original document was reversed.")
     if purchase:
-        original = {m.variant_id:{"qty":m.qty,"net":m.value,"tax":0,"freight":m.freight,"unit_cost":m.unit_cost}
+        original = {m.variant_id:{"qty":m.qty,"net":m.value,
+                    "tax":(m.purchase_terms or {}).get("input_vat", 0),
+                    "freight":m.freight,"unit_cost":m.unit_cost,
+                    **({k:m.purchase_terms[k] for k in ("gross","discount","vat_rate")}
+                       if m.purchase_terms else {})}
                     for m in source.movements.all()}
     else:
         original = {line["variant"]:line for line in source.receipt.snapshot["lines"]}
@@ -48,7 +52,7 @@ def allocate(req):
         def share(value):
             return portion(value,previous,end,sold)
         detail = {k:share(row[k]) for k in ("gross","discount","invoice_discount","freight") if k in row}
-        for k in ("price","rate","inclusive","unit_cost"):
+        for k in ("price","rate","inclusive","unit_cost","vat_rate"):
             if k in row:
                 detail[k] = row[k]
         parts = []
@@ -131,6 +135,7 @@ def settle(ctx,user,req,doc,lines,shift_id):
             value = issue(doc,line["variant"],line["qty"])
             line["snapshot"]["carrying_cost"] = value
             original = line["net"]
+            entry(doc,"Return clearing","Input VAT",line["tax"])
             entry(doc,"Return clearing","Stock",value)
             if value > original:
                 entry(doc,"Purchase variance","Return clearing",value-original)

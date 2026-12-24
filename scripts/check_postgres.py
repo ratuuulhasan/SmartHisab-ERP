@@ -36,6 +36,17 @@ def main():
                 f"CREATE ROLE phase_one LOGIN CREATEDB PASSWORD '{password}';", text=True)
             run("createdb", "-O", "phase_one", "phase_one")
             env.update(PGDATABASE="phase_one", PGUSER="phase_one", PGPASSWORD=password)
+            if "--purchase-regression" in sys.argv:
+                run(sys.executable, "-m", "pytest", "-q", "--tb=short",
+                    "tests/test_purchase_vat.py", "tests/test_trading.py", "tests/test_purchases_ui.py",
+                    "tests/test_corrections.py", "tests/test_accounting.py", "tests/test_accounting_controls.py",
+                    "tests/test_reporting.py", "tests/test_operational_reports.py", "tests/test_business_simulation.py")
+                return
+            if "--purchase-vat" in sys.argv:
+                run(sys.executable, "manage.py", "check")
+                run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")
+                run(sys.executable, "-m", "pytest", "-q", "--tb=short", "tests/test_purchase_vat.py")
+                return
             if "--feature-audit" in sys.argv:
                 from collections import Counter
                 from xml.etree import ElementTree

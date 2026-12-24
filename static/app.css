@@ -791,3 +791,6 @@ main .task-tiles a {padding:16px;align-items:flex-start;gap:12px;font-size:1rem;
 @media(max-width:520px){
  #finder nav a small {width:100%;margin:0}
 }
+
+.receipt-discount {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:12px;grid-column:1/-1}
+.receipt-discount label {font-size:.95rem}

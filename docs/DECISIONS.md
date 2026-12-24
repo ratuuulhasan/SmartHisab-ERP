@@ -1,5 +1,7 @@
 # Decision record
 
+UI-32 · Owner choice on 2026-12-24. Discount each received line by money or percentage, then apply one recoverable rate on discounted merchandise only. Keep freight in stock and the existing freight refund policy.
+
 UI-31 · Preserve historical check IDs and distinguish locally verified workflows from partial, missing, unverified and excluded scope. Keep physical device acceptance and independent release gates separate.
 
 UI-30 · Use server-rendered task titles. Keep private customer and support content out of new titles. Task search navigates existing permitted links and leaves composition keystrokes to the input method.

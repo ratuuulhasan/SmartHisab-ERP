@@ -1,5 +1,7 @@
 # UI acceptance checks
 
+UI-32 · Test line discount modes together on separate items, cumulative VAT rounding, untaxed freight, replay conflicts, posting rollback, warehouse denial, cutoff and expired coverage, partial returns and reversal. See [commands and local results](UI_32_PURCHASES.md).
+
 [UI-31 feature verification](UI_31_VERIFICATION.md) · Initial PostgreSQL run across 49 test files including Phase 22 acceptance: 333 passed and 2 failed in 615.28s. After fixes, all 48 targeted tests passed in 75.35s and again in 77.68s after preserving pagination. No second full run. Django checks, schema drift, fresh migration and pending migration checks passed. Source tags and named test references are not evidence of individual clicks.
 
 UI-30 · PostgreSQL 99 passed in 241.18s, Chrome 57 checkpoints passed. Django checks and migrate --check clear. All 107 templates compiled. Both changed JavaScript files passed Node syntax checks. See [checks and limits](UI_30_QUALITY_REVIEW.md).

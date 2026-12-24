@@ -190,11 +190,17 @@ def editor(request, business, branch, operation):
             data["tracking"] = request.POST["tracking"]
         if operation == "receive":
             data["landed"] = request.POST.get("landed") or "0"
+            data["vat_rate"] = request.POST.get("vat_rate") or "0"
         if "lines" in fields:
             columns = ["variant","qty"] if operation == "receive" else ["variant","qty","unit_cost"]
+            if operation == "receive":
+                columns += [k for k in ("discount", "discount_percent") if k in request.POST]
             rows = zip(*(request.POST.getlist(c) for c in columns), strict=True)
             try:
-                data["lines"] = [dict(zip(columns,row)) for row in rows if any(row)]
+                data["lines"] = [
+                    {key: value for key, value in zip(columns, row) if value or key in ("variant", "qty", "unit_cost")}
+                    for row in rows if any(row)
+                ]
             except ValueError:
                 error = "Each line needs matching fields."
         if not error:
@@ -216,10 +222,10 @@ def editor(request, business, branch, operation):
             options["variants"] = options["variants"].filter(pk__in=remaining)
         else:
             options["balance"] = services.account_due(source)
-    entered = list(zip_longest(*(request.POST.getlist(k)[:100] for k in ("variant", "qty", "unit_cost")), fillvalue=""))
+    entered = list(zip_longest(*(request.POST.getlist(k)[:100] for k in ("variant", "qty", "unit_cost", "discount", "discount_percent")), fillvalue=""))
     return render(request, "trading/post.html", {"ctx":ctx, "op":operation,"label":services.LABELS[operation],"fields":fields,"key":key,
                   "today":timezone.localdate().isoformat(), "error":error,
-                  "entered":entered or [("", "", "")], **permissions(ctx), **options})
+                  "entered":entered or [("", "", "", "", "")], **permissions(ctx), **options})
 
 
 @api_view(["POST"])

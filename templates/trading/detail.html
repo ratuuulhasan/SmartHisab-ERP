@@ -13,5 +13,10 @@
 {% if doc.source_id %}<a href="{% url 'trade-doc' ctx.business.pk ctx.branch.pk doc.source_id %}">{% if language == 'bn' %}মূল নথি{% else %}Source{% endif %} {% include "trading/kind.html" with kind=doc.source.operation %} #{{ doc.source_id }}</a>{% endif %}
 </nav>
 {% for line,remaining in order_rows %}<p>{{ line.variant }} · {% if language == 'bn' %}অর্ডার{% else %}Ordered{% endif %} {{ line.qty }} × ৳ {{ line.unit_cost }} · {% if language == 'bn' %}আসতে বাকি{% else %}Remaining{% endif %} {{ remaining }}</p>{% endfor %}
-{% for row in doc.movements.all %}<p>{{ row.variant }} · {% if language == 'bn' %}মজুতের পরিবর্তন{% else %}Stock movement{% endif %} {{ row.qty }} · {% if language == 'bn' %}মূল্য{% else %}Value{% endif %} {{ row.value }}</p>{% endfor %}
+{% for row in doc.movements.all %}<p>{{ row.variant }} · {% if language == 'bn' %}মজুতের পরিবর্তন{% else %}Stock movement{% endif %} {{ row.qty }} · {% if language == 'bn' %}মূল্য{% else %}Value{% endif %} {{ row.value }}</p>
+{% if row.purchase_terms %}<p class="muted">{% if language == 'bn' %}ছাড়ের আগে{% else %}Gross{% endif %} ৳{{ row.purchase_terms.gross }} ·
+{% if language == 'bn' %}ছাড়{% else %}Discount{% endif %} ৳{{ row.purchase_terms.discount }} ·
+{% if language == 'bn' %}ছাড়ের পরে{% else %}Net goods{% endif %} ৳{{ row.purchase_terms.net }} ·
+{% if language == 'bn' %}সমন্বয়যোগ্য ভ্যাট{% else %}Input VAT{% endif %} ({{ row.purchase_terms.vat_rate }}%) ৳{{ row.purchase_terms.input_vat }}</p>{% endif %}
+{% endfor %}
 {% for pair in doc.journal.all %}<p>{% if language == 'bn' %}ডেবিট{% else %}Debit{% endif %} {{ pair.debit }} · {% if language == 'bn' %}ক্রেডিট{% else %}Credit{% endif %} {{ pair.credit }} · {{ pair.amount }}</p>{% endfor %}{% endblock %}

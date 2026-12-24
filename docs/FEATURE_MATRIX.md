@@ -1,5 +1,7 @@
 # UI capability register
 
+UI-32 delta · 17.3 Existing and working locally for purchase receipt discount and VAT. 29.3 Partially implemented, input activity without tax groups. [Evidence](UI_32_PURCHASES.md).
+
 [UI-31 feature verification](UI_31_VERIFICATION.md) · 150 checks across 40 modules and 10 site/portal areas. 113 verified locally, 20 partial, 5 missing, 8 unverified, 4 excluded by scope. Local preview http://127.0.0.1:8013/. Use the [per-check CSV](UI_31_FEATURES.csv) for current scope. Prior labels are historical.
 
 UI-30 · Local quality review. Added 33 page titles, bilingual task search hints, keyboard selection, explicit action labels and scoped messaging translations. PostgreSQL 99 passed in 241.18s, Chrome 57 checkpoints passed. Django checks and migrate --check clear. All 107 templates compiled. Both changed JavaScript files passed Node syntax checks. Read [UI-30 review](UI_30_QUALITY_REVIEW.md). Continue the pending [UI-29 cashier test](UI_29_CASHIER_TEST.md) when an authorized device and operator are available. Commercial release NOT READY.

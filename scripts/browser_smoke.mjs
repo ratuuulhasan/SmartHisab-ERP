@@ -516,8 +516,10 @@ try {
     await waitFor("document.querySelector('[name=landed]')");
     assert.ok(await evaluate("document.querySelector('select[name=source]').options.length === 1"));
     await inspectRetail('receive goods');
-    await evaluate("document.querySelector('[name=variant]').selectedIndex=1; document.querySelector('[name=qty]').value='3'; document.querySelector('[name=landed]').value='3'; document.querySelector('[name=qty]').form.requestSubmit()");
+    await evaluate("document.querySelector('[name=variant]').selectedIndex=1; document.querySelector('[name=qty]').value='3'; document.querySelector('[name=discount_percent]').value='20'; document.querySelector('[name=vat_rate]').value='25'; document.querySelector('[name=landed]').value='3'; document.querySelector('[name=qty]').form.requestSubmit()");
     await waitFor("document.body?.innerText.includes('Supplier due 33.00 BDT')");
+    assert.ok(await evaluate("document.body.innerText.includes('Net goods ৳24.00') && document.body.innerText.includes('Debit Input VAT') && document.body.innerText.includes('Value 27.00')"));
+    console.log('PASS Chrome UI-32 line discount, VAT on net goods and untaxed freight');
     await evaluate("document.querySelector('.buy-tools a[href*=payment]').click()");
     await waitFor("document.querySelector('[name=account]')");
     assert.ok(await evaluate("document.querySelector('.buy-editor').innerText.includes('33.00')"));

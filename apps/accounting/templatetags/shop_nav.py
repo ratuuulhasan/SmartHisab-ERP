@@ -120,7 +120,7 @@ CAPTIONS = {
     "Cash flow": ("Money in and out", "টাকা এলো ও গেল কত"),
     "General ledger": ("All transactions by account", "খাতভিত্তিক লেনদেন"),
     "Customer and supplier subledgers": ("Customer and supplier dues", "কার কাছে পাবেন, কাকে দেবেন"),
-    "Output tax": ("Tax collected from sales", "বিক্রিতে নেওয়া কর"),
+    "Output tax": ("Sales tax and purchase VAT", "বিক্রির কর ও ক্রয়ের ভ্যাট"),
     "Bank reconciliation": ("Match your bank statement", "ব্যাংকের হিসাব মিলিয়ে নিন"),
     "Chart of accounts": ("List of accounts", "হিসাবের খাত"),
     "Inventory reconciliation": ("Check stock against the books", "খাতার সঙ্গে মজুত মিলিয়ে নিন"),

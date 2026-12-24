@@ -1,5 +1,7 @@
 # API contract
 
+UI-32 · POST /api/v1/trade/{business}/{branch}/receive/ accepts optional lines[].discount (BDT per received line, 2 decimals) or lines[].discount_percent and one vat_rate on the request (percentages 0–100, up to 4 decimals). Zero means no adjustment. Reject conflicting nonzero discounts and discounts above gross. Total includes VAT on discounted goods and untaxed landed cost. Keep the original key on retry.
+
 UI-26 · GET /api/v1/pos/{business}/{branch}/items/ keeps the existing fields and adds choices (ordered pairs of attribute name and option name). Optional thumbnail is a private GET /catalogue/{business}/image/{id}/?size=pos returning an aspect-preserving JPEG up to 240 × 180. Optional on_hand is a decimal string in the variant's base unit at the current register warehouse, never an availability guarantee. Missing fields must not be interpreted as zero. The lookup returns up to 40 rows and is private and non-cacheable. Product detail accepts an optional warehouse query parameter within the active branch. No POST changes.
 
 ## P22-06

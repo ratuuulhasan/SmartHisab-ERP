@@ -1,5 +1,7 @@
 # UI-31 · Feature verification · 24 December 2026
 
+UI-32 note · Feature classifications below are historical. Live control and model inventories refreshed for receipt fields (1,463 control locations, 115 models, 142 routes including 29 API routes). See [purchase changes](UI_32_PURCHASES.md).
+
 **Commercial release NOT READY. Pilot HOLD.** Baseline 8274388. This is a feature evidence update. It does not replace the independent access, financial, legal or hosting reviews.
 
 [150 individual checks](UI_31_FEATURES.csv) · [Control locations](UI_31_CONTROLS.csv) · [Routes](UI_31_ROUTES.csv) · [Models](UI_31_MODELS.csv) · [Test outcomes](UI_31_TESTS.csv)

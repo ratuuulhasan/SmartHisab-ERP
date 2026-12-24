@@ -1,5 +1,7 @@
 # Relational design
 
+UI-32 · trading.0008_purchase_terms adds nullable Movement.purchase_terms JSON with decimal strings gross, discount, discount_percent, net, vat_rate, input_vat. Null means no adjustments. No backfill. Input VAT is reserved as asset 1350.
+
 ## P22-06 changes
 
 trading.0006 adds supplier grouping. industry.0003 adds Employee, Workday, SalesTarget, Payroll, Recipe and ProductionRun. industry.0004 protects branch relationships, immutable production records and payroll transitions. Review reserved codes and account names before migration. See [Phase 22.6 evidence](PHASE_22_6_EVIDENCE.md).

@@ -199,5 +199,7 @@ def report(ctx,kind,start,end,*,all_branches=False,account="",contact=None,lazy_
               "rows":rows if lazy_rows else list(rows)}
     if kind=="tax":
         return [table("Output tax payable",["Opening","Debits","Credits","Closing"],
-                      [(-net(opening[account]),*current[account],-balances.get(account,ZERO))]),ledger]
+                      [(-net(opening[account]),*current[account],-balances.get(account,ZERO))]),ledger,
+                table("Recoverable input VAT",["Opening","Debits","Credits","Closing"],
+                      [(net(opening["Input VAT"]),*current["Input VAT"],balances.get("Input VAT",ZERO))])]
     return [ledger]
