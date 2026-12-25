@@ -3,6 +3,7 @@ from django.core.management.base import BaseCommand, CommandError
 from django.utils import timezone
 
 from apps.subscriptions.health import queue_counts, record_monitor
+from config.trace import record
 
 
 class Command(BaseCommand):
@@ -21,6 +22,8 @@ class Command(BaseCommand):
         alerts = queue_counts(now, options["minutes"], expenses=options["record"])
         if options["record"]:
             record_monitor(alerts, now)
+            for queue, count in alerts.items():
+                record(queue, "attention" if count else "clear", count=count)
         self.stdout.write(json.dumps(alerts, sort_keys=True))
         if any(alerts.values()):
             raise CommandError("Queue attention required. Reconcile ambiguous deliveries before retry.")

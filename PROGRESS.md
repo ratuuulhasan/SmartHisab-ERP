@@ -318,3 +318,9 @@ UI-33-03 · 39.3 started at b8969b3. Disposable PostgreSQL only. Compare complet
 UI-33-03 · First disposable restore verified 127 tables, 118 sequences, two private files and all four binary image stores. Backup 5.542 s, target restore 7.366 s, recovery through validation 25.336 s. One later sale and file outside the 9.060 s cutoff window. Adding negative manifest and restored checkout replay checks.
 
 UI-33-03 · 2026-12-25 · 39.3 local drill passed. 127 tables, 118 sequences, two private files and four binary image stores reconciled. Backup 5.503 s, cutoff age 9.415 s, restore 7.812 s, through validation 24.652 s. Nine tests passed in 70.43s. Django checks clean, no migration drift. Hosted 39.3 and J.2 blocked. Next proposed UI-33.4 / 08.2 local audit correlation and monitoring coverage. See docs/UI_33_RECOVERY.md. Source, tests and documentation only.
+
+UI-33-04 · 08.2 started from ba8866e. Scope local HTTP correlation, committed audit row and queue references, redacted outcomes, recorded queue alert and health retention checks. Keep external delivery and host retention unverified. Preserve requirements-dev.txt.
+
+UI-33-04 · Wired transaction-aware trace records, worker updates and queue alert counts. Standalone pytest first lacked PGDATABASE. With synthetic environment and no database dependency the production stderr handler check passed (1 in 1.54s). Full PostgreSQL regression pending.
+
+UI-33-04 · 2026-12-25 · 08.2 local correlation and monitoring verified. PostgreSQL suite 83 passed in 221.26s. Separate production stderr check 1 passed in 1.54s. Django check clean and no migration drift. Hosted alert delivery and log retention remain unverified. Next proposed UI-33.5 / 25.3 define shop wallet settlement, fees and returns before ledger work. See docs/UI_33_MONITORING.md.

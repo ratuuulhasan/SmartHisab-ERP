@@ -9,6 +9,7 @@ from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from apps.catalogue.models import Product
 from apps.catalogue.selectors import variants, selling_price
+from config.trace import record
 from apps.pos.models import Receipt
 from apps.pos.services import outstanding
 from apps.engagement.models import Delivery
@@ -283,8 +284,9 @@ def run_one():
         execute(job)
     except MaintenancePaused:
         # Restore the same FIFO head when authorization paused before provider work.
-        Job.objects.filter(pk=job.pk, lease=job.lease, state="running").update(
-            state="pending", ready=previous_ready, lease=None, attempts=job.attempts - 1)
+        if Job.objects.filter(pk=job.pk, lease=job.lease, state="running").update(
+                state="pending", ready=previous_ready, lease=None, attempts=job.attempts - 1):
+            record("integrations", "pending", job.pk, actor=job.actor_id)
         return False
     except TemporaryFailure:
         state = "pending" if job.attempts < 5 else "review"
@@ -293,6 +295,7 @@ def run_one():
         state, detail = "blocked", "Scope, entitlement or object unavailable"
     except Conflict as exc:
         state, detail = "review", str(exc)
-    Job.objects.filter(pk=job.pk, lease=job.lease, state="running").update(
-        state=state, detail=detail, ready=now+timedelta(seconds=2**min(job.attempts, 5)), lease=None)
+    if Job.objects.filter(pk=job.pk, lease=job.lease, state="running").update(
+            state=state, detail=detail, ready=now+timedelta(seconds=2**min(job.attempts, 5)), lease=None):
+        record("integrations", state, job.pk, actor=job.actor_id)
     return True

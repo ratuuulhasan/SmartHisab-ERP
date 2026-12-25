@@ -1,5 +1,7 @@
 # Open issues
 
+UI-33-04 · 08.2 remains partial. Direct SQL and bulk changes are outside model save hooks. Log delivery is best effort. [Hosted alert and retention checks](UI_33_MONITORING.md) need an authorized host and reviewer.
+
 UI-33-03 · [Recovery scope](UI_33_RECOVERY.md). Issue 39.3 still needs an authorized host, independent encrypted backup and key recovery, representative volume, objective thresholds and a timed cutover. The local check uses a quiescent synthetic database. No customer backup or hosted recovery is certified.
 
 UI-33-02 · Maintenance gates new writes at authorization. Drain in-flight requests and stop cron separately before migration or recovery. Check upstream retry behavior for WooCommerce 503 responses. Hosted queues, provider acceptance and exhaustive route coverage remain unverified. See [operator instructions](UI_33_MAINTENANCE.md).

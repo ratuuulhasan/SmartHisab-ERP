@@ -1,5 +1,7 @@
 # UI-32.4 · Platform health
 
+UI-33.4 · See [operational trace and queue alerts](UI_33_MONITORING.md) for the protected stderr and host acceptance procedure.
+
 ## Contract before implementation
 
 Extend the protected platform UI only. Use the same four queue rules as job_health, aggregate monthly expense backlog separately, and preserve the existing read-only CLI behavior by default. Add a platform-only database record for bounded error counters, queue probe evidence and backup/restore status. Store only fixed event types, time buckets, counts and timestamps. Never store raw error messages, payloads, names, request identifiers, SQL or filesystem paths. Keep the sanitized stderr channel independent of this console. Alert inside the platform and via nonzero scheduled checks. No external messaging, live monitoring configuration, deployment or automated repair.

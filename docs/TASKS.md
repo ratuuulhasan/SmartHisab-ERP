@@ -1,5 +1,7 @@
 # Task backlog
 
+UI-33-04 · Local [operational monitoring](UI_33_MONITORING.md) completed. 08.2 remains partial. Hosted alert delivery and log retention remain unverified. Next proposed UI-33.5 / 25.3 define shop wallet settlement, fees and returns before ledger work.
+
 UI-33-03 · [Local recovery and cutoff drill](UI_33_RECOVERY.md) verified including restored checkout replay. Hosted 39.3 and J.2 blocked. Next proposed UI-33.4 / 08.2 local audit correlation and monitoring coverage.
 
 UI-33-02 · Completed local maintenance checks (06.3) within [documented scope](UI_33_MAINTENANCE.md). Next proposed UI-33.3 / 39.3 private media and database recovery drill using isolated fixtures. Hosted proof still blocked.

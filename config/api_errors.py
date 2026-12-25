@@ -1,11 +1,12 @@
 from uuid import uuid4
+from .trace import request_id as current_request_id
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 from rest_framework.views import exception_handler
 
 
 def error_response(code, detail, status, fields=None):
-    request_id = uuid4().hex
+    request_id = current_request_id.get() or uuid4().hex
     return Response({"code": code, "detail": detail, "fields": fields or {}, "request_id": request_id},
                     status=status, headers={"X-Request-ID": request_id})
 

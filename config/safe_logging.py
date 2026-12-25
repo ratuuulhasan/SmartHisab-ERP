@@ -3,6 +3,8 @@ import json
 import logging
 import re
 
+from .trace import OUTCOMES, QUEUES
+
 
 class EventFormatter(logging.Formatter):
     def format(self, record):
@@ -27,6 +29,20 @@ class EventFormatter(logging.Formatter):
         code = getattr(record, "status_code", None)
         if isinstance(code, int):
             event["status"] = code
+            event["outcome"] = ("server_error" if code >= 500 else "client_error" if code >= 400
+                                else "redirect" if code >= 300 else "response")
+        if record.name == "smarthisab.operations.trace":
+            stream = getattr(record, "stream", None)
+            outcome = getattr(record, "outcome", None)
+            if stream in QUEUES | {"platform", "access"} and outcome in OUTCOMES:
+                event.update(stream=stream, outcome=outcome)
+                trace = getattr(record, "trace_id", None)
+                if isinstance(trace, str) and re.fullmatch(r"[0-9a-f]{32}", trace):
+                    event["request_id"] = trace
+                for name in ("row_id", "actor_id", "business", "count"):
+                    value = getattr(record, name, None)
+                    if type(value) is int and 0 <= value < 2**63:
+                        event[name] = value
         if record.exc_info and record.exc_info[0]:
             event["exception"] = record.exc_info[0].__name__
         return json.dumps(event)

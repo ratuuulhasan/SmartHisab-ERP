@@ -52,6 +52,15 @@ def main():
                     "tests/test_release_gates.py::test_portable_data_is_scoped_and_media_matches",
                     "tests/test_platform_health.py::test_recovery_reports_and_staleness")
                 return
+            if "--monitoring" in sys.argv:
+                run(sys.executable, "manage.py", "check")
+                run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")
+                run(sys.executable, "-m", "pytest", "-q", "--tb=short",
+                    "tests/test_monitoring.py", "tests/test_platform_health.py", "tests/test_operational_reports.py",
+                    "tests/test_maintenance.py", "tests/test_contracts.py", "tests/test_integrations.py",
+                    "tests/test_engagement.py", "tests/test_recurring.py", "tests/test_subscription_sandbox.py",
+                    "tests/test_subscription_portal.py")
+                return
             if "--maintenance" in sys.argv:
                 run(sys.executable, "manage.py", "check")
                 run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")

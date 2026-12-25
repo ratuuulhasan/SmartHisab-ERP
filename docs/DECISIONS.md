@@ -1,5 +1,7 @@
 # Decision record
 
+UI-33-04 · Correlate committed records by stream and numeric ID, with a server-generated request ID where available. Use protected stderr and aggregate health counts. No payload storage, schema changes or customer-facing logs.
+
 UI-33-03 · Isolate the synthetic recovery exercise from the historical upgrade benchmark. Match database row digests, sequence state and the private file tree before sign-in or restored writes. Observe a known later transaction and file to expose the recovery gap. Keep hosted recovery evidence separate.
 
 UI-33-02 · [Maintenance controls](UI_33_MAINTENANCE.md). Preserve existing support, billing and security permissions. Pause shop automation before claims and distinguish transient maintenance from permission loss. Retain verified evidence separately from execution. No live provider authorization or database freeze implied.

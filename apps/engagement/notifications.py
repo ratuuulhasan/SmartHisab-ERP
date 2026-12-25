@@ -14,6 +14,7 @@ from django.utils.crypto import salted_hmac
 from django.utils.module_loading import import_string
 
 from apps.subscriptions.policy import MaintenancePaused, maintenance_active
+from config.trace import record
 from apps.tenants.models import Business
 from .models import ConsentEvent, Delivery, Profile
 from .services import consent, scope
@@ -109,8 +110,9 @@ def run_one():
         state = dispatch(job) if eligible else "suppressed"
     except MaintenancePaused:
         if not dispatch_started:
-            Delivery.objects.filter(pk=job.pk, state="sending", claimed=now).update(
-                state="pending", claimed=None, attempts=job.attempts - 1)
+            if Delivery.objects.filter(pk=job.pk, state="sending", claimed=now).update(
+                    state="pending", claimed=None, attempts=job.attempts - 1):
+                record("messages", "pending", job.pk, actor=job.actor_id, business=job.business_id)
             return None
         # Never replay an ambiguous provider result.
         state = "uncertain"
@@ -124,5 +126,6 @@ def run_one():
     update = {"state":state}
     if state=="pending":
         update["next_attempt"] = now+timedelta(minutes=2**job.attempts)
-    Delivery.objects.filter(pk=job.pk,state="sending").update(**update)
+    if Delivery.objects.filter(pk=job.pk, state="sending", claimed=now).update(**update):
+        record("messages", state, job.pk, actor=job.actor_id, business=job.business_id)
     return state

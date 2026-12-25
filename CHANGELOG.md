@@ -1,5 +1,7 @@
 # Changelog
 
+UI-33.4 · Added request and queue correlation, committed audit references, redacted health warnings and clear counts. Added local checks for rollback, worker results, production stderr and health retention windows.
+
 UI-33.3 · Added a synthetic PostgreSQL and private media recovery exercise with whole-fixture digests, payment evidence restrictions, inventory and accounting checks, checkout replay and timing. No production data or schema changes.
 
 UI-33.2 · 2026-12-25 · Fixed maintenance dashboard shortcuts, retained queued shop messages and integration jobs, paused draft scheduling and separated payment callback evidence from payment execution. Added local PostgreSQL checks and operator instructions.

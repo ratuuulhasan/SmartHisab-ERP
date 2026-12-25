@@ -19,7 +19,7 @@ Priority indicates work order and dependency, not an assertion of a confirmed in
 |---|---|---|
 |39.3|P1 blocked on host|[UI-33.3 local drill](UI_33_RECOVERY.md) matched all fixture tables, sequences and media, measured the cutoff gap and verified posting. Full encrypted recovery, timing and cutover on authorized hosting remain open.|
 |J.2|P1 blocked on staging|scripts/rehearse_staging.py provides a local drill. Obtain host authorization and verify Passenger, TLS, cron, failure rollback and restore.|
-|08.2|P1 partial|tests/test_operational_reports.py covers selected correlation. Trace failure and success across requests and jobs, verify redaction, alert routing and retention on the target host.|
+|08.2|P1 partial|[UI-33.4](UI_33_MONITORING.md) verifies local trace, redaction, queue warnings, clear counts and health slots. Confirm recipient routing, retention and access controls on the target host.|
 |05.3|P1 blocked on merchant|tests/test_subscription_sandbox.py covers local lookup. Require F.2 evidence plus reconciliation, renewal and duplicate callback acceptance before live activation.|
 |F.2|P1 blocked on providers|SSLCommerz and aamarPay fixtures only. Verify successful, failed and mismatched settlement with approved sandbox profiles and provider approval.|
 |25.3|P2 decision|apps/accounting/chart.py uses Cash and Bank. Specify wallet clearing, fees and refunds before separate posting, reconciliation and reversal tests. Subscription payments are separate.|
