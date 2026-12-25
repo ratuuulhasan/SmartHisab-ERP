@@ -36,6 +36,12 @@ def main():
                 f"CREATE ROLE phase_one LOGIN CREATEDB PASSWORD '{password}';", text=True)
             run("createdb", "-O", "phase_one", "phase_one")
             env.update(PGDATABASE="phase_one", PGUSER="phase_one", PGPASSWORD=password)
+            if "--health" in sys.argv:
+                run(sys.executable, "manage.py", "check")
+                run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")
+                run(sys.executable, "-m", "pytest", "-q", "--tb=short", "tests/test_platform_health.py",
+                    "tests/test_operational_reports.py", "tests/test_subscriptions.py")
+                return
             if "--recurring" in sys.argv:
                 run(sys.executable, "manage.py", "check")
                 run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")

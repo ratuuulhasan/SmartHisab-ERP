@@ -1,5 +1,9 @@
 # Changelog
 
+## UI-32.4 · 2026-12-25
+
+Added platform System health and overview warnings. job_health --record saves queue observations. record_recovery records external backup and restore outcomes. Includes subscriptions.0011_platform_health. See [operations guide](docs/UI_32_HEALTH.md).
+
 ## UI-32.3 · 2026-12-25
 
 Money now includes owner-managed monthly bills. Schedule drafts, review actual paid amounts, skip a month or stop future generation. Two additive accounting migrations and the schedule_expenses Cron command are required for ongoing use. See [setup](docs/UI_32_RECURRING.md).

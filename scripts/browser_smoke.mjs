@@ -904,6 +904,16 @@ try {
     await evaluate("document.querySelector('#id_decision').value='approve';document.querySelector('#id_reason').value='Isolated statement matched';document.querySelector('#id_reason').form.requestSubmit()");
     await waitFor("document.body?.innerText.includes('Verified collections') && document.body.innerText.includes('BDT 99.00')");
     await inspectRetail('operator');
+    await evaluate("document.querySelector('.ops-alert a[href*=health]').click()");
+    await waitFor("document.querySelector('.health-cards')?.innerText.includes('PostgreSQL')");
+    assert.ok(await evaluate("document.querySelectorAll('.health-columns .health-row').length===8 && document.querySelector('.health-columns').innerText.includes('No report')"));
+    await inspectRetail('health checks');
+    await evaluate("document.querySelector('#language').value='bn';document.querySelector('#language').form.requestSubmit()");
+    await waitFor("document.querySelector('.operator-head h1')?.innerText.includes('সিস্টেমের অবস্থা')");
+    await inspectRetail('Bangla health checks');
+    await evaluate("document.querySelector('.operator-head a[href=\"/platform/\"]').click()");
+    await waitFor("Boolean(document.querySelector('#q'))");
+    console.log('PASS Chrome UI-32.4 private system health, unknown evidence and bilingual mobile checks');
     await evaluate("document.querySelector('#language').value='bn';document.querySelector('#language').form.requestSubmit()");
     await waitFor("document.querySelector('.operator-head h1')?.innerText.includes('প্ল্যাটফর্ম পরিচালনা')");
     await inspectRetail('Bangla platform');

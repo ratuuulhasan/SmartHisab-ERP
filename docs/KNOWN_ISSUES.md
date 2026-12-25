@@ -1,5 +1,7 @@
 # Open issues
 
+UI-32.4 · The console requires working Django, sessions and PostgreSQL. It cannot diagnose its own total outage. No host CPU, RAM, uptime, provider backup verification or external alert delivery is claimed. Use independent monitoring. See [operations guide](UI_32_HEALTH.md).
+
 UI-32.3 · No daily or weekly cycles, advance payment, accruals or auto-pay. Stopping is permanent, a replacement needs another name. The same bill entered separately in the manual expense form cannot be matched reliably. Cron needs hosting setup. Review catch-up drafts following interruptions or renewal. See [owner guide](UI_32_RECURRING.md).
 
 UI-32-02 · Historical amounts without a matching stored rate can appear as Unallocated. Review original bills and the journals before interpreting differences. Report estimates do not establish legal eligibility, filing amounts or tax payment status. No statutory review, live deployment or pilot approval.

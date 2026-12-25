@@ -1,5 +1,7 @@
 # Engineering handover · Phase 22.10 · 2026-12-24
 
+UI-32-04 · [System health, tests and operations](UI_32_HEALTH.md). Isolated preview http://127.0.0.1:8017/platform/health/ uses a separate seeded copy with process-only credentials. Recreate after shutdown. Configure protected job_health --record and independent recovery observations only on authorized hosting. Next proposed UI-32.5, review official native payment provider requirements. No live integration authorized.
+
 UI-32-03 · [Owner workflow, tests, upgrade and rollback](UI_32_RECURRING.md). Current local preview http://127.0.0.1:8016/app/ is a separate copy of the seeded backup with accounting.0004 and .0005 applied. Process-only credentials. Recreate after shutdown. Configure schedule_expenses separately on authorized hosting. Next proposed 08.3, health console, pending authorization. Prior release gates remain open.
 
 UI-32-02 · 2026-12-25. 29.3 completed locally for recorded VAT rates. PostgreSQL 13 focused tests passed in 116.61s and 41 related accounting/report tests passed in 195.81s (42 deselected). Chrome standalone 59 checkpoints passed including English and Bangla at 320, 390, 768 and 1366 px. Django check, migration drift and UI inventory clean. No schema changes. No statutory, pilot or release approval. Use http://127.0.0.1:8015/app/ → Reports → Sales and purchase VAT. Separate copy of the UI-32 demo backup, process-only credentials, no later preview writes. Recreate after shutdown. See [verification commands](UI_32_PURCHASES.md). Monthly owner approvals followed in UI-32-03.

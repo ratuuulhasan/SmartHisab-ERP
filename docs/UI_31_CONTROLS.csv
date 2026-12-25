@@ -963,6 +963,10 @@ templates/subscriptions/form.html,2,url,{% url 'platform:dashboard' %}
 templates/subscriptions/form.html,3,button,<button>
 templates/subscriptions/form.html,3,form,"<form method=""post"" enctype=""multipart/form-data"">"
 templates/subscriptions/form.html,3,form-render,{{ form.as_p }}
+templates/subscriptions/health.html,5,a,"<a href=""{% url 'platform:dashboard' %}"">"
+templates/subscriptions/health.html,5,url,{% url 'platform:dashboard' %}
+templates/subscriptions/health.html,9,a,"<a class=""btn"" href=""{% url 'platform:health' %}"">"
+templates/subscriptions/health.html,9,url,{% url 'platform:health' %}
 templates/subscriptions/history.html,5,nav,"<nav aria-label=""{% if language == 'bn' %}বিলের অবস্থা{% else %}Invoice status{% endif %}"">"
 templates/subscriptions/history.html,6,a,"<a href=""?status=#history"" {% if not status %}aria-current=""page""{% endif %}>"
 templates/subscriptions/history.html,7,a,"<a href=""?status=open#history"" {% if status == 'open' %}aria-current=""page""{% endif %}>"
@@ -1010,16 +1014,18 @@ templates/subscriptions/operator.html,13,a,"<a href=""{% url 'platform:offers' %
 templates/subscriptions/operator.html,13,url,{% url 'platform:offers' %}
 templates/subscriptions/operator.html,14,a,"<a href=""{% url 'platform:sales' %}"" {% if request.resolver_match.url_name == 'sales' %}aria-current=""page""{% endif %}>"
 templates/subscriptions/operator.html,14,url,{% url 'platform:sales' %}
-templates/subscriptions/operator.html,16,a,"<a href=""{% url 'platform:configure' 'announcement' %}"" {% if request.resolver_match.kwargs.action == ""announcement"" %}aria-current=""page""{% endif %}>"
-templates/subscriptions/operator.html,16,url,{% url 'platform:configure' 'announcement' %}
-templates/subscriptions/operator.html,17,a,"<a href=""{% url 'platform:configure' 'settings' %}"" {% if request.resolver_match.kwargs.action == ""settings"" %}aria-current=""page""{% endif %}>"
-templates/subscriptions/operator.html,17,url,{% url 'platform:configure' 'settings' %}
-templates/subscriptions/operator.html,18,a,"<a href=""{% url 'platform:dashboard' %}#events"" >"
-templates/subscriptions/operator.html,18,url,{% url 'platform:dashboard' %}
-templates/subscriptions/operator.html,19,a,"<a class=""switch"" href=""{% url 'workspace:home' %}"">"
-templates/subscriptions/operator.html,19,url,{% url 'workspace:home' %}
-templates/subscriptions/operator.html,20,a,"<a href=""{% url 'public:home' %}"">"
-templates/subscriptions/operator.html,20,url,{% url 'public:home' %}
+templates/subscriptions/operator.html,16,a,"<a href=""{% url 'platform:health' %}"" {% if request.resolver_match.url_name == 'health' %}aria-current=""page""{% endif %}>"
+templates/subscriptions/operator.html,16,url,{% url 'platform:health' %}
+templates/subscriptions/operator.html,17,a,"<a href=""{% url 'platform:configure' 'announcement' %}"" {% if request.resolver_match.kwargs.action == ""announcement"" %}aria-current=""page""{% endif %}>"
+templates/subscriptions/operator.html,17,url,{% url 'platform:configure' 'announcement' %}
+templates/subscriptions/operator.html,18,a,"<a href=""{% url 'platform:configure' 'settings' %}"" {% if request.resolver_match.kwargs.action == ""settings"" %}aria-current=""page""{% endif %}>"
+templates/subscriptions/operator.html,18,url,{% url 'platform:configure' 'settings' %}
+templates/subscriptions/operator.html,19,a,"<a href=""{% url 'platform:dashboard' %}#events"" >"
+templates/subscriptions/operator.html,19,url,{% url 'platform:dashboard' %}
+templates/subscriptions/operator.html,20,a,"<a class=""switch"" href=""{% url 'workspace:home' %}"">"
+templates/subscriptions/operator.html,20,url,{% url 'workspace:home' %}
+templates/subscriptions/operator.html,21,a,"<a href=""{% url 'public:home' %}"">"
+templates/subscriptions/operator.html,21,url,{% url 'public:home' %}
 templates/subscriptions/owner_form.html,5,a,"<a href=""{{ back }}"">"
 templates/subscriptions/owner_form.html,15,form,"<form method=""post"" enctype=""multipart/form-data"" {% if action == 'withdraw' %}data-confirm=""{% if language == 'bn' %}এই বিল বাতিল করবেন? এরপর এই বিলে আর পেমেন্ট করা যাবে না।{% else %}Withdraw this in"
 templates/subscriptions/owner_form.html,19,form-render,{{ form.as_p }}
@@ -1032,45 +1038,47 @@ templates/subscriptions/payment.html,20,a,"<a href=""{% url 'billing' invoice.bu
 templates/subscriptions/payment.html,20,url,{% url 'billing' invoice.business_id %}
 templates/subscriptions/platform.html,9,a,"<a class=""btn"" href=""{% url 'platform:configure' 'business' %}"">"
 templates/subscriptions/platform.html,9,url,{% url 'platform:configure' 'business' %}
-templates/subscriptions/platform.html,11,nav,"<nav class=""ops-stats"" aria-label=""{% if language == 'bn' %}প্ল্যাটফর্মের সারাংশ{% else %}Platform totals{% endif %}"">"
-templates/subscriptions/platform.html,12,a,"<a href=""#businesses"">"
-templates/subscriptions/platform.html,13,a,"<a href=""#payments"">"
-templates/subscriptions/platform.html,14,a,"<a href=""{% url 'platform:support' %}"">"
-templates/subscriptions/platform.html,14,url,{% url 'platform:support' %}
-templates/subscriptions/platform.html,15,a,"<a href=""{% url 'platform:analytics' %}"">"
-templates/subscriptions/platform.html,15,url,{% url 'platform:analytics' %}
-templates/subscriptions/platform.html,23,a,"<a href=""{% url 'platform:analytics' %}"">"
-templates/subscriptions/platform.html,23,url,{% url 'platform:analytics' %}
-templates/subscriptions/platform.html,28,form,"<form method=""get"" action=""#businesses"" class=""ops-search"">"
-templates/subscriptions/platform.html,30,input,"<input id=""q"" type=""search"" name=""q"" value=""{{ search }}"" placeholder=""{% if language == 'bn' %}ব্যবসা খুঁজুন{% else %}Search businesses{% endif %}"">"
-templates/subscriptions/platform.html,31,button,<button>
-templates/subscriptions/platform.html,32,a,"<a href=""{% url 'platform:dashboard' %}#businesses"">"
-templates/subscriptions/platform.html,32,url,{% url 'platform:dashboard' %}
-templates/subscriptions/platform.html,38,a,"<a href=""{% url 'platform:business' b.pk %}"">"
-templates/subscriptions/platform.html,38,url,{% url 'platform:business' b.pk %}
-templates/subscriptions/platform.html,44,nav,<nav>
-templates/subscriptions/platform.html,45,a,"<a href=""{% querystring page=businesses.previous_page_number %}#businesses"">"
-templates/subscriptions/platform.html,47,a,"<a href=""{% querystring page=businesses.next_page_number %}#businesses"">"
-templates/subscriptions/platform.html,55,a,"<a href=""{% url 'platform:verify' p.pk %}"">"
-templates/subscriptions/platform.html,55,url,{% url 'platform:verify' p.pk %}
-templates/subscriptions/platform.html,56,a,"<a href=""{% url 'platform:sandbox' %}"">"
-templates/subscriptions/platform.html,56,url,{% url 'platform:sandbox' %}
-templates/subscriptions/platform.html,61,a,"<a href=""{% url 'platform:ticket' t.pk %}"">"
-templates/subscriptions/platform.html,61,url,{% url 'platform:ticket' t.pk %}
-templates/subscriptions/platform.html,62,a,"<a href=""{% url 'platform:support' %}?status=all"">"
-templates/subscriptions/platform.html,62,url,{% url 'platform:support' %}
-templates/subscriptions/platform.html,67,a,"<a href=""{% url 'platform:configure' 'plan' %}"">"
-templates/subscriptions/platform.html,67,nav,<nav>
-templates/subscriptions/platform.html,67,url,{% url 'platform:configure' 'plan' %}
-templates/subscriptions/platform.html,68,a,"<a href=""{% url 'platform:configure' 'coupon' %}"">"
-templates/subscriptions/platform.html,68,url,{% url 'platform:configure' 'coupon' %}
-templates/subscriptions/platform.html,74,details,<details>
-templates/subscriptions/platform.html,74,summary,<summary>
-templates/subscriptions/platform.html,82,a,"<a href=""{% url 'platform:configure' 'announcement' %}"">"
-templates/subscriptions/platform.html,82,nav,<nav>
-templates/subscriptions/platform.html,82,url,{% url 'platform:configure' 'announcement' %}
-templates/subscriptions/platform.html,83,a,"<a href=""{% url 'platform:configure' 'settings' %}"">"
-templates/subscriptions/platform.html,83,url,{% url 'platform:configure' 'settings' %}
+templates/subscriptions/platform.html,13,a,"<a href=""{% url 'platform:health' %}"">"
+templates/subscriptions/platform.html,13,url,{% url 'platform:health' %}
+templates/subscriptions/platform.html,14,nav,"<nav class=""ops-stats"" aria-label=""{% if language == 'bn' %}প্ল্যাটফর্মের সারাংশ{% else %}Platform totals{% endif %}"">"
+templates/subscriptions/platform.html,15,a,"<a href=""#businesses"">"
+templates/subscriptions/platform.html,16,a,"<a href=""#payments"">"
+templates/subscriptions/platform.html,17,a,"<a href=""{% url 'platform:support' %}"">"
+templates/subscriptions/platform.html,17,url,{% url 'platform:support' %}
+templates/subscriptions/platform.html,18,a,"<a href=""{% url 'platform:analytics' %}"">"
+templates/subscriptions/platform.html,18,url,{% url 'platform:analytics' %}
+templates/subscriptions/platform.html,26,a,"<a href=""{% url 'platform:analytics' %}"">"
+templates/subscriptions/platform.html,26,url,{% url 'platform:analytics' %}
+templates/subscriptions/platform.html,31,form,"<form method=""get"" action=""#businesses"" class=""ops-search"">"
+templates/subscriptions/platform.html,33,input,"<input id=""q"" type=""search"" name=""q"" value=""{{ search }}"" placeholder=""{% if language == 'bn' %}ব্যবসা খুঁজুন{% else %}Search businesses{% endif %}"">"
+templates/subscriptions/platform.html,34,button,<button>
+templates/subscriptions/platform.html,35,a,"<a href=""{% url 'platform:dashboard' %}#businesses"">"
+templates/subscriptions/platform.html,35,url,{% url 'platform:dashboard' %}
+templates/subscriptions/platform.html,41,a,"<a href=""{% url 'platform:business' b.pk %}"">"
+templates/subscriptions/platform.html,41,url,{% url 'platform:business' b.pk %}
+templates/subscriptions/platform.html,47,nav,<nav>
+templates/subscriptions/platform.html,48,a,"<a href=""{% querystring page=businesses.previous_page_number %}#businesses"">"
+templates/subscriptions/platform.html,50,a,"<a href=""{% querystring page=businesses.next_page_number %}#businesses"">"
+templates/subscriptions/platform.html,58,a,"<a href=""{% url 'platform:verify' p.pk %}"">"
+templates/subscriptions/platform.html,58,url,{% url 'platform:verify' p.pk %}
+templates/subscriptions/platform.html,59,a,"<a href=""{% url 'platform:sandbox' %}"">"
+templates/subscriptions/platform.html,59,url,{% url 'platform:sandbox' %}
+templates/subscriptions/platform.html,64,a,"<a href=""{% url 'platform:ticket' t.pk %}"">"
+templates/subscriptions/platform.html,64,url,{% url 'platform:ticket' t.pk %}
+templates/subscriptions/platform.html,65,a,"<a href=""{% url 'platform:support' %}?status=all"">"
+templates/subscriptions/platform.html,65,url,{% url 'platform:support' %}
+templates/subscriptions/platform.html,70,a,"<a href=""{% url 'platform:configure' 'plan' %}"">"
+templates/subscriptions/platform.html,70,nav,<nav>
+templates/subscriptions/platform.html,70,url,{% url 'platform:configure' 'plan' %}
+templates/subscriptions/platform.html,71,a,"<a href=""{% url 'platform:configure' 'coupon' %}"">"
+templates/subscriptions/platform.html,71,url,{% url 'platform:configure' 'coupon' %}
+templates/subscriptions/platform.html,77,details,<details>
+templates/subscriptions/platform.html,77,summary,<summary>
+templates/subscriptions/platform.html,85,a,"<a href=""{% url 'platform:configure' 'announcement' %}"">"
+templates/subscriptions/platform.html,85,nav,<nav>
+templates/subscriptions/platform.html,85,url,{% url 'platform:configure' 'announcement' %}
+templates/subscriptions/platform.html,86,a,"<a href=""{% url 'platform:configure' 'settings' %}"">"
+templates/subscriptions/platform.html,86,url,{% url 'platform:configure' 'settings' %}
 templates/subscriptions/queue.html,6,form,"<form method=""get"" class=""filters"">"
 templates/subscriptions/queue.html,7,option,"<option value=""all"" {% if status == ""all"" %}selected{% endif %}>"
 templates/subscriptions/queue.html,7,option,"<option value=""closed"" {% if status == ""closed"" %}selected{% endif %}>"

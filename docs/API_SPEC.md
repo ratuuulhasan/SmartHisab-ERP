@@ -1,5 +1,7 @@
 # API contract
 
+UI-32.4 · GET /platform/health/ is a non-cacheable platform-superuser HTML view. It returns aggregate counts and labels only. No public probe, tenant API or web mutations. job_health --record and record_recovery are local management commands.
+
 UI-32.3 · Authenticated owner HTML GET/POST /books/{business}/{branch}/monthly-expenses/ via Money. CSRF-protected actions create, approve, reject and stop. Branch, ownership, entitlement, next due date and posting key are server-controlled. No new REST endpoint.
 
 UI-32-02 · GET /api/v1/books/{business}/{branch}/reports/tax/ keeps the first three tables (output activity, output ledger, input activity). Appended tables show Selected period, Including opening balances and VAT by recorded rate. Each position lists net sales tax, net input VAT, estimated payable and excess input VAT in BDT. Rates are percentage strings sorted numerically. The optional Unallocated row contains signed differences between the journal and known rate buckets. The four amount columns are sales tax, sales returns, purchase VAT and purchase returns including reversals. Existing scope, filters and export grants apply.

@@ -794,3 +794,20 @@ main .task-tiles a {padding:16px;align-items:flex-start;gap:12px;font-size:1rem;
 
 .receipt-discount {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:12px;grid-column:1/-1}
 .receipt-discount label {font-size:.95rem}
+
+
+/* Platform-only health summary and diagnostics. */
+.operator .ops-alert,.operator .health-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.65rem;padding:.85rem 0}
+.operator .ops-alert{padding:1rem;background:var(--wash);color:var(--red);border-radius:var(--control);margin-bottom:1rem}
+.operator .ops-alert a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.health-view,.health-columns,.health-cards{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+.health-columns{grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr))}
+.health-cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
+.health-view section{margin:0;min-width:0;padding:1.15rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper)}
+.health-view h2{font-size:1.15rem;margin-top:0}
+.health-view small,.health-view p{display:block;color:var(--muted);line-height:1.55}
+.health-cards strong{display:block;font-size:1.4rem;margin-top:.5rem}
+.operator .health-row{border-top:1px solid var(--line)}
+.health-watch,.health-pass{padding:.3rem .6rem;border-radius:var(--control);font-size:.9rem}
+.health-watch{color:var(--red);background:var(--wash)}
+.health-pass{color:var(--green);background:var(--mint)}

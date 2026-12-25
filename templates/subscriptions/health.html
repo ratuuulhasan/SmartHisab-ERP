@@ -1,0 +1,40 @@
+{% extends "subscriptions/operator.html" %}
+{% block title %}{% if language == 'bn' %}সিস্টেমের অবস্থা{% else %}System health{% endif %}{% endblock %}
+{% block content %}
+<header class="operator-head ops-line">
+<div><a href="{% url 'platform:dashboard' %}">{% if language == 'bn' %}প্ল্যাটফর্ম{% else %}Platform{% endif %}</a>
+<h1>{% if language == 'bn' %}সিস্টেমের অবস্থা{% else %}System health{% endif %}</h1>
+<p>{% if language == 'bn' %}সার্ভারে কাজ আটকে আছে কি না ও ব্যাকআপের খবর দেখুন।{% else %}Check delayed work, server errors and recovery evidence.{% endif %}</p>
+<small>{{ checked|date:"Y-m-d H:i:s T" }}</small></div>
+<a class="btn" href="{% url 'platform:health' %}">{% if language == 'bn' %}আবার দেখুন{% else %}Refresh checks{% endif %}</a></header>
+<div class="health-view">
+<div class="health-cards">
+<section><small>{% if language == 'bn' %}এই অনুরোধে Django{% else %}Django · this request{% endif %}</small>
+<strong>{% if language == 'bn' %}সাড়া দিয়েছে{% else %}Responding{% endif %}</strong></section>
+<section><small>PostgreSQL · SELECT 1</small><strong>{% if database_ok %}{{ elapsed }} ms{% elif language == 'bn' %}যাচাই হয়নি{% else %}Unverified{% endif %}</strong></section>
+<section><small>{% if language == 'bn' %}যাচাই বাকি{% else %}Jobs to review{% endif %}</small><strong>{{ pending }}</strong></section>
+<section><small>{% if language == 'bn' %}সার্ভারের ত্রুটি · ২৪ ঘণ্টার ঘর{% else %}HTTP 5xx · 24 hourly buckets{% endif %}</small><strong>{{ errors }}</strong></section>
+</div>
+<div class="health-columns">
+<section><h2>{% if language == 'bn' %}নির্ধারিত পরীক্ষা{% else %}Scheduled checks{% endif %}</h2>
+{% for item in checkpoints %}
+<div class="health-row"><div>{% include "subscriptions/health_name.html" with key=item.kind %}
+{% if item.seen %}<small>{{ item.seen|date:"Y-m-d H:i:s T" }}</small>{% endif %}</div>
+<strong class="{% if item.status == 'reported' %}health-pass{% else %}health-watch{% endif %}">
+{% if item.status == 'unknown' %}{% if language == 'bn' %}তথ্য নেই{% else %}No report{% endif %}
+{% elif item.status == 'stale' %}{% if language == 'bn' %}সময় যাচাই করুন{% else %}Out of date{% endif %}{% if item.last_failed %} · {% if language == 'bn' %}সমস্যা ছিল{% else %}Last check flagged{% endif %}{% endif %}
+{% elif item.status == 'failed' %}{% if language == 'bn' %}ব্যর্থ{% else %}Failed{% endif %}
+{% elif item.status == 'attention' %}{% if language == 'bn' %}যাচাই বাকি{% else %}Needs review{% endif %}
+{% else %}{% if language == 'bn' %}সফল বলে জানানো হয়েছে{% else %}Reported OK{% endif %}{% endif %}</strong></div>{% endfor %}
+<p>{% if language == 'bn' %}সময়সীমা পেরোলে Cron ও হোস্টিং লগ দেখুন। ব্যাকআপ ও তথ্য ফেরানোর ফল আলাদা করে নথিভুক্ত করতে হয়।{% else %}Check Cron and host logs for overdue reports. Backup and restore results are externally reported, not verified by this page.{% endif %}</p>
+</section>
+<section><h2>{% if language == 'bn' %}আটকে থাকা বা ব্যর্থ কাজ{% else %}Delayed or failed jobs{% endif %}</h2>
+{% for key,count in queues.items %}<div class="health-row"><span>{% include "subscriptions/health_name.html" %}</span><strong{% if count %} class="health-watch"{% endif %}>{{ count }}</strong></div>{% endfor %}
+<p>{% if language == 'bn' %}আবার চেষ্টা করার আগে পেমেন্ট বা বার্তা আগেই পৌঁছেছে কি না যাচাই করুন। বিলে শুধু আগের দিনের বকেয়া সময়সূচি গোনা হয়।{% else %}Reconcile payments and deliveries before retrying. Bill schedules count only when overdue from a prior day.{% endif %}</p>
+</section></div>
+<section><h2>{% if language == 'bn' %}সাম্প্রতিক সমস্যার তালিকা{% else %}Recent issues{% endif %}</h2>
+<p>{% if language == 'bn' %}গত ৭ দিনের সর্বশেষ ৪০টি ঘর। ঘণ্টায় সার্ভারের মোট ত্রুটি অথবা পরীক্ষায় পাওয়া সর্বোচ্চ আটকে থাকা কাজ।{% else %}Latest 40 hourly groups over seven days. Counts show server errors or the peak backlog observed by scheduled checks.{% endif %}</p>
+{% for row in recent %}<div class="health-row"><span>{% include "subscriptions/health_name.html" with key=row.kind %}<small>{{ row.started|date:"Y-m-d H:00 T" }}</small></span><strong>{{ row.count }}</strong></div>
+{% empty %}<p>{% if language == 'bn' %}এই সময়ে কোনো সমস্যা নথিভুক্ত হয়নি।{% else %}No issues recorded in this window.{% endif %}</p>{% endfor %}
+</section></div>
+{% endblock %}

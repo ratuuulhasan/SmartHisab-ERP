@@ -8,6 +8,9 @@
   </div>
   <a class="btn" href="{% url 'platform:configure' 'business' %}">＋ {% if language == 'bn' %}ব্যবসা নিবন্ধন করুন{% else %}Register business{% endif %}</a>
 </header>
+{% if monitoring.attention %}<aside class="ops-alert" role="status"><strong>{% if language == 'bn' %}সিস্টেমের অবস্থা যাচাই করুন{% else %}System checks need attention{% endif %}</strong>
+{% if language == 'bn' %}কাজ যাচাই বাকি {{ monitoring.pending }} · সার্ভারের ত্রুটি {{ monitoring.errors }}। নির্ধারিত পরীক্ষা ও ব্যাকআপের তথ্য দেখুন।{% else %}Jobs to review {{ monitoring.pending }} · Server errors {{ monitoring.errors }}. Check monitoring and backup evidence.{% endif %}
+<a href="{% url 'platform:health' %}">{% if language == 'bn' %}বিস্তারিত দেখুন{% else %}Review system health{% endif %} →</a></aside>{% endif %}
 <nav class="ops-stats" aria-label="{% if language == 'bn' %}প্ল্যাটফর্মের সারাংশ{% else %}Platform totals{% endif %}">
   <a href="#businesses"><svg class="ico" aria-hidden="true"><use href="#ic-store"/></svg>{% if language == 'bn' %}নিবন্ধিত ব্যবসা{% else %}Registered businesses{% endif %}<strong>{{ business_count }}</strong></a>
   <a href="#payments"><svg class="ico" aria-hidden="true"><use href="#ic-wallet"/></svg>{% if language == 'bn' %}যাচাই বাকি{% else %}Pending payments{% endif %}<strong>{{ pending_count }}</strong></a>

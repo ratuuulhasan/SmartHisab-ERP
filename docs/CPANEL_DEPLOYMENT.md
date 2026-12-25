@@ -6,7 +6,7 @@ Start with the [local staging rehearsal](PHASE_22_9_STAGING.md). Only local prep
 
 ## P22-06 production gates
 
-Follow [Phase 22.6 evidence](PHASE_22_6_EVIDENCE.md) for proxy validation, enrollment review, restricted provider behavior, job health and recovery. Set DJANGO_TRUSTED_PROXY_IPS to the actual comma-separated immediate peer IPs whenever DJANGO_TRUST_PROXY_HTTPS=1. Missing or invalid lists block startup. Leave DJANGO_ENROLLMENT_APPROVAL unset pending qualified approval. Schedule `python manage.py job_health --minutes 30` and route nonzero results to an operator.
+Follow [Phase 22.6 evidence](PHASE_22_6_EVIDENCE.md) for proxy validation, enrollment review, restricted provider behavior, job health and recovery. Set DJANGO_TRUSTED_PROXY_IPS to the actual comma-separated immediate peer IPs whenever DJANGO_TRUST_PROXY_HTTPS=1. Missing or invalid lists block startup. Leave DJANGO_ENROLLMENT_APPROVAL unset pending qualified approval. After subscriptions.0011_platform_health schedule `python manage.py job_health --record` and route nonzero results to an operator. See [health reports](UI_32_HEALTH.md).
 
 P22-05 · Verify private OS temporary storage outside public paths, account isolation, free space, quotas and automatic cleanup. Large inventory JSON and CSV/XLSX exports use temporary files above 512 KiB. Allow for multiple simultaneous exports and spreadsheet working files. Check Passenger file response delivery, disconnect cleanup, PDF memory and worker timeouts on authorized staging.
 
@@ -74,6 +74,7 @@ exec /home/ACCOUNT/venvs/rc1/bin/python manage.py "$@" --settings=config.setting
 * * * * * /home/ACCOUNT/bin/erp-job schedule_subscription_expiry --limit 200
 7 * * * * /home/ACCOUNT/bin/erp-job schedule_subscription_renewals --limit 200
 17 * * * * /home/ACCOUNT/bin/erp-job schedule_expenses
+*/10 * * * * /home/ACCOUNT/bin/erp-job job_health --record
 */5 * * * * /home/ACCOUNT/bin/erp-job run_engagement_jobs --limit 100
 */5 * * * * /home/ACCOUNT/bin/erp-job run_integration_jobs --refresh --limit 100
 */5 * * * * /home/ACCOUNT/bin/erp-job expire_signups

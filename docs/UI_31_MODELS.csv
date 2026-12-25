@@ -86,6 +86,7 @@ subscriptions.Coverage,subscriptions_coverage,"id, business, edition, kind, star
 subscriptions.Edition,subscriptions_edition,"id, package, revision, published, sellable, features, limits, trial_days, grace_days, expired_read, expired_export"
 subscriptions.Event,subscriptions_event,"id, business, actor, action, detail, at"
 subscriptions.ExpiryNotice,subscriptions_expirynotice,"id, coverage, days, created, delivery, claimed"
+subscriptions.HealthSample,subscriptions_healthsample,"id, kind, slot, started, seen, count"
 subscriptions.Invoice,subscriptions_invoice,"id, billing_address, change_kind, setup_fee, billed_to, plan_label, business, price, key, coupon_code, subtotal, discount, total, currency, status, created, coverage"
 subscriptions.MeterEvent,subscriptions_meterevent,"id, business, coverage, resource, delta, key"
 subscriptions.Package,subscriptions_package,"id, name"

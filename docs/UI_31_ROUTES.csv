@@ -59,6 +59,7 @@ Pattern,Name,Handler
 /billing/<int:pk>/sandbox/<int:target>/<slug:provider>/,sandbox-checkout,apps.subscriptions.sandbox_views.checkout
 /api/v1/subscriptions/sandbox/return/,,apps.subscriptions.sandbox_views.returned
 /api/v1/subscriptions/sandbox/<slug:provider>/,sandbox-hook,apps.subscriptions.sandbox_views.webhook
+/platform/health/,platform:health,apps.subscriptions.views.system_health
 /platform/analytics/,platform:analytics,apps.subscriptions.views.revenue
 /platform/analytics/refund/,platform:refund,apps.subscriptions.views.refund
 /platform/support/,platform:support,apps.subscriptions.views.queue

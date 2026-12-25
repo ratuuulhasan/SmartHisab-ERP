@@ -1,0 +1,9 @@
+{% if key == "integrations" %}{% if language == 'bn' %}বাইরের সেবার সংযোগ{% else %}Integrations{% endif %}
+{% elif key == "messages" %}{% if language == 'bn' %}এসএমএস ও ইমেইল{% else %}SMS and email{% endif %}
+{% elif key == "reminders" %}{% if language == 'bn' %}নবায়নের বার্তা{% else %}Renewal reminders{% endif %}
+{% elif key == "sandbox" %}{% if language == 'bn' %}পরীক্ষামূলক পেমেন্ট{% else %}Sandbox payments{% endif %}
+{% elif key == "expenses" %}{% if language == 'bn' %}সময় পেরোনো মাসিক বিলের সময়সূচি{% else %}Overdue monthly bill schedules{% endif %}
+{% elif key == "monitor" %}{% if language == 'bn' %}কাজের তালিকা পরীক্ষা · ৩০ মিনিট{% else %}Queue check · 30 min{% endif %}
+{% elif key == "backup" %}{% if language == 'bn' %}ব্যাকআপ · ২৬ ঘণ্টা{% else %}Backup · 26 hours{% endif %}
+{% elif key == "restore" %}{% if language == 'bn' %}তথ্য ফিরিয়ে আনার মহড়া · ৯০ দিন{% else %}Restore drill · 90 days{% endif %}
+{% elif key == "other5xx" %}HTTP 5xx{% else %}HTTP {{ key|slice:"4:" }}{% endif %}

@@ -293,3 +293,15 @@ class SupportGrant(models.Model):
     purpose = models.CharField(max_length=200)
     ends = models.DateTimeField()
     revoked = models.BooleanField(default=False)
+
+
+class HealthSample(models.Model):
+    """Platform telemetry only. No tenant, request or exception payloads."""
+    kind = models.CharField(max_length=32)
+    slot = models.PositiveSmallIntegerField()
+    started = models.DateTimeField()
+    seen = models.DateTimeField(db_index=True)
+    count = models.PositiveBigIntegerField()
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["kind", "slot"], name="health_sample_slot")]

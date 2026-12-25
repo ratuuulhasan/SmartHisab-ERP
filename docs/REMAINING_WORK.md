@@ -1,6 +1,6 @@
 # SmartHisab ERP · Remaining work · 24 December 2026
 
-UI-32 update · Baseline 17.3 verified locally. 29.3 now verified locally for rate groups and input VAT. Unknown historical differences are shown separately. 26.3 now has owner-reviewed monthly bills. See [scope](UI_32_RECURRING.md). Proposed next area 08.3, platform health and error visibility. Other UI-31 findings remain as recorded.
+UI-32 update · Baseline 17.3 verified locally. 29.3 now verified locally for rate groups and input VAT. Unknown historical differences are shown separately. 26.3 now has owner-reviewed monthly bills. See [scope](UI_32_RECURRING.md). 08.3 verified locally for [platform health](UI_32_HEALTH.md). Remaining baseline missing item F.3, native bKash and Nagad adapters. Other UI-31 findings remain as recorded.
 
 [UI-31 feature verification](UI_31_VERIFICATION.md) · 150 checks across 40 modules and 10 site/portal areas. 113 verified locally, 20 partial, 5 missing, 8 unverified, 4 excluded by scope. Local preview http://127.0.0.1:8013/. P22-08-R1A independent export and access review is pending. UI-29 physical cashier testing also remains open. No pilot or release approval.
 

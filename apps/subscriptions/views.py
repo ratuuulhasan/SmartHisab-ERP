@@ -10,13 +10,13 @@ from django.http import Http404, HttpResponse, JsonResponse
 from django.views.decorators.cache import never_cache
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_GET, require_POST
 
 from apps.accounting.templatetags.books_ui import ui
 from apps.authentication.models import User
 from apps.tenants.models import Business
 from apps.tenants.services import open_business
-from . import analytics, billing, forms, portal, presentation, support
+from . import analytics, billing, forms, health, portal, presentation, support
 from .gateways import available
 from .models import (Account, Announcement, Coupon, Edition, Event, Invoice, Payment, PlatformSettings,
                      ConfirmedRefund, Coverage, Reply, SupportGrant, Ticket)
@@ -59,6 +59,13 @@ def edit_form(request, title, form, save, success, *, portal=False):
 
 @platform
 @never_cache
+@require_GET
+def system_health(request):
+    return render(request, "subscriptions/health.html", health.details())
+
+
+@platform
+@never_cache
 def dashboard(request):
     now = timezone.now()
     states, _, _ = analytics.snapshot(request.user, now)
@@ -73,6 +80,7 @@ def dashboard(request):
         rows = rows.filter(name__icontains=search)
     receipts = Payment.objects.filter(status="verified").values("currency").annotate(total=Sum("amount")).order_by("currency")
     return render(request, "subscriptions/platform.html", {
+        "monitoring": health.summary(now),
         "businesses": Paginator(rows, 30).get_page(request.GET.get("page")), "search": search,
         "business_count": sum(states.values()), "states": [{"state": k, "total": v} for k, v in sorted(states.items())],
         "pending_count": pending.count(), "ticket_count": tickets.count(),

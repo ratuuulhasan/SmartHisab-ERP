@@ -5,6 +5,7 @@ from apps.signup.views import listings
 from apps.signup import sales_views
 
 operator_routes = [
+    path("health/", views.system_health, name="health"),
     path("analytics/", views.revenue, name="analytics"),
     path("analytics/refund/", views.refund, name="refund"),
     path("support/", views.queue, name="support"),

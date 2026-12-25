@@ -1,5 +1,7 @@
 # UI capability register
 
+UI-32-04 · 08.3 Existing and working locally for aggregate HTTP errors, monitored job queues, recovery observations and operator warnings. Hosting, independent uptime and offsite verification pending. [Evidence](UI_32_HEALTH.md).
+
 UI-32-03 · 26.3 monthly expense scheduling implemented for owner-only approval and recording paid expenses. No external transfers or automatic payments. [Guide and evidence](UI_32_RECURRING.md).
 
 UI-32 delta · 17.3 Existing and working locally for purchase receipt discount and VAT. 29.3 Existing and working locally for VAT grouped by recorded rate, returns, reversals and control totals. Statutory returns are outside this scope. [Evidence](UI_32_PURCHASES.md).
