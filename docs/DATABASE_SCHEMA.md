@@ -1,5 +1,7 @@
 # Relational design
 
+UI-32.3 · accounting.0004 adds ExpenseSchedule (branch, account, unique case-insensitive bill name per business and branch, estimate, first and next due dates, active) and ExpenseDraft (schedule, due date, unique key, decision, unique optional document). accounting.0005 enforces composite tenant references, freezes schedule terms and prevents changing finalized drafts or their identities. No historical backfill.
+
 UI-32 · trading.0008_purchase_terms adds nullable Movement.purchase_terms JSON with decimal strings gross, discount, discount_percent, net, vat_rate, input_vat. Null means no adjustments. No backfill. Input VAT is reserved as asset 1350.
 
 ## P22-06 changes

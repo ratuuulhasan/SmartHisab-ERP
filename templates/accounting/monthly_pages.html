@@ -1,0 +1,5 @@
+{% if page.has_other_pages %}<nav class="buy-tools">
+{% if page.has_previous %}<a href="?{{ key }}={{ page.previous_page_number }}">{% if language == 'bn' %}আগের পাতা{% else %}Previous{% endif %}</a>{% endif %}
+<span>{{ page.number }} / {{ page.paginator.num_pages }}</span>
+{% if page.has_next %}<a href="?{{ key }}={{ page.next_page_number }}">{% if language == 'bn' %}পরের পাতা{% else %}Next{% endif %}</a>{% endif %}
+</nav>{% endif %}

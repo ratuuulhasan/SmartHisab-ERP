@@ -1,5 +1,7 @@
 # Open issues
 
+UI-32.3 · No daily or weekly cycles, advance payment, accruals or auto-pay. Stopping is permanent, a replacement needs another name. The same bill entered separately in the manual expense form cannot be matched reliably. Cron needs hosting setup. Review catch-up drafts following interruptions or renewal. See [owner guide](UI_32_RECURRING.md).
+
 UI-32-02 · Historical amounts without a matching stored rate can appear as Unallocated. Review original bills and the journals before interpreting differences. Report estimates do not establish legal eligibility, filing amounts or tax payment status. No statutory review, live deployment or pilot approval.
 
 UI-32 · Tax grouping by rate verified locally in UI-32-02. Statutory treatment remains unverified. Resolve custom 1350 or Input VAT conflicts before upgrading. Do not mix worker versions when returning adjusted receipts. UI-29 and independent review remain open.

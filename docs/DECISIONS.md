@@ -1,5 +1,7 @@
 # Decision record
 
+UI-32.3 · Monthly branch schedules create drafts only. Permit actual payment totals that differ from the estimate and require owner confirmation of payment before posting. Use the existing paid expense workflow. Short months retain the original anchor. Cron catches up at most 12 periods per schedule per call. No provider payments.
+
 UI-32-02 · 2026-12-25. Use the posted control accounts for summary figures and frozen tax amounts for rate groups. Show any unmatched amount separately, preserving the distinction from known 0%. Keep the three existing API tables in order. Read only, no new storage or grants.
 
 UI-32 · Owner choice on 2026-12-24. Discount each received line by money or percentage, then apply one recoverable rate on discounted merchandise only. Keep freight in stock and the existing freight refund policy.

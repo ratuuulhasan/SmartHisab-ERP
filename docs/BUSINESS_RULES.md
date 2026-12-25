@@ -1,5 +1,7 @@
 # Posting and commercial rules
 
+UI-32.3 · A monthly schedule creates drafts only. The owner confirms a paid amount, date between due date and today and Cash or Bank. The normal expense command debits the selected active expense category and credits the confirmed payment account atomically. Reversal leaves the original decision intact. Skip closes one draft. Stop prevents future drafts. See [monthly bills](UI_32_RECURRING.md).
+
 UI-32-02 · Use the original recorded VAT and rate. For each period, sales credits less sales debits give net output tax. Purchase debits less purchase credits give net input VAT. The positive difference of output minus input is estimated payable, the opposite is an indicative credit. Show closing balances separately. Group the frozen taxes on transaction dates, including returns and receipt reversals on their own dates. Never infer rates for legacy rows. No adjustment, filing or settlement is posted.
 
 UI-32 · [Purchase receipt terms](UI_32_PURCHASES.md) govern per-line discount, untaxed capitalized freight, recoverable input VAT and cumulative rounding on returns.

@@ -1,5 +1,7 @@
 # UI acceptance checks
 
+UI-32-03 · Use python scripts/check_postgres.py --recurring. Confirm calendar anchors, repeated cron, same-draft approval collisions, archived categories, foreign business and branch, locked periods, expired coverage, rollback and reversal. Run python scripts/check_browser.py separately. On the host, confirm the job actually runs, logs failures and only creates drafts.
+
 UI-32-02 · Checked original rates after price settings changed, mixed sales and purchase rates, partial refunds, cross-period reversal, missing rates, branch scope, warehouse and tenant denial, API order, CSV, XLSX, PDF, print and bilingual responsive tables. See [results](UI_32_PURCHASES.md).
 
 UI-32 · Test line discount modes together on separate items, cumulative VAT rounding, untaxed freight, replay conflicts, posting rollback, warehouse denial, cutoff and expired coverage, partial returns and reversal. See [commands and local results](UI_32_PURCHASES.md).

@@ -1,5 +1,9 @@
 # Changelog
 
+## UI-32.3 · 2026-12-25
+
+Money now includes owner-managed monthly bills. Schedule drafts, review actual paid amounts, skip a month or stop future generation. Two additive accounting migrations and the schedule_expenses Cron command are required for ongoing use. See [setup](docs/UI_32_RECURRING.md).
+
 ## UI-32.2 · 2026-12-25
 
 Sales and purchase VAT report with period estimates, opening balances, original rates, returns and receipt reversals. Preserves the original three API tables. No new migration.

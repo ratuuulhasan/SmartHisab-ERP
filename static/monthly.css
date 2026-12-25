@@ -1,0 +1,15 @@
+.monthly,.monthly-columns,.monthly form{display:grid;gap:1rem;min-width:0;grid-template-columns:minmax(0,1fr)}
+.monthly{max-width:74rem;margin:auto;overflow-wrap:anywhere}
+.monthly-columns{grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));align-items:start}
+.monthly section{padding:clamp(1rem,2vw,1.6rem);border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);min-width:0;margin:0}
+.monthly article{padding-block:1rem;border-top:1px solid var(--line)}
+.monthly h2{font-size:1.2rem;margin:0 0 1rem}
+.monthly article p,.monthly small{color:var(--muted);margin:.3rem 0}
+.monthly summary{cursor:pointer;color:var(--red);padding-block:.7rem;min-height:44px;font-weight:600}
+.monthly form{max-width:32rem}
+.monthly :is(input:not([type=checkbox]),select){width:100%;max-width:100%;margin-top:.35rem}
+.monthly label{min-width:0}
+.monthly button{white-space:normal;min-height:44px}
+.monthly [role=status],.monthly [role=alert]{background:var(--mint);color:var(--green);padding:1rem;border-radius:var(--control)}
+.monthly [role=alert]{background:var(--wash);color:var(--red)}
+.monthly #new-bill{scroll-margin-top:7rem}

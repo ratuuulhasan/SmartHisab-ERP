@@ -160,7 +160,9 @@ templates/accounting/money.html,5,a,"<a class=""btn"" href=""{% url 'book-action
 templates/accounting/money.html,5,url,{% url 'book-action' ctx.business.pk ctx.branch.pk 'expense' %}
 templates/accounting/money.html,9,a,"<a href=""{% querystring account='Cash' flow=None q=None page=None %}"">"
 templates/accounting/money.html,12,a,"<a href=""{% querystring account='Bank' flow=None q=None page=None %}"">"
+templates/accounting/money.html,13,a,"<a href=""{% url 'monthly-expenses' ctx.business.pk ctx.branch.pk %}"">"
 templates/accounting/money.html,13,nav,"<nav class=""buy-tools"">"
+templates/accounting/money.html,13,url,{% url 'monthly-expenses' ctx.business.pk ctx.branch.pk %}
 templates/accounting/money.html,14,a,"<a href=""{% url 'book-action' ctx.business.pk ctx.branch.pk 'income' %}"">"
 templates/accounting/money.html,14,url,{% url 'book-action' ctx.business.pk ctx.branch.pk 'income' %}
 templates/accounting/money.html,15,a,"<a href=""{% url 'book-action' ctx.business.pk ctx.branch.pk 'transfer' %}"">"
@@ -194,6 +196,37 @@ templates/accounting/money_help.html,5,a,"<a href=""{% url 'books' ctx.business.
 templates/accounting/money_help.html,5,url,{% url 'books' ctx.business.pk ctx.branch.pk 'bank' %}
 templates/accounting/money_help.html,7,a,"<a href=""{% url 'book-action' ctx.business.pk ctx.branch.pk 'account' %}?category={{ money_op }}"">"
 templates/accounting/money_help.html,7,url,{% url 'book-action' ctx.business.pk ctx.branch.pk 'account' %}
+templates/accounting/monthly.html,8,a,"<a href=""{{ menu.money }}"">"
+templates/accounting/monthly.html,11,a,"<a class=""btn"" href=""#new-bill"">"
+templates/accounting/monthly.html,23,details,<details>
+templates/accounting/monthly.html,23,summary,<summary>
+templates/accounting/monthly.html,24,form,"<form method=""post"">"
+templates/accounting/monthly.html,24,input,"<input type=""hidden"" name=""target"" value=""{{ item.pk|unlocalize }}"">"
+templates/accounting/monthly.html,25,input,"<input name=""amount"" min=""0.01"" step="".01"" type=""number"" inputmode=""decimal"" required value=""{{ item.schedule.estimate|unlocalize }}"">"
+templates/accounting/monthly.html,26,input,"<input name=""date"" type=""date"" required min=""{{ item.due|date:'Y-m-d' }}"" max=""{{ today|date:'Y-m-d' }}"" value=""{{ today|date:'Y-m-d' }}"">"
+templates/accounting/monthly.html,27,option,"<option value="""">"
+templates/accounting/monthly.html,27,option,"<option value=""Bank"">"
+templates/accounting/monthly.html,27,option,"<option value=""Cash"">"
+templates/accounting/monthly.html,27,select,"<select name=""credit"" required>"
+templates/accounting/monthly.html,28,input,"<input type=""checkbox"" name=""paid"" required>"
+templates/accounting/monthly.html,29,button,"<button name=""action"" value=""approve"">"
+templates/accounting/monthly.html,30,details,<details>
+templates/accounting/monthly.html,30,summary,<summary>
+templates/accounting/monthly.html,31,form,"<form method=""post"">"
+templates/accounting/monthly.html,31,input,"<input type=""hidden"" name=""target"" value=""{{ item.pk|unlocalize }}"">"
+templates/accounting/monthly.html,33,button,"<button class=""secondary"" name=""action"" value=""reject"">"
+templates/accounting/monthly.html,41,details,<details>
+templates/accounting/monthly.html,41,summary,<summary>
+templates/accounting/monthly.html,42,form,"<form method=""post"">"
+templates/accounting/monthly.html,42,input,"<input type=""hidden"" name=""target"" value=""{{ plan.pk|unlocalize }}"">"
+templates/accounting/monthly.html,44,button,"<button class=""secondary"" name=""action"" value=""stop"">"
+templates/accounting/monthly.html,50,form,"<form method=""post"">"
+templates/accounting/monthly.html,56,button,"<button name=""action"" value=""create"">"
+templates/accounting/monthly.html,57,a,"<a class=""btn"" href=""{% url 'book-action' ctx.business.pk ctx.branch.pk 'account' %}?category=expense"">"
+templates/accounting/monthly.html,57,url,{% url 'book-action' ctx.business.pk ctx.branch.pk 'account' %}
+templates/accounting/monthly_pages.html,1,nav,"<nav class=""buy-tools"">"
+templates/accounting/monthly_pages.html,2,a,"<a href=""?{{ key }}={{ page.previous_page_number }}"">"
+templates/accounting/monthly_pages.html,4,a,"<a href=""?{{ key }}={{ page.next_page_number }}"">"
 templates/accounting/print.html,2,button,"<button type=""button"" class=""print-control"" data-print>"
 templates/accounting/report_help.html,44,button,"<button type=""button"" class=""secondary"" hidden aria-haspopup=""dialog"">"
 templates/accounting/report_help.html,45,dialog,"<dialog aria-labelledby=""report-guide-title"">"

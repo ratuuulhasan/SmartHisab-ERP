@@ -1,6 +1,8 @@
 Model,Database table,Declared local fields
 accounting.AccountDetail,accounting_accountdetail,"id, business, account, code, flow, active"
 accounting.BankMatch,accounting_bankmatch,"id, business, statement, pair, reference, date, value"
+accounting.ExpenseDraft,accounting_expensedraft,"id, business, schedule, due, key, document, rejected, decided_at"
+accounting.ExpenseSchedule,accounting_expenseschedule,"id, business, branch, category, label, estimate, first_due, next_due, active"
 accounting.FiscalYear,accounting_fiscalyear,"id, business, start, end, closed"
 accounting.Memo,accounting_memo,"id, business, document, reason"
 accounting.Period,accounting_period,"id, business, year, start, end, locked"

@@ -8,7 +8,7 @@ from django.db import connection, transaction
 from django.core.paginator import Paginator
 from django.views.decorators.cache import never_cache
 from django.http import Http404
-from django.db.models import QuerySet
+from django.db.models import Exists, OuterRef, Q, QuerySet
 from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods
@@ -16,7 +16,8 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework.renderers import JSONRenderer
 
-from apps.trading.models import Contact
+from apps.subscriptions.policy import policy
+from apps.trading.models import Contact, Document
 from apps.trading.services import KeyConflict
 from config.api_errors import error_response
 from . import services, overview, money
@@ -268,3 +269,48 @@ def api_report(request,business,branch,kind,ctx):
     for table in tables:
         payload["tables"].append({**table, "rows": [[str(v) for v in row] for row in table["rows"]]})
     return Response(payload)
+
+
+@login_required
+@never_cache
+@require_http_methods(["GET", "POST"])
+def monthly_expenses(request, business, branch):
+    from . import recurring
+
+    args = (request.user, request.session, business, branch)
+    ctx = recurring.owner(*args)
+    error = None
+    action = request.POST.get("action")
+    if request.method == "POST":
+        try:
+            recurring.change(*args, action, request.POST)
+        except ValidationError as exc:
+            if exc.messages == ["This accounting period is locked."]:
+                error = recurring.label("This accounting period is locked. Ask your accountant.",
+                                        "এই সময়ের হিসাব বন্ধ। হিসাবরক্ষকের সঙ্গে কথা বলুন।")
+            else:
+                error = exc.messages[0]
+        else:
+            request.session["monthly_notice"] = [business, branch, action]
+            return redirect("monthly-expenses", business, branch)
+
+    notice = request.session.pop("monthly_notice", [])
+    items = recurring.drafts(ctx).select_related("schedule__category")
+    history = items.filter(decided_at__isnull=False).filter(
+        Q(document__isnull=True) | Q(document__business=ctx.business, document__branch=ctx.branch)
+    ).select_related("document").annotate(reversed_entry=Exists(
+        Document.objects.filter(business=ctx.business, branch=ctx.branch, source_id=OuterRef("document_id"),
+                                operation="reverse"))).order_by("-decided_at", "-pk")
+
+    def page(query, key):
+        return Paginator(query, 12).get_page(request.GET.get(key))
+
+    return render(request, "accounting/monthly.html", {
+        "ctx": ctx, "today": timezone.localdate(), "error": error,
+        "notice": notice[2] if notice[:2] == [business, branch] and len(notice) == 3 else None,
+        "can_write": policy(ctx.business).permits("accounting", "write"),
+        "form": recurring.ScheduleForm(ctx, request.POST if action == "create" else None),
+        "pending": page(items.filter(decided_at=None).order_by("due", "pk"), "pending"),
+        "schedules": page(recurring.schedules(ctx).select_related("category").order_by("-active", "next_due", "pk"), "plans"),
+        "history": page(history, "history"),
+    })

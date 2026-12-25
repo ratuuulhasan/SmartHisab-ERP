@@ -10,7 +10,7 @@
 <section><small>{% if language == 'bn' %}খাতা অনুযায়ী ব্যাংকে{% else %}Bank in the books{% endif %}</small><strong id="money-bank">৳ {{ bank|floatformat:"2g" }}</strong>
 <p>{% if language == 'bn' %}ব্যাংকের স্টেটমেন্টের সঙ্গে মিলিয়ে নিন।{% else %}Check this against your bank statement.{% endif %}</p>
 <a href="{% querystring account='Bank' flow=None q=None page=None %}">{% if language == 'bn' %}ব্যাংকের লেনদেন{% else %}Bank transactions{% endif %} →</a></section></div>
-<nav class="buy-tools">{% if menu.money_write and can_post %}
+<nav class="buy-tools">{% if ctx.owner %}<a href="{% url 'monthly-expenses' ctx.business.pk ctx.branch.pk %}">{% if language == 'bn' %}মাসিক বিল{% else %}Monthly bills{% endif %}</a>{% endif %}{% if menu.money_write and can_post %}
 <a href="{% url 'book-action' ctx.business.pk ctx.branch.pk 'income' %}">+ {% if language == 'bn' %}অন্যান্য আয়{% else %}Other income{% endif %}</a>
 <a href="{% url 'book-action' ctx.business.pk ctx.branch.pk 'transfer' %}">{% if language == 'bn' %}ক্যাশ ও ব্যাংকের মধ্যে টাকা সরান{% else %}Move cash to or from the bank{% endif %}</a>{% endif %}
 <a href="{{ request.path }}">{% if language == 'bn' %}টাকা আসা-যাওয়ার রিপোর্ট{% else %}Cash flow report{% endif %}</a>

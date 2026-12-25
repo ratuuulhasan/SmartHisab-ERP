@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load static l10n %}
+{% block title %}{% if language == 'bn' %}মাসিক বিল{% else %}Monthly bills{% endif %}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'monthly.css' %}">
+<div class="monthly">
+<header class="pagehead"><div>
+<small><a href="{{ menu.money }}">{% if language == 'bn' %}টাকার হিসাব{% else %}Money{% endif %}</a> / {{ ctx.branch.name }}</small>
+<h1>{% if language == 'bn' %}মাসিক বিল{% else %}Monthly bills{% endif %}</h1>
+<p>{% if language == 'bn' %}প্রতি মাসে নির্ধারিত দিনে খসড়া আসবে। টাকা দেওয়ার পর খরচ লিখুন। এখান থেকে টাকা পাঠানো হয় না।{% else %}Each month a draft appears on the due date. Record it after you pay. No money is sent here.{% endif %}</p>
+</div>{% if can_write %}<a class="btn" href="#new-bill">+ {% if language == 'bn' %}নতুন মাসিক বিল{% else %}New monthly bill{% endif %}</a>{% endif %}</header>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+{% if notice %}<p role="status">
+{% if notice == "create" %}{% if language == 'bn' %}বিলের সময়সূচি রাখা হয়েছে।{% else %}Monthly schedule saved.{% endif %}
+{% elif notice == "approve" %}{% if language == 'bn' %}খরচ লেখা হয়েছে। আগের বিলে দেখুন।{% else %}Expense recorded. See bill history below.{% endif %}
+{% elif notice == "reject" %}{% if language == 'bn' %}এই বিল বাদ দেওয়া হয়েছে। খরচ লেখা হয়নি।{% else %}Bill skipped. No expense recorded.{% endif %}
+{% elif notice == "stop" %}{% if language == 'bn' %}নতুন খসড়া আসা বন্ধ হয়েছে।{% else %}Future drafts stopped.{% endif %}{% endif %}</p>{% endif %}
+<section><h2>{% if language == 'bn' %}সিদ্ধান্তের অপেক্ষায়{% else %}Waiting for review{% endif %} · {{ pending.paginator.count }}</h2>
+{% for item in pending %}
+<article><div><strong>{{ item.schedule.label }}</strong> · {{ item.schedule.category.name }}
+<p>{{ item.due|date:"Y-m-d" }} · {% if language == 'bn' %}আনুমানিক{% else %}Estimate{% endif %} ৳{{ item.schedule.estimate|floatformat:"2g" }}</p></div>
+{% if can_write %}
+<details><summary>{% if language == 'bn' %}বিল যাচাই করুন{% else %}Review bill{% endif %}</summary>
+<form method="post">{% csrf_token %}<input type="hidden" name="target" value="{{ item.pk|unlocalize }}">
+<label>{% if language == 'bn' %}যত টাকা দিয়েছেন{% else %}Amount paid (BDT){% endif %}<input name="amount" min="0.01" step=".01" type="number" inputmode="decimal" required value="{{ item.schedule.estimate|unlocalize }}"></label>
+<label>{% if language == 'bn' %}যেদিন টাকা দিয়েছেন{% else %}Date paid{% endif %}<input name="date" type="date" required min="{{ item.due|date:'Y-m-d' }}" max="{{ today|date:'Y-m-d' }}" value="{{ today|date:'Y-m-d' }}"></label>
+<label>{% if language == 'bn' %}টাকা কোথা থেকে দিয়েছেন?{% else %}Paid from{% endif %}<select name="credit" required><option value="">{% if language == 'bn' %}বেছে নিন{% else %}Choose account{% endif %}</option><option value="Cash">{% if language == 'bn' %}নগদ{% else %}Cash{% endif %}</option><option value="Bank">{% if language == 'bn' %}ব্যাংক{% else %}Bank{% endif %}</option></select></label>
+<label><input type="checkbox" name="paid" required> {% if language == 'bn' %}টাকা দিয়েছি। এই খরচ আগে লিখিনি।{% else %}I have paid this bill and have not recorded it elsewhere.{% endif %}</label>
+<button name="action" value="approve">{% if language == 'bn' %}অনুমোদন করে খরচ লিখুন{% else %}Approve and record expense{% endif %}</button></form>
+<details><summary>{% if language == 'bn' %}এবারের বিল বাদ দেবেন?{% else %}Skip this bill?{% endif %}</summary>
+<form method="post">{% csrf_token %}<input type="hidden" name="target" value="{{ item.pk|unlocalize }}">
+<p>{% if language == 'bn' %}এই খসড়া আর অনুমোদন করা যাবে না। পরের বিল আসবে।{% else %}This draft will be closed without posting. Future schedules are unchanged.{% endif %}</p>
+<button class="secondary" name="action" value="reject">{% if language == 'bn' %}এবার বাদ দিন{% else %}Skip without posting{% endif %}</button></form></details>
+</details>{% endif %}</article>
+{% empty %}<p>{% if language == 'bn' %}এখন কোনো বিল অপেক্ষায় নেই। নিচে সময়সূচি দেখুন।{% else %}No bills waiting. Check upcoming dates below.{% endif %}</p>{% endfor %}
+{% include "accounting/monthly_pages.html" with page=pending key="pending" %}
+</section>
+<div class="monthly-columns"><section><h2>{% if language == 'bn' %}সময়সূচি{% else %}Schedules{% endif %}</h2>
+{% for plan in schedules %}<article><strong>{{ plan.label }}</strong> · {{ plan.category.name }} · ৳{{ plan.estimate|floatformat:"2g" }}
+{% if plan.active %}<p>{% if language == 'bn' %}পরের বিল{% else %}Next bill{% endif %} · {{ plan.next_due|date:"Y-m-d" }}</p>
+{% if can_write %}<details><summary>{% if language == 'bn' %}সময়সূচি বন্ধ করবেন?{% else %}Stop schedule?{% endif %}</summary>
+<form method="post">{% csrf_token %}<input type="hidden" name="target" value="{{ plan.pk|unlocalize }}">
+<p>{% if language == 'bn' %}নতুন খসড়া আর আসবে না। আগের বিল ও খসড়া থাকবে। আবার শুরু করতে অন্য নামে বিল যোগ করুন।{% else %}This ends the schedule permanently. Existing drafts and history stay. Use a new name to start again.{% endif %}</p>
+<button class="secondary" name="action" value="stop">{% if language == 'bn' %}নতুন খসড়া বন্ধ করুন{% else %}Stop future drafts{% endif %}</button></form></details>{% endif %}
+{% else %}<p>{% if language == 'bn' %}বন্ধ{% else %}Stopped{% endif %}</p>{% endif %}</article>
+{% empty %}<p>{% if language == 'bn' %}এখনো কোনো সময়সূচি নেই।{% else %}No schedules yet.{% endif %}</p>{% endfor %}
+{% include "accounting/monthly_pages.html" with page=schedules key="plans" %}</section>
+{% if can_write %}<section id="new-bill"><h2>{% if language == 'bn' %}নতুন মাসিক বিল{% else %}New monthly bill{% endif %}</h2>
+{% if form.category.field.queryset.exists %}
+<form method="post">{% csrf_token %}
+<label>{% if language == 'bn' %}বিলের নাম{% else %}Bill name{% endif %}{{ form.label }}</label>{{ form.label.errors }}
+<label>{% if language == 'bn' %}খরচের খাত{% else %}Expense category{% endif %}{{ form.category }}</label>{{ form.category.errors }}
+<label>{% if language == 'bn' %}আনুমানিক টাকা{% else %}Estimated amount (BDT){% endif %}{{ form.estimate }}</label>{{ form.estimate.errors }}
+<label>{% if language == 'bn' %}প্রথম বিলের তারিখ{% else %}First due date{% endif %}{{ form.first_due }}</label>{{ form.first_due.errors }}
+<small>{% if language == 'bn' %}আজ বা পরের কোনো তারিখ দিন। কোনো মাসে ওই তারিখ না থাকলে মাসের শেষ দিন ব্যবহার হবে।{% else %}Choose today or later. Short months use their last day, then the original day resumes.{% endif %}</small>
+<button name="action" value="create">{% if language == 'bn' %}সময়সূচি রাখুন{% else %}Save monthly schedule{% endif %}</button></form>
+{% else %}<a class="btn" href="{% url 'book-action' ctx.business.pk ctx.branch.pk 'account' %}?category=expense">{% if language == 'bn' %}আগে খরচের খাত খুলুন{% else %}Create an expense category first{% endif %}</a>{% endif %}</section>{% endif %}</div>
+<section><h2>{% if language == 'bn' %}আগের বিল{% else %}Bill history{% endif %}</h2>
+{% for bill in history %}<article>{{ bill.due|date:"Y-m-d" }} · <strong>{{ bill.schedule.label }}</strong> ·
+{% if bill.rejected %}{% if language == 'bn' %}বাদ দেওয়া হয়েছে{% else %}Skipped{% endif %}
+{% else %}{% if bill.reversed_entry %}{% if language == 'bn' %}হিসাব ফিরিয়ে নেওয়া হয়েছে{% else %}Reversed{% endif %}
+{% elif language == 'bn' %}খরচ লেখা হয়েছে{% else %}Recorded{% endif %} · #{{ bill.document_id }} · {{ bill.document.date|date:"Y-m-d" }} · ৳{{ bill.document.total|floatformat:"2g" }}{% endif %}</article>
+{% empty %}<p>{% if language == 'bn' %}সিদ্ধান্ত নেওয়ার পর বিল এখানে দেখা যাবে।{% else %}Reviewed bills will appear here.{% endif %}</p>{% endfor %}
+{% include "accounting/monthly_pages.html" with page=history key="history" %}</section>
+</div>{% endblock %}

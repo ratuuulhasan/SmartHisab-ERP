@@ -1,5 +1,7 @@
 # Project status · 2026-12-25
 
+UI-32-03 · 2026-12-25 · 26.3 verified locally for monthly bills. python scripts/check_postgres.py --recurring passed all 10 tests in 65.90s, including concurrent scheduling and approval. No Django check errors or migration drift. python scripts/check_browser.py passed 60 Chrome checkpoints including owner creation, approval of BDT 47.50 against a BDT 50 estimate, and bilingual history. The browser run began before the final database guards. Final guards verified by PostgreSQL tests and an isolated upgrade. python -m scripts.ui_inventory --check passed (1496 controls, 143 routes, 117 models). No live Cron, payment, pilot or release approval. [Owner guide](UI_32_RECURRING.md). Commercial release remains NOT READY.
+
 UI-32-02 · 2026-12-25. 29.3 completed locally for recorded VAT rates. PostgreSQL 13 focused tests passed in 116.61s and 41 related accounting/report tests passed in 195.81s (42 deselected). Chrome standalone 59 checkpoints passed including English and Bangla at 320, 390, 768 and 1366 px. Django check, migration drift and UI inventory clean. No schema changes. No statutory, pilot or release approval. [Report guide](UI_32_PURCHASES.md).
 
 UI-32-01 · 17.3 verified locally. 29.3 extended in UI-32-02. 77 PostgreSQL tests, 58 Chrome checkpoints and inventory check passed. trading.0008_purchase_terms applied only on isolated databases. [Implementation and evidence](UI_32_PURCHASES.md). Pilot HOLD and commercial release NOT READY.

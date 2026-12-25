@@ -48,6 +48,7 @@ Pattern,Name,Handler
 /api/v1/corrections/<int:business>/<int:branch>/count-sheet/<int:pk>/,,apps.corrections.views.sheet
 /api/v1/corrections/<int:business>/<int:branch>/eligible/<int:pk>/,return-eligible,apps.corrections.views.eligible
 /api/v1/corrections/<int:business>/<int:branch>/requests/<int:pk>/<slug:name>/,,apps.corrections.views.api
+/books/<int:business>/<int:branch>/monthly-expenses/,monthly-expenses,apps.accounting.views.monthly_expenses
 /books/<int:business>/<int:branch>/stock-alerts/,stock-alerts,apps.accounting.thresholds.settings
 /books/<int:business>/<int:branch>/reports/<slug:kind>/export/<slug:fmt>/,books-export,apps.accounting.views.export_report
 /books/<int:business>/<int:branch>/actions/<slug:op>/,book-action,apps.accounting.views.action

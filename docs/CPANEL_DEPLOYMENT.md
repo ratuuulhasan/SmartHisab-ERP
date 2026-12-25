@@ -73,6 +73,7 @@ exec /home/ACCOUNT/venvs/rc1/bin/python manage.py "$@" --settings=config.setting
 ```cron
 * * * * * /home/ACCOUNT/bin/erp-job schedule_subscription_expiry --limit 200
 7 * * * * /home/ACCOUNT/bin/erp-job schedule_subscription_renewals --limit 200
+17 * * * * /home/ACCOUNT/bin/erp-job schedule_expenses
 */5 * * * * /home/ACCOUNT/bin/erp-job run_engagement_jobs --limit 100
 */5 * * * * /home/ACCOUNT/bin/erp-job run_integration_jobs --refresh --limit 100
 */5 * * * * /home/ACCOUNT/bin/erp-job expire_signups

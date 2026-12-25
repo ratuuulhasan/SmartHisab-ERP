@@ -1,5 +1,7 @@
 # API contract
 
+UI-32.3 · Authenticated owner HTML GET/POST /books/{business}/{branch}/monthly-expenses/ via Money. CSRF-protected actions create, approve, reject and stop. Branch, ownership, entitlement, next due date and posting key are server-controlled. No new REST endpoint.
+
 UI-32-02 · GET /api/v1/books/{business}/{branch}/reports/tax/ keeps the first three tables (output activity, output ledger, input activity). Appended tables show Selected period, Including opening balances and VAT by recorded rate. Each position lists net sales tax, net input VAT, estimated payable and excess input VAT in BDT. Rates are percentage strings sorted numerically. The optional Unallocated row contains signed differences between the journal and known rate buckets. The four amount columns are sales tax, sales returns, purchase VAT and purchase returns including reversals. Existing scope, filters and export grants apply.
 
 UI-32 · POST /api/v1/trade/{business}/{branch}/receive/ accepts optional lines[].discount (BDT per received line, 2 decimals) or lines[].discount_percent and one vat_rate on the request (percentages 0–100, up to 4 decimals). Zero means no adjustment. Reject conflicting nonzero discounts and discounts above gross. Total includes VAT on discounted goods and untaxed landed cost. Keep the original key on retry.
