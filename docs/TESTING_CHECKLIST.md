@@ -1,5 +1,7 @@
 # UI acceptance checks
 
+UI-32.5 · Run python scripts/check_postgres.py --wallets with local mocks. Verify replay, seller scope, payment ID, currency, amount, merchant invoice, payer reference, transaction ID, timeout, concurrency, lease expiry and unchanged coverage. Hosted provider verification and activation remain separate gates.
+
 UI-32.4 · Run python scripts/check_postgres.py --health and python scripts/check_browser.py separately. Verify anonymous, merchant and staff denial, read-only non-cached superuser results, absence of raw error and job details, missing and expired reports, counted 5xx, counter failure isolation and unchanged legacy queue diagnostics. Live operator must verify protected alert routing, cron cadence and independent backup evidence.
 
 UI-32-03 · Use python scripts/check_postgres.py --recurring. Confirm calendar anchors, repeated cron, same-draft approval collisions, archived categories, foreign business and branch, locked periods, expired coverage, rollback and reversal. Run python scripts/check_browser.py separately. On the host, confirm the job actually runs, logs failures and only creates drafts.

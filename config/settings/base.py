@@ -5,6 +5,8 @@ MFA_MASTER_KEY = os.environ.get('MFA_MASTER_KEY', '')
 BASE_DIR = Path(__file__).resolve().parents[2]
 SUBSCRIPTION_SANDBOX_BUSINESS = os.getenv("SUBSCRIPTION_SANDBOX_BUSINESS", "")
 SUBSCRIPTION_SANDBOX_ORIGIN = os.getenv("SUBSCRIPTION_SANDBOX_ORIGIN", "")
+BKASH_SANDBOX_SECRETS = tuple(os.getenv("BKASH_SANDBOX_" + key, "") for key in
+                              ("APP_KEY", "APP_SECRET", "USERNAME", "PASSWORD"))
 SUBSCRIPTION_SANDBOX_SECRETS = {
     name: (os.getenv(prefix + "_STORE", ""), os.getenv(prefix + "_SECRET", ""),
            os.getenv(prefix + "_RELAY_KEY", ""))

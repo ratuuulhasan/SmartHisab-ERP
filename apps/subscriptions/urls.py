@@ -32,6 +32,7 @@ operator_routes = [
 urlpatterns = [
     path("billing/<int:pk>/tickets/<int:target>/file/<int:reply>/", views.attachment, name="billing-attachment"),
     path("billing/<int:pk>/sandbox/<int:target>/<slug:provider>/", sandbox_views.checkout, name="sandbox-checkout"),
+    path("api/v1/subscriptions/sandbox/bkash/return/", sandbox_views.bkash_return, name="bkash-return"),
     path("api/v1/subscriptions/sandbox/return/", sandbox_views.returned),
     path("api/v1/subscriptions/sandbox/<slug:provider>/", sandbox_views.webhook, name="sandbox-hook"),
     path("platform/", include((operator_routes, "platform"))),

@@ -305,3 +305,13 @@ class HealthSample(models.Model):
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=["kind", "slot"], name="health_sample_slot")]
+
+
+class BkashCheckout(models.Model):
+    attempt = models.OneToOneField(SandboxAttempt, on_delete=models.PROTECT)
+    payment_id = models.CharField(max_length=100, unique=True)
+    signature_hash = models.CharField(max_length=64)
+    outcome = models.CharField(max_length=8, blank=True)
+    execute_claimed = models.BooleanField(default=False)
+    execute_hash = models.CharField(max_length=64, blank=True)
+    created = models.DateTimeField(auto_now_add=True)

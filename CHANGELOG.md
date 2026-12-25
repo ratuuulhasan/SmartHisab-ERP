@@ -1,5 +1,9 @@
 # Changelog
 
+## UI-32.5 · 2026-12-25
+
+Added a disabled-by-default bKash v2 sandbox adapter, callback binding, single execution claim and payment query reconciliation. Native Nagad, hosted verification and production activation remain blocked. [Contract and rollback](docs/UI_32_GATEWAYS.md).
+
 ## UI-32.4 · 2026-12-25
 
 Added platform System health and overview warnings. job_health --record saves queue observations. record_recovery records external backup and restore outcomes. Includes subscriptions.0011_platform_health. See [operations guide](docs/UI_32_HEALTH.md).

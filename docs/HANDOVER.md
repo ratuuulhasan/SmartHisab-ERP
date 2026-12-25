@@ -1,5 +1,7 @@
 # Engineering handover · Phase 22.10 · 2026-12-24
 
+UI-32-05 · [Contract and test evidence](UI_32_GATEWAYS.md). subscriptions.0012_bkash_checkout applied in disposable tests only. No merchant settings installed. The UI-32.4 preview was not upgraded. Keep real subscriptions on manual verification. Next F.3 step is review of the official Nagad API and authorized hosted acceptance when available. Do not activate live payment from these results.
+
 UI-32-04 · [System health, tests and operations](UI_32_HEALTH.md). Isolated preview http://127.0.0.1:8017/platform/health/ uses a separate seeded copy with process-only credentials. Recreate after shutdown. Configure protected job_health --record and independent recovery observations only on authorized hosting. Next proposed UI-32.5, review official native payment provider requirements. No live integration authorized.
 
 UI-32-03 · [Owner workflow, tests, upgrade and rollback](UI_32_RECURRING.md). Current local preview http://127.0.0.1:8016/app/ is a separate copy of the seeded backup with accounting.0004 and .0005 applied. Process-only credentials. Recreate after shutdown. Configure schedule_expenses separately on authorized hosting. Next proposed 08.3, health console, pending authorization. Prior release gates remain open.

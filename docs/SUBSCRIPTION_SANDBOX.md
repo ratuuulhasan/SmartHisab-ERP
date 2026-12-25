@@ -8,7 +8,7 @@ This is an opt-in BDT sandbox for a single designated test business. The separat
 
 - [SSLCommerz v4](https://developer.sslcommerz.com/doc/v4/) covers the hosted session and transaction lookup. The [IPN instructions](https://developer.sslcommerz.com/docs.html) describe the legacy checksum. The application accepts only HTTPS sandbox redirects to the expected host and payment page. The signed form wakes a query. It cannot establish payment. The query must return a single matching low-risk BDT transaction with VALID or VALIDATED status and a bank transaction ID.
 - [aamarPay JSON initiation](https://aamarpay.readme.io/reference/initiate-payment-json) and [transaction search](https://aamarpay.readme.io/reference/search-transaction) guide the second sandbox adapter. Require matching merchant and reference, successful status code 2, currency, decimal amount and provider transaction ID. Poll by default. The optional signed relay below is a SmartHisab protocol. No native aamarPay signature contract has been confirmed.
-- bKash and Nagad use only a normalized test double in DEBUG with an explicitly injected SUBSCRIPTION_TEST_RESULTS mapping. There are no guessed endpoints or merchant keys. Obtain current official integration contracts, onboarding approval and sandbox accounts before adding native support.
+- [UI-32.5 bKash v2](UI_32_GATEWAYS.md) adds an opt-in protocol adapter for a dedicated non-debug sandbox. The DEBUG test harness retains both normalized fixtures via SUBSCRIPTION_TEST_RESULTS. Nagad has no native protocol enabled. No wallet has merchant or production acceptance.
 
 ## Isolated acceptance setup
 

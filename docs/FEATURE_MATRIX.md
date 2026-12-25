@@ -1,5 +1,7 @@
 # UI capability register
 
+UI-32.5 · F.3 partially implemented. Native bKash v2 sandbox adapter with mock transport tests. Nagad remains a normalized test double. No provider verification or live activation. [Known limits](UI_32_GATEWAYS.md).
+
 UI-32-04 · 08.3 Existing and working locally for aggregate HTTP errors, monitored job queues, recovery observations and operator warnings. Hosting, independent uptime and offsite verification pending. [Evidence](UI_32_HEALTH.md).
 
 UI-32-03 · 26.3 monthly expense scheduling implemented for owner-only approval and recording paid expenses. No external transfers or automatic payments. [Guide and evidence](UI_32_RECURRING.md).

@@ -1,5 +1,7 @@
 # Relational design
 
+UI-32.5 · subscriptions.0012_bkash_checkout adds BkashCheckout, protected one-to-one with SandboxAttempt. Scope is inherited via attempt → invoice → business. Stores a unique provider payment ID, signature digest, return outcome, irreversible execution claim in the service, transaction digest and creation time. No customer wallet, PIN, OTP, access token or merchant secret is stored.
+
 UI-32.4 · subscriptions.0011_platform_health adds HealthSample with unique kind and slot, started and seen timestamps and numeric count. Only fixed labels are written. A ring of 168 UTC hour slots per error or queue type bounds growth. Each latest checkpoint uses its own slot. Older unused slots remain until overwritten, and are excluded outside the time window.
 
 UI-32.3 · accounting.0004 adds ExpenseSchedule (branch, account, unique case-insensitive bill name per business and branch, estimate, first and next due dates, active) and ExpenseDraft (schedule, due date, unique key, decision, unique optional document). accounting.0005 enforces composite tenant references, freezes schedule terms and prevents changing finalized drafts or their identities. No historical backfill.

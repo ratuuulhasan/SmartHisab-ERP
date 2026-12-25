@@ -57,6 +57,7 @@ Pattern,Name,Handler
 /api/v1/books/<int:business>/<int:branch>/reports/<slug:kind>/,,apps.accounting.views.api_report
 /billing/<int:pk>/tickets/<int:target>/file/<int:reply>/,billing-attachment,apps.subscriptions.views.attachment
 /billing/<int:pk>/sandbox/<int:target>/<slug:provider>/,sandbox-checkout,apps.subscriptions.sandbox_views.checkout
+/api/v1/subscriptions/sandbox/bkash/return/,bkash-return,apps.subscriptions.sandbox_views.bkash_return
 /api/v1/subscriptions/sandbox/return/,,apps.subscriptions.sandbox_views.returned
 /api/v1/subscriptions/sandbox/<slug:provider>/,sandbox-hook,apps.subscriptions.sandbox_views.webhook
 /platform/health/,platform:health,apps.subscriptions.views.system_health

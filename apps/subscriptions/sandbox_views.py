@@ -11,7 +11,7 @@ from django.http import HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_exempt
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_GET, require_POST
 
 from . import billing, reconciliation
 from .gateways import SSLCommerz, available, digest
@@ -46,6 +46,20 @@ def retry(request, target):
 def returned(request):
     return HttpResponse("Sandbox only. Return to your subscription page for reconciliation status.",
                         content_type="text/plain")
+
+
+@never_cache
+@require_GET
+def bkash_return(request):
+    from .bkash import receive
+    try:
+        receive(request.GET)
+    except PermissionDenied:
+        response = HttpResponse(status=403)
+    else:
+        response = redirect(returned)
+    response["Referrer-Policy"] = "no-referrer"
+    return response
 
 
 def relay(request, adapter, body):

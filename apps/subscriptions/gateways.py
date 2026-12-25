@@ -26,13 +26,13 @@ def digest(value):
 
 
 @sensitive_variables()
-def exchange(host, path, values, *, encoding=None):
+def exchange(host, path, values, *, encoding=None, headers=None):
     # Fixed sandbox hosts, standard TLS verification, no redirects or proxy logging.
     conn = HTTPSConnection(host, timeout=8)
     try:
         if encoding:
             body = json.dumps(values) if encoding == "application/json" else urlencode(values)
-            conn.request("POST", path, body.encode(), {"Content-Type": encoding})
+            conn.request("POST", path, body.encode(), {"Content-Type": encoding, **(headers or {})})
         else:
             conn.request("GET", path + "?" + urlencode(values))
         response = conn.getresponse()
@@ -179,6 +179,11 @@ def available(business_id):
         return {}
     result = {}
     if re.fullmatch(r"https://[A-Za-z0-9.-]+", settings.SUBSCRIPTION_SANDBOX_ORIGIN):
+        if not settings.DEBUG:
+            from .bkash import Bkash
+            keys = settings.BKASH_SANDBOX_SECRETS
+            if len(keys) == 4 and all(isinstance(v, str) and re.fullmatch(r"[!-~]{1,512}", v) for v in keys):
+                result["bkash"] = Bkash(*keys)
         for name, cls in (("sslcommerz", SSLCommerz), ("aamarpay", AamarPay)):
             store, password, relay = settings.SUBSCRIPTION_SANDBOX_SECRETS.get(name, ("", "", ""))
             if store and password:

@@ -27,6 +27,8 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 |UI-25|completed|Local cashier workflow, option picker, guarded partial payment, common logo, one-click language and shared theme. Physical acceptance separate under UI-09A.|
 |UI-26|completed|Private product photos and warehouse stock views verified locally. 31 PostgreSQL tests and 50 Chrome checkpoints passed. Physical devices remain under UI-09A.|
 |UI-32-01|completed|17.3 receipt terms, returns and VAT activity. 77 PostgreSQL tests and 58 Chrome checks passed. [Details](UI_32_PURCHASES.md).|
+|UI-32-05A|completed|[bKash v2 sandbox code and local wallet tests](UI_32_GATEWAYS.md). 37 PostgreSQL checks passed.|
+|UI-32-05B|blocked|F.3 native Nagad requires current official merchant protocol. Both wallets require approved profiles and hosted verification before live integration.|
 |UI-32-04|completed|08.3 [system health and alerts](UI_32_HEALTH.md) verified locally. External monitoring remains unverified.|
 |UI-32-03|completed|26.3 monthly drafts and owner approval verified locally. [Setup and limitations](UI_32_RECURRING.md). Hosting Cron verification pending.|
 |UI-32-02|completed|29.3 VAT by recorded rate and period, returns, reversals, unmatched amounts, bilingual UI and exports. [Local checks](UI_32_PURCHASES.md).|

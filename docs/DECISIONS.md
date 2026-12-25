@@ -1,5 +1,7 @@
 # Decision record
 
+UI-32.5 · Owner requested local protocol tests only. Preserve sandbox isolation. Bind bKash v2 without agreement to one test business, invoice and payment ID. Require a current database lease for a one-time Execute and match the server query independently. Fail closed for mismatches or unknown configuration. No native Nagad endpoints inferred.
+
 UI-32.4 · Use aggregate hourly HTTP counters, peak queue counts and explicit latest recovery observations. Keep the existing redacted stderr path. Superusers see warnings on Overview. Unknown and stale evidence require attention. No raw logs, service credentials, tenant payloads or privileged retry buttons.
 
 UI-32.3 · Monthly branch schedules create drafts only. Permit actual payment totals that differ from the estimate and require owner confirmation of payment before posting. Use the existing paid expense workflow. Short months retain the original anchor. Cron catches up at most 12 periods per schedule per call. No provider payments.

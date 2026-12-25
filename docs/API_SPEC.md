@@ -1,5 +1,7 @@
 # API contract
 
+UI-32.5 · Sandbox-only GET /api/v1/subscriptions/sandbox/bkash/return/ accepts one paymentID, status and signature each. Only the stored binding can wake reconciliation. A valid return redirects to a neutral page. Invalid, expired or conflicting callbacks are denied. No return creates coverage. [Contract](UI_32_GATEWAYS.md).
+
 UI-32.4 · GET /platform/health/ is a non-cacheable platform-superuser HTML view. It returns aggregate counts and labels only. No public probe, tenant API or web mutations. job_health --record and record_recovery are local management commands.
 
 UI-32.3 · Authenticated owner HTML GET/POST /books/{business}/{branch}/monthly-expenses/ via Money. CSRF-protected actions create, approve, reject and stop. Branch, ownership, entitlement, next due date and posting key are server-controlled. No new REST endpoint.
