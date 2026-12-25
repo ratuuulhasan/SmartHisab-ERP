@@ -2,7 +2,7 @@
 
 UI-32.4 · Follow [recording instructions](UI_32_HEALTH.md) after each independently confirmed backup and isolated restore attempt. Failure outcomes must be recorded too. A restored copy contains historical telemetry, never proof that its own recovery completed.
 
-The operations owner records the release commit, migration list, UTC cutoff, recovery objectives, retention period and key custodians. Use a private account directory outside web roots with umask 077. The host must provide compatible PostgreSQL tools, a trusted CA and encrypted storage. Product images currently reside in PostgreSQL. Include the private media directory for file-backed content. Rebuild collected static files from the matching release.
+The operations owner records the release commit, migration list, UTC cutoff, recovery objectives, retention period and key custodians. Use a private account directory outside web roots with umask 077. The host must provide compatible PostgreSQL tools, a trusted CA and encrypted storage. Product images, subscription payment evidence, ticket attachments and CMS images currently reside in PostgreSQL. Include the private media directory for file-backed content. See the [UI-33.3 synthetic recovery drill](UI_33_RECOVERY.md) for local checks. Rebuild collected static files from the matching release.
 
 ## Consistent encrypted backup
 

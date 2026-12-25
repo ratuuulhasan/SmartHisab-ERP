@@ -1,5 +1,7 @@
 # Open issues
 
+UI-33-03 · [Recovery scope](UI_33_RECOVERY.md). Issue 39.3 still needs an authorized host, independent encrypted backup and key recovery, representative volume, objective thresholds and a timed cutover. The local check uses a quiescent synthetic database. No customer backup or hosted recovery is certified.
+
 UI-33-02 · Maintenance gates new writes at authorization. Drain in-flight requests and stop cron separately before migration or recovery. Check upstream retry behavior for WooCommerce 503 responses. Hosted queues, provider acceptance and exhaustive route coverage remain unverified. See [operator instructions](UI_33_MAINTENANCE.md).
 
 UI-33 · See [UI-33 partial feature review](UI_33_PARTIALS.md) for 17 remaining original partials. Host recovery and provider acceptance remain unverified. No new migration. UI-32.5 Nagad protocol and provider access still pending separately.

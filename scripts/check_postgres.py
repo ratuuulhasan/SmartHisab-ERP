@@ -20,6 +20,11 @@ def main():
                    PGDATABASE="postgres", MFA_MASTER_KEY=secrets.token_urlsafe(64), PGPASSWORD=secrets.token_urlsafe(36),
                    DJANGO_SETTINGS_MODULE="config.settings.development")
 
+        if "--recovery" in sys.argv:
+            # A libpq service profile or host address must not redirect the disposable drill.
+            for key in ("PGHOSTADDR", "PGSERVICE", "PGSERVICEFILE", "PGOPTIONS"):
+                env.pop(key, None)
+
         def run(*args, **kwargs):
             subprocess.run(args, check=True, cwd=ROOT, env=env, **kwargs)
 
@@ -36,6 +41,17 @@ def main():
                 f"CREATE ROLE phase_one LOGIN CREATEDB PASSWORD '{password}';", text=True)
             run("createdb", "-O", "phase_one", "phase_one")
             env.update(PGDATABASE="phase_one", PGUSER="phase_one", PGPASSWORD=password)
+            if "--recovery" in sys.argv:
+                if __package__:
+                    from .recovery_drill import drill
+                else:
+                    from recovery_drill import drill
+                drill(run, env, Path(temp))
+                env["PGDATABASE"] = "phase_one"
+                run(sys.executable, "-m", "pytest", "-q", "--tb=short", "tests/test_recovery_drill.py",
+                    "tests/test_release_gates.py::test_portable_data_is_scoped_and_media_matches",
+                    "tests/test_platform_health.py::test_recovery_reports_and_staleness")
+                return
             if "--maintenance" in sys.argv:
                 run(sys.executable, "manage.py", "check")
                 run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")

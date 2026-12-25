@@ -17,7 +17,7 @@ Priority indicates work order and dependency, not an assertion of a confirmed in
 
 |ID|Priority and state|Evidence and next acceptance check|
 |---|---|---|
-|39.3|P1 blocked on host|docs/RECOVERY.md and scripts/audit_restore.py cover a local sample. Restore full private media with its matching database in isolated staging, compare manifests and measure recovery time and data loss.|
+|39.3|P1 blocked on host|[UI-33.3 local drill](UI_33_RECOVERY.md) matched all fixture tables, sequences and media, measured the cutoff gap and verified posting. Full encrypted recovery, timing and cutover on authorized hosting remain open.|
 |J.2|P1 blocked on staging|scripts/rehearse_staging.py provides a local drill. Obtain host authorization and verify Passenger, TLS, cron, failure rollback and restore.|
 |08.2|P1 partial|tests/test_operational_reports.py covers selected correlation. Trace failure and success across requests and jobs, verify redaction, alert routing and retention on the target host.|
 |05.3|P1 blocked on merchant|tests/test_subscription_sandbox.py covers local lookup. Require F.2 evidence plus reconciliation, renewal and duplicate callback acceptance before live activation.|

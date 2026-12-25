@@ -1,5 +1,7 @@
 # Decision record
 
+UI-33-03 · Isolate the synthetic recovery exercise from the historical upgrade benchmark. Match database row digests, sequence state and the private file tree before sign-in or restored writes. Observe a known later transaction and file to expose the recovery gap. Keep hosted recovery evidence separate.
+
 UI-33-02 · [Maintenance controls](UI_33_MAINTENANCE.md). Preserve existing support, billing and security permissions. Pause shop automation before claims and distinguish transient maintenance from permission loss. Retain verified evidence separately from execution. No live provider authorization or database freeze implied.
 
 UI-33 · Use the existing dashboard Gross margin money amount and branch reporting scope. Never infer it from purchase totals or format it as a percentage. Public catalogue prices follow the publication only. Keep the historical UI-31 feature classifications intact and track deltas in [UI-33 partial feature review](UI_33_PARTIALS.md).

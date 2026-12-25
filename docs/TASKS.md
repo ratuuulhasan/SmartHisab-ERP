@@ -1,5 +1,7 @@
 # Task backlog
 
+UI-33-03 · [Local recovery and cutoff drill](UI_33_RECOVERY.md) verified including restored checkout replay. Hosted 39.3 and J.2 blocked. Next proposed UI-33.4 / 08.2 local audit correlation and monitoring coverage.
+
 UI-33-02 · Completed local maintenance checks (06.3) within [documented scope](UI_33_MAINTENANCE.md). Next proposed UI-33.3 / 39.3 private media and database recovery drill using isolated fixtures. Hosted proof still blocked.
 
 UI-33-01 · Completed local scope for 34.3 catalogue controls and 09.3 gross profit and financial cards. 01.3 already covered. [UI-33 partial feature review](UI_33_PARTIALS.md) lists 17 open tasks by dependency. UI-33-02 proposed for 06.3 maintenance coverage.

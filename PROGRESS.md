@@ -312,3 +312,9 @@ UI-33-02 · First isolated run 71 passed, 2 failed. Corrected missing report dat
 UI-33-02 · Corrected run passed 92 PostgreSQL tests in 148.04s. Django checks clean and no migration drift. Expanded final suite for support scoping during the pause and an ambiguous post-dispatch outcome. Chrome run pending.
 
 UI-33-02 · 2026-12-25 · 06.3 scoped maintenance checks verified locally. Four local criteria and 16 remaining in the original 20. PostgreSQL 94 passed in 116.42s. Django checks clean and no migration drift. Chrome 62 regression checkpoints passed. Maintenance assertions were exercised by Django tests. Next proposed UI-33.3 / 39.3 private media and database recovery drill using isolated fixtures. Hosted proof still blocked. No rollout. See docs/UI_33_MAINTENANCE.md.
+
+UI-33-03 · 39.3 started at b8969b3. Disposable PostgreSQL only. Compare complete fixture database, sequences, private file tree and all four binary media stores, then check restored access, postings and measured post-cutoff gap. Preserve requirements-dev.txt. No host available.
+
+UI-33-03 · First disposable restore verified 127 tables, 118 sequences, two private files and all four binary image stores. Backup 5.542 s, target restore 7.366 s, recovery through validation 25.336 s. One later sale and file outside the 9.060 s cutoff window. Adding negative manifest and restored checkout replay checks.
+
+UI-33-03 · 2026-12-25 · 39.3 local drill passed. 127 tables, 118 sequences, two private files and four binary image stores reconciled. Backup 5.503 s, cutoff age 9.415 s, restore 7.812 s, through validation 24.652 s. Nine tests passed in 70.43s. Django checks clean, no migration drift. Hosted 39.3 and J.2 blocked. Next proposed UI-33.4 / 08.2 local audit correlation and monitoring coverage. See docs/UI_33_RECOVERY.md. Source, tests and documentation only.
