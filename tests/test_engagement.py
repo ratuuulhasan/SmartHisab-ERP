@@ -232,3 +232,74 @@ def test_email_adapter_renders_optout_without_network(shop,settings,monkeypatch)
     assert notifications.run_one()=="sent"
     msg=mail.outbox[-1]
     assert msg.to==[profile.email] and profile.contact.name in msg.body and "https://shop.example.invalid/unsubscribe/" in msg.body
+
+
+@pytest.mark.parametrize("prices", [False, True])
+@pytest.mark.parametrize("visible", [False, True])
+@pytest.mark.parametrize("active", [False, True])
+def test_public_listing_matrix(shop, counter, client, prices, visible, active):
+    _, item, other = counter
+    category = 'Blue  & "red"'
+    pub, _ = execute(shop, "publish", title="Shop", active=True, prices=prices)
+    execute(shop, "listing", variant=item.pk, title="Pair", category=category, visible=visible)
+    execute(shop, "listing", variant=other.pk, title="Bag", category="Accessories", visible=True)
+    item.product.active = active
+    item.product.save(update_fields=["active"])
+    url = reverse("crm-public", args=[pub.token])
+    for selected in ("", category, "Accessories", "Unknown"):
+        response = client.get(url, {"category": selected, "prices": int(not prices)})
+        assert response.status_code == 200 and "no-store" in response["Cache-Control"]
+        html = response.content.decode()
+        expected = []
+        if selected in ("", "Accessories"):
+            expected.append(("Bag", "Accessories"))
+        if active and visible and selected in ("", category):
+            expected.append(("Pair", category))
+        assert list(response.context["page"]) == [
+            row + ((Decimal("10"),) if prices else ()) for row in expected
+        ]
+        assert ('value="Blue  &amp; &quot;red&quot;"' in html) == (active and visible)
+        assert html.count("10.00 BDT") == (len(expected) if prices else 0)
+        assert ("Pair" in html) == (active and visible and selected in ("", category))
+
+
+def test_public_filters_bound_to_publication(shop, counter, client):
+    _, item, _ = counter
+    second = Branch.objects.create(business=shop[1], name="Outlet")
+    for target, prices, name in [(shop, False, "Main"), ((*shop[:2], second, *shop[3:]), True, "Outlet")]:
+        pub, _ = execute(target, "publish", title=name, active=True, prices=prices)
+        execute(target, "listing", variant=item.pk, title=name + " pair", category=name, visible=True)
+        if not prices:
+            url = reverse("crm-public", args=[pub.token])
+    html = client.get(url).content.decode()
+    assert "Main pair" in html and "Outlet" not in html and "BDT" not in html
+    for value in ("bad\x00category", "a" * 81):
+        assert client.get(url, {"category": value}).status_code == 404
+
+
+def test_public_pages_separate_tenants(shop, client):
+    from apps.catalogue.models import Product, Unit, Variant
+    from apps.engagement.models import Listing
+
+    business = shop[1]
+    foreign = open_business(shop[0], "Second shop")
+    outlet = Branch.objects.create(business=foreign, name="Outlet")
+    for tenant, branch, count in [(foreign, outlet, 1), (business, shop[2], 25)]:
+        unit = Unit.objects.create(business=tenant, name="Pair", dimension="count")
+        for index in range(count):
+            code = f"P{index:02d}"
+            product = Product.objects.create(business=tenant, unit=unit, name=code, kind="simple")
+            variant = Variant.objects.create(business=tenant, product=product, sku=code, barcode=code, retail=99)
+            Listing.objects.create(business=tenant, branch=branch, variant=variant, category="Shoes",
+                                   title=code if tenant == business else "Foreign", visible=True)
+    pub, _ = execute(shop, "publish", title="Shop", active=True, prices=False)
+    url = reverse("crm-public", args=[pub.token])
+    for prices in (False, True):
+        execute(shop, "publish", title="Shop", active=True, prices=prices)
+        for page, count in [(1, 24), (2, 1)]:
+            response = client.get(url, {"category": "Shoes", "page": page, "business": foreign.pk})
+            html = response.content.decode()
+            assert response.context["page"].paginator.count == 25
+            assert "Foreign" not in html and ("P24" in html) == (page == 2)
+            assert html.count("99.00 BDT") == (count if prices else 0)
+            assert "category=Shoes" in html

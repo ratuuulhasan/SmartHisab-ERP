@@ -791,7 +791,12 @@ try {
     await waitFor("location.hash.startsWith('#product-') && Number(document.querySelector('.limit-row input[name=minimum]').defaultValue)===5");
     await command('Page.navigate',{url:BASE_URL+'/app/'},sessionId);
     await waitFor("document.querySelector('#list-stock')?.innerText.includes('Browser product')");
+    await waitFor(`['Gross margin','Expenses excluding cost of goods','Net profit','Customer due','Supplier due'].every(key=>{
+      const card=document.querySelector('[data-metric="'+key+'"] strong');
+      return card?.getClientRects().length && /[0-9০-৯]/.test(card.textContent);
+    })`);
     await inspectRetail('posted overview');
+    console.log('PASS Chrome UI-33 gross and net profit, expenses and both dues visible');
     console.log('PASS Chrome UI-10 custom dates, ranking, invoice link, persistent limit and low stock');
     await command('Page.navigate',{url:books+'reports/dashboard/'},sessionId);
     await waitFor("window.Chart && Chart.getChart('activity')?.data.datasets.length===2");

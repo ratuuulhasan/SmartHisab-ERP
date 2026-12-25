@@ -811,3 +811,6 @@ main .task-tiles a {padding:16px;align-items:flex-start;gap:12px;font-size:1rem;
 .health-watch,.health-pass{padding:.3rem .6rem;border-radius:var(--control);font-size:.9rem}
 .health-watch{color:var(--red);background:var(--wash)}
 .health-pass{color:var(--green);background:var(--mint)}
+
+@media(min-width:1171px){#numbers>.stats:first-of-type{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:1170px){#numbers>.stats:first-of-type>[data-metric="Net profit"]{grid-column:1/-1}}

@@ -1,5 +1,7 @@
 # Open issues
 
+UI-33 · See [UI-33 partial feature review](UI_33_PARTIALS.md) for 17 remaining original partials. Host recovery and provider acceptance remain unverified. No new migration. UI-32.5 Nagad protocol and provider access still pending separately.
+
 UI-32.5 · [F.3 remains partial](UI_32_GATEWAYS.md). No merchant profile, approved HTTPS callback environment or provider acceptance. bKash v2 transport and callback compatibility require provider testing. Native Nagad blocked on official merchant integration documentation. No live payment or automatic activation.
 
 UI-32.4 · The console requires working Django, sessions and PostgreSQL. It cannot diagnose its own total outage. No host CPU, RAM, uptime, provider backup verification or external alert delivery is claimed. Use independent monitoring. See [operations guide](UI_32_HEALTH.md).

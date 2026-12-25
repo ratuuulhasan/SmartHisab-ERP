@@ -298,3 +298,9 @@ UI-32-05 · Started F.3 with the existing subscription sandbox only. Official bK
 UI-32-05 · Resumed at dd41211. Initial --wallets run 34 passed in 50.69s on disposable PostgreSQL. Inventory refreshed and validated. Provider profile unavailable by owner confirmation. No external calls. Verify concurrent bKash claims and stale lease handling before handover.
 
 UI-32-05 · 2026-12-25 · F.3 partial. python scripts/check_postgres.py --wallets passed 37 tests in 46.72s on disposable PostgreSQL, including concurrent execution, expired leases, credential changes, replay, mismatches, timeout recovery, normalized Nagad fixture and manual billing. Django system check passed, no migration drift. UI inventory verified. Local mocks only. No merchant, live host, provider, pilot or commercial release verification. Next F.3 step requires current official Nagad merchant contract and approved provider sandbox profiles. No live work authorized.
+
+UI-33 · 2026-12-25 · Original 20 Partial rows under review at e52d20d. First local checks target 34.3 public projection and 09.3 separate gross profit, expense and due cards. Preserve the UI-31 baseline and unrelated requirements-dev.txt.
+
+UI-33 · First PostgreSQL pass 31 passed in 42.59s. No migration drift or system check errors. UI inventory verified. Checking pagination, cross-business catalogue isolation and additional role combinations before closing this increment.
+
+UI-33 · 2026-12-25 · docs/UI_33_PARTIALS.md tracks all 20 original partials. 01.3 already verified locally, 09.3 and 34.3 now verified locally, 17 open. PostgreSQL 32 passed in 37.24s, Django check clean, no migration drift. Chrome passed 62 checkpoints including the posted overview at 320, 390, 768 and 1366 px. Inventory validated 1504 controls, 145 routes and 119 models. Next proposed UI-33.2 / 06.3 maintenance entry points. No production or pilot approval.

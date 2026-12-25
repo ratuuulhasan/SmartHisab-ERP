@@ -1,5 +1,7 @@
 # Engineering handover · Phase 22.10 · 2026-12-24
 
+UI-33 · 2026-12-25 · [UI-33 partial feature review](UI_33_PARTIALS.md). Run python scripts/check_postgres.py --ui33 and python scripts/check_browser.py on disposable PostgreSQL, then python -m scripts.ui_inventory --check. PostgreSQL 32 passed in 37.24s, Django check clean, no migration drift. Chrome passed 62 checkpoints including the posted overview at 320, 390, 768 and 1366 px. Inventory validated 1504 controls, 145 routes and 119 models. Next proposed UI-33-02, map maintenance writes, jobs, callbacks and operator recovery exceptions before policy changes. Preserve unrelated requirements-dev.txt. No live authorization.
+
 UI-32-05 · [Contract and test evidence](UI_32_GATEWAYS.md). subscriptions.0012_bkash_checkout applied in disposable tests only. No merchant settings installed. The UI-32.4 preview was not upgraded. Keep real subscriptions on manual verification. Next F.3 step is review of the official Nagad API and authorized hosted acceptance when available. Do not activate live payment from these results.
 
 UI-32-04 · [System health, tests and operations](UI_32_HEALTH.md). Isolated preview http://127.0.0.1:8017/platform/health/ uses a separate seeded copy with process-only credentials. Recreate after shutdown. Configure protected job_health --record and independent recovery observations only on authorized hosting. Next proposed UI-32.5, review official native payment provider requirements. No live integration authorized.

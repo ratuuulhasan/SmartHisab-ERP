@@ -1,5 +1,7 @@
 # Decision record
 
+UI-33 · Use the existing dashboard Gross margin money amount and branch reporting scope. Never infer it from purchase totals or format it as a percentage. Public catalogue prices follow the publication only. Keep the historical UI-31 feature classifications intact and track deltas in [UI-33 partial feature review](UI_33_PARTIALS.md).
+
 UI-32.5 · Owner requested local protocol tests only. Preserve sandbox isolation. Bind bKash v2 without agreement to one test business, invoice and payment ID. Require a current database lease for a one-time Execute and match the server query independently. Fail closed for mismatches or unknown configuration. No native Nagad endpoints inferred.
 
 UI-32.4 · Use aggregate hourly HTTP counters, peak queue counts and explicit latest recovery observations. Keep the existing redacted stderr path. Superusers see warnings on Overview. Unknown and stale evidence require attention. No raw logs, service credentials, tenant payloads or privileged retry buttons.

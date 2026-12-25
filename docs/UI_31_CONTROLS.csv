@@ -467,7 +467,7 @@ templates/engagement/public.html,1,a,"<a href=""{% querystring page=page.previou
 templates/engagement/public.html,1,button,<button>
 templates/engagement/public.html,1,form,"<form method=""get"">"
 templates/engagement/public.html,1,option,"<option value="""">"
-templates/engagement/public.html,1,option,<option {% if c == selected %}selected{% endif %}>
+templates/engagement/public.html,1,option,"<option value=""{{ c }}""{% if c == selected %} selected{% endif %}>"
 templates/engagement/public.html,1,select,"<select name=""category"">"
 templates/form.html,12,form,"<form method=""post"">"
 templates/form.html,13,input,"<input type=""hidden"" name=""branch"" value=""{{ ctx.branch.pk }}"">"
@@ -745,22 +745,22 @@ templates/shop_dashboard.html,3,input,"<input type=""date"" name=""start"" max="
 templates/shop_dashboard.html,4,input,"<input type=""date"" name=""end"" max=""{% now 'Y-m-d' %}"" required>"
 templates/shop_dashboard.html,5,button,<button>
 templates/shop_dashboard.html,6,a,"<a id=""selected-report"" href=""{{ menu.dashboard }}"">"
-templates/shop_dashboard.html,13,option,"<option value=""30"">"
-templates/shop_dashboard.html,13,option,"<option value=""7"">"
-templates/shop_dashboard.html,13,select,"<select id=""trend"" aria-label=""{% if language == 'bn' %}চার্টের সময়সীমা{% else %}Chart period{% endif %}"">"
-templates/shop_dashboard.html,14,details,<details>
-templates/shop_dashboard.html,14,summary,<summary>
-templates/shop_dashboard.html,15,a,"<a href=""{{ menu.dashboard }}"" id=""daily"">"
-templates/shop_dashboard.html,17,a,"<a href=""{{ menu.pos }}"">"
-templates/shop_dashboard.html,18,a,"<a href=""{{ menu.receive }}"">"
-templates/shop_dashboard.html,19,a,"<a href=""{{ menu.create }}"">"
-templates/shop_dashboard.html,20,a,"<a href=""{{ menu.expense }}"">"
-templates/shop_dashboard.html,21,a,"<a id=""selected-profit"" href=""{% url 'books' ctx.business.pk ctx.branch.pk 'profit' %}"">"
-templates/shop_dashboard.html,21,url,{% url 'books' ctx.business.pk ctx.branch.pk 'profit' %}
-templates/shop_dashboard.html,25,nav,"<nav class=""summary-links"">"
-templates/shop_dashboard.html,26,a,"<a id=""selected-dues"" href=""{% url 'books' ctx.business.pk ctx.branch.pk 'parties' %}"">"
-templates/shop_dashboard.html,26,url,{% url 'books' ctx.business.pk ctx.branch.pk 'parties' %}
-templates/shop_dashboard.html,27,a,"<a href=""{{ menu.limits }}"">"
+templates/shop_dashboard.html,14,option,"<option value=""30"">"
+templates/shop_dashboard.html,14,option,"<option value=""7"">"
+templates/shop_dashboard.html,14,select,"<select id=""trend"" aria-label=""{% if language == 'bn' %}চার্টের সময়সীমা{% else %}Chart period{% endif %}"">"
+templates/shop_dashboard.html,15,details,<details>
+templates/shop_dashboard.html,15,summary,<summary>
+templates/shop_dashboard.html,16,a,"<a href=""{{ menu.dashboard }}"" id=""daily"">"
+templates/shop_dashboard.html,18,a,"<a href=""{{ menu.pos }}"">"
+templates/shop_dashboard.html,19,a,"<a href=""{{ menu.receive }}"">"
+templates/shop_dashboard.html,20,a,"<a href=""{{ menu.create }}"">"
+templates/shop_dashboard.html,21,a,"<a href=""{{ menu.expense }}"">"
+templates/shop_dashboard.html,22,a,"<a id=""selected-profit"" href=""{% url 'books' ctx.business.pk ctx.branch.pk 'profit' %}"">"
+templates/shop_dashboard.html,22,url,{% url 'books' ctx.business.pk ctx.branch.pk 'profit' %}
+templates/shop_dashboard.html,26,nav,"<nav class=""summary-links"">"
+templates/shop_dashboard.html,27,a,"<a id=""selected-dues"" href=""{% url 'books' ctx.business.pk ctx.branch.pk 'parties' %}"">"
+templates/shop_dashboard.html,27,url,{% url 'books' ctx.business.pk ctx.branch.pk 'parties' %}
+templates/shop_dashboard.html,28,a,"<a href=""{{ menu.limits }}"">"
 templates/shop_guide.html,4,details,<details>
 templates/shop_guide.html,4,summary,<summary>
 templates/shop_guide.html,6,a,"<a href=""#team"">"

@@ -1,6 +1,7 @@
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.core.paginator import Paginator
+from django.db.models import F
 from django.http import Http404
 from apps.trading.models import Document
 from django.shortcuts import get_object_or_404, redirect, render
@@ -110,13 +111,20 @@ def api_action(request,business,branch,op):
 @never_cache
 @require_GET
 def public(request,token):
-    pub = get_object_or_404(Publication.objects.select_related("business"),token=token,active=True,business__active=True)
+    pub = get_object_or_404(Publication.objects.select_related("business"),token=token,active=True,business__active=True,
+                            branch__business_id=F("business_id"))
     terms = policy(pub.business)
     if not terms.permits("public_catalogue","write") or not terms.permits("catalogue","read"):
         raise Http404
-    rows = Listing.objects.filter(business=pub.business,branch=pub.branch,visible=True,variant__product__active=True)
+    rows = Listing.objects.filter(
+        business=pub.business, branch_id=pub.branch_id, visible=True,
+        variant__business=pub.business, variant__product__business=pub.business,
+        variant__product__active=True,
+    )
     categories = rows.exclude(category="").order_by("category").values_list("category",flat=True).distinct()
     selected = request.GET.get("category","")
+    if "\x00" in selected or len(selected) > Listing._meta.get_field("category").max_length:
+        raise Http404
     if selected:
         rows = rows.filter(category=selected)
     fields = ["title","category"]+(["variant__retail"] if pub.prices else [])

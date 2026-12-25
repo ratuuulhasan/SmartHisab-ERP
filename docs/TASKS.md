@@ -1,5 +1,7 @@
 # Task backlog
 
+UI-33-01 · Completed local scope for 34.3 catalogue controls and 09.3 gross profit and financial cards. 01.3 already covered. [UI-33 partial feature review](UI_33_PARTIALS.md) lists 17 open tasks by dependency. UI-33-02 proposed for 06.3 maintenance coverage.
+
 AUTH-01 · completed locally · Password login, optional enrollment, active policies and stale privilege session rejection verified. 27 PostgreSQL tests and 47 Chrome checkpoints passed.
 
 Allowed states are pending, in-progress, blocked and completed. Set blocked only with an issue and an unblock condition. Each row is a work package; split into smaller uniquely numbered tasks before implementation when needed. Within a phase task 002 depends on 001. Phase gates and required tests are in [ROADMAP.md](ROADMAP.md).

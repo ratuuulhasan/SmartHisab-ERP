@@ -39,6 +39,7 @@ def test_net_sales_profit_and_returns(client, shop, counter, manager):
     assert response.status_code == 200
     data = response.json()
     assert Decimal(data["values"]["Net sales"]) == 5
+    assert Decimal(data["values"]["Gross margin"]) == 3
     assert Decimal(data["values"]["Net profit"]) == Decimal(data["days"][-1][3]) == 3
     assert Decimal(data["best"][0][2]) == Decimal(".5")
     assert data["invoices"][0][0] == invoice.number
@@ -164,3 +165,38 @@ def test_positive_baseline_and_empty_stock(client, shop):
     assert Decimal(data["comparison"]["Expenses excluding cost of goods"][1]) == 20
     assert Decimal(data["stock"]["rows"][0][3]) == 0
     assert Decimal(data["days"][-1][3]) == -12
+
+
+def test_books_only_margin_and_expense_scope(client, shop, counter):
+    from apps.authentication.models import User
+    from apps.tenants.models import Role
+    from tests.test_accounting import book
+    from tests.test_warehouse_access import save
+
+    shift, item, _ = counter
+    pos.post(*context(shop), "sale", sale(shift, item))
+    book(shop, "account", name="Rent", code="5400", kind="expense", flow="operating")
+    book(shop, "expense", debit="Rent", credit="Cash", amount=2)
+    user = User.objects.create_user("reader@example.invalid")
+    role = Role.objects.create(business=shop[1], name="Reader", grants=["books.view"])
+    save(shop, user, role, [shop[3]])
+    api, _ = urls(client, shop, user)
+    response = client.get(api, today())
+    assert response.status_code == 200
+    data = response.json()
+    assert not {"customers", "suppliers", "invoices", "best"}.intersection(data)
+    assert Decimal(data["values"]["Gross margin"]) == 6
+    assert Decimal(data["values"]["Expenses excluding cost of goods"]) == 2
+    assert Decimal(data["values"]["Net profit"]) == 4
+    assert Decimal(data["comparison"]["Gross margin"][0]) == 0
+    for extra in (["trade.view"], ["pos.sell"], ["trade.view", "pos.sell"]):
+        role.grants = ["books.view", *extra]
+        role.save(update_fields=["grants"])
+        data = client.get(api, today()).json()
+        assert Decimal(data["values"]["Gross margin"]) == 6
+        assert ("customers" in data) == ("suppliers" in data) == ("trade.view" in extra)
+        assert ("invoices" in data) == ("pos.sell" in extra)
+        assert "best" not in data
+    role.grants = ["trade.view"]
+    role.save(update_fields=["grants"])
+    assert client.get(api, today()).status_code == 403

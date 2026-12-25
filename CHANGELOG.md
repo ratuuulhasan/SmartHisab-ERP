@@ -1,5 +1,7 @@
 # Changelog
 
+UI-33 · 2026-12-25 · Added bilingual dashboard gross profit with prior-day comparison. Tightened public catalogue ownership filters and preserved exact category labels. Added PostgreSQL and Chrome regression checks and docs/UI_33_PARTIALS.md.
+
 ## UI-32.5 · 2026-12-25
 
 Added a disabled-by-default bKash v2 sandbox adapter, callback binding, single execution claim and payment query reconciliation. Native Nagad, hosted verification and production activation remain blocked. [Contract and rollback](docs/UI_32_GATEWAYS.md).

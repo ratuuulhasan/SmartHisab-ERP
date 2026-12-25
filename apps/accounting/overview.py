@@ -173,7 +173,7 @@ def read(ctx, query):
         previous = dict(report(ctx, "dashboard", yesterday, yesterday)[0]["rows"])
         payload["comparison"] = {
             key: [str(previous[key]), change(summary[key], previous[key])]
-            for key in ("Net sales", "Net purchases", "Net profit", "Expenses excluding cost of goods")
+            for key in ("Net sales", "Net purchases", "Net profit", "Expenses excluding cost of goods", "Gross margin")
         }
 
     posted = Document.objects.filter(business=ctx.business, branch=ctx.branch, postingevent__isnull=False,

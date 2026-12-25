@@ -1,0 +1,41 @@
+# UI-33 · Original partial features · 2026-12-25
+
+Scope is the 20 rows whose UI-31 status equals Partial in [the historical inventory](UI_31_FEATURES.csv). Counts in that snapshot stay unchanged. F.3 started as Missing and remains separately tracked in [UI-32 gateways](UI_32_GATEWAYS.md). Local verification covers only the named criterion. No merchant, hosted recovery, human pilot or release sign-off.
+
+## Local work
+
+|ID|Criterion and evidence|Acceptance boundary|
+|---|---|---|
+|01.3|Already verified locally in [UI-32.4](UI_32_HEALTH.md), apps/subscriptions/health.py and tests/test_platform_health.py|Private operator health display. Missing observations remain unknown. No fresh host evidence inferred.|
+|34.3|tests/test_engagement.py public listing matrix, publication filters and tenant pages|Scope listings, product and variant by publication. Toggle prices on/off across visible/hidden and active/retired, each with all, matching, alternate and unknown categories. Preserve spaces and escaped labels. Reject NUL and overlong filters. Verify cancellation, unpublished sites, unrelated branch, tenant and page two.|
+|09.3|tests/test_overview.py, scripts/browser_smoke.mjs, templates/shop_dashboard.html|Gross profit in BDT comes from the existing Gross margin row. A 10 sale with 4 product cost and 2 rent yields 6 gross and 4 net. A half return without rent leaves 3 gross. Dues are closing balances. Compare yesterday for today only. Exercise owner, full branch books reader with and without trade/POS, no books, limited warehouse and cancelled account.|
+
+## Open work in priority order
+
+Priority indicates work order and dependency, not an assertion of a confirmed incident. Each source ID is the task key.
+
+|ID|Priority and state|Evidence and next acceptance check|
+|---|---|---|
+|06.3|P1 partial|apps/subscriptions/policy.py checks writes. Map entry points against tests/test_subscription_portal.py. Verify no posting during maintenance and agree explicit recovery, billing, callback and worker exceptions before extending restrictions.|
+|39.3|P1 blocked on host|docs/RECOVERY.md and scripts/audit_restore.py cover a local sample. Restore full private media with its matching database in isolated staging, compare manifests and measure recovery time and data loss.|
+|J.2|P1 blocked on staging|scripts/rehearse_staging.py provides a local drill. Obtain host authorization and verify Passenger, TLS, cron, failure rollback and restore.|
+|08.2|P1 partial|tests/test_operational_reports.py covers selected correlation. Trace failure and success across requests and jobs, verify redaction, alert routing and retention on the target host.|
+|05.3|P1 blocked on merchant|tests/test_subscription_sandbox.py covers local lookup. Require F.2 evidence plus reconciliation, renewal and duplicate callback acceptance before live activation.|
+|F.2|P1 blocked on providers|SSLCommerz and aamarPay fixtures only. Verify successful, failed and mismatched settlement with approved sandbox profiles and provider approval.|
+|25.3|P2 decision|apps/accounting/chart.py uses Cash and Bank. Specify wallet clearing, fees and refunds before separate posting, reconciliation and reversal tests. Subscription payments are separate.|
+|22.3|P2 partial|apps/corrections/inputs.py has a text reason. Define structured damage and expiry reasons, preserve old records and test batch loss, approvals and stock journal tie-out.|
+|07.3|P2 security boundary|Keep provider secrets in protected configuration. Decide whether operators need a presence indicator. Test absent and configured states without displaying credentials.|
+|38.3|P2 partial|tests/test_language_ui.py covers selected paths. Check remaining dynamic validation and switching in both languages on real devices.|
+|D.3|P2 partial|tests/test_onboarding.py covers resumable setup. Follow product and stock links back to progress with a first-time shop owner and record completion.|
+|I.3|P2 partial|apps/subscriptions/analytics.py computes coverage churn. Define historical suspension semantics and verify reactivation across month boundaries before changing reported metrics.|
+|30.3|P3 partial|tests/test_staff_production.py covers segments. Define permitted timeline events and verify consent, chronological ordering and branch isolation.|
+|33.1|P3 blocked on test store|tests/test_integrations.py mocks WooCommerce. Test product, variation and stock round trips with credentials on an isolated store.|
+|33.2|P3 blocked on 33.1|Verify real test order ingestion, mapping conflicts, idempotent retries and reconciliation on that store.|
+|36.2|P3 blocked on scope and providers|tests/test_integrations.py uses merchant and courier fixtures. Delivery stays excluded. Require approval and sandbox evidence before expanding scope.|
+|38.2|P3 scope decision|apps/onboarding/forms.py restricts BDT and Asia/Dhaka. Keep that scope until currency conversion, financial cutoffs and migration tests are agreed.|
+
+## Verification
+
+Run python scripts/check_postgres.py --ui33, python scripts/check_browser.py and python -m scripts.ui_inventory --check in the configured environment. The first two use disposable local data. No schema, new grants, accounting posting or deployment changes.
+
+PostgreSQL 32 passed in 37.24s, Django check clean, no migration drift. Chrome passed 62 checkpoints including the posted overview at 320, 390, 768 and 1366 px. Inventory validated 1504 controls, 145 routes and 119 models. Local criteria met for 01.3 (prior evidence), 09.3 and 34.3. The other 17 remain open. No commercial approval.
