@@ -4,6 +4,7 @@ from django.core.management.base import BaseCommand
 from django.utils import timezone
 from apps.engagement.models import Delivery
 from apps.engagement.notifications import run_one
+from apps.subscriptions.policy import maintenance_active
 
 
 class Command(BaseCommand):
@@ -14,6 +15,9 @@ class Command(BaseCommand):
         parser.add_argument("--retry-unconfigured",action="store_true")
 
     def handle(self,*args,**options):
+        if maintenance_active():
+            self.stdout.write("Maintenance active. No jobs claimed.")
+            return
         Delivery.objects.filter(state="sending",claimed__lt=timezone.now()-timedelta(hours=1)).update(state="uncertain")
         if options["retry_unconfigured"]:
             Delivery.objects.filter(state="unconfigured").update(state="pending")

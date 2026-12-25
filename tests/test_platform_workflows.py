@@ -61,15 +61,24 @@ def test_operator_and_owner_portal_journey(client):
     client.post("/switch/business/", {"id": business.pk})
     assert client.post("/manage/branch/", {"name": "Paused", "business": business.pk, "branch": ""}).status_code == 403
     assert client.get(base).status_code == 200
+    settings_url = "/platform/configure/settings/"
+    values = {"name": "Hisab", "color": "#a51030"}
+    assert client.post(settings_url, values).status_code == 403
+    assert PlatformSettings.objects.get(pk=1).maintenance
+    verified_session(client, operator)
+    assert client.post(settings_url, values).status_code == 302
+    assert not PlatformSettings.objects.get(pk=1).maintenance
 
 
-def test_support_scope_grant_expiry_and_revocation(client, configured_trial):
+@pytest.mark.parametrize("paused", [False, True])
+def test_support_scope_grant_expiry_and_revocation(client, configured_trial, paused):
     owner = User.objects.create_user("owner@example.org")
     staff = User.objects.create_user("support@example.org", is_staff=True)
     outsider = User.objects.create_user("stranger@example.org")
     operator = User.objects.create_superuser("ops@example.org", "fixture-only")
     shop = open_business(owner, "Merchant")
     other = open_business(outsider, "Other")
+    PlatformSettings.objects.update(maintenance=paused)
     base = f"/billing/{shop.pk}/"
     client.force_login(owner)
     client.post("/switch/business/", {"id": shop.pk})

@@ -9,6 +9,7 @@ Scope is the 20 rows whose UI-31 status equals Partial in [the historical invent
 |01.3|Already verified locally in [UI-32.4](UI_32_HEALTH.md), apps/subscriptions/health.py and tests/test_platform_health.py|Private operator health display. Missing observations remain unknown. No fresh host evidence inferred.|
 |34.3|tests/test_engagement.py public listing matrix, publication filters and tenant pages|Scope listings, product and variant by publication. Toggle prices on/off across visible/hidden and active/retired, each with all, matching, alternate and unknown categories. Preserve spaces and escaped labels. Reject NUL and overlong filters. Verify cancellation, unpublished sites, unrelated branch, tenant and page two.|
 |09.3|tests/test_overview.py, scripts/browser_smoke.mjs, templates/shop_dashboard.html|Gross profit in BDT comes from the existing Gross margin row. A 10 sale with 4 product cost and 2 rent yields 6 gross and 4 net. A half return without rent leaves 3 gross. Dues are closing balances. Compare yesterday for today only. Exercise owner, full branch books reader with and without trade/POS, no books, limited warehouse and cancelled account.|
+|06.3|[UI-33.2 maintenance](UI_33_MAINTENANCE.md), tests/test_maintenance.py|Local pause and resume, operator controls, callbacks and queues. No guarantee of complete system quiescence.|
 
 ## Open work in priority order
 
@@ -16,7 +17,6 @@ Priority indicates work order and dependency, not an assertion of a confirmed in
 
 |ID|Priority and state|Evidence and next acceptance check|
 |---|---|---|
-|06.3|P1 partial|apps/subscriptions/policy.py checks writes. Map entry points against tests/test_subscription_portal.py. Verify no posting during maintenance and agree explicit recovery, billing, callback and worker exceptions before extending restrictions.|
 |39.3|P1 blocked on host|docs/RECOVERY.md and scripts/audit_restore.py cover a local sample. Restore full private media with its matching database in isolated staging, compare manifests and measure recovery time and data loss.|
 |J.2|P1 blocked on staging|scripts/rehearse_staging.py provides a local drill. Obtain host authorization and verify Passenger, TLS, cron, failure rollback and restore.|
 |08.2|P1 partial|tests/test_operational_reports.py covers selected correlation. Trace failure and success across requests and jobs, verify redaction, alert routing and retention on the target host.|
@@ -38,4 +38,4 @@ Priority indicates work order and dependency, not an assertion of a confirmed in
 
 Run python scripts/check_postgres.py --ui33, python scripts/check_browser.py and python -m scripts.ui_inventory --check in the configured environment. The first two use disposable local data. No schema, new grants, accounting posting or deployment changes.
 
-PostgreSQL 32 passed in 37.24s, Django check clean, no migration drift. Chrome passed 62 checkpoints including the posted overview at 320, 390, 768 and 1366 px. Inventory validated 1504 controls, 145 routes and 119 models. Local criteria met for 01.3 (prior evidence), 09.3 and 34.3. The other 17 remain open. No commercial approval.
+PostgreSQL 32 passed in 37.24s, Django check clean, no migration drift. Chrome passed 62 checkpoints including the posted overview at 320, 390, 768 and 1366 px. Inventory validated 1504 controls, 145 routes and 119 models. Local criteria met for 01.3 (prior evidence), 09.3 and 34.3. UI-33.2 adds 06.3 for the defined local scope. 16 remain open. No commercial approval.

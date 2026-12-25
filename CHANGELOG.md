@@ -1,5 +1,7 @@
 # Changelog
 
+UI-33.2 · 2026-12-25 · Fixed maintenance dashboard shortcuts, retained queued shop messages and integration jobs, paused draft scheduling and separated payment callback evidence from payment execution. Added local PostgreSQL checks and operator instructions.
+
 UI-33 · 2026-12-25 · Added bilingual dashboard gross profit with prior-day comparison. Tightened public catalogue ownership filters and preserved exact category labels. Added PostgreSQL and Chrome regression checks and docs/UI_33_PARTIALS.md.
 
 ## UI-32.5 · 2026-12-25

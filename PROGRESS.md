@@ -304,3 +304,11 @@ UI-33 · 2026-12-25 · Original 20 Partial rows under review at e52d20d. First l
 UI-33 · First PostgreSQL pass 31 passed in 42.59s. No migration drift or system check errors. UI inventory verified. Checking pagination, cross-business catalogue isolation and additional role combinations before closing this increment.
 
 UI-33 · 2026-12-25 · docs/UI_33_PARTIALS.md tracks all 20 original partials. 01.3 already verified locally, 09.3 and 34.3 now verified locally, 17 open. PostgreSQL 32 passed in 37.24s, Django check clean, no migration drift. Chrome passed 62 checkpoints including the posted overview at 320, 390, 768 and 1366 px. Inventory validated 1504 controls, 145 routes and 119 models. Next proposed UI-33.2 / 06.3 maintenance entry points. No production or pilot approval.
+
+UI-33-02 · Started from bd4bb34. Existing require_access protects financial writes. Found maintenance can consume pending notification and integration jobs as suppressed or blocked. Test posting, queued work, callbacks and operator recovery on disposable PostgreSQL. No deployment or change to requirements-dev.txt.
+
+UI-33-02 · First isolated run 71 passed, 2 failed. Corrected missing report dates in the test. Split subscription evidence checks from initiation eligibility. Keep bKash execution paused and signed callbacks durable. Rechecking the operator switch and dashboard shortcuts.
+
+UI-33-02 · Corrected run passed 92 PostgreSQL tests in 148.04s. Django checks clean and no migration drift. Expanded final suite for support scoping during the pause and an ambiguous post-dispatch outcome. Chrome run pending.
+
+UI-33-02 · 2026-12-25 · 06.3 scoped maintenance checks verified locally. Four local criteria and 16 remaining in the original 20. PostgreSQL 94 passed in 116.42s. Django checks clean and no migration drift. Chrome 62 regression checkpoints passed. Maintenance assertions were exercised by Django tests. Next proposed UI-33.3 / 39.3 private media and database recovery drill using isolated fixtures. Hosted proof still blocked. No rollout. See docs/UI_33_MAINTENANCE.md.

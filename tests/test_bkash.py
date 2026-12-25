@@ -214,3 +214,19 @@ def test_native_disabled_outside_scope_and_after_rotation(client, sandbox, setti
     settings.BKASH_SANDBOX_SECRETS = ("", "", "", "")
     assert "bkash" not in gateways.available(shop.pk)
     assert provider[0] == ["grant-token", "create"]
+
+
+def test_pause_retains_verified_callback_without_execution(client, sandbox, provider):
+    from apps.subscriptions.models import PlatformSettings
+
+    calls, _ = provider
+    assert begin(client, sandbox, "bkash").url == LINK
+    PlatformSettings.objects.update(maintenance=True)
+    for _ in range(2):
+        assert client.get(reverse("bkash-return"), CALLBACK).status_code == 302
+    assert BkashCheckout.objects.get().outcome == "success"
+    assert not reconciliation.reconcile_one()
+    assert SandboxAttempt.objects.get().tries == 0 and "execute" not in calls
+    PlatformSettings.objects.update(maintenance=False)
+    assert reconciliation.reconcile_one()
+    assert calls.count("execute") == 1 and not Payment.objects.exists()

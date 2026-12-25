@@ -1,5 +1,7 @@
 # Project status · 2026-12-25
 
+UI-33-02 · 2026-12-25 · 06.3 scoped maintenance checks verified locally. Four local criteria and 16 remaining in the original 20. PostgreSQL 94 passed in 116.42s. Django checks clean and no migration drift. Chrome 62 regression checkpoints passed. Maintenance assertions were exercised by Django tests. [Operator checklist](UI_33_MAINTENANCE.md). Next proposed UI-33.3 / 39.3 private media and database recovery drill using isolated fixtures. Hosted proof still blocked. Release NOT READY.
+
 UI-33 · 2026-12-25 · [UI-33 partial feature review](UI_33_PARTIALS.md). Three local criteria met including prior 01.3. Seventeen remain open. PostgreSQL 32 passed in 37.24s, Django check clean, no migration drift. Chrome passed 62 checkpoints including the posted overview at 320, 390, 768 and 1366 px. Inventory validated 1504 controls, 145 routes and 119 models. Pilot HOLD, release NOT READY.
 
 UI-32-05 · 2026-12-25 · F.3 partial. python scripts/check_postgres.py --wallets passed 37 tests in 46.72s on disposable PostgreSQL, including concurrent execution, expired leases, credential changes, replay, mismatches, timeout recovery, normalized Nagad fixture and manual billing. Django system check passed, no migration drift. UI inventory verified. Local mocks only. No merchant, live host, provider, pilot or commercial release verification. [Evidence and pending requirements](UI_32_GATEWAYS.md). Commercial release NOT READY.

@@ -15,6 +15,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 from .adapters import Conflict
 from .models import Connection
+from apps.subscriptions.policy import MaintenancePaused, policy
 from .services import enqueue, branch_scope
 
 
@@ -81,7 +82,14 @@ def receive(request, provider, ident):
             raise RequestDataTooBig
         if not verify(provider, request.headers, body, secret.encode()):
             raise PermissionDenied
-        branch_scope(c.operator, {"business": c.branch.business_id, "branch": c.branch_id}, c.branch.business_id, c.branch_id)
+        session = {"business": c.branch.business_id, "branch": c.branch_id}
+        if provider == "payment":
+            # Accept signed evidence only. Tenant posting remains paused in the worker.
+            ctx = branch_scope(c.operator, session, c.branch.business_id, c.branch_id, "read")
+            if not policy(ctx.business).permits("integrations", "write"):
+                raise PermissionDenied
+        else:
+            branch_scope(c.operator, session, c.branch.business_id, c.branch_id)
         data = json.loads(body)
         if provider == "woo":
             payload = order(data)
@@ -103,6 +111,8 @@ def receive(request, provider, ident):
             job = enqueue(c, c.operator, "webhook:"+key, op, payload)
     except RequestDataTooBig:
         return JsonResponse({"error": "payload too large"}, status=413)
+    except MaintenancePaused:
+        return JsonResponse({"error": "maintenance"}, status=503, headers={"Retry-After": "300"})
     except (PermissionDenied, Http404):
         return JsonResponse({"error": "forbidden"}, status=403)
     except Conflict:

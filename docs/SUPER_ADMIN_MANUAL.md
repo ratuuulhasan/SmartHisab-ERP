@@ -25,6 +25,6 @@ Sign in at /accounts/login/ and open **/platform/**. The heading is **Platform a
 |Support tickets|Use /platform/support/ to assign responsibility, verify identity and reply. Respect private attachments. Only use expressly granted, time-limited support access. Do not impersonate the customer.|
 |Subscription analytics|Separate verified SaaS receipts and recorded refunds from shop sales. Churn is estimated. Confirm underlying invoices and periods. [Definitions](SUPPORT_ANALYTICS.md)|
 |Sales leads and referrals|Review source, consent and follow-up scope. Keep contact details private.|
-|Notices and maintenance|Preview the audience and timing. An announcement or maintenance switch alone does not prove writes and cron have stopped.|
+|Notices and maintenance|Preview the audience and timing. Follow the [maintenance checklist](UI_33_MAINTENANCE.md). Pause new shop posting and watch pending jobs. Drain traffic and cron separately for a database freeze.|
 
 At handover review pending payments, overdue queues, ticket escalations, authorized access and backup age. Escalate suspected exposure or duplicate settlement through the [incident procedure](pilot/INCIDENT_RESPONSE.md).

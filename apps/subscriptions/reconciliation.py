@@ -9,15 +9,18 @@ from django.utils import timezone
 
 from . import billing
 from .gateways import Mismatch, Retry, available, digest
-from .models import Account, Invoice, PlatformSettings, SandboxAttempt, SandboxEvent
-from .policy import audit
+from .models import Account, Invoice, SandboxAttempt, SandboxEvent
+from .policy import audit, maintenance_active
+
+
+def verifiable(invoice):
+    return (invoice.status == "open" and invoice.currency == "BDT" and invoice.business.active
+            and not Account.objects.get(business=invoice.business).cancelled
+            and not invoice.payment_set.filter(status="pending").exists())
 
 
 def eligible(invoice):
-    return (invoice.status == "open" and invoice.currency == "BDT" and invoice.business.active
-            and not Account.objects.get(business=invoice.business).cancelled
-            and not invoice.payment_set.filter(status="pending").exists()
-            and not PlatformSettings.objects.filter(pk=1, maintenance=True).exists())
+    return verifiable(invoice) and not maintenance_active()
 
 
 @transaction.atomic
@@ -82,8 +85,12 @@ def requeue(actor, pk):
 @transaction.atomic
 def claim():
     now = timezone.now()
-    attempt = (SandboxAttempt.objects.select_for_update(skip_locked=True)
-               .filter(due__lte=now, state__in=["waiting", "checking"]).order_by("due", "pk").first())
+    candidates = SandboxAttempt.objects.select_for_update(skip_locked=True).filter(
+        due__lte=now, state__in=["waiting", "checking"])
+    # Native verification may execute a payment. Retain its queue position and retry budget.
+    if maintenance_active():
+        candidates = candidates.exclude(provider="bkash")
+    attempt = candidates.order_by("due", "pk").first()
     if not attempt:
         return None
     attempt.state = "checking"
@@ -101,7 +108,7 @@ def reconcile_one():
     adapter = available(invoice.business_id).get(attempt.provider)
     reference = ""
     try:
-        if not adapter or not eligible(invoice) or attempt.tries > 5:
+        if not adapter or not verifiable(invoice) or attempt.tries > 5:
             state, reason = "review", "scope, configuration or lease"
         else:
             state, reference = adapter.verify(attempt)
@@ -115,7 +122,7 @@ def reconcile_one():
         current = SandboxAttempt.objects.select_for_update().get(pk=attempt.pk)
         if current.state != "checking" or current.due != attempt.due:
             return True
-        if not eligible(current.invoice):
+        if not verifiable(current.invoice):
             state, reason, reference = "review", "invoice or account unavailable", ""
         current.due = timezone.now() + timedelta(minutes=2 ** attempt.tries) if state == "waiting" else None
         current.state, current.reason, current.transaction_hash = state, reason, reference

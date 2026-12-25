@@ -34,6 +34,7 @@ def shop_menu(context):
         terms = context.get("terms") or getattr(ctx, "subscription", None) or policy(ctx.business)
         business = ctx.business.pk
         menu["ctx"] = ctx
+        paused = (context.get("branding") or {}).get("maintenance", False)
         if terms.permits("branch"):
             if "branches" in context:
                 menu["branches"] = context["branches"]
@@ -45,10 +46,12 @@ def shop_menu(context):
             pair = (business, ctx.branch.pk)
             trade = terms.permits("purchasing") and ctx.allows("trade.view")
             if terms.permits("pos") and ctx.allows("pos.sell"):
-                menu["pos"] = reverse("pos", args=pair)
-                add("cart", ("Sell", "বিক্রি"), ("Open the register and sell", "ক্যাশ খুলে বিক্রি করুন"), menu["pos"])
-                add("invoice", ("Sales list", "বিক্রির তালিকা"), ("Find invoices and check dues", "রসিদ খুঁজুন ও বাকি দেখুন"), menu["pos"] + "?sales=1")
-                if request.path == menu["pos"] and request.GET.get("sales") == "1":
+                pos_url = reverse("pos", args=pair)
+                if not paused:
+                    menu["pos"] = pos_url
+                    add("cart", ("Sell", "বিক্রি"), ("Open the register and sell", "ক্যাশ খুলে বিক্রি করুন"), menu["pos"])
+                add("invoice", ("Sales list", "বিক্রির তালিকা"), ("Find invoices and check dues", "রসিদ খুঁজুন ও বাকি দেখুন"), pos_url + "?sales=1")
+                if not paused and request.path == pos_url and request.GET.get("sales") == "1":
                     links[-2]["active"], links[-1]["active"] = False, True
             if trade:
                 stock = reverse("trade", args=pair)
@@ -70,17 +73,17 @@ def shop_menu(context):
                     menu["money"] = reverse("books", args=(*pair, "cash")) + "?money=1"
                     add("wallet", ("Money", "টাকার হিসাব"), ("See cash flow and expenses", "আয় ও খরচ দেখুন"), menu["money"])
                     links[-1]["active"] = request.path == menu["money"].split("?")[0] and request.GET.get("money") == "1"
-                    menu["money_write"] = terms.permits("accounting", "write") and not getattr(context.get("branding"), "maintenance", False)
+                    menu["money_write"] = terms.permits("accounting", "write") and not paused
                     if ctx.owner and all(terms.permits(name) for name in ("catalogue", "warehouse", "purchasing")):
                         menu["limits"] = reverse("stock-alerts", args=pair)
-                    if trade and ctx.allows("purchase.receive") and terms.permits("purchasing", "write"):
+                    if not paused and trade and ctx.allows("purchase.receive") and terms.permits("purchasing", "write"):
                         menu["receive"] = reverse("trade-post", args=(*pair, "receive"))
                     menu["advanced"] = reverse("books", args=(*pair, "trial"))
-                    if ctx.allows("books.post") and terms.permits("accounting", "write"):
+                    if not paused and ctx.allows("books.post") and terms.permits("accounting", "write"):
                         menu["expense"] = reverse("book-action", args=(*pair, "expense"))
         if terms.permits("catalogue") and ctx.allows("product.view"):
             add("tag", ("Products", "পণ্য"), ("Find products and sizes", "পণ্য ও সাইজ খুঁজুন"), reverse("catalogue", args=[business]))
-            if ctx.allows("product.edit") and terms.permits("catalogue", "write"):
+            if not paused and ctx.allows("product.edit") and terms.permits("catalogue", "write"):
                 menu["create"] = reverse("catalogue-new", args=[business, "create"])
         if ctx.owner and terms.permits("team"):
             add("shield", ("Team & roles", "কর্মী ও দায়িত্ব"), ("Review staff access", "কর্মীর অনুমতি দেখুন"), home + "#team")

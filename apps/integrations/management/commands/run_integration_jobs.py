@@ -1,5 +1,6 @@
 from django.core.management.base import BaseCommand
 from apps.integrations.services import queue_refresh, run_one
+from apps.subscriptions.policy import maintenance_active
 
 
 class Command(BaseCommand):
@@ -10,6 +11,9 @@ class Command(BaseCommand):
         parser.add_argument("--refresh", action="store_true", help="Queue eligible mapped WooCommerce products")
 
     def handle(self, *args, **options):
+        if maintenance_active():
+            self.stdout.write("Maintenance active. No jobs claimed.")
+            return
         count = 0
         if options["refresh"]:
             queue_refresh()

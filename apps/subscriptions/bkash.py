@@ -17,7 +17,7 @@ from . import billing, gateways
 from .gateways import Mismatch, Retry, digest
 from .models import BkashCheckout, SandboxAttempt
 from .policy import audit
-from .reconciliation import eligible
+from .reconciliation import eligible, verifiable
 
 HOST = "tokenized.sandbox.bka.sh"
 BASE = "/v2/tokenized-checkout/"
@@ -179,7 +179,7 @@ def receive(params):
         if item.outcome != params["status"]:
             raise PermissionDenied
         return
-    if attempt.state not in {"waiting", "checking"} or not eligible(attempt.invoice):
+    if attempt.state not in {"waiting", "checking"} or not verifiable(attempt.invoice):
         raise PermissionDenied
     item.outcome = params["status"]
     item.save(update_fields=["outcome"])

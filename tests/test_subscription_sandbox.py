@@ -15,7 +15,7 @@ from django.db import connections
 from django.utils import timezone
 
 from apps.subscriptions import billing, gateways, reconciliation
-from apps.subscriptions.models import Coverage, Payment, SandboxAttempt, SandboxEvent
+from apps.subscriptions.models import Coverage, Payment, PlatformSettings, SandboxAttempt, SandboxEvent
 from apps.tenants.services import open_business
 from tests.test_subscriptions import make_shop, select
 
@@ -54,7 +54,8 @@ def result(ref, **changes):
                    pg_txnid="TX-1", pay_status="Successful", status_code="2"), **changes}
 
 
-def test_signed_wakeup_and_no_activation(client, sandbox):
+@pytest.mark.parametrize("paused", [False, True])
+def test_signed_wakeup_and_no_activation(client, sandbox, paused):
     admin, user, shop, invoice, transport = sandbox
     assert b"Test aamarpay" in client.get(f"/billing/{shop.pk}/").content
     assert begin(client, sandbox).url.startswith("https://sandbox.aamarpay.com/")
@@ -62,6 +63,7 @@ def test_signed_wakeup_and_no_activation(client, sandbox):
     assert transport.call_count == 1
     item = SandboxAttempt.objects.get()
     assert transport.call_args.args[2]["tran_id"] == item.reference
+    assert PlatformSettings.objects.filter(pk=1).update(maintenance=paused) == 1
     assert relay(client, item.reference, key="invalid") == 403
     assert relay(client, item.reference, age=600) == 403
     assert relay(client, "f"*28) == 404

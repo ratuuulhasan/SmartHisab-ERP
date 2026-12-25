@@ -1,5 +1,7 @@
 # Open issues
 
+UI-33-02 · Maintenance gates new writes at authorization. Drain in-flight requests and stop cron separately before migration or recovery. Check upstream retry behavior for WooCommerce 503 responses. Hosted queues, provider acceptance and exhaustive route coverage remain unverified. See [operator instructions](UI_33_MAINTENANCE.md).
+
 UI-33 · See [UI-33 partial feature review](UI_33_PARTIALS.md) for 17 remaining original partials. Host recovery and provider acceptance remain unverified. No new migration. UI-32.5 Nagad protocol and provider access still pending separately.
 
 UI-32.5 · [F.3 remains partial](UI_32_GATEWAYS.md). No merchant profile, approved HTTPS callback environment or provider acceptance. bKash v2 transport and callback compatibility require provider testing. Native Nagad blocked on official merchant integration documentation. No live payment or automatic activation.

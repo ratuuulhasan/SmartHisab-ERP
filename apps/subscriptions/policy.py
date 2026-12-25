@@ -10,6 +10,14 @@ from apps.tenants.models import Branch, Business, Membership, Warehouse
 from .models import Account, Coverage, Event, MeterEvent, PlatformSettings
 
 
+class MaintenancePaused(PermissionDenied):
+    """A temporary write pause, distinct from lost membership or permission."""
+
+
+def maintenance_active():
+    return PlatformSettings.objects.filter(pk=1, maintenance=True).exists()
+
+
 @dataclass(frozen=True)
 class Policy:
     state: str
@@ -18,7 +26,7 @@ class Policy:
 
     @property
     def workspace_writable(self):
-        return self.permits(mode="write") and not PlatformSettings.objects.filter(pk=1, maintenance=True).exists()
+        return self.permits(mode="write") and not maintenance_active()
 
     def permits(self, feature=None, mode="read"):
         if not self.term or self.state in ("cancelled", "suspended", "pending"):
@@ -58,8 +66,8 @@ def term_policy(term, at):
 
 def require_access(business, feature=None, mode="read"):
     current = policy(business)
-    if mode == "write" and PlatformSettings.objects.filter(pk=1, maintenance=True).exists():
-        raise PermissionDenied("Platform maintenance is in progress.")
+    if mode == "write" and maintenance_active():
+        raise MaintenancePaused("Platform maintenance is in progress.")
     if not current.permits(feature, mode):
         raise PermissionDenied("Your subscription does not allow this action.")
     return current
@@ -91,7 +99,7 @@ def onboard(business, *, trial_edition=None, self_service=False):
     Account.objects.create(business=business)
     settings = PlatformSettings.objects.select_related("trial").filter(pk=1).first()
     if settings and settings.maintenance:
-        raise PermissionDenied("Platform maintenance is in progress.")
+        raise MaintenancePaused("Platform maintenance is in progress.")
     start = timezone.now()
     if self_service:
         from apps.signup.models import Offer

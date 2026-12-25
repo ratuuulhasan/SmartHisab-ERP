@@ -13,7 +13,7 @@ from apps.pos.models import Receipt
 from apps.pos.services import outstanding
 from apps.engagement.models import Delivery
 from apps.industry.models import Trace
-from apps.subscriptions.policy import require_access
+from apps.subscriptions.policy import MaintenancePaused, maintenance_active, require_access
 from apps.tenants.context import resolve
 from apps.trading.models import Balance, Contact
 from .adapters import Conflict, TemporaryFailure, PROVIDERS, project
@@ -154,7 +154,7 @@ def publish(ctx, connection, target):
 
 
 def queue_refresh():
-    if not settings.ENABLE_PROVIDER_SIMULATIONS:
+    if not settings.ENABLE_PROVIDER_SIMULATIONS or maintenance_active():
         return
     """A cron tick refreshes previously published products once per five-minute interval."""
     slot = int(timezone.now().timestamp()) // 300
@@ -255,7 +255,7 @@ def execute(job):
 
 
 def run_one():
-    if not settings.ENABLE_PROVIDER_SIMULATIONS:
+    if not settings.ENABLE_PROVIDER_SIMULATIONS or maintenance_active():
         return False
     now = timezone.now()
     with transaction.atomic():
@@ -274,12 +274,18 @@ def run_one():
             job.state, job.detail = "review", "Lease expired; reconcile before replay"
             job.save(update_fields=["state", "detail"])
             return True
+        previous_ready = job.ready
         job.attempts += 1
         job.state, job.lease, job.ready = "running", uuid4(), now + timedelta(minutes=10)
         job.save()
     state, detail = "done", ""
     try:
         execute(job)
+    except MaintenancePaused:
+        # Restore the same FIFO head when authorization paused before provider work.
+        Job.objects.filter(pk=job.pk, lease=job.lease, state="running").update(
+            state="pending", ready=previous_ready, lease=None, attempts=job.attempts - 1)
+        return False
     except TemporaryFailure:
         state = "pending" if job.attempts < 5 else "review"
         detail = "Temporary provider failure"

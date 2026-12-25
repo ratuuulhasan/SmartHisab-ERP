@@ -13,6 +13,7 @@ from django.utils import timezone
 from django.utils.crypto import salted_hmac
 from django.utils.module_loading import import_string
 
+from apps.subscriptions.policy import MaintenancePaused, maintenance_active
 from apps.tenants.models import Business
 from .models import ConsentEvent, Delivery, Profile
 from .services import consent, scope
@@ -87,6 +88,8 @@ def dispatch(job):
 
 
 def run_one():
+    if maintenance_active():
+        return None
     now = timezone.now()
     with transaction.atomic():
         job = Delivery.objects.select_for_update(skip_locked=True).filter(
@@ -96,12 +99,21 @@ def run_one():
         job.state,job.claimed = "sending",now
         job.attempts += 1
         job.save(update_fields=["state","claimed","attempts"])
+    dispatch_started = False
     try:
         with transaction.atomic():
             scope(job.actor,{"business":job.business_id,"branch":job.branch_id},job.business_id,job.branch_id,"schedule",write=True)
             job = Delivery.objects.select_related("profile__contact","template","business").get(pk=job.pk)
             eligible = job.profile.revision==job.revision and consent(job.profile,job.template.channel)
+        dispatch_started = eligible
         state = dispatch(job) if eligible else "suppressed"
+    except MaintenancePaused:
+        if not dispatch_started:
+            Delivery.objects.filter(pk=job.pk, state="sending", claimed=now).update(
+                state="pending", claimed=None, attempts=job.attempts - 1)
+            return None
+        # Never replay an ambiguous provider result.
+        state = "uncertain"
     except (PermissionDenied,Http404):
         state = "suppressed"
     except RetryLater:

@@ -36,6 +36,16 @@ def main():
                 f"CREATE ROLE phase_one LOGIN CREATEDB PASSWORD '{password}';", text=True)
             run("createdb", "-O", "phase_one", "phase_one")
             env.update(PGDATABASE="phase_one", PGUSER="phase_one", PGPASSWORD=password)
+            if "--maintenance" in sys.argv:
+                run(sys.executable, "manage.py", "check")
+                run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")
+                run(sys.executable, "-m", "pytest", "-q", "--tb=short",
+                    "tests/test_maintenance.py", "tests/test_platform_workflows.py", "tests/test_bkash.py",
+                    "tests/test_integrations.py", "tests/test_engagement.py",
+                    "tests/test_recurring.py", "tests/test_subscription_sandbox.py",
+                    "tests/test_subscription_portal.py::test_maintenance_and_expired_read_policy",
+                    "tests/test_signup.py", "tests/test_acquisition.py::test_demo_denies_signed_in_and_maintenance")
+                return
             if "--ui33" in sys.argv:
                 run(sys.executable, "manage.py", "check")
                 run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")

@@ -1,5 +1,7 @@
 # Decision record
 
+UI-33-02 · [Maintenance controls](UI_33_MAINTENANCE.md). Preserve existing support, billing and security permissions. Pause shop automation before claims and distinguish transient maintenance from permission loss. Retain verified evidence separately from execution. No live provider authorization or database freeze implied.
+
 UI-33 · Use the existing dashboard Gross margin money amount and branch reporting scope. Never infer it from purchase totals or format it as a percentage. Public catalogue prices follow the publication only. Keep the historical UI-31 feature classifications intact and track deltas in [UI-33 partial feature review](UI_33_PARTIALS.md).
 
 UI-32.5 · Owner requested local protocol tests only. Preserve sandbox isolation. Bind bKash v2 without agreement to one test business, invoice and payment ID. Require a current database lease for a one-time Execute and match the server query independently. Fail closed for mismatches or unknown configuration. No native Nagad endpoints inferred.
