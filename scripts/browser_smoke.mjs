@@ -713,6 +713,16 @@ try {
     console.log('PASS Chrome UI-27 bilingual return submission');
     const returnUrl = await evaluate('location.href');
     const books = pos.replace('/pos/', '/books/');
+    await command('Page.navigate',{url:books+'reports/tax/'},sessionId);
+    await waitFor("document.querySelector('.metrics')?.innerText.includes('Estimated payable')");
+    assert.ok(await evaluate("Array.from(document.querySelectorAll('section h2')).some(h => h.textContent==='VAT by recorded rate' && h.parentElement.innerText.includes('25%') && h.parentElement.innerText.includes('6.00'))"));
+    await inspectRetail('VAT report');
+    await evaluate("const lang=document.querySelector('#language');lang.value='bn';lang.form.requestSubmit()");
+    await waitFor("document.body?.innerText.includes('হার অনুযায়ী ভ্যাট')");
+    await inspectRetail('Bangla VAT report');
+    await evaluate("const lang=document.querySelector('#language');lang.value='en';lang.form.requestSubmit()");
+    await waitFor("document.documentElement.lang==='en' && document.body?.innerText.includes('VAT by recorded rate')");
+    console.log('PASS Chrome UI-32.2 VAT report and bilingual rate groups');
     await command('Page.navigate',{url:books+'actions/account/'},sessionId);
     await waitFor("Boolean(document.querySelector('#id_code'))");
     await evaluate("const f=document.querySelector('#id_code').form; f.elements.code.value='5490'; f.elements.name.value='Shop supplies'; f.elements.kind.value='expense'; f.requestSubmit()");

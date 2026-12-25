@@ -1,5 +1,7 @@
 # UI acceptance checks
 
+UI-32-02 · Checked original rates after price settings changed, mixed sales and purchase rates, partial refunds, cross-period reversal, missing rates, branch scope, warehouse and tenant denial, API order, CSV, XLSX, PDF, print and bilingual responsive tables. See [results](UI_32_PURCHASES.md).
+
 UI-32 · Test line discount modes together on separate items, cumulative VAT rounding, untaxed freight, replay conflicts, posting rollback, warehouse denial, cutoff and expired coverage, partial returns and reversal. See [commands and local results](UI_32_PURCHASES.md).
 
 [UI-31 feature verification](UI_31_VERIFICATION.md) · Initial PostgreSQL run across 49 test files including Phase 22 acceptance: 333 passed and 2 failed in 615.28s. After fixes, all 48 targeted tests passed in 75.35s and again in 77.68s after preserving pagination. No second full run. Django checks, schema drift, fresh migration and pending migration checks passed. Source tags and named test references are not evidence of individual clicks.

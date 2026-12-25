@@ -9,7 +9,7 @@
   <div>
     <small>{% if language == 'bn' %}রিপোর্ট{% else %}Reports{% endif %} / {{ ctx.business.name }}{% if filters.branch_label %} · {{ filters.branch_label }}{% endif %}</small>
     <h1>{{ title|everyday }}</h1>
-    {% if title|everyday != title|ui %}<small>{{ title|ui }}</small>{% endif %}
+    {% if kind != "tax" and title|everyday != title|ui %}<small>{{ title|ui }}</small>{% endif %}
   </div>
   {% if can_export and tables %}
   <details class="export"><summary>{{ "Export"|ui }}</summary><nav>
@@ -20,7 +20,7 @@
 {% include "accounting/report_help.html" %}
 <nav class="report-menu" aria-label="{% if language == 'bn' %}দৈনন্দিন রিপোর্ট{% else %}Everyday reports{% endif %}">
   {% for key,label in links.daily %}
-    <a {% if key == kind %}aria-current="page"{% endif %} href="{% url 'books' ctx.business.pk ctx.branch.pk key %}?{{ links.query }}">{% if key == "dashboard" %}{% if language == 'bn' %}বিক্রি ও কেনাকাটা{% else %}Sales & purchases{% endif %}{% elif key == "inventory" %}{% if language == 'bn' %}মজুত ও মূল্য{% else %}Stock & value{% endif %}{% elif key == "tax" %}{% if language == 'bn' %}বিক্রির ভ্যাট{% else %}Sales VAT{% endif %}{% else %}{{ label|everyday }}{% endif %}</a>
+    <a {% if key == kind %}aria-current="page"{% endif %} href="{% url 'books' ctx.business.pk ctx.branch.pk key %}?{{ links.query }}">{% if key == "dashboard" %}{% if language == 'bn' %}বিক্রি ও কেনাকাটা{% else %}Sales & purchases{% endif %}{% elif key == "inventory" %}{% if language == 'bn' %}মজুত ও মূল্য{% else %}Stock & value{% endif %}{% elif key == "tax" %}{% if language == 'bn' %}বিক্রি ও ক্রয়ের ভ্যাট{% else %}Sales & purchase VAT{% endif %}{% else %}{{ label|everyday }}{% endif %}</a>
   {% endfor %}
 </nav>
 <div class="card" id="report-filters">
@@ -37,15 +37,16 @@
 </div>
 {% if tables %}
 <p class="report-period">{{ filters.branch_label }} · {{ filters.cleaned_data.start|date:"Y-m-d" }} — {{ filters.cleaned_data.end|date:"Y-m-d" }} · {{ "BDT"|ui }}</p>
+{% if kind == 'tax' %}<p>{% if language == 'bn' %}নির্বাচিত সময়ের ভ্যাট। আগের জেরসহ হিসাব নিচে দেখুন। এটি কর রিটার্ন নয়।{% else %}VAT for the selected dates. See the totals including opening balances below. This estimate is not a tax return.{% endif %}</p>{% endif %}
 {% if highlights_list %}<dl class="metrics">{% for label,value in highlights_list %}<div><dt>{{ label|report_heading }}</dt><dd>৳ {{ value|taka }}</dd></div>{% endfor %}</dl>{% endif %}
 {% endif %}
-{% for table in tables %}<section{% if kind == "dashboard" and not forloop.first %} id="daily"{% endif %}><h2>{{ table.title|ui }}</h2>
+{% for table in tables %}{% if kind != "tax" or not forloop.first %}<section{% if kind == "dashboard" and not forloop.first %} id="daily"{% endif %}><h2>{{ table.title|ui }}</h2>
 {% if kind == "dashboard" and forloop.first %}<p class="report-note">{% if language == 'bn' %}বিক্রির অঙ্কে ভ্যাট নেই। কেনার অঙ্কে পরিবহন খরচ আছে। দুই হিসাব থেকেই ফেরত বাদ গেছে।{% else %}Sales exclude VAT. Purchases include freight. Both reflect returns.{% endif %}</p>
 <dl class="metrics">{% for label,value in table.rows %}<div><dt>{{ label|report_heading }}</dt><dd>৳ {{ value|taka }}</dd><small>{% if forloop.counter > 5 %}{% if language == 'bn' %}শেষ দিন পর্যন্ত{% else %}At end date{% endif %}{% else %}{% if language == 'bn' %}নির্বাচিত সময়ে{% else %}Selected period{% endif %}{% endif %}</small></div>{% endfor %}</dl>
 {% else %}{% if kind == "dashboard" and series %}<div class="chart"><canvas id="activity" aria-hidden="true" data-sales="{{ 'Net sales'|ui }}" data-purchases="{{ 'Net purchases'|ui }}"></canvas></div>{{ series|json_script:"daily-series" }}<script defer src="{% static 'vendor/chartjs/chart.umd.min.js' %}"></script><script defer src="{% static 'activity.js' %}"></script>{% endif %}
 <div class="scroll-table" tabindex="0" role="region" aria-label="{{ table.title|ui }}"><table data-tools><thead><tr>{% for h in table.headings %}<th scope="col">{{ h|report_heading }}</th>{% endfor %}</tr></thead><tbody>
-{% for row in table.page %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% empty %}<tr><td colspan="{{ table.headings|length }}">{% if language == 'bn' %}এই সময়ে কোনো তথ্য পাওয়া যায়নি। শাখা ও তারিখ দেখে নিন।{% else %}No matching records. Check the branch and dates.{% endif %} <a href="#report-filters">{% if language == 'bn' %}সময় বা শাখা বদলান{% else %}Change filters{% endif %}</a></td></tr>{% endfor %}</tbody></table></div>
-{% if table.page.paginator.num_pages > 1 %}<nav>{% if table.previous %}<a href="?{{ table.previous }}">{{ "Previous"|ui }}</a>{% endif %}{{ "Page"|ui }} {{ table.page.number }} / {{ table.page.paginator.num_pages }}{% if table.next %}<a href="?{{ table.next }}">{{ "Next"|ui }}</a>{% endif %}</nav>{% endif %}{% endif %}</section>{% endfor %}
+{% for row in table.page %}<tr>{% for cell in row %}<td>{% if table.title == "VAT by recorded rate" and forloop.first %}{{ cell|ui }}{% else %}{{ cell }}{% endif %}</td>{% endfor %}</tr>{% empty %}<tr><td colspan="{{ table.headings|length }}">{% if language == 'bn' %}এই সময়ে কোনো তথ্য পাওয়া যায়নি। শাখা ও তারিখ দেখে নিন।{% else %}No matching records. Check the branch and dates.{% endif %} <a href="#report-filters">{% if language == 'bn' %}সময় বা শাখা বদলান{% else %}Change filters{% endif %}</a></td></tr>{% endfor %}</tbody></table></div>
+{% if table.page.paginator.num_pages > 1 %}<nav>{% if table.previous %}<a href="?{{ table.previous }}">{{ "Previous"|ui }}</a>{% endif %}{{ "Page"|ui }} {{ table.page.number }} / {{ table.page.paginator.num_pages }}{% if table.next %}<a href="?{{ table.next }}">{{ "Next"|ui }}</a>{% endif %}</nav>{% endif %}{% endif %}</section>{% endif %}{% endfor %}
 <nav>{% if menu.money %}<a href="{{ menu.money }}">{% if language == 'bn' %}টাকার হিসাব{% else %}Money{% endif %}</a>{% endif %}{% if actions and menu.money_write %}<a href="#money-actions">{% if language == 'bn' %}টাকার হিসাব লিখুন{% else %}Money tasks{% endif %}</a>{% endif %}</nav>
 {% if actions and menu.money_write %}<section id="money-actions"><h2>{% if language == 'bn' %}প্রতিদিনের টাকার হিসাব{% else %}Everyday money tasks{% endif %}</h2><nav class="cards">{% for key,label in actions.items %}{% if key == "expense" or key == "income" or key == "transfer" or key == "book_collect" or key == "book_pay" or key == "reconcile" %}<a  href="{% url 'book-action' ctx.business.pk ctx.branch.pk key %}">{{ label|everyday }}</a>{% endif %}{% endfor %}</nav></section>{% endif %}
 {% if menu.advanced %}<details class="card" id="advanced"><summary>{% if language == 'bn' %}হিসাবরক্ষকের কাজ{% else %}Advanced accounting{% endif %}</summary>

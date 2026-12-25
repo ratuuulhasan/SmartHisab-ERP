@@ -129,24 +129,24 @@ templates/accounting/books.html,29,a,"<a href=""#daily"">"
 templates/accounting/books.html,30,a,"<a href=""#advanced"">"
 templates/accounting/books.html,32,form,"<form method=""get"" class=""filters"">"
 templates/accounting/books.html,34,button,<button>
-templates/accounting/books.html,47,a,"<a href=""#report-filters"">"
-templates/accounting/books.html,48,a,"<a href=""?{{ table.next }}"">"
-templates/accounting/books.html,48,a,"<a href=""?{{ table.previous }}"">"
-templates/accounting/books.html,48,nav,<nav>
-templates/accounting/books.html,49,a,"<a href=""#money-actions"">"
-templates/accounting/books.html,49,a,"<a href=""{{ menu.money }}"">"
+templates/accounting/books.html,48,a,"<a href=""#report-filters"">"
+templates/accounting/books.html,49,a,"<a href=""?{{ table.next }}"">"
+templates/accounting/books.html,49,a,"<a href=""?{{ table.previous }}"">"
 templates/accounting/books.html,49,nav,<nav>
-templates/accounting/books.html,50,a,"<a href=""{% url 'book-action' ctx.business.pk ctx.branch.pk key %}"">"
-templates/accounting/books.html,50,nav,"<nav class=""cards"">"
-templates/accounting/books.html,50,url,{% url 'book-action' ctx.business.pk ctx.branch.pk key %}
-templates/accounting/books.html,51,details,"<details class=""card"" id=""advanced"">"
-templates/accounting/books.html,51,summary,<summary>
-templates/accounting/books.html,52,a,"<a {% if key == kind %}aria-current=""page""{% endif %} href=""{% url 'books' ctx.business.pk ctx.branch.pk key %}?{{ links.query }}"">"
-templates/accounting/books.html,52,nav,"<nav class=""cards"">"
-templates/accounting/books.html,52,url,{% url 'books' ctx.business.pk ctx.branch.pk key %}
-templates/accounting/books.html,53,a,"<a href=""{% url 'book-action' ctx.business.pk ctx.branch.pk key %}"">"
+templates/accounting/books.html,50,a,"<a href=""#money-actions"">"
+templates/accounting/books.html,50,a,"<a href=""{{ menu.money }}"">"
+templates/accounting/books.html,50,nav,<nav>
+templates/accounting/books.html,51,a,"<a href=""{% url 'book-action' ctx.business.pk ctx.branch.pk key %}"">"
+templates/accounting/books.html,51,nav,"<nav class=""cards"">"
+templates/accounting/books.html,51,url,{% url 'book-action' ctx.business.pk ctx.branch.pk key %}
+templates/accounting/books.html,52,details,"<details class=""card"" id=""advanced"">"
+templates/accounting/books.html,52,summary,<summary>
+templates/accounting/books.html,53,a,"<a {% if key == kind %}aria-current=""page""{% endif %} href=""{% url 'books' ctx.business.pk ctx.branch.pk key %}?{{ links.query }}"">"
 templates/accounting/books.html,53,nav,"<nav class=""cards"">"
-templates/accounting/books.html,53,url,{% url 'book-action' ctx.business.pk ctx.branch.pk key %}
+templates/accounting/books.html,53,url,{% url 'books' ctx.business.pk ctx.branch.pk key %}
+templates/accounting/books.html,54,a,"<a href=""{% url 'book-action' ctx.business.pk ctx.branch.pk key %}"">"
+templates/accounting/books.html,54,nav,"<nav class=""cards"">"
+templates/accounting/books.html,54,url,{% url 'book-action' ctx.business.pk ctx.branch.pk key %}
 templates/accounting/explain.html,1,details,"<details class=""explain"">"
 templates/accounting/explain.html,1,summary,<summary>
 templates/accounting/form.html,3,a,"<a href=""{% url 'books' ctx.business.pk ctx.branch.pk 'trial' %}"">"

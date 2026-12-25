@@ -1,5 +1,9 @@
 # Changelog
 
+## UI-32.2 · 2026-12-25
+
+Sales and purchase VAT report with period estimates, opening balances, original rates, returns and receipt reversals. Preserves the original three API tables. No new migration.
+
 ## UI-32 · 2026-12-24
 
 Added receipt line discounts, recoverable input VAT on net merchandise, adjusted stock cost, return allocation and separate VAT report activity. Requires trading.0008_purchase_terms before serving requests.

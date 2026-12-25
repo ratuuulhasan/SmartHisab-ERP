@@ -1,6 +1,8 @@
 # Open issues
 
-UI-32 · Tax grouping by rate and statutory treatment remain unverified. Resolve custom 1350 or Input VAT conflicts before upgrading. Do not mix worker versions when returning adjusted receipts. UI-29 and independent review remain open.
+UI-32-02 · Historical amounts without a matching stored rate can appear as Unallocated. Review original bills and the journals before interpreting differences. Report estimates do not establish legal eligibility, filing amounts or tax payment status. No statutory review, live deployment or pilot approval.
+
+UI-32 · Tax grouping by rate verified locally in UI-32-02. Statutory treatment remains unverified. Resolve custom 1350 or Input VAT conflicts before upgrading. Do not mix worker versions when returning adjusted receipts. UI-29 and independent review remain open.
 
 [UI-31 feature verification](UI_31_VERIFICATION.md) · F14 remains partial. Dynamic links, conditional control combinations, external integrations and real devices need separate evidence. P22-08-R1A independent export and access review is pending. UI-29 physical cashier testing also remains open. No pilot or release approval.
 

@@ -27,7 +27,7 @@ Allowed states are pending, in-progress, blocked and completed. Set blocked only
 |UI-25|completed|Local cashier workflow, option picker, guarded partial payment, common logo, one-click language and shared theme. Physical acceptance separate under UI-09A.|
 |UI-26|completed|Private product photos and warehouse stock views verified locally. 31 PostgreSQL tests and 50 Chrome checkpoints passed. Physical devices remain under UI-09A.|
 |UI-32-01|completed|17.3 receipt terms, returns and VAT activity. 77 PostgreSQL tests and 58 Chrome checks passed. [Details](UI_32_PURCHASES.md).|
-|UI-32-02|pending|29.3 rate groups, define historical and reversal treatment before implementation.|
+|UI-32-02|completed|29.3 VAT by recorded rate and period, returns, reversals, unmatched amounts, bilingual UI and exports. [Local checks](UI_32_PURCHASES.md).|
 |UI-31|completed|Local evidence reconciliation. See [UI-31 feature verification](UI_31_VERIFICATION.md). F14 and UI-29 remain open.|
 |UI-30|completed|Local quality review and targeted fixes. See [scope and remaining gaps](UI_30_QUALITY_REVIEW.md). Physical acceptance stays under UI-29.|
 |UI-29|in-progress|Chrome touch and keyboard checks passed. Physical phone, soft keyboard, scanner and consenting cashier observations pending. Follow [cashier test](UI_29_CASHIER_TEST.md) in an isolated test shop. No device acceptance or release approval.|

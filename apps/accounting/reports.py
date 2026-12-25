@@ -12,7 +12,7 @@ from .operations_reports import TITLES, operational_tables
 
 ZERO = Decimal("0.00")
 REPORTS = {**TITLES, "dashboard":"Business dashboard","inventory":"Stock by item","trial":"Trial balance","profit":"Profit and loss","balance":"Balance sheet","cash":"Cash flow",
-           "ledger":"General ledger","parties":"Customer and supplier subledgers","tax":"Output tax",
+           "ledger":"General ledger","parties":"Customer and supplier subledgers","tax":"Sales and purchase VAT",
            "bank":"Bank reconciliation","chart":"Chart of accounts","stock":"Inventory reconciliation"}
 
 
@@ -198,8 +198,10 @@ def report(ctx,kind,start,end,*,all_branches=False,account="",contact=None,lazy_
     ledger = {"title":account or "All postings","headings":["Date","Document","Operation","Reason","Contact","Debit","Credit","BDT","Balance (Dr − Cr)"],
               "rows":rows if lazy_rows else list(rows)}
     if kind=="tax":
+        from .vat import vat_tables
+        breakdown = vat_tables(ctx.business, docs.filter(date__gte=start), current, balances, table)
         return [table("Output tax payable",["Opening","Debits","Credits","Closing"],
-                      [(-net(opening[account]),*current[account],-balances.get(account,ZERO))]),ledger,
+                      [(-net(opening[account]),*current[account],-balances.get(account,ZERO))]),ledger, *breakdown,
                 table("Recoverable input VAT",["Opening","Debits","Credits","Closing"],
                       [(net(opening["Input VAT"]),*current["Input VAT"],balances.get("Input VAT",ZERO))])]
     return [ledger]

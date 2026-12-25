@@ -182,6 +182,10 @@ def books(request,business,branch,kind,ctx):
             if available:
                 query[key] = page.number + (1 if direction=="next" else -1)
                 t[direction] = query.urlencode()
+    if kind == "tax" and tables:
+        # Keep existing pagination keys while presenting rates before the long sales ledger.
+        output, ledger, period, closing, rates, purchases = tables
+        tables = [period, closing, rates, output, purchases, ledger]
     reports = REPORTS
     if not ctx.full_branch():
         actions = {}
@@ -230,6 +234,9 @@ def api_report(request,business,branch,kind,ctx):
     form,tables = results(ctx,kind,request.query_params,lazy_rows=True,interactive=False)
     if form.errors:
         return error_response("invalid_input","Invalid report filters.",400,form.errors)
+    if kind == "tax":
+        # Preserve the original three v1 tables, append the new summaries and rate breakdown.
+        tables = [*tables[:2], tables[-1], *tables[2:-1]]
     payload = {"currency": "BDT", "tables": []}
     if kind == "ledger" or (kind == "inventory" and "page" in request.query_params):
         value = request.query_params.get("page", "1")

@@ -64,7 +64,10 @@ def highlights(kind, tables):
         return [rows[0], rows[-1]]
     if kind == "trial":
         return list(zip(tables[0]["headings"][-2:], rows[-1][-2:]))
-    if kind in ("bank", "tax", "stock"):
+    if kind == "tax":
+        summary = tables[0]
+        return list(zip(summary["headings"], summary["rows"][0]))
+    if kind in ("bank", "stock"):
         table = tables[-1] if kind == "stock" else tables[0]
         return list(zip(table["headings"], table["rows"][0]))
     return []

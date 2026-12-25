@@ -1,6 +1,6 @@
 # UI capability register
 
-UI-32 delta · 17.3 Existing and working locally for purchase receipt discount and VAT. 29.3 Partially implemented, input activity without tax groups. [Evidence](UI_32_PURCHASES.md).
+UI-32 delta · 17.3 Existing and working locally for purchase receipt discount and VAT. 29.3 Existing and working locally for VAT grouped by recorded rate, returns, reversals and control totals. Statutory returns are outside this scope. [Evidence](UI_32_PURCHASES.md).
 
 [UI-31 feature verification](UI_31_VERIFICATION.md) · 150 checks across 40 modules and 10 site/portal areas. 113 verified locally, 20 partial, 5 missing, 8 unverified, 4 excluded by scope. Local preview http://127.0.0.1:8013/. Use the [per-check CSV](UI_31_FEATURES.csv) for current scope. Prior labels are historical.
 

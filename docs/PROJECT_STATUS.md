@@ -1,6 +1,8 @@
-# Project status · 2026-12-24
+# Project status · 2026-12-25
 
-UI-32-01 · 17.3 verified locally. 29.3 partial. 77 PostgreSQL tests, 58 Chrome checkpoints and inventory check passed. trading.0008_purchase_terms applied only on isolated databases. [Implementation and evidence](UI_32_PURCHASES.md). Next UI-32-02 rate groups. Pilot HOLD and commercial release NOT READY.
+UI-32-02 · 2026-12-25. 29.3 completed locally for recorded VAT rates. PostgreSQL 13 focused tests passed in 116.61s and 41 related accounting/report tests passed in 195.81s (42 deselected). Chrome standalone 59 checkpoints passed including English and Bangla at 320, 390, 768 and 1366 px. Django check, migration drift and UI inventory clean. No schema changes. No statutory, pilot or release approval. [Report guide](UI_32_PURCHASES.md).
+
+UI-32-01 · 17.3 verified locally. 29.3 extended in UI-32-02. 77 PostgreSQL tests, 58 Chrome checkpoints and inventory check passed. trading.0008_purchase_terms applied only on isolated databases. [Implementation and evidence](UI_32_PURCHASES.md). Pilot HOLD and commercial release NOT READY.
 
 [UI-31 feature verification](UI_31_VERIFICATION.md) · 150 checks across 40 modules and 10 site/portal areas. 113 verified locally, 20 partial, 5 missing, 8 unverified, 4 excluded by scope. Local preview http://127.0.0.1:8013/. Initial PostgreSQL run across 49 test files including Phase 22 acceptance: 333 passed and 2 failed in 615.28s. After fixes, all 48 targeted tests passed in 75.35s and again in 77.68s after preserving pagination. No second full run. Django checks, schema drift, fresh migration and pending migration checks passed. P22-08-R1A independent export and access review is pending. UI-29 physical cashier testing also remains open. No pilot or release approval.
 

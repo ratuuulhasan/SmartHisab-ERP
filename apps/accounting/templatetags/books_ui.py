@@ -4,6 +4,14 @@ from django.utils.translation import get_language
 register = template.Library()
 # Translate interface labels only. Product names, account names and customer data remain verbatim.
 BN = {
+    "Sales and purchase VAT": "বিক্রি ও ক্রয়ের ভ্যাট",
+    "Selected period": "নির্বাচিত সময়ের হিসাব", "Including opening balances": "আগের জেরসহ মোট হিসাব",
+    "VAT by recorded rate": "হার অনুযায়ী ভ্যাট", "Rate": "হার",
+    "Sales tax": "বিক্রির ভ্যাট", "Sales returns": "বিক্রি ফেরতের ভ্যাট",
+    "Purchase VAT": "ক্রয়ের ভ্যাট", "Purchase returns and reversals": "ক্রয় ফেরত ও বাতিলের ভ্যাট",
+    "Net sales tax": "ফেরত বাদে বিক্রির ভ্যাট", "Net input VAT": "ফেরত বাদে ক্রয়ের ভ্যাট",
+    "Estimated payable": "আনুমানিক প্রদেয়", "Excess input VAT": "অতিরিক্ত সমন্বয়যোগ্য ভ্যাট",
+    "Unallocated": "হার মেলেনি",
     "Input VAT": "ক্রয়ের ভ্যাট", "Recoverable input VAT": "ক্রয়ের সমন্বয়যোগ্য ভ্যাট",
     "Category":"বিভাগ",
     "Activation":"চালু করুন", "Renewal":"নবায়ন", "Upgrade":"সুবিধা বাড়ান",
