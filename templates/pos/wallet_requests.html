@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{% if language == 'bn' %}ওয়ালেট পেমেন্ট{% else %}Wallet payments{% endif %}{% endblock %}
+{% block content %}
+<a href="{% url 'pos' ctx.business.pk ctx.branch.pk %}">← POS · {{ ctx.branch.name }}</a>
+<h1>{% if language == 'bn' %}ওয়ালেট পেমেন্ট{% else %}Wallet payments{% endif %}</h1>
+<p>{% if language == 'bn' %}মালিক ওয়ালেটে টাকা মিলিয়ে নিশ্চিত করলে হিসাবভুক্ত হবে। তার আগে পণ্য দেবেন না।{% else %}Wait for the owner to check the wallet and approve before handing over goods. Approval posts the transaction.{% endif %}</p>
+<nav class="buy-tools"><a href="{{ request.path }}">{% if language == 'bn' %}অপেক্ষায়{% else %}Pending{% endif %}</a>
+<a href="?history=1">{% if language == 'bn' %}আগের সিদ্ধান্ত ও রসিদ{% else %}Decisions and receipts{% endif %}</a></nav>
+{% if error %}<p role="alert">{% if language == 'bn' %}হিসাবভুক্ত হয়নি। দাম, মজুত, শিফট ও পেমেন্টের তথ্য মিলিয়ে দেখুন।{% else %}Could not post. Check the current price, stock, shift and payment details.{% endif %}</p>{% endif %}
+{% for row in page %}
+<article class="card">
+<h2>#{{ row.pk }} · {{ row.get_provider_display }} · ৳ {{ row.payload.wallet_amount }}</h2>
+<p>{{ row.created }} · {{ row.shift.cashier }} · {{ row.shift.register.name }} · {% if row.operation == 'sale' %}{% if language == 'bn' %}বিক্রি{% else %}Sale{% endif %} ৳ {{ row.payload.expected }}{% else %}{% if language == 'bn' %}বাকি আদায়{% else %}Collection{% endif %} #{{ row.payload.invoice }}{% endif %}</p>
+<p>{% if language == 'bn' %}ট্রানজ্যাকশন আইডি{% else %}Transaction ID{% endif %} <b>{{ row.reference }}</b> · {% if language == 'bn' %}চার্জ{% else %}Fee{% endif %} ৳ {{ row.payload.wallet_fee }}</p>
+<p>{% if language == 'bn' %}নগদ{% else %}Cash{% endif %} ৳ {{ row.payload.cash }} · {% if language == 'bn' %}ব্যাংক{% else %}Bank{% endif %} ৳ {{ row.payload.bank }}</p>
+{% if row.status == "approved" %}
+<b>{% if language == 'bn' %}অনুমোদিত{% else %}Approved{% endif %}</b>
+{% if can_print %}<a href="{% url 'pos-receipt' ctx.business.pk ctx.branch.pk row.document_id '80mm' %}">{{ row.document.receipt.number }}</a>{% endif %}
+{% elif row.status == "rejected" %}<b>{% if language == 'bn' %}বাতিল{% else %}Rejected{% endif %}</b>
+{% elif can_review %}
+<form method="post">{% csrf_token %}<input type="hidden" name="payment" value="{{ row.pk }}">
+<label><input type="checkbox" name="verified" required> {% if language == 'bn' %}ওয়ালেটে আইডি, টাকা ও চার্জ মিলিয়েছি{% else %}I checked the reference, amount and fee in the wallet{% endif %}</label>
+<button name="decision" value="approve">{% if language == 'bn' %}নিশ্চিত করে হিসাবভুক্ত করুন{% else %}Approve and post{% endif %}</button>
+<button formnovalidate name="decision" value="reject" class="secondary">{% if language == 'bn' %}বাতিল করুন{% else %}Reject{% endif %}</button></form>
+{% else %}<p>{% if language == 'bn' %}মালিকের অনুমোদনের অপেক্ষায়{% else %}Awaiting owner approval{% endif %}</p>{% endif %}
+</article>
+{% empty %}<p class="card">{% if language == 'bn' %}এই তালিকায় কোনো পেমেন্ট নেই।{% else %}There are no payments in this list.{% endif %}</p>{% endfor %}
+{% if page.has_previous %}<a class="btn" href="{% querystring page=page.previous_page_number %}">{% if language == 'bn' %}আগের পাতা{% else %}Previous{% endif %}</a>{% endif %}
+{% if page.has_next %}<a class="btn" href="{% querystring page=page.next_page_number %}">{% if language == 'bn' %}পরের পাতা{% else %}Next{% endif %}</a>{% endif %}
+{% endblock %}

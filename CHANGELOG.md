@@ -1,5 +1,7 @@
 # Changelog
 
+UI-33-05 · Added owner-reviewed shop wallet payments and collections, charge accounting, original-wallet refunds, transfer references, decision history, bilingual POS controls and branch reconciliation. New PostgreSQL migrations accounting.0006 and pos.0005. No live payment integration.
+
 UI-33.4 · Added request and queue correlation, committed audit references, redacted health warnings and clear counts. Added local checks for rollback, worker results, production stderr and health retention windows.
 
 UI-33.3 · Added a synthetic PostgreSQL and private media recovery exercise with whole-fixture digests, payment evidence restrictions, inventory and accounting checks, checkout replay and timing. No production data or schema changes.

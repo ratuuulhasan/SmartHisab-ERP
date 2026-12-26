@@ -41,7 +41,14 @@ class Cart(serializers.Serializer):
         return sorted(rows, key=lambda row: row["variant"])
 
 
-class Checkout(Cart):
+class WalletInput(serializers.Serializer):
+    wallet = serializers.ChoiceField(choices=("bkash", "nagad"), required=False)
+    wallet_amount = currency(required=False)
+    wallet_fee = currency(required=False)
+    wallet_reference = serializers.RegexField(r"^[A-Za-z0-9_-]{4,64}$", required=False)
+
+
+class Checkout(Cart, WalletInput):
     credit = currency(required=False)
     key = serializers.UUIDField()
     shift = serializers.IntegerField(min_value=1)
@@ -57,7 +64,7 @@ class Checkout(Cart):
         return data
 
 
-class Collection(serializers.Serializer):
+class Collection(WalletInput):
     key = serializers.UUIDField()
     shift = serializers.IntegerField(min_value=1)
     invoice = serializers.IntegerField(min_value=1)

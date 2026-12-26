@@ -1,5 +1,7 @@
 # Relational design
 
+UI-33-05 · accounting.0006 adds WalletEntry, scoped immutable document evidence and deferred posting checks. pos.0005 adds WalletRequest with fixed terms, scoped shift and document, decision history and a deferred owner check for incoming entries. Verify custom control names and codes before upgrade. See [migration notes](UI_33_WALLETS.md).
+
 UI-32.5 · subscriptions.0012_bkash_checkout adds BkashCheckout, protected one-to-one with SandboxAttempt. Scope is inherited via attempt → invoice → business. Stores a unique provider payment ID, signature digest, return outcome, irreversible execution claim in the service, transaction digest and creation time. No customer wallet, PIN, OTP, access token or merchant secret is stored.
 
 UI-32.4 · subscriptions.0011_platform_health adds HealthSample with unique kind and slot, started and seen timestamps and numeric count. Only fixed labels are written. A ring of 168 UTC hour slots per error or queue type bounds growth. Each latest checkpoint uses its own slot. Older unused slots remain until overwritten, and are excluded outside the time window.

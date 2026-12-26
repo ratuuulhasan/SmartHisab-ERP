@@ -62,6 +62,8 @@ def operate(user,session,business,branch,op,raw):
         row = Shift.objects.create(business=ctx.business,cashier=user,register=register,opening=data["opening"])
     elif op == "close":
         row = get_object_or_404(own_shifts(ctx,user).select_for_update(),pk=data["shift"],closed=None)
+        if row.walletrequest_set.filter(status="pending").exists():
+            raise ValidationError("Ask the owner to review pending wallet payments before closing.")
         row.expected = shift_cash(row)
         row.counted = data["counted"]
         row.closed = timezone.now()

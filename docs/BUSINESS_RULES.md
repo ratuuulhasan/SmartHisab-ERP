@@ -1,5 +1,7 @@
 # Posting and commercial rules
 
+UI-33-05 · Shop wallet receipts wait for explicit owner approval. Hold the entire split tender until posting. Net wallet plus actual expense equals gross tender. Return only to the original wallet up to the remaining gross amount and available funds. No provider fee reversal assumed. See [wallet procedures](UI_33_WALLETS.md).
+
 UI-32.3 · A monthly schedule creates drafts only. The owner confirms a paid amount, date between due date and today and Cash or Bank. The normal expense command debits the selected active expense category and credits the confirmed payment account atomically. Reversal leaves the original decision intact. Skip closes one draft. Stop prevents future drafts. See [monthly bills](UI_32_RECURRING.md).
 
 UI-32-02 · Use the original recorded VAT and rate. For each period, sales credits less sales debits give net output tax. Purchase debits less purchase credits give net input VAT. The positive difference of output minus input is estimated payable, the opposite is an indicative credit. Show closing balances separately. Group the frozen taxes on transaction dates, including returns and receipt reversals on their own dates. Never infer rates for legacy rows. No adjustment, filing or settlement is posted.

@@ -1,6 +1,7 @@
 import os
 from pathlib import Path
 
+SHOP_WALLETS_ENABLED = os.environ.get("SHOP_WALLETS_ENABLED") == "1"
 MFA_MASTER_KEY = os.environ.get('MFA_MASTER_KEY', '')
 BASE_DIR = Path(__file__).resolve().parents[2]
 SUBSCRIPTION_SANDBOX_BUSINESS = os.getenv("SUBSCRIPTION_SANDBOX_BUSINESS", "")

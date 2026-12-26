@@ -1,6 +1,7 @@
 from uuid import uuid4
 from decimal import Decimal, localcontext
 
+from django.conf import settings
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.core.paginator import Paginator
@@ -87,7 +88,7 @@ def create(request,business,branch,kind):
         "locations":locations,"token":token,
         "destinations":ctx.locations(across=True).select_related("branch"),
         "sources":Document.objects.filter(business=ctx.business,branch=ctx.branch,warehouse__in=ctx.locations(),operation="receive" if kind=="purchase_return" else "sale").exclude(followups__operation="reverse").order_by("-pk"),
-        "variants":variants,"is_return":kind in RETURNS,"is_sale":kind in {"sale_return","exchange"}})
+        "variants":variants,"is_return":kind in RETURNS,"shop_wallets":settings.SHOP_WALLETS_ENABLED,"is_sale":kind in {"sale_return","exchange"}})
 
 
 def detail_page(request,ctx,row,error=None):
@@ -132,6 +133,8 @@ def detail(request,business,branch,pk):
 @require_POST
 def transition(request,business,branch,pk,name):
     data = {"key":request.POST.get("key")}
+    if name == "post" and request.POST.get("wallet_reference"):
+        data["wallet_reference"] = request.POST["wallet_reference"]
     if name=="post" and request.POST.get("shift"):
         data["shift"] = request.POST["shift"]
     try:

@@ -26,6 +26,7 @@ LABELS = {"order": "Purchase order", "receive": "Receive goods", "payment": "Sup
           "opening": "Opening stock", "opening_ap": "Opening supplier due",
           "opening_ar": "Opening customer due", "reverse": "Reverse posting"}
 ACCOUNTS = {"Payroll expense":"expense", "Payroll deductions payable":"liability",
+            "bKash wallet":"asset", "Nagad wallet":"asset", "Wallet fees":"expense",
             "Production clearing":"asset", "Stock": "asset", "Cash": "asset", "Bank": "asset", "Receivables": "asset",
             "Payables": "liability", "Opening equity": "equity", "Sales": "income",
             "Input VAT": "asset", "Output tax": "liability", "Cost of goods sold": "expense",

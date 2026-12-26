@@ -96,7 +96,7 @@ def propose(ctx,user,data):
     return req
 
 
-def effect(ctx,user,req,name,key,digest,shift):
+def effect(ctx,user,req,name,key,digest,shift,reference):
     is_return = req.kind in RETURNS
     if is_return:
         lines = returns.allocate(req)
@@ -117,7 +117,7 @@ def effect(ctx,user,req,name,key,digest,shift):
         doc.trace_origin = req.actions.get(name="dispatch").document
     prepare(doc, None if name in ("receive", "recall") else req.payload.get("tracking"))
     if is_return:
-        returns.settle(ctx,user,req,doc,lines,shift)
+        returns.settle(ctx,user,req,doc,lines,shift,reference)
     else:
         stock.post_stock(doc,name,changes)
     finish(doc)
@@ -150,8 +150,11 @@ def _command(user,session,business,branch,name,raw,pk):
     data = {k:v for k,v in raw.items() if k!="key"}
     if name=="create":
         data = snapshot(validated(Proposal,data))
-    if name!="create" and set(data)-({"shift"} if name=="post" else set()):
+    if name!="create" and set(data)-({"shift", "wallet_reference"} if name=="post" else set()):
         raise ValidationError("Unexpected transition fields.")
+    if name == "post" and "wallet_reference" in data:
+        from apps.accounting.wallets import normalize
+        data["wallet_reference"] = normalize(data["wallet_reference"])
     if "shift" in data and name=="post":
         try:
             data["shift"] = int(data["shift"])
@@ -192,7 +195,9 @@ def _command(user,session,business,branch,name,raw,pk):
             required = "dispatched" if name in {"receive","recall"} else "approved"
             if req.state!=required or (req.kind=="transfer")!=(name in {"dispatch","receive","recall"}):
                 raise ValidationError("Transition is unavailable in the current state.")
-            doc = effect(ctx,user,req,name,key,digest,data.get("shift"))
+            if "wallet_reference" in data and req.payload.get("payout") not in ("bkash", "nagad"):
+                raise ValidationError("Unexpected wallet reference.")
+            doc = effect(ctx,user,req,name,key,digest,data.get("shift"),data.get("wallet_reference"))
             req.state={"dispatch":"dispatched","receive":"received","recall":"recalled","post":"posted"}[name]
         req.save(update_fields=["state"])
     AccessEvent.objects.create(business=ctx.business,actor=user,action="correction."+name,target_id=req.pk)

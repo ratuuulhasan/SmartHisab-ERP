@@ -78,3 +78,29 @@ class Receipt(Owned):
     class Meta(Owned.Meta):
         constraints = [*Owned.Meta.constraints,
                        models.UniqueConstraint(fields=["business","number"], name="pos_invoice_number")]
+
+
+class WalletRequest(Owned):
+    shift = link(Shift)
+    key = models.UUIDField()
+    digest = models.CharField(max_length=64)
+    operation = models.CharField(max_length=12, choices=[("sale", "Sale"), ("collection", "Collection")])
+    provider = models.CharField(max_length=8, choices=[("bkash", "bKash"), ("nagad", "Nagad")])
+    reference = models.CharField(max_length=64)
+    payload = models.JSONField()
+    created = models.DateTimeField(auto_now_add=True)
+    status = models.CharField(max_length=8, default="pending")
+    reviewer = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.PROTECT)
+    decided = models.DateTimeField(null=True)
+    document = models.OneToOneField(Document, null=True, on_delete=models.PROTECT)
+
+    class Meta(Owned.Meta):
+        constraints = [*Owned.Meta.constraints,
+                       models.UniqueConstraint(fields=["business", "key"], name="pos_wallet_once"),
+                       models.UniqueConstraint(fields=["business", "provider", "reference"],
+                                               condition=~Q(status="rejected"), name="pos_wallet_reference"),
+                       models.CheckConstraint(condition=(
+                           Q(status="pending", decided=None, reviewer=None, document=None)
+                           | Q(status="rejected", decided__isnull=False, reviewer__isnull=False, document=None)
+                           | Q(status="approved", decided__isnull=False, reviewer__isnull=False,
+                               document__isnull=False)), name="pos_wallet_state")]

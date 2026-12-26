@@ -1,5 +1,7 @@
 # Project status · 2026-12-25
 
+UI-33-05 · 2026-12-26 · Manual bKash and Nagad shop ledger verified locally for 25.3. PostgreSQL 66 passed in 160.60s including duplicate requests, cashier restrictions, owner approval, fee, refund and withdrawal checks. Django check clean, no migration drift. Chrome 63 checkpoints including wallet input validation and Cash reset. Inventory 1537 controls, 146 routes and 121 models. Card remains under Bank. Live merchant settlement and hosting unverified. Release NOT READY. Next proposed UI-33.6 / 22.3 structured damage and expiry adjustments. Await authorization.
+
 UI-33-04 · 2026-12-25 · 08.2 local correlation and monitoring verified. PostgreSQL suite 83 passed in 221.26s. Separate production stderr check 1 passed in 1.54s. Django check clean and no migration drift. Hosted alert delivery and log retention remain unverified. Next proposed UI-33.5 / 25.3 define shop wallet settlement, fees and returns before ledger work. [Runbook](UI_33_MONITORING.md). Release NOT READY.
 
 UI-33-03 · 2026-12-25 · 39.3 local drill passed. 127 tables, 118 sequences, two private files and four binary image stores reconciled. Backup 5.503 s, cutoff age 9.415 s, restore 7.812 s, through validation 24.652 s. Nine tests passed in 70.43s. Django checks clean, no migration drift. Hosted 39.3 and J.2 blocked. Next proposed UI-33.4 / 08.2 local audit correlation and monitoring coverage. [Local results](UI_33_RECOVERY.md). Release NOT READY.

@@ -9,14 +9,15 @@ from django.utils import timezone
 from django.utils.translation import get_language
 
 from apps.trading.models import JournalTransfer
-from .chart import TENDER
-from .models import Statement
+from django.conf import settings
+from .chart import LIQUID
+from .models import Statement, WalletEntry
 
 
 class Filters(forms.Form):
     start = forms.DateField(required=False, input_formats=["%Y-%m-%d"])
     end = forms.DateField(required=False, input_formats=["%Y-%m-%d"])
-    account = forms.ChoiceField(required=False, choices=[(name, name) for name in TENDER])
+    account = forms.ChoiceField(required=False, choices=[(name, name) for name in LIQUID])
     flow = forms.ChoiceField(required=False, choices=[(k, k) for k in ("in", "out", "transfer")])
     q = forms.CharField(required=False, max_length=160)
 
@@ -29,15 +30,26 @@ def balance(account):
 def workspace(ctx, query):
     ctx.require_full_branch()
     today = timezone.localdate()
-    incoming = Q(debit__name__in=TENDER)
-    outgoing = Q(credit__name__in=TENDER)
+    incoming = Q(debit__name__in=LIQUID)
+    outgoing = Q(credit__name__in=LIQUID)
     rows = JournalTransfer.objects.filter(
         incoming | outgoing, business=ctx.business, document__business=ctx.business,
         document__branch=ctx.branch, document__date__lte=today, document__postingevent__isnull=False,
     )
-    result = rows.aggregate(cash=balance("Cash"), bank=balance("Bank"))
-    result.update(ctx=ctx, today=today, week=today - timedelta(days=6), month=today.replace(day=1),
+    result = rows.aggregate(cash=balance("Cash"), bank=balance("Bank"),
+                            bkash=balance("bKash wallet"), nagad=balance("Nagad wallet"))
+    result.update(ctx=ctx, shop_wallets=settings.SHOP_WALLETS_ENABLED, today=today, week=today - timedelta(days=6), month=today.replace(day=1),
                   can_post=ctx.allows("books.post"), can_match=ctx.allows("books.bank"))
+    if settings.SHOP_WALLETS_ENABLED or result["bkash"] or result["nagad"]:
+        evidence = (WalletEntry.objects.filter(
+            business=ctx.business, document__branch=ctx.branch, document__date__lte=today,
+            document__postingevent__isnull=False)
+            .exclude(document__followups__operation="reverse"))
+        values = evidence.values("provider").annotate(net=Sum(Case(
+            When(document__operation__in=("sale", "collection"), then=F("amount") - F("fee")),
+            default=-F("amount"))))
+        recorded = {row["provider"]: row["net"] for row in values}
+        result["wallet_mismatch"] = any(result[key] != recorded.get(key, 0) for key in ("bkash", "nagad"))
     form = Filters(query)
     if not form.is_valid():
         return result
@@ -62,17 +74,18 @@ def workspace(ctx, query):
         rows = rows.filter(incoming & ~outgoing)
     elif data["flow"] == "out":
         rows = rows.filter(outgoing & ~incoming)
-    rows = rows.select_related("document__memo", "document__contact", "credit", "debit").order_by(
+    rows = rows.select_related("document__memo", "document__contact", "document__wallet_entry", "credit", "debit").order_by(
         "-document__date", "-document_id", "-pk")
     result["page"] = Paginator(rows, 25).get_page(query.get("page"))
     for row in result["page"]:
-        row.flow = ("transfer" if row.credit.name in TENDER else "in") if row.debit.name in TENDER else "out"
+        row.flow = ("transfer" if row.credit.name in LIQUID else "in") if row.debit.name in LIQUID else "out"
     return result
 
 
 LABELS = {
     "date": ("Transaction date", "লেনদেনের তারিখ"),
     "reason": ("What was this for?", "কী জন্য এই লেনদেন?"),
+    "wallet_reference": ("Wallet transaction ID (withdrawals only)", "ওয়ালেট থেকে তুললে ট্রানজ্যাকশন আইডি"),
     "amount": ("Amount (BDT)", "টাকার অঙ্ক"),
     "start": ("Statement start", "স্টেটমেন্টের শুরুর তারিখ"),
     "end": ("Statement end", "স্টেটমেন্টের শেষ তারিখ"),
@@ -112,7 +125,7 @@ def guide(ctx, op, form):
         }[op][bn]
         form.fields["amount"].widget.attrs.update(inputmode="decimal", placeholder="500.00")
         if op == "transfer":
-            form.order_fields(["key", "date", "credit", "debit", "amount", "reason"])
+            form.order_fields(["key", "date", "credit", "debit", "amount", "wallet_reference", "reason"])
             form.initial.update(credit="Cash", debit="Bank")
         else:
             result["needs_category"] = not form.fields["debit" if op == "expense" else "credit"].choices

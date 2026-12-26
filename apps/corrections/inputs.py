@@ -26,7 +26,7 @@ class Proposal(serializers.Serializer):
     source = serializers.IntegerField(min_value=1,required=False)
     reason = serializers.CharField(max_length=300)
     lines = Line(many=True,min_length=1,max_length=100)
-    payout = serializers.ChoiceField(choices=["cash","bank","credit"],required=False)
+    payout = serializers.ChoiceField(choices=["cash","bank","credit","bkash","nagad"],required=False)
     replacement = Replacement(required=False)
 
     def validate(self,data):
@@ -36,7 +36,11 @@ class Proposal(serializers.Serializer):
                              ("replacement",kind=="exchange"),("payout",is_return)]:
             if (field in data) != needed:
                 raise serializers.ValidationError(f"Check the {field} field for this operation.")
-        if kind=="purchase_return" and data["payout"]=="cash":
+        if data.get("payout") in ("bkash", "nagad"):
+            from django.conf import settings
+            if not settings.SHOP_WALLETS_ENABLED:
+                raise serializers.ValidationError("Wallet refunds are unavailable.")
+        if kind=="purchase_return" and data["payout"] not in ("bank","credit"):
             raise serializers.ValidationError("Use bank refund or supplier credit.")
         seen = set()
         for row in data["lines"]:

@@ -107,11 +107,21 @@ def post(user, session, business, branch, op, raw):
             time.sleep(.03 * (attempt + 1))
 
 
-def _post(ctx,user,op,raw, *, exchange_credit=Decimal(0)):
+def _post(ctx,user,op,raw, *, exchange_credit=Decimal(0), approval=None):
     data = validated(Checkout if op == "sale" else Collection,raw)
+    from apps.accounting import wallets
+    wallet = wallets.prepare(data)
     if not data.get("credit"):
         data.pop("credit",None)
     digest = hashlib.sha256(json.dumps([ctx.branch.pk,user.pk,op,data],default=str,sort_keys=True).encode()).hexdigest()
+    from .models import WalletRequest
+    pending = WalletRequest.objects.filter(business=ctx.business, key=data["key"]).first()
+    if pending:
+        if pending.digest != digest or approval is not None and pending.pk != approval.pk:
+            raise KeyConflict("Wallet request key already used.")
+        if approval is None and pending.status != "approved":
+            get_object_or_404(own_shifts(ctx, user), pk=pending.shift_id)
+            return pending
     prior = Document.objects.filter(business=ctx.business,key=data["key"]).first()
     if prior:
         if prior.digest != digest or prior.operation != op:
@@ -133,7 +143,7 @@ def _post(ctx,user,op,raw, *, exchange_credit=Decimal(0)):
         original = get_object_or_404(visible,business=ctx.business,document__in=ctx.documents(Document.objects.all()),
                                      document__operation="sale",document_id=data["invoice"])
         customer,source = original.document.contact, original.document
-        total = money(data["cash"] + data["bank"])
+        total = money(data["cash"] + data["bank"] + wallet)
         if total <= 0 or total > outstanding(original):
             raise ValidationError("Collection exceeds the open invoice balance or is zero.")
     credit = data.get("credit", Decimal(0))
@@ -142,15 +152,25 @@ def _post(ctx,user,op,raw, *, exchange_credit=Decimal(0)):
         require_access(ctx.business,"corrections","write")
         if not customer or credit > store_balance(customer):
             raise ValidationError("Insufficient customer store credit.")
-    if data["bank"] + credit + exchange_credit > total:
+    if data["bank"] + wallet + credit + exchange_credit > total:
         raise ValidationError("Non-cash payment exceeds the total.")
-    cash = min(data["cash"], total - data["bank"] - credit - exchange_credit)
-    due = total - cash - data["bank"] - credit - exchange_credit
+    cash = min(data["cash"], total - data["bank"] - wallet - credit - exchange_credit)
+    due = total - cash - data["bank"] - wallet - credit - exchange_credit
     if due:
         if not ctx.allows("pos.credit") or not customer:
             raise PermissionDenied("A credit grant and customer are required.")
         check_credit(customer,due)
     require_open(ctx.business, timezone.localdate())
+    if wallet and approval is None:
+        from apps.accounting.models import WalletEntry
+        match = dict(business=ctx.business, provider=data["wallet"], reference=data["wallet_reference"])
+        if (WalletEntry.objects.filter(**match).exists() or
+                WalletRequest.objects.filter(**match).exclude(status="rejected").exists()):
+            raise ValidationError("This wallet transaction was already recorded.")
+        request = WalletRequest.objects.create(**match, operation=op, shift=shift, key=data["key"],
+                                               digest=digest, payload=snapshot(data))
+        audit(ctx, user, "wallet.pending", request.pk)
+        return request
     doc = Document.objects.create(business=ctx.business,branch=ctx.branch,warehouse=shift.register.warehouse,
                                   actor=user,contact=customer,source=source,operation=op,key=data["key"],
                                   digest=digest,date=timezone.localdate(),total=total)
@@ -167,6 +187,10 @@ def _post(ctx,user,op,raw, *, exchange_credit=Decimal(0)):
         entry(doc,"Receivables","Output tax",sum(row["tax"] for row in rows))
     entry(doc,"Cash","Receivables",cash)
     entry(doc,"Bank","Receivables",data["bank"])
+    if wallet:
+        wallets.evidence(doc, data["wallet"], data["wallet_reference"], wallet, data["wallet_fee"])
+        entry(doc, wallets.WALLETS[data["wallet"]], "Receivables", wallet - data["wallet_fee"])
+        entry(doc, "Wallet fees", "Receivables", data["wallet_fee"])
     entry(doc,"Store credit","Receivables",credit)
     entry(doc,"Return clearing","Receivables",exchange_credit)
     receipt = Receipt.objects.create(business=ctx.business,document=doc,shift=shift,

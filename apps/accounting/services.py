@@ -20,7 +20,7 @@ from apps.tenants.models import AccessEvent
 from apps.trading.models import ControlAccount, Document, JournalTransfer, PostingEvent
 from apps.trading.services import ACCOUNTS, KeyConflict, account_due, check_allocation_date
 from .calendar import require_open
-from .chart import CODES
+from .chart import CODES, WALLETS
 from .forms import FORMS, POSTS, form_for
 from .models import AccountDetail, BankMatch, FiscalYear, Memo, Period, Statement
 
@@ -187,9 +187,18 @@ def journal(ctx,user,op,d,digest):
                 raise ValidationError("This account is archived.")
             return custom
         total = d["amount"]
+        if d["credit"] in WALLETS.values():
+            from .wallets import require_funds
+            require_funds(ctx, d["credit"], total, d["date"])
+        elif d.get("wallet_reference"):
+            raise ValidationError("Wallet details require a wallet withdrawal.")
         legs = [(account(d["debit"]),account(d["credit"]),total)]
     doc = Document.objects.create(business=ctx.business,branch=ctx.branch,actor=user,key=d["key"],digest=digest,
         date=d["date"],operation=op,source=source,contact=contact,total=total)
+    if op == "transfer" and d["credit"] in WALLETS.values():
+        from .wallets import evidence
+        provider = next(key for key, name in WALLETS.items() if name == d["credit"])
+        evidence(doc, provider, d.get("wallet_reference"), total)
     Memo.objects.create(business=ctx.business,document=doc,reason=d["reason"])
     for debit,credit,amount in legs:
         JournalTransfer.objects.create(business=ctx.business,document=doc,debit=debit,credit=credit,amount=amount)
@@ -210,6 +219,11 @@ def command(user,session,business,branch,op,raw):
     if not form.is_valid():
         raise ValidationError([f"{field}: {message}" for field,errors in form.errors.items() for message in errors])
     d = form.cleaned_data
+    if op == "transfer":
+        if not d.get("wallet_reference"):
+            d.pop("wallet_reference", None)
+        if "wallet_reference" in d:
+            d["wallet_reference"] = d["wallet_reference"].upper()
     digest = hashlib.sha256(json.dumps([branch,op,d],sort_keys=True,default=str).encode()).hexdigest()
     if op in SETUP:
         result = configure(ctx,op,d)

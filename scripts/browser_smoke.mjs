@@ -263,6 +263,17 @@ try {
     await command('Emulation.setTouchEmulationEnabled',{enabled:false},sessionId);
     await command('Emulation.clearDeviceMetricsOverride',{},sessionId);
     console.log('PASS Chrome UI-29 simulated shoe tile tap and quantity taps without stealing search focus');
+    await evaluate(`const group=document.querySelector('#sale-wallet');group.open=true;
+      group.querySelector('select').value='bkash';
+      group.querySelector('[name=wallet_amount]').value='25';
+      group.dispatchEvent(new Event('input'));`);
+    assert.ok(await evaluate("document.querySelector('#checkout').disabled"));
+    await evaluate(`document.querySelector('#sale-wallet [name=wallet_reference]').value='DEMO025';
+      document.querySelector('#sale-wallet').dispatchEvent(new Event('input'));`);
+    assert.ok(await evaluate("!document.querySelector('#checkout').disabled"));
+    await evaluate("document.querySelector('#exact').click();document.querySelector('#sale-wallet').open=false");
+    assert.ok(await evaluate("!document.querySelector('#sale-wallet [name=wallet_reference]').value"));
+    console.log('PASS Chrome UI-33.5 wallet reference validation and resetting to cash');
     await evaluate("const tender=document.querySelector('#cash');tender.value='10';tender.dispatchEvent(new Event('input'));document.querySelector('#choose-customer').click()");
     assert.ok(await evaluate("document.activeElement.id==='customer' && document.querySelector('#checkout').disabled"));
     await evaluate("const buyer=document.querySelector('#customer');buyer.selectedIndex=1;buyer.dispatchEvent(new Event('input'));buyer.dispatchEvent(new Event('change'))");

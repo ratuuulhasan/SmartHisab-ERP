@@ -94,3 +94,20 @@ class ExpenseDraft(Owned):
                 Q(rejected=True, document__isnull=True, decided_at__isnull=False) |
                 Q(rejected=False, document__isnull=False, decided_at__isnull=False)),
                 name="expense_decision_valid")]
+
+
+class WalletEntry(Owned):
+    """Immutable shop-side payment evidence. Branch and date come from the document."""
+    document = models.OneToOneField(Document, on_delete=models.PROTECT, related_name="wallet_entry")
+    provider = models.CharField(max_length=8, choices=[("bkash", "bKash"), ("nagad", "Nagad")])
+    reference = models.CharField(max_length=64)
+    amount = amount()
+    fee = models.DecimalField(max_digits=20, decimal_places=2, default=0)
+
+    class Meta(Owned.Meta):
+        constraints = [*Owned.Meta.constraints,
+                       models.UniqueConstraint(fields=["business", "provider", "reference"], name="wallet_reference_once"),
+                       models.CheckConstraint(condition=Q(amount__gt=0, fee__gte=0, fee__lt=F("amount"),
+                                                          provider__in=["bkash", "nagad"],
+                                                          reference__regex=r"^[A-Z0-9_-]{4,64}$"),
+                                              name="wallet_valid_entry")]

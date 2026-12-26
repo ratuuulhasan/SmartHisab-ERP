@@ -52,6 +52,14 @@ def main():
                     "tests/test_release_gates.py::test_portable_data_is_scoped_and_media_matches",
                     "tests/test_platform_health.py::test_recovery_reports_and_staleness")
                 return
+            if "--shop-wallets" in sys.argv:
+                run(sys.executable, "manage.py", "check")
+                run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")
+                run(sys.executable, "-m", "pytest", "-q", "--tb=short", "tests/test_shop_wallets.py",
+                    "tests/test_pos.py", "tests/test_corrections.py", "tests/test_accounting.py",
+                    "tests/test_accounting_controls.py", "tests/test_recurring.py",
+                    "tests/test_money_ui.py", "tests/test_release_gates.py::test_portable_data_is_scoped_and_media_matches")
+                return
             if "--monitoring" in sys.argv:
                 run(sys.executable, "manage.py", "check")
                 run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")

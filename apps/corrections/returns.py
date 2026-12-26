@@ -94,7 +94,8 @@ def sale_stock(doc,lines):
         movement(doc,get_object_or_404(Variant,business=doc.business,pk=pk),qty,value)
 
 
-def settle(ctx,user,req,doc,lines,shift_id):
+def settle(ctx,user,req,doc,lines,shift_id,reference=None):
+    from apps.accounting import wallets
     settings = req.payload
     sale = req.kind != "purchase_return"
     due = pos.outstanding(req.source.receipt) if sale else account_due(req.source)
@@ -128,7 +129,8 @@ def settle(ctx,user,req,doc,lines,shift_id):
             shift = get_object_or_404(pos.own_shifts(ctx,user),pk=shift_id,closed=None)
             if remainder > pos.shift_cash(shift):
                 raise ValidationError("Insufficient cash in the open drawer.")
-        account = {"cash":"Cash","bank":"Bank","credit":"Store credit"}[method]
+        wallets.refund(ctx, req.source, doc, method, reference, remainder, exchange)
+        account = {"cash":"Cash","bank":"Bank","credit":"Store credit", **wallets.WALLETS}[method]
         entry(doc,"Return clearing",account,remainder)
     else:
         for line in lines:
@@ -144,7 +146,7 @@ def settle(ctx,user,req,doc,lines,shift_id):
         entry(doc,"Payables","Return clearing",applied)
         entry(doc,"Bank" if method=="bank" else "Supplier credit","Return clearing",remainder)
     Settlement.objects.create(business=ctx.business,document=doc,replacement=replacement,shift=shift,
-                              applied_due=applied,exchanged=exchange,**{method:remainder})
+                              applied_due=applied,exchanged=exchange,**({} if method in wallets.WALLETS else {method:remainder}))
     for row in lines:
         row["snapshot"] = pos.snapshot(row["snapshot"])
         ReturnLine.objects.create(business=ctx.business,source=req.source,document=doc,**row)

@@ -116,7 +116,7 @@ def shop_menu(context):
 CAPTIONS = {
     "Record expense": ("Record expense", "খরচ লিখুন"),
     "Record other income": ("Record other income", "অন্যান্য আয় লিখুন"),
-    "Transfer between cash and bank": ("Record a cash or bank transfer", "ক্যাশ ও ব্যাংকের মধ্যে স্থানান্তর লিখুন"),
+    "Transfer between cash and bank": ("Record a transfer", "টাকা স্থানান্তর লিখুন"),
     "Trial balance": ("Account totals check", "হিসাবের দুই পাশ মিলিয়ে দেখুন"),
     "Profit and loss": ("Profit report", "লাভ কত হলো"),
     "Balance sheet": ("What you own and owe", "কী আছে, কত দেনা"),

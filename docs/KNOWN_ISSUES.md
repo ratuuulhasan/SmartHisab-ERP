@@ -1,5 +1,7 @@
 # Open issues
 
+UI-33-05 · Manual wallet verification only. No live merchant evidence, automated payout, top-up or hosted migration rehearsal. Card remains under Bank. Pending checkout reserves no stock and blocks shift close. Reconcile any external payment before resubmission. See [operating limits](UI_33_WALLETS.md). Release NOT READY.
+
 UI-33-04 · 08.2 remains partial. Direct SQL and bulk changes are outside model save hooks. Log delivery is best effort. [Hosted alert and retention checks](UI_33_MONITORING.md) need an authorized host and reviewer.
 
 UI-33-03 · [Recovery scope](UI_33_RECOVERY.md). Issue 39.3 still needs an authorized host, independent encrypted backup and key recovery, representative volume, objective thresholds and a timed cutover. The local check uses a quiescent synthetic database. No customer backup or hosted recovery is certified.

@@ -22,7 +22,7 @@ Priority indicates work order and dependency, not an assertion of a confirmed in
 |08.2|P1 partial|[UI-33.4](UI_33_MONITORING.md) verifies local trace, redaction, queue warnings, clear counts and health slots. Confirm recipient routing, retention and access controls on the target host.|
 |05.3|P1 blocked on merchant|tests/test_subscription_sandbox.py covers local lookup. Require F.2 evidence plus reconciliation, renewal and duplicate callback acceptance before live activation.|
 |F.2|P1 blocked on providers|SSLCommerz and aamarPay fixtures only. Verify successful, failed and mismatched settlement with approved sandbox profiles and provider approval.|
-|25.3|P2 decision|apps/accounting/chart.py uses Cash and Bank. Specify wallet clearing, fees and refunds before separate posting, reconciliation and reversal tests. Subscription payments are separate.|
+|25.3|P2 wallet scope verified locally|[UI-33.5](UI_33_WALLETS.md) adds separate manual shop wallet controls, owner review, fees, withdrawals and capped refunds. Card remains grouped with Bank. No external settlement verification.|
 |22.3|P2 partial|apps/corrections/inputs.py has a text reason. Define structured damage and expiry reasons, preserve old records and test batch loss, approvals and stock journal tie-out.|
 |07.3|P2 security boundary|Keep provider secrets in protected configuration. Decide whether operators need a presence indicator. Test absent and configured states without displaying credentials.|
 |38.3|P2 partial|tests/test_language_ui.py covers selected paths. Check remaining dynamic validation and switching in both languages on real devices.|

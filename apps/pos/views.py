@@ -19,6 +19,7 @@ from apps.trading.models import Contact, Document
 from apps.trading.services import KeyConflict
 from config.api_errors import error_response
 from .models import Receipt, Register, SavedCart
+from django.conf import settings
 from .operations import operate
 from .pricing import Cart, price_cart, validated
 from .services import outstanding, own_shifts, post, scope, shift_cash, snapshot
@@ -49,7 +50,7 @@ def station(request,business,branch):
     drafts = SavedCart.objects.filter(
         Q(invoice__isnull=True) | Q(invoice__in=ctx.documents(Document.objects.all())),
         business=ctx.business, branch=ctx.branch, cashier=request.user)
-    return render(request,"pos/station.html",{"ctx":ctx,"selected":selected,"shift":active,"expected":shift_cash(active) if active else None,
+    return render(request,"pos/station.html",{"ctx":ctx,"shop_wallets":settings.SHOP_WALLETS_ENABLED,"selected":selected,"shift":active,"expected":shift_cash(active) if active else None,
         "last":shifts.exclude(closed=None).order_by("-closed").first(), "setup":ctx.allows("pos.setup"),
         "rewards":policy(ctx.business).permits("rewards","write"),
         "can_credit":ctx.allows("pos.credit"), "can_print":ctx.allows("pos.print"), "discounts":ctx.allows("pos.discount"), "registers":Register.objects.filter(business=ctx.business,warehouse__in=ctx.locations()),
@@ -118,6 +119,11 @@ def command(request,business,branch,operation):
             can_print = scope(request.user,request.session,business,branch).allows("pos.print")
             result = post(request.user,request.session,business,branch,
                           "sale" if operation == "checkout" else "collection",data)
+            from .models import WalletRequest
+            if isinstance(result, WalletRequest):
+                return Response({"status": result.status, "request": result.pk,
+                                 "url": reverse("pos-wallets", args=[business, branch])},
+                                status=202 if result.status == "pending" else 200)
             return Response({"id":result.document_id,"number":result.number,"total":str(result.document.total),
                 "due":str(result.due), "can_print":can_print,
                 "url":reverse("pos-receipt",args=[business,branch,result.document_id,"80mm"]) if can_print

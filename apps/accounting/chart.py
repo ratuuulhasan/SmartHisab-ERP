@@ -2,7 +2,9 @@ from apps.trading.models import ControlAccount
 from apps.trading.services import ACCOUNTS
 
 # Reserved codes stay stable when new system accounts are introduced.
-CODES = {"Payroll expense":"5310", "Payroll deductions payable":"2230", "Production clearing":"1320",
+WALLETS = {"bkash": "bKash wallet", "nagad": "Nagad wallet"}
+CODES = {"bKash wallet":"1020", "Nagad wallet":"1030", "Wallet fees":"5320",
+         "Payroll expense":"5310", "Payroll deductions payable":"2230", "Production clearing":"1320",
          "Cash":"1000","Bank":"1010","Receivables":"1100","Stock":"1200",
          "Stock in transit":"1210","Quarantine":"1220","Supplier credit":"1300",
          "Input VAT":"1350","Return clearing":"1310","Payables":"2000","Output tax":"2100","Store credit":"2200",
@@ -12,6 +14,7 @@ CODES = {"Payroll expense":"5310", "Payroll deductions payable":"2230", "Product
 KINDS = ("asset","liability","equity","income","expense")
 FLOWS = ("operating","investing","financing")
 TENDER = ("Cash","Bank")
+LIQUID = (*TENDER, *WALLETS.values())
 
 
 def chart(business):

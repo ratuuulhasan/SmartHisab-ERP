@@ -9,10 +9,17 @@
 <a href="{% querystring account='Cash' flow=None q=None page=None %}">{% if language == 'bn' %}নগদ লেনদেন{% else %}Cash transactions{% endif %} →</a></section>
 <section><small>{% if language == 'bn' %}খাতা অনুযায়ী ব্যাংকে{% else %}Bank in the books{% endif %}</small><strong id="money-bank">৳ {{ bank|floatformat:"2g" }}</strong>
 <p>{% if language == 'bn' %}ব্যাংকের স্টেটমেন্টের সঙ্গে মিলিয়ে নিন।{% else %}Check this against your bank statement.{% endif %}</p>
-<a href="{% querystring account='Bank' flow=None q=None page=None %}">{% if language == 'bn' %}ব্যাংকের লেনদেন{% else %}Bank transactions{% endif %} →</a></section></div>
+<a href="{% querystring account='Bank' flow=None q=None page=None %}">{% if language == 'bn' %}ব্যাংকের লেনদেন{% else %}Bank transactions{% endif %} →</a></section>
+{% if shop_wallets or bkash or nagad %}
+<section><small>bKash</small><strong id="money-bkash">৳ {{ bkash|floatformat:"2g" }}</strong><a href="{% querystring account='bKash wallet' flow=None q=None page=None %}">{% if language == 'bn' %}বিকাশের লেনদেন{% else %}bKash transactions{% endif %} →</a></section>
+<section><small>Nagad</small><strong id="money-nagad">৳ {{ nagad|floatformat:"2g" }}</strong><a href="{% querystring account='Nagad wallet' flow=None q=None page=None %}">{% if language == 'bn' %}নগদের লেনদেন{% else %}Nagad transactions{% endif %} →</a></section>
+{% endif %}</div>
+{% if shop_wallets or bkash or nagad %}
+{% if wallet_mismatch %}<p role="alert">{% if language == 'bn' %}ওয়ালেটের লেনদেন ও খাতার অঙ্ক মিলছে না। টাকা সরানোর আগে যাচাই করুন।{% else %}Wallet entries differ from the ledger. Review before transferring funds.{% endif %}</p>
+{% else %}<p class="muted">{% if language == 'bn' %}ওয়ালেটের এন্ট্রি ও খাতার অঙ্ক মিলেছে। অ্যাপের ব্যালেন্সও মিলিয়ে নিন।{% else %}Wallet entries match the books. Check the provider balance separately.{% endif %}</p>{% endif %}{% endif %}
 <nav class="buy-tools">{% if ctx.owner %}<a href="{% url 'monthly-expenses' ctx.business.pk ctx.branch.pk %}">{% if language == 'bn' %}মাসিক বিল{% else %}Monthly bills{% endif %}</a>{% endif %}{% if menu.money_write and can_post %}
 <a href="{% url 'book-action' ctx.business.pk ctx.branch.pk 'income' %}">+ {% if language == 'bn' %}অন্যান্য আয়{% else %}Other income{% endif %}</a>
-<a href="{% url 'book-action' ctx.business.pk ctx.branch.pk 'transfer' %}">{% if language == 'bn' %}ক্যাশ ও ব্যাংকের মধ্যে টাকা সরান{% else %}Move cash to or from the bank{% endif %}</a>{% endif %}
+<a href="{% url 'book-action' ctx.business.pk ctx.branch.pk 'transfer' %}">{% if language == 'bn' %}ক্যাশ ও ব্যাংকের মধ্যে টাকা সরান{% else %}Move cash to or from the bank{% endif %}{% if shop_wallets %} · {% if language == 'bn' %}ওয়ালেট থেকে তুলুন{% else %}Withdraw from wallet{% endif %}{% endif %}</a>{% endif %}
 <a href="{{ request.path }}">{% if language == 'bn' %}টাকা আসা-যাওয়ার রিপোর্ট{% else %}Cash flow report{% endif %}</a>
 <a href="{% url 'books' ctx.business.pk ctx.branch.pk 'bank' %}">{% if language == 'bn' %}ব্যাংকের গরমিল দেখুন{% else %}Review bank differences{% endif %}</a>
 {% if menu.money_write and can_match %}<a href="{% url 'book-action' ctx.business.pk ctx.branch.pk 'reconcile' %}">{% if language == 'bn' %}স্টেটমেন্ট মেলান{% else %}Match statement{% endif %}</a>{% endif %}</nav>
@@ -23,9 +30,9 @@
 <a href="{% querystring start=month|date:'Y-m-d' end=today|date:'Y-m-d' page=None %}">{% if language == 'bn' %}এই মাস{% else %}This month{% endif %}</a></nav>
 <form class="buy-filter" method="get"><input type="hidden" name="money" value="1">
 <label>{% if language == 'bn' %}খুঁজুন{% else %}Search{% endif %}<input type="search" name="q" value="{{ request.GET.q }}" placeholder="{% if language == 'bn' %}নাম, কারণ, নম্বর{% else %}Name, reason, ID{% endif %}" maxlength="160"></label>
-<label>{% if language == 'bn' %}হিসাব{% else %}Account{% endif %}<select name="account"><option value="">{% if language == 'bn' %}নগদ ও ব্যাংক{% else %}Cash and bank{% endif %}</option>
+<label>{% if language == 'bn' %}হিসাব{% else %}Account{% endif %}<select name="account"><option value="">{% if language == 'bn' %}সব হিসাব{% else %}All accounts{% endif %}</option>
 <option value="Cash"{% if request.GET.account == "Cash" %} selected{% endif %}>{% if language == 'bn' %}নগদ{% else %}Cash{% endif %}</option>
-<option value="Bank"{% if request.GET.account == "Bank" %} selected{% endif %}>{% if language == 'bn' %}ব্যাংক{% else %}Bank{% endif %}</option></select></label>
+<option value="Bank"{% if request.GET.account == "Bank" %} selected{% endif %}>{% if language == 'bn' %}ব্যাংক{% else %}Bank{% endif %}</option>{% if shop_wallets or bkash or nagad %}<option value="bKash wallet"{% if request.GET.account == "bKash wallet" %} selected{% endif %}>bKash</option><option value="Nagad wallet"{% if request.GET.account == "Nagad wallet" %} selected{% endif %}>Nagad</option>{% endif %}</select></label>
 <label>{% if language == 'bn' %}টাকার চলাচল{% else %}Direction{% endif %}<select name="flow"><option value="">{% if language == 'bn' %}সব{% else %}All{% endif %}</option>
 <option value="in"{% if request.GET.flow == 'in' %} selected{% endif %}>{% if language == 'bn' %}টাকা এসেছে{% else %}Money in{% endif %}</option>
 <option value="out"{% if request.GET.flow == 'out' %} selected{% endif %}>{% if language == 'bn' %}টাকা গেছে{% else %}Money out{% endif %}</option>
@@ -36,7 +43,7 @@
 {% if page == None %}<p role="alert">{% if language == 'bn' %}তারিখ ও ফিল্টার দেখুন। শেষ তারিখ আজকের পরে হতে পারবে না।{% else %}Check the dates and filters. End on or before today.{% endif %}</p>
 {% elif page %}<small>{{ page.start_index }}–{{ page.end_index }} / {{ page.paginator.count }}</small>
 <div class="buy-list">{% for pair in page %}<article class="buy-row money-row">
-<div><b>#{{ pair.document_id }}</b><small>{{ pair.document.date|date:"Y-m-d" }}</small></div>
+<div><b>#{{ pair.document_id }}</b><small>{{ pair.document.date|date:"Y-m-d" }}</small>{% if pair.document.wallet_entry %}<small>{{ pair.document.wallet_entry.get_provider_display }} · …{{ pair.document.wallet_entry.reference|slice:"-4:" }}</small>{% endif %}</div>
 <div>{% if pair.document.operation == 'reverse' %}{% if language == 'bn' %}সংশোধনী{% else %}Reversal{% endif %} · {% endif %}{% firstof pair.document.memo.reason pair.document.contact.name "—" %}</div>
 <div>{{ pair.credit.name }} → {{ pair.debit.name }}<small>{% if language == 'bn' %}জোড়া নম্বর{% else %}Pair ID{% endif %} {{ pair.pk }}</small></div>
 <div class="money-{{ pair.flow }}"><small>{% if pair.flow == 'in' %}{% if language == 'bn' %}টাকা এসেছে{% else %}Money in{% endif %}{% elif pair.flow == 'out' %}{% if language == 'bn' %}টাকা গেছে{% else %}Money out{% endif %}{% else %}{% if language == 'bn' %}স্থানান্তর{% else %}Transfer{% endif %}{% endif %}</small><strong>৳ {{ pair.amount|floatformat:"2g" }}</strong></div>

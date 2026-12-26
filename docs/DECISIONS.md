@@ -1,5 +1,7 @@
 # Decision record
 
+UI-33-05 · 2026-12-26 · Owner selected pending wallet receipts, actual charges per payment and original-wallet capped refunds. Defer the entire checkout or collection until approval to avoid partial journals or premature stock movements. Treat fees as expenses. Limit withdrawals to Cash or Bank with a separate reference. Keep SaaS billing independent.
+
 UI-33-04 · Correlate committed records by stream and numeric ID, with a server-generated request ID where available. Use protected stderr and aggregate health counts. No payload storage, schema changes or customer-facing logs.
 
 UI-33-03 · Isolate the synthetic recovery exercise from the historical upgrade benchmark. Match database row digests, sequence state and the private file tree before sign-in or restored writes. Observe a known later transaction and file to expose the recovery gap. Keep hosted recovery evidence separate.

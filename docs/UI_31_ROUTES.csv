@@ -36,6 +36,7 @@ Pattern,Name,Handler
 /pos/<int:business>/<int:branch>/variances/,pos-variances,apps.pos.variances.queue
 /pos/<int:business>/<int:branch>/variances/<int:pk>/,pos-review,apps.pos.variances.review
 /pos/<int:business>/<int:branch>/,pos,apps.pos.views.station
+/pos/<int:business>/<int:branch>/wallets/,pos-wallets,apps.pos.wallets.review
 /pos/<int:business>/<int:branch>/invoice/<int:pk>/<slug:paper>/,pos-receipt,apps.pos.views.receipt
 /api/v1/pos/<int:business>/<int:branch>/items/,pos-items,apps.pos.views.lookup
 /api/v1/pos/<int:business>/<int:branch>/draft/<int:pk>/,pos-draft,apps.pos.views.draft

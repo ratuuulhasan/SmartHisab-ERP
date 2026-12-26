@@ -324,3 +324,11 @@ UI-33-04 · 08.2 started from ba8866e. Scope local HTTP correlation, committed a
 UI-33-04 · Wired transaction-aware trace records, worker updates and queue alert counts. Standalone pytest first lacked PGDATABASE. With synthetic environment and no database dependency the production stderr handler check passed (1 in 1.54s). Full PostgreSQL regression pending.
 
 UI-33-04 · 2026-12-25 · 08.2 local correlation and monitoring verified. PostgreSQL suite 83 passed in 221.26s. Separate production stderr check 1 passed in 1.54s. Django check clean and no migration drift. Hosted alert delivery and log retention remain unverified. Next proposed UI-33.5 / 25.3 define shop wallet settlement, fees and returns before ledger work. See docs/UI_33_MONITORING.md.
+
+UI-33-05 · 25.3 started from b692c10. Preserve Cash and Bank, add separate shop wallet controls and evidence. Local implementation only. No live provider calls. Preserve requirements-dev.txt.
+
+UI-33-05 · Revised scope after owner reply. Require pending checkout, owner confirmation before posting and actual fee at payment. Restrict refunds to original wallet. Earlier 57 passing tests covered provisional rules only. Initial Chrome assertion at line 271 was a repeated JavaScript variable in the probe. Revalidate final rules.
+
+UI-33-05 · 2026-12-26 · Resumed from pending owner verification. Prior PostgreSQL run 64 passed in 183.00s. Added cashier revocation and refund controls under verification. Inventory check passed for 1537 controls, 146 routes and 121 models. No customer database used.
+
+UI-33-05 · 2026-12-26 · Manual bKash and Nagad shop ledger verified locally for 25.3. PostgreSQL 66 passed in 160.60s including duplicate requests, cashier restrictions, owner approval, fee, refund and withdrawal checks. Django check clean, no migration drift. Chrome 63 checkpoints including wallet input validation and Cash reset. Inventory 1537 controls, 146 routes and 121 models. Card remains under Bank. Live merchant settlement and hosting unverified. Release NOT READY. See docs/UI_33_WALLETS.md for upgrade, restrictions and reproduction. Next proposed UI-33.6 / 22.3 structured damage and expiry adjustments. Await authorization.

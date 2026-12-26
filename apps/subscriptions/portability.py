@@ -89,6 +89,7 @@ FIELDS = {
     "corrections.Action": "id business_id request_id actor_id name state document_id created",
     "corrections.ReturnLine": "id business_id document_id source_id variant_id qty net tax disposition snapshot",
     "corrections.Settlement": "id business_id document_id replacement_id shift_id applied_due cash bank credit exchanged",
+    "accounting.WalletEntry": "id business_id document_id provider reference amount fee",
     "accounting.AccountDetail": "id business_id account_id code flow active",
     "accounting.FiscalYear": "id business_id start end closed",
     "accounting.Period": "id business_id year_id start end locked",

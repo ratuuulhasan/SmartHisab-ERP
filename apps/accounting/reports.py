@@ -5,7 +5,7 @@ from django.db.models import BooleanField, Case, F, Q, Sum, Value, When, Window
 from django.db.models.functions import Coalesce
 
 from apps.trading.models import Document, JournalTransfer, Movement
-from .chart import TENDER, chart
+from .chart import LIQUID, chart
 from .models import BankMatch, FiscalYear, Statement
 from .dashboard import activity, stock_items
 from .operations_reports import TITLES, operational_tables
@@ -142,13 +142,13 @@ def report(ctx,kind,start,end,*,all_branches=False,account="",contact=None,lazy_
     if kind=="cash":
         flows = defaultdict(lambda:ZERO)
         for debit,credit,value in grouped(during):
-            if (debit in TENDER)!=(credit in TENDER):
-                other = credit if debit in TENDER else debit
-                flows[chart_rows[other]["flow"]] += value if debit in TENDER else -value
-        return [table("Cash and bank",["Classification","BDT"],[
-            ("Opening",sum((net(opening[n]) for n in TENDER),ZERO)),
+            if (debit in LIQUID)!=(credit in LIQUID):
+                other = credit if debit in LIQUID else debit
+                flows[chart_rows[other]["flow"]] += value if debit in LIQUID else -value
+        return [table("Cash, bank and wallets",["Classification","BDT"],[
+            ("Opening",sum((net(opening[n]) for n in LIQUID),ZERO)),
             *((name,flows[name]) for name in ("operating","investing","financing")),
-            ("Closing",sum((balances.get(n,ZERO) for n in TENDER),ZERO))])]
+            ("Closing",sum((balances.get(n,ZERO) for n in LIQUID),ZERO))])]
     if kind=="parties":
         items = open_items(docs)
         controls = defaultdict(lambda:[ZERO,ZERO])

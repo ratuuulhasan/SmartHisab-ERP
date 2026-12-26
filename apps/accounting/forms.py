@@ -4,7 +4,8 @@ from uuid import uuid4
 from decimal import Decimal
 
 from apps.trading.models import Document
-from .chart import CODES as SYSTEM, KINDS, FLOWS, TENDER, chart
+from django.conf import settings
+from .chart import CODES as SYSTEM, KINDS, FLOWS, TENDER, LIQUID, chart
 from .models import FiscalYear, Period
 
 
@@ -88,9 +89,11 @@ def form_for(ctx, op, data=None):
     if "date" in fields:
         fields["date"].initial = timezone.localdate
     if op in POSTS:
+        if op == "transfer" and settings.SHOP_WALLETS_ENABLED:
+            fields["wallet_reference"] = forms.RegexField(r"^[A-Za-z0-9_-]{4,64}$", required=False)
         sides = {"expense":([n for n in custom if rows[n]["kind"]=="expense"], TENDER),
                  "income":(TENDER,[n for n in custom if rows[n]["kind"]=="income"]),
-                 "transfer":(TENDER,TENDER),"journal":([*custom,*TENDER,"Opening equity"],)*2,
+                 "transfer":(TENDER,LIQUID if settings.SHOP_WALLETS_ENABLED else TENDER),"journal":([*custom,*TENDER,"Opening equity"],)*2,
                  "book_pay":(["Payables"],TENDER),"book_collect":(TENDER,["Receivables"])}
         fields["debit"].choices,fields["credit"].choices = map(choices,sides[op])
     if "source" in fields:

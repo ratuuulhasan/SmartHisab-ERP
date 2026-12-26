@@ -1,0 +1,14 @@
+{% if shop_wallets %}
+<details class="wallet-payment" id="{{ prefix }}-wallet">
+<summary>bKash / Nagad</summary>
+<p class="muted">{% if language == 'bn' %}মালিক নিশ্চিত না করা পর্যন্ত হিসাব ও স্টক বদলাবে না। মালিকের অনুমোদনের জন্য পাঠান। পিন বা ওটিপি দেবেন না।{% else %}Posting and stock wait for owner approval. Never enter a PIN or OTP.{% endif %}</p>
+<label>{% if language == 'bn' %}কোন ওয়ালেটে পেলেন?{% else %}Wallet received in{% endif %}
+<select name="wallet"><option value="">{% if language == 'bn' %}ওয়ালেট ব্যবহার করিনি{% else %}No wallet payment{% endif %}</option><option value="bkash">bKash</option><option value="nagad">Nagad</option></select></label>
+<label>{% if language == 'bn' %}ওয়ালেটে পাওয়া টাকা{% else %}Amount received (BDT){% endif %}
+<input type="number" name="wallet_amount" min="0" step=".01" inputmode="decimal" placeholder="0.00"></label>
+<label>{% if language == 'bn' %}প্রকৃত চার্জ (না থাকলে ০){% else %}Actual fee (zero if none){% endif %}
+<input type="number" name="wallet_fee" min="0" step=".01" inputmode="decimal" value="0"></label>
+<label>{% if language == 'bn' %}ট্রানজ্যাকশন আইডি{% else %}Transaction ID{% endif %}
+<input name="wallet_reference" maxlength="64" autocomplete="off" placeholder="TXN12345" spellcheck="false"></label>
+</details>
+{% endif %}

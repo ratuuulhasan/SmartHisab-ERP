@@ -40,6 +40,17 @@ function body() {
             ...(el("promotion")?.value.trim() ? {promotion:el("promotion").value.trim()} : {}),
             discount:el("discount")?.value || "0", customer:el("customer").value || null, notes:el("notes").value};
 }
+function walletFields(prefix) {
+    const group = el(prefix+"-wallet");
+    if (!group) return {};
+    const fields = Object.fromEntries(Array.from(group.querySelectorAll("[name]"), input => [input.name,input.value.trim()]));
+    if (!fields.wallet && !fields.wallet_reference && !Number(fields.wallet_amount) && !Number(fields.wallet_fee)) return {};
+    if (!fields.wallet || !group.querySelector("[name=wallet_amount]").validity.valid ||
+        !(Number(fields.wallet_amount)>0) || fields.wallet_fee === "" || !group.querySelector("[name=wallet_fee]").validity.valid || Number(fields.wallet_fee) >= Number(fields.wallet_amount) || !/^[A-Za-z0-9_-]{4,64}$/.test(fields.wallet_reference)) {
+        throw new Error(tr("Check the wallet, amount and transaction ID."));
+    }
+    return fields;
+}
 function settlement() {
     for (const id of ["exact", "all-bank", "checkout"]) el(id).disabled = !quote;
     const note = el("settlement");
@@ -57,12 +68,21 @@ function settlement() {
     }
     const cents = value => Math.round(Number(value || 0) * 100);
     const credit = cents(el("credit").value);
-    const nonCash = cents(el("bank").value) + credit;
+    let wallet;
+    try { wallet = walletFields("sale"); }
+    catch (error) {
+        note.textContent = error.message;
+        note.classList.add("attention");
+        pay.disabled = true;
+        return;
+    }
+    if (wallet.wallet) pay.textContent = tr("Send for owner approval");
+    const nonCash = cents(el("bank").value) + credit + cents(wallet.wallet_amount);
     const residual = cents(quote.total) - cents(el("cash").value) - nonCash;
     const customer = el("customer").value;
     if (nonCash > cents(quote.total) || (credit && !customer)) {
         note.textContent = nonCash > cents(quote.total)
-            ? tr("Bank and store credit together cannot exceed the total.")
+            ? tr("Non-cash payments cannot exceed the total.")
             : tr("Choose a customer to use store credit.");
         note.classList.add("attention");
         choose.hidden = nonCash > cents(quote.total);
@@ -81,7 +101,7 @@ function settlement() {
         choose.hidden = false;
         pay.disabled = true;
     } else {
-        pay.textContent = tr("Record sale with due") + " · ৳ " + (residual / 100).toFixed(2);
+        pay.textContent = (wallet.wallet ? tr("Send for owner approval") : tr("Record sale with due")) + " · ৳ " + (residual / 100).toFixed(2);
     }
 }
 async function preview() {
@@ -290,7 +310,10 @@ for (const form of station.querySelectorAll("[data-action]")) {
     form.addEventListener("submit",action(async () => {
         if (form.dataset.action === "close" && !confirm(tr("Close this shift? Count the cash first."))) return;
         const data = Object.fromEntries(new FormData(form));
-        if (form.dataset.action === "collect") return payment("collect/",data);
+        if (form.dataset.action === "collect") {
+            for (const key of ["wallet","wallet_amount","wallet_reference","wallet_fee"]) delete data[key];
+            return payment("collect/",{...data,...walletFields("collect")});
+        }
         await request(form.dataset.action+"/",data); location.reload();
     }));
 }
@@ -324,8 +347,10 @@ if (el("scan")) {
     });
     for (const id of ["discount","customer","promotion"]) el(id)?.addEventListener("input",preview);
     for (const id of ["cash","bank","credit"]) el(id).addEventListener("input",settlement);
+    el("sale-wallet")?.addEventListener("input",settlement);
     function fillAmount(method) {
         if (!quote) return;
+        for (const input of document.querySelectorAll("#sale-wallet [name]")) input.value = input.name === "wallet_fee" ? "0" : "";
         for (const id of ["cash","bank","credit"]) el(id).value = id === method ? quote.total : "0";
         settlement();
     }
@@ -333,7 +358,7 @@ if (el("scan")) {
     el("all-bank").onclick = () => fillAmount("bank");
     el("checkout").addEventListener("click",action(async () => {
         if (!quote) throw new Error(tr("Review cart quantities and the calculated total."));
-        await payment("checkout/",{...body(),...saved,expected:quote.total,cash:el("cash").value || "0",bank:el("bank").value || "0",credit:el("credit").value || "0"});
+        await payment("checkout/",{...body(),...saved,...walletFields("sale"),expected:quote.total,cash:el("cash").value || "0",bank:el("bank").value || "0",credit:el("credit").value || "0"});
     }));
     el("save").addEventListener("click",action(async () => {
         await request("save/",{cart:body(),...saved,label:el("label").value,kind:el("kind").value}); location.reload();
