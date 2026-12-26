@@ -707,6 +707,10 @@ try {
     await waitFor("document.body?.innerText.includes('counted 114.95')");
     console.log('PASS Chrome barcode sale, hold/resume, split tender, change, 58mm/80mm/A4 PDF output and shift close');
     const corrections = pos.replace('/pos/','/corrections/');
+    await command('Page.navigate',{url:corrections+'new/adjust/'},sessionId);
+    await waitFor("Boolean(document.querySelector('select[name=loss_kind]'))");
+    assert.equal(await evaluate("Array.from(document.querySelector('select[name=loss_kind]').options, o=>o.value).join(',')"),",damage,expiry");
+    console.log('PASS Chrome UI-33.6 stock adjustment reason choices');
     await command('Page.navigate',{url:corrections+'new/sale_return/'},sessionId);
     await waitFor("Boolean(document.querySelector('#eligible:enabled'))");
     await evaluate("document.querySelector('.locale button').click()");

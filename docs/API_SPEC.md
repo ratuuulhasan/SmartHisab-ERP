@@ -1,5 +1,7 @@
 # API contract
 
+UI-33-06 · POST /api/v1/corrections/<business>/<branch>/requests/ accepts optional loss_kind damage or expiry only for kind adjust. Supply reason, key, warehouse and lines with negative qty and no unit_cost. For tracked lines provide tracking with one SKU | code | positive quantity per line. Omit loss_kind for legacy adjustments. Existing review and post actions unchanged. The losses report adds Loss type before Quantity and a third cost summary table.
+
 UI-33-05 · POS checkout and collect accept wallet (bkash or nagad), wallet_amount, wallet_fee and wallet_reference together. Keep the same key on retry. HTTP 202 with status pending, request ID and url means wait for approval. Rejected replay returns status rejected without receipt. Approved replay returns the existing receipt. pos-wallets is a session and CSRF protected review page. Owner POST requires payment, decision and verified=on for approve. No external processor call.
 
 UI-32.5 · Sandbox-only GET /api/v1/subscriptions/sandbox/bkash/return/ accepts one paymentID, status and signature each. Only the stored binding can wake reconciliation. A valid return redirects to a neutral page. Invalid, expired or conflicting callbacks are denied. No return creates coverage. [Contract](UI_32_GATEWAYS.md).

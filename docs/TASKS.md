@@ -1,5 +1,7 @@
 # Task backlog
 
+UI-33-06 · Completed local 22.3 [stock loss controls](UI_33_LOSSES.md). Next proposed UI-33.7 / 07.3 operator configuration status without secret values. Await scope approval.
+
 UI-33-05 · Completed defined local wallet scope. [Evidence](UI_33_WALLETS.md). Next proposed UI-33.6 / 22.3 structured damage and expiry adjustments. Await authorization.
 
 UI-33-04 · Local [operational monitoring](UI_33_MONITORING.md) completed. 08.2 remains partial. Hosted alert delivery and log retention remain unverified. Next proposed UI-33.5 / 25.3 define shop wallet settlement, fees and returns before ledger work.

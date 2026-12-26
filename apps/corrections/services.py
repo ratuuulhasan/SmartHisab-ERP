@@ -89,6 +89,8 @@ def propose(ctx,user,data):
                 line.update(book=str(row.qty if row else 0),cutoff=stock.cutoff(warehouse,v))
                 if line["cutoff"]>token[4]:
                     raise ValidationError(f"{v.sku} moved after the sheet was opened. Start a new count.")
+    if data.get("loss_kind"):
+        stock.validate_loss(warehouse, data)
     req = Request.objects.create(business=ctx.business,kind=kind,warehouse=warehouse,destination=destination,
                                  source=source,creator=user,reason=data["reason"],payload=data)
     if kind in RETURNS:
@@ -103,6 +105,8 @@ def effect(ctx,user,req,name,key,digest,shift,reference):
         total = money(sum(line["net"]+line["tax"] for line in lines))
         operation = "purchase_return" if req.kind=="purchase_return" else "sale_return"
     else:
+        if req.payload.get("loss_kind"):
+            stock.validate_loss(req.warehouse, req.payload)
         changes = stock.plan(req,name)
         total = money(sum((abs(value) for _,_,value in changes),start=Decimal(0)))
         operation = {"dispatch":"transfer_out","receive":"transfer_in","recall":"transfer_recall"}[name] if req.kind=="transfer" else req.kind

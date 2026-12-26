@@ -52,6 +52,13 @@ def main():
                     "tests/test_release_gates.py::test_portable_data_is_scoped_and_media_matches",
                     "tests/test_platform_health.py::test_recovery_reports_and_staleness")
                 return
+            if "--stock-losses" in sys.argv:
+                run(sys.executable, "manage.py", "check")
+                run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")
+                run(sys.executable, "-m", "pytest", "-q", "--tb=short", "tests/test_stock_losses.py",
+                    "tests/test_corrections.py", "tests/test_industry.py", "tests/test_operational_reports.py",
+                    "tests/test_warehouse_access.py", "tests/test_accounting_controls.py", "tests/test_language_ui.py")
+                return
             if "--shop-wallets" in sys.argv:
                 run(sys.executable, "manage.py", "check")
                 run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")

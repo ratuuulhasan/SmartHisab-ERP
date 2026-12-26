@@ -1,0 +1,1 @@
+{% if row.payload.loss_kind == 'damage' %}<strong>{% if language == 'bn' %}পণ্য নষ্ট{% else %}Damaged stock{% endif %}</strong>{% elif row.payload.loss_kind == 'expiry' %}<strong>{% if language == 'bn' %}মেয়াদ শেষ{% else %}Expired stock{% endif %}</strong>{% endif %}

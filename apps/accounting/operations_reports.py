@@ -2,7 +2,7 @@
 from collections import defaultdict
 from decimal import Decimal
 
-from django.db.models import Case, F, Max, Q, Sum, When
+from django.db.models import Case, F, Max, Q, Sum, Value, When
 from apps.corrections.models import ReturnLine
 from apps.engagement.models import Benefit
 from apps.trading.models import Movement
@@ -48,12 +48,20 @@ def operational_tables(kind, docs, pairs, start, end, table, show_commissions):
     if kind == "losses":
         decreases = Movement.objects.filter(document__in=selected, document__operation__in=["adjust","count"], qty__lt=0)
         returns = ReturnLine.objects.filter(document__in=selected, disposition__in=["damaged","scrap"])
-        return [table("Stock reductions", ["Date","Document","SKU","Quantity","Stock value","Reason"],
+        decreases = decreases.annotate(loss_type=Case(
+            When(document__action__request__payload__loss_kind="damage", then=Value("Damaged stock")),
+            When(document__action__request__payload__loss_kind="expiry", then=Value("Expired stock")),
+            When(document__operation="count", then=Value("Count shortage")),
+            default=Value("Other adjustment")))
+        totals = decreases.values("loss_type").annotate(loss=Sum("value")).order_by("loss_type")
+        return [table("Stock reductions", ["Date","Document","SKU","Loss type","Quantity","Stock value","Reason"],
                       decreases.order_by("document__date","pk").values_list(
-                          "document__date","document_id","variant__sku","qty","value","document__action__request__reason")),
+                          "document__date","document_id","variant__sku","loss_type","qty","value","document__action__request__reason")),
                 table("Damaged and scrap returns", ["Date","Document","SKU","Quantity","Disposition","Reason"],
                       returns.order_by("document__date","pk").values_list(
-                          "document__date","document_id","variant__sku","qty","disposition","document__action__request__reason"))]
+                          "document__date","document_id","variant__sku","qty","disposition","document__action__request__reason")),
+                table("Stock reductions at cost", ["Loss type", "BDT"],
+                      ((r["loss_type"], -r["loss"]) for r in totals))]
     grouped = Movement.objects.filter(document__in=docs).values(
         "warehouse_id","warehouse__name","variant__sku").annotate(
         units=Sum("qty"), cost=Sum("value"), inbound=Max("document__date", filter=Q(qty__gt=0)),

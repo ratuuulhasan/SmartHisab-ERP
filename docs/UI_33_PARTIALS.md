@@ -10,6 +10,7 @@ Scope is the 20 rows whose UI-31 status equals Partial in [the historical invent
 |34.3|tests/test_engagement.py public listing matrix, publication filters and tenant pages|Scope listings, product and variant by publication. Toggle prices on/off across visible/hidden and active/retired, each with all, matching, alternate and unknown categories. Preserve spaces and escaped labels. Reject NUL and overlong filters. Verify cancellation, unpublished sites, unrelated branch, tenant and page two.|
 |09.3|tests/test_overview.py, scripts/browser_smoke.mjs, templates/shop_dashboard.html|Gross profit in BDT comes from the existing Gross margin row. A 10 sale with 4 product cost and 2 rent yields 6 gross and 4 net. A half return without rent leaves 3 gross. Dues are closing balances. Compare yesterday for today only. Exercise owner, full branch books reader with and without trade/POS, no books, limited warehouse and cancelled account.|
 |06.3|[UI-33.2 maintenance](UI_33_MAINTENANCE.md), tests/test_maintenance.py|Local pause and resume, operator controls, callbacks and queues. No guarantee of complete system quiescence.|
+|22.3|[UI-33.6 stock loss controls](UI_33_LOSSES.md), tests/test_stock_losses.py|Explicit damage and expiry, exact tracked lots, approval, issue cost, loss report and journal tie-out verified locally. No historical inference.|
 
 ## Open work in priority order
 
@@ -23,7 +24,6 @@ Priority indicates work order and dependency, not an assertion of a confirmed in
 |05.3|P1 blocked on merchant|tests/test_subscription_sandbox.py covers local lookup. Require F.2 evidence plus reconciliation, renewal and duplicate callback acceptance before live activation.|
 |F.2|P1 blocked on providers|SSLCommerz and aamarPay fixtures only. Verify successful, failed and mismatched settlement with approved sandbox profiles and provider approval.|
 |25.3|P2 wallet scope verified locally|[UI-33.5](UI_33_WALLETS.md) adds separate manual shop wallet controls, owner review, fees, withdrawals and capped refunds. Card remains grouped with Bank. No external settlement verification.|
-|22.3|P2 partial|apps/corrections/inputs.py has a text reason. Define structured damage and expiry reasons, preserve old records and test batch loss, approvals and stock journal tie-out.|
 |07.3|P2 security boundary|Keep provider secrets in protected configuration. Decide whether operators need a presence indicator. Test absent and configured states without displaying credentials.|
 |38.3|P2 partial|tests/test_language_ui.py covers selected paths. Check remaining dynamic validation and switching in both languages on real devices.|
 |D.3|P2 partial|tests/test_onboarding.py covers resumable setup. Follow product and stock links back to progress with a first-time shop owner and record completion.|
@@ -38,4 +38,4 @@ Priority indicates work order and dependency, not an assertion of a confirmed in
 
 Run python scripts/check_postgres.py --ui33, python scripts/check_browser.py and python -m scripts.ui_inventory --check in the configured environment. The first two use disposable local data. No schema, new grants, accounting posting or deployment changes.
 
-PostgreSQL 32 passed in 37.24s, Django check clean, no migration drift. Chrome passed 62 checkpoints including the posted overview at 320, 390, 768 and 1366 px. Inventory validated 1504 controls, 145 routes and 119 models. Local criteria met for 01.3 (prior evidence), 09.3 and 34.3. UI-33.2 adds 06.3 for the defined local scope. 16 remain open. No commercial approval.
+PostgreSQL 32 passed in 37.24s, Django check clean, no migration drift. Chrome passed 62 checkpoints including the posted overview at 320, 390, 768 and 1366 px. Inventory validated 1504 controls, 145 routes and 119 models. Local criteria met for 01.3 (prior evidence), 09.3 and 34.3. UI-33.2 adds 06.3 for the defined local scope. 16 remained open at UI-33.2. UI-33.6 closes 22.3 locally, leaving 15 open including the partial 25.3 card scope. No commercial approval.

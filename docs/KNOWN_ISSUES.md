@@ -1,5 +1,7 @@
 # Open issues
 
+UI-33-06 · Legacy free text cannot establish damage versus expiry. Unclassified adjustments remain separate. Expiry requires recorded batch dates. No automatic disposal. Report consumers should match headers and handle the added summary table. No human pilot or hosted validation.
+
 UI-33-05 · Manual wallet verification only. No live merchant evidence, automated payout, top-up or hosted migration rehearsal. Card remains under Bank. Pending checkout reserves no stock and blocks shift close. Reconcile any external payment before resubmission. See [operating limits](UI_33_WALLETS.md). Release NOT READY.
 
 UI-33-04 · 08.2 remains partial. Direct SQL and bulk changes are outside model save hooks. Log delivery is best effort. [Hosted alert and retention checks](UI_33_MONITORING.md) need an authorized host and reviewer.

@@ -77,3 +77,47 @@ def post_stock(doc,action,changes):
             entry(doc,"Stock loss","Stock",-value)
         else:
             entry(doc,"Stock","Stock gain",value)
+
+
+def validate_loss(warehouse, data):
+    """Validate the exact lots before review and again inside the posting lock."""
+    from django.db.models import Q, Sum
+    from django.utils import timezone
+    from apps.industry.models import Identity, Tracking
+    from apps.industry.policy import TRACE, enabled
+    from apps.industry.tracking import prepare, finish
+    from apps.subscriptions.policy import require_access
+    from apps.trading.models import Document
+
+    business = warehouse.business
+    expiry = data["loss_kind"] == "expiry"
+    draft = Document(business=business, warehouse=warehouse)
+    prepare(draft, data.get("tracking"))
+    tracked = {rule.variant_id: rule for rule in Tracking.objects.filter(
+        variant__business=business, variant_id__in=[row["variant"] for row in data["lines"]]
+    ).select_related("variant")}
+    if tracked:
+        require_access(business, TRACE, "write")
+        if TRACE not in enabled(business):
+            raise ValidationError("Tracking must be enabled for this stock.")
+    for row in data["lines"]:
+        rule = tracked.get(row["variant"])
+        if expiry and (not rule or rule.mode != "batch"):
+            raise ValidationError("Select a batch-tracked product for expiry.")
+        if not rule:
+            continue
+        rows = draft.trace_input.pop(rule.variant.sku.upper(), [])
+        codes = {code for code, _, _ in rows}
+        if len(codes) != len(rows) or sum(q for _, q, _ in rows) != -Decimal(row["qty"]):
+            raise ValidationError("Identify the exact lost quantities by batch or serial number.")
+        lots = {lot.code: lot for lot in Identity.objects.filter(
+            business=business, variant=rule.variant, code__in=codes
+        ).annotate(available=Sum("trace__delta", filter=Q(trace__document__warehouse=warehouse)))}
+        for code, qty, supplied in rows:
+            lot = lots.get(code)
+            if (not lot or (lot.available or 0) < qty or (supplied and supplied != lot.expiry)
+                    or (rule.mode != "batch" and qty != 1)):
+                raise ValidationError("Check the identifier, date and available quantity in this warehouse.")
+            if expiry and (not lot.expiry or lot.expiry >= timezone.localdate()):
+                raise ValidationError("Only batches past their recorded expiry date can be written off as expired.")
+    finish(draft)

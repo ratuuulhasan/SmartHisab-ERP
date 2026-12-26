@@ -332,3 +332,13 @@ UI-33-05 · Revised scope after owner reply. Require pending checkout, owner con
 UI-33-05 · 2026-12-26 · Resumed from pending owner verification. Prior PostgreSQL run 64 passed in 183.00s. Added cashier revocation and refund controls under verification. Inventory check passed for 1537 controls, 146 routes and 121 models. No customer database used.
 
 UI-33-05 · 2026-12-26 · Manual bKash and Nagad shop ledger verified locally for 25.3. PostgreSQL 66 passed in 160.60s including duplicate requests, cashier restrictions, owner approval, fee, refund and withdrawal checks. Django check clean, no migration drift. Chrome 63 checkpoints including wallet input validation and Cash reset. Inventory 1537 controls, 146 routes and 121 models. Card remains under Bank. Live merchant settlement and hosting unverified. Release NOT READY. See docs/UI_33_WALLETS.md for upgrade, restrictions and reproduction. Next proposed UI-33.6 / 22.3 structured damage and expiry adjustments. Await authorization.
+
+UI-33-06 · 2026-12-26 · Started 22.3 at 19de759. Reuse immutable adjustment payload, approval and weighted-average stock loss. Check explicit batch, expiry, journal tie-out and historical compatibility on disposable PostgreSQL. Preserve requirements-dev.txt.
+
+UI-33-06 · Added explicit damage and expiry checks, review display and report breakdown. Regression candidate covers three dated lots, weighted cost, stale approvals, replay, rejection and legacy requests. Browser and PostgreSQL verification pending.
+
+UI-33-06 · Static UI inventory passed (1541 controls, 146 routes, 121 models). Added operator instructions and acceptance criteria to docs/UI_33_LOSSES.md.
+
+UI-33-06 · PostgreSQL 55 tests passed in 136.60s. Django system check clean, no migration drift. Verified 2 units removed from a 6-unit stock valued at BDT 36 leave BDT 24, loss BDT 12. Chrome result pending.
+
+UI-33-06 · 2026-12-26 · 22.3 verified locally. Damage and expiry adjustments use explicit tracked lots and existing approval, stock and journal controls. PostgreSQL 55 passed in 136.60s. Django check clean and no migration drift. Chrome 64 checkpoints including adjustment choices. UI inventory 1541 controls, 146 routes and 121 models. No migration. Release NOT READY. See docs/UI_33_LOSSES.md. Next proposed UI-33.7 / 07.3 operator configuration status without secret values. Await scope approval.

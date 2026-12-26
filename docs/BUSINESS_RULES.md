@@ -1,5 +1,7 @@
 # Posting and commercial rules
 
+UI-33-06 · [Stock loss rules](UI_33_LOSSES.md). Classify damage and expired batches separately. Expiry starts the day after recorded expiry. Select tracked lots explicitly. Approval and posting are separate. Debit Stock loss and credit Stock at posted issue cost. Keep returns and count differences distinct.
+
 UI-33-05 · Shop wallet receipts wait for explicit owner approval. Hold the entire split tender until posting. Net wallet plus actual expense equals gross tender. Return only to the original wallet up to the remaining gross amount and available funds. No provider fee reversal assumed. See [wallet procedures](UI_33_WALLETS.md).
 
 UI-32.3 · A monthly schedule creates drafts only. The owner confirms a paid amount, date between due date and today and Cash or Bank. The normal expense command debits the selected active expense category and credits the confirmed payment account atomically. Reversal leaves the original decision intact. Skip closes one draft. Stop prevents future drafts. See [monthly bills](UI_32_RECURRING.md).

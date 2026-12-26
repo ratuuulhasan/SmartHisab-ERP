@@ -24,6 +24,7 @@ class Proposal(serializers.Serializer):
     destination = serializers.IntegerField(min_value=1,required=False)
     cutoff_token = serializers.CharField(max_length=1000,required=False)
     source = serializers.IntegerField(min_value=1,required=False)
+    loss_kind = serializers.ChoiceField(choices=["damage", "expiry"], required=False)
     reason = serializers.CharField(max_length=300)
     lines = Line(many=True,min_length=1,max_length=100)
     payout = serializers.ChoiceField(choices=["cash","bank","credit","bkash","nagad"],required=False)
@@ -42,6 +43,9 @@ class Proposal(serializers.Serializer):
                 raise serializers.ValidationError("Wallet refunds are unavailable.")
         if kind=="purchase_return" and data["payout"] not in ("bank","credit"):
             raise serializers.ValidationError("Use bank refund or supplier credit.")
+        if "loss_kind" in data and (kind != "adjust" or any(
+                row["qty"] >= 0 or "unit_cost" in row for row in data["lines"])):
+            raise serializers.ValidationError("For a loss, enter negative quantities and leave unit cost blank.")
         seen = set()
         for row in data["lines"]:
             if row["variant"] in seen:
