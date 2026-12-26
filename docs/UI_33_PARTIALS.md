@@ -25,7 +25,7 @@ Priority indicates work order and dependency, not an assertion of a confirmed in
 |05.3|P1 blocked on merchant|tests/test_subscription_sandbox.py covers local lookup. Require F.2 evidence plus reconciliation, renewal and duplicate callback acceptance before live activation.|
 |F.2|P1 blocked on providers|SSLCommerz and aamarPay fixtures only. Verify successful, failed and mismatched settlement with approved sandbox profiles and provider approval.|
 |25.3|P2 wallet scope verified locally|[UI-33.5](UI_33_WALLETS.md) adds separate manual shop wallet controls, owner review, fees, withdrawals and capped refunds. Card remains grouped with Bank. No external settlement verification.|
-|38.3|P2 partial|tests/test_language_ui.py covers selected paths. Check remaining dynamic validation and switching in both languages on real devices.|
+|38.3|P2 partial|[UI-33.8](UI_33_LANGUAGE.md) local checks cover dynamic validation and cancelled form language switches. Verify on physical Android and shop laptop before closure.|
 |D.3|P2 partial|tests/test_onboarding.py covers resumable setup. Follow product and stock links back to progress with a first-time shop owner and record completion.|
 |I.3|P2 partial|apps/subscriptions/analytics.py computes coverage churn. Define historical suspension semantics and verify reactivation across month boundaries before changing reported metrics.|
 |30.3|P3 partial|tests/test_staff_production.py covers segments. Define permitted timeline events and verify consent, chronological ordering and branch isolation.|

@@ -1,5 +1,7 @@
 # Changelog
 
+UI-33-08 · Translated selected POS, stock, refund and payment validation, retained SKU and quantity details and added language switch warnings on edited POS and correction forms.
+
 UI-33-07 · Added English and Bangla configuration indicators for subscription sandbox, account and customer messaging and simulated connectors on Platform Admin → System health.
 
 UI-33-06 · Added classified stock damage and expiry, explicit lot validation, review details and cost breakdowns. No migrations or historical rewrites.

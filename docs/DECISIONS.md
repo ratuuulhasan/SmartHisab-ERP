@@ -1,5 +1,7 @@
 # Decision record
 
+UI-33-08 · Keep translated error text at the presentation boundary. Preserve English API messages, field names, product codes and original decimal strings. Ask before discarding edits on covered forms. Do not copy unfinished form values into persistent storage. Existing POS blocking and recovery take precedence.
+
 UI-33-07 · Derive fixed provider status codes on the existing superuser-only health request, without storing results, exposing settings values or invoking provider adapters. Keep simulated connectors distinct from real configuration.
 
 UI-33-06 · 2026-12-26 · Keep one loss category per existing immutable adjustment payload. Preserve free text and legacy signed quantities. Do not apply automatic FEFO to classified losses. Match expiry cutoff to existing sale eligibility. No schema change or additional privileges.

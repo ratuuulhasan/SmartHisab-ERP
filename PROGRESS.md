@@ -352,3 +352,13 @@ UI-33-07 · UI inventory matched 1541 controls, 146 routes and 121 models. Brows
 UI-33-07 · Disposable PostgreSQL 27 passed in 92.00s, Django check clean and no migration drift. Synthetic provider checks passed, including no extra database queries in configuration(). Awaiting Chrome.
 
 UI-33-07 · 2026-12-26 · Operator-only provider indicators verified locally for 07.3. PostgreSQL 27 passed in 92.00s. Django check clean and no migration drift. Chrome 65 checkpoints including English and Bangla provider settings. Inventory 1541 controls, 146 routes and 121 models. No live service validation. Release NOT READY. See docs/UI_33_CONFIGURATION.md. Next proposed UI-33.8 / 38.3 bilingual validation and language switching. Device acceptance needs real devices.
+
+UI-33-08 · 2026-12-26 · 38.3 from 407cc3f. Found untranslated stock identifier, wallet and correction errors and loss of unsaved POS form inputs on language change. Preserve API messages, values, financial rules and existing dirty-cart guard. Check EN/BN browser switching and regressions. No physical device evidence. Preserve requirements-dev.txt.
+
+UI-33-08 · Added render-only error mappings and language-change cancellation for edited corrections and POS payment forms. Duplicate register validation and 360px Bangla browser checks running. No API, schema or ledger changes.
+
+UI-33-08 · JavaScript syntax checks passed for preferences, POS and Chrome probe. Inventory verified 1545 controls, 146 routes, 121 models. Physical device steps in docs/UI_33_LANGUAGE.md. Awaiting isolated test results.
+
+UI-33-08 · 84 PostgreSQL tests passed in 89.18s. Django check clean, no migration drift. New modal probe needs Chrome Page events enabled before the first language confirmation. Rechecking browser separately.
+
+UI-33-08 · 2026-12-26 · Local bilingual validation and language-switch guards. PostgreSQL 84 passed in 89.18s, Django check clean and no migration drift. Chrome first timed out at 240s waiting for the confirmation. Enabled Page events earlier in the probe and passed 67 checkpoints including 360px Bangla due collection and English adjustment cancellation. Inventory 1545 controls, 146 routes, 121 models. 38.3 remains partial pending physical devices. Release NOT READY. See docs/UI_33_LANGUAGE.md. Next proposed UI-33.9 / D.3 owner onboarding, product and stock return paths. Real owner acceptance remains separate.

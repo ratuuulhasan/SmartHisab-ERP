@@ -240,7 +240,10 @@ def main():
                 run(sys.executable, "-m", "pytest", "-qs", "tests/test_business_simulation.py")
                 return
             if "--language-ui" in sys.argv:
-                run(sys.executable, "-m", "pytest", "-q", "tests/test_language_ui.py",
+                run(sys.executable, "manage.py", "check")
+                run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")
+                run(sys.executable, "-m", "pytest", "-q", "--tb=short", "tests/test_language_ui.py",
+                    "tests/test_pos.py", "tests/test_stock_losses.py", "tests/test_shop_wallets.py",
                     "tests/test_corrections.py", "tests/test_variance_review.py",
                     "tests/test_accounting.py", "tests/test_industry.py", "tests/test_cms.py",
                     "tests/test_identity.py", "tests/test_warehouse_access.py")

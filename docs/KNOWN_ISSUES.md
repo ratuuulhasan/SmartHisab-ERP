@@ -1,5 +1,7 @@
 # Open issues
 
+UI-33-08 · Physical phone and shop laptop language acceptance remains open. Browser-native prompt buttons follow device settings. The discard warning applies only to covered edited forms and the in-app language button. New or unmapped validation may still require translation. [Device checks](UI_33_LANGUAGE.md).
+
 UI-33-07 · Status checks reflect local configuration only. No adapter import, customer lookup, network test, delivery proof or merchant approval. Native Nagad unavailable. Production verification remains open.
 
 UI-33-06 · Legacy free text cannot establish damage versus expiry. Unclassified adjustments remain separate. Expiry requires recorded batch dates. No automatic disposal. Report consumers should match headers and handle the added summary table. No human pilot or hosted validation.

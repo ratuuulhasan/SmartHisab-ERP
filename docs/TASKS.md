@@ -1,5 +1,7 @@
 # Task backlog
 
+UI-33-08 · [Local validation and switching](UI_33_LANGUAGE.md) verified. 38.3 remains partial pending physical devices. Next proposed UI-33.9 / D.3 owner onboarding, product and stock return paths. Real owner acceptance remains separate.
+
 UI-33-07 · Local 07.3 [provider indicators](UI_33_CONFIGURATION.md) completed. Next proposed UI-33.8 / 38.3 bilingual validation and language switching. Device acceptance needs real devices.
 
 UI-33-06 · Completed local 22.3 [stock loss controls](UI_33_LOSSES.md). Next proposed UI-33.7 / 07.3 operator configuration status without secret values. Await scope approval.

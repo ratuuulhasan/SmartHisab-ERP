@@ -1,6 +1,6 @@
 {% extends "base.html" %}{% load shop_text %}{% load static %}{% block title %}{{ label|shop_text }}{% endblock %}
 {% block content %}<h1>{{ label|shop_text }} · {{ ctx.branch }}</h1>{% if error %}<p role="alert">{{ error|shop_error }}</p>{% endif %}
-<form method="post">{% csrf_token %}<input type="hidden" name="key" value="{{ key }}">
+<form method="post" data-language-guard>{% csrf_token %}<input type="hidden" name="key" value="{{ key }}">
 {% if kind == 'adjust' %}
 <label>{% if language == 'bn' %}কেন মজুত বদলাচ্ছেন?{% else %}Why is stock changing?{% endif %}
 <select name="loss_kind">

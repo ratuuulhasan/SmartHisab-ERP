@@ -8,15 +8,26 @@ const pendingKey = "smarthisab:payment:" + station.dataset.cashier + ":" + base;
 let cart = [], saved = null, quote = null, previewVersion = 0, searchVersion = 0, working = false;
 let queuedScans = 0, scanQueue = Promise.resolve();
 const show = text => { el("status").textContent = text; };
+function validationMessage(message, status) {
+    if (status >= 500) return tr("Check the transaction status before retrying.");
+    if (Object.prototype.hasOwnProperty.call(labels, message)) return labels[message];
+    if (status === 401 || status === 403) return tr("Check your access or sign in again.");
+    if (document.documentElement.lang === "bn") {
+        const match = /^Identify exactly ([0-9.]+) units of (.+)\.$/.exec(message);
+        if (match) return match[2] + " পণ্যের ব্যাচ বা সিরিয়ালে মোট " + match[1] + " দিন।";
+        if (!/[\u0980-\u09ff]/.test(message)) return tr("Check the items and try again.");
+    }
+    return message;
+}
 async function request(path, data) {
     const response = await fetch(base + path, data === undefined ? {} : {
         method:"POST", headers:{"Content-Type":"application/json","X-CSRFToken":csrf}, body:JSON.stringify(data)
-    });
+    }).catch(() => { throw new Error(tr("Check the connection and retry.")); });
     const reply = await response.json().catch(() => { throw new Error(tr("Check the connection and retry.")); });
     if (!response.ok) {
         const firstMessage = value => typeof value === "string" ? value :
             Object.values(value || {}).map(firstMessage).find(Boolean);
-        const error = new Error(tr(firstMessage(reply.fields) || reply.detail || "Check the items and try again."));
+        const error = new Error(validationMessage(firstMessage(reply.fields) || reply.detail || "Check the items and try again.", response.status));
         error.definitive = response.status >= 400 && response.status < 500;
         throw error;
     }
@@ -317,14 +328,14 @@ for (const form of station.querySelectorAll("[data-action]")) {
         await request(form.dataset.action+"/",data); location.reload();
     }));
 }
+document.querySelector(".bar .locale")?.addEventListener("submit", event => {
+    if (!cart.length && !working && !queuedScans) return;
+    event.preventDefault();
+    show(working || queuedScans ? tr("Wait for the current action to finish.") :
+        tr("Save the cart or finish the sale before switching language."));
+    el("status").scrollIntoView({block:"center"});
+});
 if (el("scan")) {
-    document.querySelector(".bar .locale")?.addEventListener("submit", event => {
-        if (!cart.length && !working && !queuedScans) return;
-        event.preventDefault();
-        show(working || queuedScans ? tr("Wait for the current action to finish.") :
-            tr("Save the cart or finish the sale before switching language."));
-        el("status").scrollIntoView({block:"center"});
-    });
     renderCart();
     el("reset-search").onclick = () => { el("search").value = ""; search(); el("search").focus(); };
     el("search").addEventListener("input",search);

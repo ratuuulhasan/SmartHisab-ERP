@@ -99,3 +99,51 @@ def test_message_actions_preserve_restricted_choices(db):
         assert "Run selected action" in html
         assert "Message evidence reference" in html
         assert 'value="payment"' not in html
+
+
+def test_bilingual_stock_and_wallet_messages():
+    from apps.accounting.templatetags.shop_text import shop_error
+    from apps.pos.templatetags.pos_labels import pos_language
+
+    cases = {
+        "Identify exactly 1.500000 units of A-42.": "A-42 পণ্যের ব্যাচ বা সিরিয়ালে মোট 1.500000",
+        "A-42 moved since the count. Cancel and recount.": "A-42 পণ্যের মজুত বদলেছে",
+        "B.2 moved after the sheet was opened. Start a new count.": "B.2 পণ্যের মজুত বদলেছে",
+        "Supply a unit cost for the first stock of A-42.": "A-42 পণ্যের প্রথম মজুত",
+        "Refund exceeds the original wallet payment.": "ফেরত",
+        "Check the cutoff_token field for this operation.": "গুদাম",
+        "This accounting period is locked.": "হিসাব বন্ধ",
+    }
+    with override("bn"):
+        for original, expected in cases.items():
+            assert expected in shop_error(original)
+        assert "মেয়াদ শেষ" in pos_language()["Expired stock cannot be sold."]
+        assert "কাউন্টার" in pos_language()["Register already exists at this warehouse."]
+        assert "চার্জ" in pos_language()["Enter the actual charge, or zero if there was no charge."]
+        html = Template("{% load shop_text %}{{ errors|shop_error }}").render(Context({
+            "errors": {"tracking": ["Identify exactly 2 units of <script>.", "Invalid quantity for this operation."]}}))
+        assert "&lt;script&gt;" in html and "পরিমাণ" in html and "<script>" not in html
+    with override("en"):
+        assert all(shop_error(msg) == msg for msg in cases)
+        assert pos_language() == {}
+
+
+def test_correction_switch_cookie_and_failed_validation(client, shop):
+    from uuid import uuid4
+    from django.urls import reverse
+    from apps.corrections.models import Request
+    from tests.test_reporting import login
+
+    login(client, shop)
+    path = reverse("correction-new", args=[shop[1].pk, shop[2].pk, "adjust"])
+    target = path + "?page=2&filter=damage"
+    for lang, message in [("bn", "ক্ষতির পরিমাণে আগে মাইনাস দিন"), ("en", "For a loss, enter negative quantities")]:
+        switch = client.post(reverse("set_language"), {"language": lang, "next": target})
+        assert switch.status_code == 302 and switch.url == target
+        response = client.post(target, dict(key=uuid4(), reason="Bank <x>", loss_kind="damage",
+                               qty="1", warehouse=shop[3].pk, variant=shop[5][0].pk))
+        html = response.content.decode()
+        assert response.status_code == 200 and message in html
+        assert f'<html lang="{lang}">' in html and 'value="damage" selected' in html
+        assert 'value="Bank &lt;x&gt;"' in html and 'page=2&amp;filter=damage' in html
+        assert not Request.objects.exists()

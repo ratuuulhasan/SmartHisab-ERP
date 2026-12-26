@@ -1,5 +1,6 @@
 from django import template
 from django.utils.translation import get_language
+from apps.pos.messages import ERRORS_BN
 
 register = template.Library()
 @register.filter
@@ -8,6 +9,24 @@ def units(value):
 
 
 BN = {
+    **ERRORS_BN,
+    "Register already exists at this warehouse.": "এই গুদামে একই নামের কাউন্টার আছে। অন্য নাম দিন।",
+    "Cashier or register already has an open shift.": "ক্যাশিয়ার বা কাউন্টারের শিফট খোলা আছে। আগে সেটি শেষ করুন।",
+    "Saved cart has changed.": "সংরক্ষিত কার্ট বদলেছে। আবার খুলে দেখুন।",
+    "A confirmed order must remain an order.": "নিশ্চিত অর্ডারকে অন্য ধরনের খসড়ায় বদলানো যাবে না।",
+    "Wallet request key already used.": "এই পেমেন্টের অনুরোধ আগে করা হয়েছে। আগের সিদ্ধান্ত দেখুন।",
+    "Key already identifies another request.": "আগের লেনদেনের সঙ্গে তথ্য মিলছে না। রসিদ মিলিয়ে দেখুন।",
+    "Idempotency key does not match the request.": "আগের অনুরোধের সঙ্গে তথ্য মিলছে না। লেনদেন মিলিয়ে দেখুন।",
+    "Select an authorized POS branch.": "বিক্রির অনুমতি আছে এমন শাখা বাছুন।",
+    "Combo has no available components.": "কম্বোর পণ্যগুলো পাওয়া যাচ্ছে না।",
+    "Component quantity exceeds stock precision.": "কম্বোর পণ্যের পরিমাণে দশমিকের পর অনেক বেশি ঘর আছে।",
+    "Unexpected sale line fields.": "পণ্যের তথ্য আবার মিলিয়ে দেখুন।",
+    "Supply the saved cart and revision together.": "সংরক্ষিত কার্টটি আবার খুলুন।",
+    "Check the submitted fields.": "ঘরগুলো মিলিয়ে আবার চেষ্টা করুন।",
+    "You do not have permission to perform this action.": "এই কাজের অনুমতি নেই। মালিকের সঙ্গে কথা বলুন।",
+    "Not found.": "তথ্যটি পাওয়া যায়নি। আবার বেছে নিন।",
+    "Check your access or sign in again.": "অনুমতি যাচাই করুন বা আবার লগইন করুন।",
+    "Check the transaction status before retrying.": "আবার চেষ্টা করার আগে লেনদেনটি হয়েছে কি না মিলিয়ে দেখুন।",
     "Register stock": "এই গুদামে মজুত",
     "Out of stock": "মজুত নেই",
     "Size": "সাইজ",
@@ -27,7 +46,6 @@ BN = {
     "Ask the owner to review pending wallet payments before closing.": "শিফট বন্ধের আগে মালিককে অপেক্ষমাণ পেমেন্ট যাচাই করতে বলুন।",
     "Check the wallet, amount and transaction ID.": "ওয়ালেট, টাকার অঙ্ক ও ট্রানজ্যাকশন আইডি মিলিয়ে দেখুন।",
     "Non-cash payments cannot exceed the total.": "নগদ ছাড়া বাকি পেমেন্টের যোগফল বিলের চেয়ে বেশি হয়েছে।",
-    "This wallet transaction was already recorded.": "এই ওয়ালেট লেনদেন আগে লেখা হয়েছে।",
     "Bank and store credit together cannot exceed the total.": "ব্যাংক ও জমা টাকা মিলিয়ে মোট দামের বেশি নেওয়া যাবে না।",
     "Search": "খুঁজুন",
     "Payment": "টাকা নিন",
@@ -134,17 +152,11 @@ BN = {
     "Unknown barcode": "অজানা বারকোড",
     "Review cart quantities and the calculated total.": "কার্টের পরিমাণ ও মোট মূল্য যাচাই করুন।",
     "Replace the current cart with this saved sale?": "সংরক্ষিত বিক্রয় দিয়ে বর্তমান কার্ট বদলাবেন?",
-    "Insufficient available stock.": "পর্যাপ্ত মজুত নেই।",
-    "Prices changed. Review the refreshed total.": "দাম বদলেছে। নতুন মোট মূল্য যাচাই করুন।",
     "Non-cash payment exceeds the total.": "নগদ ছাড়া পরিশোধ মোট মূল্যের বেশি।",
     "A credit grant and customer are required.": "বাকিতে বিক্রয়ের অনুমতি ও গ্রাহক প্রয়োজন।",
-    "Invoice discount exceeds the subtotal.": "চালানের ছাড় উপমোটের চেয়ে বেশি।",
-    "Line discount exceeds the extended price.": "পণ্যের ছাড় মোট দামের চেয়ে বেশি।",
-    "Discounted price is below the minimum selling price.": "ছাড়ের পর দাম ন্যূনতম বিক্রয়মূল্যের নিচে।",
     "Combine duplicate variants.": "একই ভ্যারিয়েন্টের পরিমাণ একত্র করুন।",
     "Discount permission is required.": "ছাড় দেওয়ার অনুমতি প্রয়োজন।",
     "Saved cart has changed or was already invoiced.": "সংরক্ষিত কার্ট বদলেছে বা চালান তৈরি হয়েছে।",
-    "Insufficient customer store credit.": "গ্রাহকের জমা টাকা পর্যাপ্ত নয়।",
     "Collection exceeds the open invoice balance or is zero.": "আদায়ের পরিমাণ শূন্য বা বাকি টাকার বেশি।"
 }
 

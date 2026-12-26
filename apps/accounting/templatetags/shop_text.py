@@ -1,9 +1,57 @@
 """Translate fixed interface text only. Never pass customer or editorial values here."""
 from copy import copy
+import re
 from django import forms, template
 from django.utils.translation import get_language
 
+from apps.pos.messages import ERRORS_BN
+
 register = template.Library()
+
+VALIDATION_BN = {
+    **ERRORS_BN,
+    "Record wallet withdrawals on the current business date.": "ওয়ালেট থেকে টাকা তোলার জন্য আজকের তারিখ দিন।",
+    "Insufficient wallet balance in this branch.": "এই শাখার ওয়ালেটে পর্যাপ্ত টাকা নেই।",
+    "No wallet refund is due.": "ওয়ালেটে কোনো টাকা ফেরত দিতে হবে না।",
+    "Unexpected wallet reference.": "এই লেনদেনে ওয়ালেটের আইডি লাগবে না।",
+    "Refund exceeds the original wallet payment.": "এই ওয়ালেটে যত টাকা ফেরত দেওয়া যায় তার চেয়ে বেশি লিখেছেন।",
+    "Refund the wallet portion to its original wallet.": "ওয়ালেটে পাওয়া টাকা একই ওয়ালেটে ফেরত দিন।",
+    "Wallet refunds are unavailable.": "এখন ওয়ালেটে টাকা ফেরত দেওয়া যাচ্ছে না।",
+    "Use bank refund or supplier credit.": "ব্যাংকে ফেরত নিন বা সরবরাহকারীর হিসাবে জমা রাখুন।",
+    "Combine repeated variants.": "একই পণ্যের একই ধরন এক সারিতে লিখুন।",
+    "Invalid quantity for this operation.": "এই কাজের জন্য পণ্যের পরিমাণ ঠিক করে লিখুন।",
+    "Valuation is calculated from the ledger.": "আগের হিসাব থেকেই মূল্য নেওয়া হবে। আলাদা দাম লিখবেন না।",
+    "Disposition applies to sales returns.": "শুধু বিক্রির পণ্য ফেরত নিলে তার অবস্থা বাছুন।",
+    "Recoverable value is for quarantined goods.": "শুধু আলাদা রাখা ক্ষতিগ্রস্ত পণ্যের অবশিষ্ট মূল্য লিখুন।",
+    "Count sheet expired or invalid. Start a new count.": "গণনার তালিকাটি আর ব্যবহার করা যাবে না। আবার গুনুন।",
+    "Count sheet belongs to another location or user.": "এই তালিকা অন্য গুদাম বা ব্যবহারকারীর। নিজের তালিকা খুলুন।",
+    "Exchange must use the customer on the original sale.": "পণ্য বদলাতে মূল চালানের গ্রাহককে বাছুন।",
+    "Replacement prices have changed.": "বদলে দেওয়া পণ্যের দাম বদলেছে। নতুন দাম দেখুন।",
+    "Choose a different destination.": "পণ্য পাঠাতে অন্য গুদাম বাছুন।",
+    "Invalid workflow action.": "এই কাজটি এখন করা যাবে না। তালিকা আবার খুলুন।",
+    "A UUID command key is required.": "পৃষ্ঠাটি আবার খুলে চেষ্টা করুন।",
+    "Unexpected transition fields.": "অনুরোধের তথ্য মিলছে না। আবার খুলে দেখুন।",
+    "Command key already used.": "এই অনুরোধটি আগেই করা হয়েছে। তালিকা মিলিয়ে দেখুন।",
+    "Posting key already used.": "এই লেনদেন আগে লেখা হয়েছে। তালিকা মিলিয়ে দেখুন।",
+    "A different authorized approver is required.": "অন্য একজন অনুমোদিত ব্যক্তিকে দিয়ে যাচাই করান।",
+    "This request cannot be cancelled.": "এই অনুরোধ এখন বাতিল করা যাবে না।",
+    "Transition is unavailable in the current state.": "এই ধাপে কাজটি করা যাবে না। বর্তমান অবস্থা দেখুন।",
+    "The original document was reversed.": "মূল লেনদেনটি আগেই উল্টে দেওয়া হয়েছে।",
+    "Return quantity cannot be represented in the component stock unit.": "ফেরতের পরিমাণটি পণ্যের মজুতের এককের সঙ্গে মিলছে না।",
+    "Replacement key is already in use.": "এই বদলের অনুরোধ আগে করা হয়েছে। তালিকা দেখুন।",
+    "Record the reason and evidence reference.": "কারণ ও প্রমাণের নম্বর লিখুন।",
+    "This variance has already been reviewed.": "হিসাবের এই অমিল আগেই যাচাই করা হয়েছে।",
+    "This payment was already reviewed.": "এই পেমেন্ট আগেই যাচাই করা হয়েছে।",
+    "Quantity exceeds the remaining purchase order.": "ক্রয় অর্ডারে বাকি পরিমাণের চেয়ে বেশি লিখেছেন।",
+    "Payment exceeds the eligible supplier due.": "সরবরাহকারীর পাওনার চেয়ে বেশি টাকা লিখেছেন।",
+    "Future posting dates are unavailable.": "ভবিষ্যতের তারিখে লেনদেন লেখা যাবে না।",
+    "Opening stock must be the first movement.": "পণ্যটির লেনদেন শুরু হয়েছে। এখন প্রারম্ভিক মজুত লেখা যাবে না।",
+    "Stock posting precedes a later movement.": "এর পরের তারিখে মজুত বদলেছে। লেনদেনের তারিখ দেখুন।",
+    "A later stock movement prevents this reversal.": "এর পরে মজুত বদলেছে। পরের লেনদেনগুলো আগে দেখুন।",
+    "Insufficient supplier credit.": "সরবরাহকারীর হিসাবে পর্যাপ্ত জমা নেই।",
+    "Unexpected sale line fields.": "বিক্রির পণ্যের তথ্য আবার মিলিয়ে দেখুন।",
+    "Supply the saved cart and revision together.": "সংরক্ষিত কার্টটি আবার খুলুন।",
+}
 
 BN = {
     "Action": "কী করতে চান",
@@ -454,10 +502,26 @@ def shop_error(value):
     if isinstance(value, (tuple, list)):
         return " ".join(shop_error(item) for item in value)
     message = str(value)
+    if get_language() != "bn":
+        return message
+    if message in VALIDATION_BN:
+        return VALIDATION_BN[message]
+    match = re.fullmatch(r"Identify exactly ([0-9.]+) units of (.+)\.", message)
+    if match:
+        return f"{match[2]} পণ্যের ব্যাচ বা সিরিয়ালে মোট {match[1]} দিন।"
+    for suffix in (" moved since the count. Cancel and recount.",
+                   " moved after the sheet was opened. Start a new count."):
+        if message.endswith(suffix):
+            return f"{message.removesuffix(suffix)} পণ্যের মজুত বদলেছে। নতুন তালিকা খুলে আবার গুনুন।"
+    if message.startswith("Supply a unit cost for the first stock of "):
+        sku = message.removeprefix("Supply a unit cost for the first stock of ").removesuffix(".")
+        return f"{sku} পণ্যের প্রথম মজুতের জন্য প্রতি এককের ক্রয়মূল্য দিন।"
+    if re.fullmatch(r"Check the (source|destination|cutoff_token|replacement|payout) field for this operation\.", message):
+        return "মূল চালান, গুদাম ও ফেরতের তথ্য ঠিক আছে কি না দেখুন।"
     prefix = "Return exceeds the eligible quantity of "
-    if get_language() == "bn" and message.startswith(prefix):
+    if message.startswith(prefix):
         return f"{message[len(prefix):].removesuffix('.')} পণ্যটি এতটা ফেরত নেওয়া যাবে না। পরিমাণ কমান।"
-    if get_language() == "bn" and message.startswith("Insufficient stock for "):
+    if message.startswith("Insufficient stock for "):
         sku = message.removeprefix("Insufficient stock for ").removesuffix(".")
         return f"{sku} পণ্যের মজুত যথেষ্ট নেই।"
     return shop_text(message)

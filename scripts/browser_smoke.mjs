@@ -17,6 +17,7 @@ const exited = once(chrome, 'exit');
 const pending = new Map();
 let buffer = '';
 let nextId = 0;
+let languagePrompt = null;
 let shiftDecision = null;
 chrome.stdio[4].setEncoding('utf8').on('data', chunk => {
     buffer += chunk;
@@ -24,6 +25,12 @@ chrome.stdio[4].setEncoding('utf8').on('data', chunk => {
     while ((boundary = buffer.indexOf('\0')) >= 0) {
         const message = JSON.parse(buffer.slice(0, boundary));
         buffer = buffer.slice(boundary + 1);
+        if (message.method === 'Page.javascriptDialogOpening' && languagePrompt !== null) {
+            assert.equal(message.params.type, 'confirm');
+            assert.equal(message.params.message, languagePrompt);
+            command('Page.handleJavaScriptDialog', {accept:false}, message.sessionId);
+            languagePrompt = null;
+        }
         if (message.method === 'Page.javascriptDialogOpening' && shiftDecision !== null) {
             assert.equal(message.params.type, 'confirm');
             assert.equal(message.params.message, 'Close this shift? Count the cash first.');
@@ -589,6 +596,17 @@ try {
     await waitFor("document.querySelector('#checkout')?.textContent.includes('বিক্রয় সম্পন্ন করুন')");
     await evaluate("document.querySelector('#search').value='TEST-UNKNOWN';document.querySelector('#scan').requestSubmit()");
     await waitFor("document.querySelector('#status')?.textContent.includes('অজানা বারকোড')");
+    await command('Emulation.setDeviceMetricsOverride',{width:360,height:740,deviceScaleFactor:1,mobile:true},sessionId);
+    await evaluate("const dup=document.querySelector('form[data-action=register]');dup.elements.name.value='Front till';dup.requestSubmit()");
+    await waitFor("document.querySelector('#status')?.textContent.includes('একই নামের কাউন্টার')");
+    await command('Page.enable', {}, sessionId);
+    languagePrompt = 'ভাষা বদলালে এই ফর্মে লেখা তথ্য মুছে যাবে। তবুও ভাষা বদলাবেন?';
+    await evaluate("const paid=document.querySelector('#collection [name=cash]'); paid.value='15';paid.dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('.locale button').click()");
+    assert.equal(languagePrompt, null);
+    assert.ok(await evaluate("document.documentElement.lang==='bn' && paid.value==='15'"));
+    await evaluate("paid.value=paid.defaultValue;paid.dispatchEvent(new Event('input',{bubbles:true}))");
+    await command('Emulation.clearDeviceMetricsOverride',{},sessionId);
+    console.log('PASS Chrome UI-33.8 mobile Bangla due collection guard and edit recovery');
     await evaluate("document.querySelector('#language').value='en';document.querySelector('#language').form.requestSubmit()");
     await waitFor("document.querySelector('#checkout')?.textContent.includes('Complete sale')");
     console.log('PASS Chrome Bangla POS validation and English switch');
@@ -711,6 +729,11 @@ try {
     await waitFor("Boolean(document.querySelector('select[name=loss_kind]'))");
     assert.equal(await evaluate("Array.from(document.querySelector('select[name=loss_kind]').options, o=>o.value).join(',')"),",damage,expiry");
     console.log('PASS Chrome UI-33.6 stock adjustment reason choices');
+    languagePrompt = 'Switching language will discard your unsaved changes. Switch anyway?';
+    await evaluate("document.querySelector('[name=reason]').value='Shelf';document.querySelector('[name=reason]').dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('.locale button').click()");
+    assert.equal(languagePrompt,null);
+    assert.ok(await evaluate("document.querySelector('[name=reason]').value==='Shelf' && document.documentElement.lang==='en'"));
+    console.log('PASS Chrome UI-33.8 preserve adjustment on cancelled language switch');
     await command('Page.navigate',{url:corrections+'new/sale_return/'},sessionId);
     await waitFor("Boolean(document.querySelector('#eligible:enabled'))");
     await evaluate("document.querySelector('.locale button').click()");
