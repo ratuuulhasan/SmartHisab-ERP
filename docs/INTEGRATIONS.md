@@ -14,6 +14,8 @@ For an uncertain SMS or email, connect messaging in the branch console. Verify t
 
 ## WooCommerce
 
+[Local verification and external prerequisites](UI_33_WOO.md). A variable parent without a mapped variation goes to review. Obtain a corrected order revision from the source. Replaying the incomplete line alone cannot resolve the missing choice.
+
 1. Connect woo from the branch workspace. Choose publish and enter the ERP product ID. The worker maps the product and its variations, including SKU, options, effective branch unit price and whole-unit stock summed across branch warehouses. Services are virtual. Combo items and fractional stock require review. Each product is published explicitly once.
 2. Run `python manage.py run_integration_jobs --refresh --limit 100` from cron. A five-minute slot deduplicates refresh requests for mapped products. Run the same command without --refresh to drain due jobs between refreshes. Jobs for a connection run in submission order, with pending retries holding later work.
 3. For a registered WooCommerce customer, choose customer and enter the ERP customer ID and WooCommerce ID. Guest orders do not require this mapping. The signed order endpoint imports the order number, revision, status, currency, total and item quantities. It links mapped lines to ERP products/variations and the registered customer. Billing addresses and raw bodies are discarded. Orders appear in Recent mappings. This is an order intake record. Fulfilment and cash posting require their own authorized workflows.

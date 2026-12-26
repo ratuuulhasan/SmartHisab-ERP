@@ -176,6 +176,8 @@ def import_order(connection, data):
                                         kind="variation" if variation else "product").first()
         if not mapped or (variation and mapped.snapshot.get("parent_id") != str(line["product_id"])):
             raise Conflict("Unmapped order item")
+        if not variation and mapped.snapshot.get("type") == "variable":
+            raise Conflict("Variable product requires a mapped variation")
         lines.append(dict(line, local=mapped.local, kind=mapped.kind))
     customer = None
     if data["customer_id"]:

@@ -1,5 +1,7 @@
 # Task backlog
 
+UI-33-12 · 2026-12-26 · Local WooCommerce verification complete. PostgreSQL 30 passed in 34.40s, Django check clean, no migration drift. Variable orders without a variation now require review. 33.1 and 33.2 remain blocked on real transport and an authorized isolated store. 12 original partials open. Release NOT READY. [Evidence](UI_33_WOO.md). Next proposed UI-33.13 · 38.2 confirm whether the BDT and Asia/Dhaka scope remains sufficient. No change to currency or financial cutoffs authorized.
+
 UI-33-11 · 2026-12-26 · 30.3 customer history verified locally. Disposable PostgreSQL 60 passed in 65.91s. Django checks clean, no migration drift. Chrome 70 checkpoints including bilingual history at four widths. Inventory 1565 controls, 147 routes, 121 models. 12 of 20 UI-33 original partials remain open. Release NOT READY. [Scope](UI_33_TIMELINE.md). Next proposed UI-33.12 · 33.1 / 33.2 WooCommerce round trips require an authorized isolated store. Hosted recovery, merchant and pilot evidence remain outstanding.
 
 UI-33-10 · I.3 [monthly comparison](UI_33_RETENTION.md) locally verified. 13 of 20 UI-33 criteria remain open. Next proposed UI-33.11 / 30.3 define permitted customer timeline events, consent and branch scope.

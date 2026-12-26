@@ -187,3 +187,99 @@ def test_concurrent_duplicate_then_competing_workers(shop):
     assert sorted(race(services.run_one)) == [False, True]
     assert Job.objects.get(pk=ids[0]).state == "done"
     assert Mapping.objects.count() == MockObject.objects.count() == 1
+
+
+def test_woo_sizes_refresh_and_signed_order_review(shop, counter, client, monkeypatch):
+    from apps.catalogue.models import Attribute, Option, Selection, Variant
+    from apps.trading.models import Balance, Document, JournalTransfer, Movement
+    from tests.test_reporting import login
+    from tests.test_trading import command, line
+
+    ctx, conn = setup(shop, "woo")
+    shift, first, _ = counter
+    product = first.product
+    product.kind = "variable"
+    product.save(update_fields=["kind"])
+    second = Variant.objects.create(business=shop[1], product=product, sku="SH42", barcode="SH42", combination="42", retail=12)
+    size = Attribute.objects.create(business=shop[1], name="Size")
+    for variant, label in ((first, "41"), (second, "42")):
+        option = Option.objects.create(business=shop[1], attribute=size, name=label)
+        Selection.objects.create(business=shop[1], variant=variant, option=option)
+    command(shop, "opening", warehouse=shop[3].pk, lines=[line(second, 5, 6)])
+    work(services.submit(ctx, "publish", product.pk, uuid4()))
+    mapped = Mapping.objects.filter(connection=conn)
+    parent = mapped.get(kind="product")
+    assert parent.snapshot["attributes"] == [{"name": "Size", "options": ["41", "42"], "variation": True}]
+    children = [mapped.get(kind="variation", local=str(v.pk)) for v in (first, second)]
+    assert [v.snapshot["stock_quantity"] for v in children] == [3, 5]
+    assert [v.snapshot["regular_price"] for v in children] == ["10.00", "12.00"]
+    remote_ids = [v.remote for v in children]
+    post(*context(shop), "sale", sale(shift, first))
+    services.queue_refresh()
+    services.queue_refresh()
+    work(Job.objects.get(connection=conn, key__startswith="refresh:"))
+    for child in children:
+        child.refresh_from_db()
+        assert child.snapshot == MockObject.objects.get(pk=int(child.remote), connection=conn).payload
+    assert [v.remote for v in children] == remote_ids
+    assert [v.snapshot["stock_quantity"] for v in children] == [2, 5]
+
+    def books():
+        return (Document.objects.count(), JournalTransfer.objects.count(), Movement.objects.count(),
+                list(Balance.objects.order_by("pk").values_list("qty", flat=True)))
+
+    before = books()
+    item = {"product_id": int(parent.remote), "variation_id": int(children[1].remote), "quantity": 1}
+    order = {"id": 92, "customer_id": 0, "date_modified_gmt": "2026-12-01T10:00:00",
+             "currency": "BDT", "total": "12.00", "status": "processing", "line_items": [item]}
+
+    def deliver(data):
+        response = webhook(client, monkeypatch, conn, data)
+        assert response.status_code == 202
+        return Job.objects.get(connection=conn, pk=response.json()["job"])
+
+    registered = dict(order, customer_id=74)
+    pending = deliver(registered)
+    work(pending, "review")
+    assert not mapped.filter(kind="order").exists()
+    work(services.submit(ctx, "customer", shop[4].pk, uuid4(), "74"))
+    login(client, shop)
+    url = reverse("integrations", args=[shop[1].pk, shop[2].pk])
+    assert client.post(url, {"action": "retry", "provider": "woo", "target": pending.pk,
+                             "key": uuid4()}).status_code == 302
+    work(pending)
+    assert deliver(registered) == pending
+    record = mapped.get(kind="order")
+    assert record.snapshot["line_items"][0]["local"] == str(second.pk)
+    assert record.snapshot["customer"] == str(shop[4].pk)
+    work(deliver(dict(registered, status="cancelled")), "review")
+    work(deliver(dict(registered, status="completed", date_modified_gmt="2026-12-01T10:01:00")))
+    record.refresh_from_db()
+    assert record.snapshot["status"] == "completed"
+    work(deliver(dict(order, id=93, line_items=[dict(item, product_id=99999)])), "review")
+    work(deliver(dict(order, id=94, line_items=[dict(item, variation_id=0)])), "review")
+    assert mapped.filter(kind="order").count() == 1
+    work(services.enqueue(conn, shop[0], str(uuid4()), "reconcile", {}))
+    assert books() == before
+
+
+def test_woo_guest_simple_order_is_connection_local(shop, counter, client, monkeypatch):
+    from apps.tenants.services import open_business
+
+    ctx, conn = setup(shop, "woo")
+    work(services.submit(ctx, "publish", counter[1].product_id, uuid4()))
+    product = Mapping.objects.get(connection=conn, kind="product")
+    data = {"id": 101, "customer_id": 0, "date_modified_gmt": "2026-12-02T10:00:00",
+            "currency": "BDT", "total": "10.00", "status": "processing",
+            "line_items": [{"product_id": int(product.remote), "variation_id": 0, "quantity": 1}]}
+    for business in (shop[1], open_business(shop[0], "Other store")):
+        branch = Branch.objects.create(business=business, name="Other branch")
+        _, other = setup((shop[0], business, branch, *shop[3:]), "woo")
+        result = webhook(client, monkeypatch, other, data)
+        work(Job.objects.get(connection=other, pk=result.json()["job"]), "review")
+        assert not Mapping.objects.filter(connection=other).exists()
+    result = webhook(client, monkeypatch, conn, data)
+    work(Job.objects.get(connection=conn, pk=result.json()["job"]))
+    order = Mapping.objects.get(kind="order")
+    assert order.connection == conn and order.snapshot["customer"] is None
+    assert order.snapshot["line_items"][0]["local"] == product.local

@@ -392,3 +392,9 @@ Corrected PostgreSQL run 59 passed in 55.97s, Django checks clean, no model chan
 Expanded PostgreSQL suite 60 passed in 65.91s including approved versus posted returns. Chrome fixture must use the People entry point (?people=1) for the existing redirect to the ledger. Retesting this path.
 
 UI-33-11 · 2026-12-26 · 30.3 customer history verified locally. Disposable PostgreSQL 60 passed in 65.91s. Django checks clean, no migration drift. Chrome 70 checkpoints including bilingual history at four widths. Inventory 1565 controls, 147 routes, 121 models. 12 of 20 UI-33 original partials remain open. Release NOT READY. See docs/UI_33_TIMELINE.md. Next proposed UI-33.12 · 33.1 / 33.2 WooCommerce round trips require an authorized isolated store. Hosted recovery, merchant and pilot evidence remain outstanding.
+
+UI-33-12 · 2026-12-26 · Local checks only per owner. No WooCommerce store. Test size-specific stock refresh, signed order mapping, incomplete variation review, retries, revision conflicts and reconciliation. Preserve requirements-dev.txt. No external requests to a store.
+
+Local baseline 28 passed, one regression reproduced. A variable parent with variation_id 0 was accepted as a product. Route ambiguous lines to review before writing any order mapping. Check guest simple products and independent branch and tenant connections.
+
+UI-33-12 · 2026-12-26 · Local WooCommerce verification complete. PostgreSQL 30 passed in 34.40s, Django check clean, no migration drift. Variable orders without a variation now require review. 33.1 and 33.2 remain blocked on real transport and an authorized isolated store. 12 original partials open. Release NOT READY. See docs/UI_33_WOO.md. Next proposed UI-33.13 · 38.2 confirm whether the BDT and Asia/Dhaka scope remains sufficient. No change to currency or financial cutoffs authorized.

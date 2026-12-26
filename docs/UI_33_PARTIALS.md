@@ -29,8 +29,8 @@ Priority indicates work order and dependency, not an assertion of a confirmed in
 |25.3|P2 wallet scope verified locally|[UI-33.5](UI_33_WALLETS.md) adds separate manual shop wallet controls, owner review, fees, withdrawals and capped refunds. Card remains grouped with Bank. No external settlement verification.|
 |38.3|P2 partial|[UI-33.8](UI_33_LANGUAGE.md) local checks cover dynamic validation and cancelled form language switches. Verify on physical Android and shop laptop before closure.|
 |D.3|P2 partial|[UI-33.9](UI_33_SETUP.md) verifies guided product and stock return paths locally. Observe an actual first-time shop owner and record completion before closing.|
-|33.1|P3 blocked on test store|tests/test_integrations.py mocks WooCommerce. Test product, variation and stock round trips with credentials on an isolated store.|
-|33.2|P3 blocked on 33.1|Verify real test order ingestion, mapping conflicts, idempotent retries and reconciliation on that store.|
+|33.1|P3 blocked on test store|[UI-33.12](UI_33_WOO.md) verifies local size-specific refresh and stable mappings. Test product, variation and stock round trips with credentials on an isolated store.|
+|33.2|P3 blocked on 33.1|[UI-33.12](UI_33_WOO.md) checks local retry and missing variation review. Verify real test order ingestion, mapping conflicts, idempotent retries and reconciliation on that store.|
 |36.2|P3 blocked on scope and providers|tests/test_integrations.py uses merchant and courier fixtures. Delivery stays excluded. Require approval and sandbox evidence before expanding scope.|
 |38.2|P3 scope decision|apps/onboarding/forms.py restricts BDT and Asia/Dhaka. Keep that scope until currency conversion, financial cutoffs and migration tests are agreed.|
 
