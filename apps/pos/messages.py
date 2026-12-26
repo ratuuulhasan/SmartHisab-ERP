@@ -1,7 +1,10 @@
 """Shared Bangla presentation for fixed service errors. Never translate stored values."""
 
 ERRORS_BN = {
+    "The owner must verify the card refund from Bank.": "কার্ডের টাকা ব্যাংক থেকে ফেরত দিতে মালিকের যাচাই লাগবে।",
+    "Check the amount originally paid by card.": "কার্ডে কত টাকা নেওয়া হয়েছিল মিলিয়ে দেখুন।",
     "This accounting period is locked.": "এই সময়ের হিসাব বন্ধ আছে। তারিখ মিলিয়ে দেখুন।",
+    "Record card and wallet payments separately.": "কার্ড ও ওয়ালেটের টাকা আলাদা লেনদেনে লিখুন।",
     "Enter the confirmed wallet transaction ID.": "ওয়ালেটে মিলিয়ে সঠিক ট্রানজ্যাকশন আইডি লিখুন।",
     "Select a wallet and enter the amount received.": "ওয়ালেট বেছে কত টাকা পেয়েছেন লিখুন।",
     "Enter the actual charge, or zero if there was no charge.": "প্রকৃত চার্জ লিখুন। চার্জ না থাকলে ০ দিন।",

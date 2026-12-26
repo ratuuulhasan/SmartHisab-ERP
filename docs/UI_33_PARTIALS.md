@@ -14,6 +14,7 @@ Scope is the 20 rows whose UI-31 status equals Partial in [the historical invent
 |07.3|[UI-33.7 provider settings](UI_33_CONFIGURATION.md), tests/test_platform_health.py|Operator-only presence and status checks. Keep credentials outside the UI. No live verification implied.|
 |I.3|[UI-33.10 retention](UI_33_RETENTION.md), tests/test_retention.py|Monthly active-paid comparison, suspension, return and distinct renewals verified locally. Missing history may affect estimates.|
 |30.3|[UI-33.11 history](UI_33_TIMELINE.md), tests/test_customer_timeline.py, tests/test_staff_production.py|Customer segments and scoped activity history verified locally. Current consent revision gates messages.|
+|25.3|[UI-33.5 wallets](UI_33_WALLETS.md) and [UI-33.14 cards](UI_33_CARDS.md)|Manual merchant balances, owner-confirmed deposits, fees and capped refunds verified locally. No external verification.|
 
 ## Open work in priority order
 
@@ -26,7 +27,6 @@ Priority indicates work order and dependency, not an assertion of a confirmed in
 |08.2|P1 partial|[UI-33.4](UI_33_MONITORING.md) verifies local trace, redaction, queue warnings, clear counts and health slots. Confirm recipient routing, retention and access controls on the target host.|
 |05.3|P1 blocked on merchant|tests/test_subscription_sandbox.py covers local lookup. Require F.2 evidence plus reconciliation, renewal and duplicate callback acceptance before live activation.|
 |F.2|P1 blocked on providers|SSLCommerz and aamarPay fixtures only. Verify successful, failed and mismatched settlement with approved sandbox profiles and provider approval.|
-|25.3|P2 wallet scope verified locally|[UI-33.5](UI_33_WALLETS.md) adds separate manual shop wallet controls, owner review, fees, withdrawals and capped refunds. Card remains grouped with Bank. No external settlement verification.|
 |38.3|P2 partial|[UI-33.8](UI_33_LANGUAGE.md) local checks cover dynamic validation and cancelled form language switches. Verify on physical Android and shop laptop before closure.|
 |D.3|P2 partial|[UI-33.9](UI_33_SETUP.md) verifies guided product and stock return paths locally. Observe an actual first-time shop owner and record completion before closing.|
 |33.1|P3 blocked on test store|[UI-33.12](UI_33_WOO.md) verifies local size-specific refresh and stable mappings. Test product, variation and stock round trips with credentials on an isolated store.|
@@ -38,4 +38,4 @@ Priority indicates work order and dependency, not an assertion of a confirmed in
 
 Run python scripts/check_postgres.py --ui33, python scripts/check_browser.py and python -m scripts.ui_inventory --check in the configured environment. The first two use disposable local data. No schema, new grants, accounting posting or deployment changes.
 
-PostgreSQL 32 passed in 37.24s, Django check clean, no migration drift. Chrome passed 62 checkpoints including the posted overview at 320, 390, 768 and 1366 px. Inventory validated 1504 controls, 145 routes and 119 models. Local criteria met for 01.3 (prior evidence), 09.3 and 34.3. UI-33.2 adds 06.3 for the defined local scope. 16 remained open at UI-33.2. UI-33.6 closes 22.3 locally, leaving 15 open including the partial 25.3 card scope. UI-33.7 closes 07.3 locally, leaving 14 open. UI-33.10 closes I.3 locally, leaving 13 open. UI-33.11 closes 30.3 locally, leaving 12 open. No commercial approval.
+PostgreSQL 32 passed in 37.24s, Django check clean, no migration drift. Chrome passed 62 checkpoints including the posted overview at 320, 390, 768 and 1366 px. Inventory validated 1504 controls, 145 routes and 119 models. Local criteria met for 01.3 (prior evidence), 09.3 and 34.3. UI-33.2 adds 06.3 for the defined local scope. 16 remained open at UI-33.2. UI-33.6 closes 22.3 locally, leaving 15 open including the partial 25.3 card scope. UI-33.7 closes 07.3 locally, leaving 14 open. UI-33.10 closes I.3 locally, leaving 13 open. UI-33.11 closes 30.3 locally, leaving 12 open. UI-33.14 closes 25.3 locally, leaving 11 open. No commercial approval.

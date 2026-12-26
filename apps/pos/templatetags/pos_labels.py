@@ -44,6 +44,7 @@ BN = {
     "Choose a customer to use store credit.": "জমা টাকা ব্যবহার করতে গ্রাহক বাছুন।",
     "Send for owner approval": "মালিকের অনুমোদনের জন্য পাঠান",
     "Ask the owner to review pending wallet payments before closing.": "শিফট বন্ধের আগে মালিককে অপেক্ষমাণ পেমেন্ট যাচাই করতে বলুন।",
+    "Record card and wallet payments separately.": "কার্ড ও ওয়ালেটের টাকা আলাদা লেনদেনে লিখুন।",
     "Check the wallet, amount and transaction ID.": "ওয়ালেট, টাকার অঙ্ক ও ট্রানজ্যাকশন আইডি মিলিয়ে দেখুন।",
     "Non-cash payments cannot exceed the total.": "নগদ ছাড়া বাকি পেমেন্টের যোগফল বিলের চেয়ে বেশি হয়েছে।",
     "Bank and store credit together cannot exceed the total.": "ব্যাংক ও জমা টাকা মিলিয়ে মোট দামের বেশি নেওয়া যাবে না।",

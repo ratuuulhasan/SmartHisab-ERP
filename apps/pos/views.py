@@ -53,6 +53,7 @@ def station(request,business,branch):
     from apps.onboarding.links import linked_setup
     return render(request,"pos/station.html",{"ctx":ctx,"setup_return":linked_setup(request, ctx, 12),"shop_wallets":settings.SHOP_WALLETS_ENABLED,"selected":selected,"shift":active,"expected":shift_cash(active) if active else None,
         "last":shifts.exclude(closed=None).order_by("-closed").first(), "setup":ctx.allows("pos.setup"),
+        "card_enabled":policy(ctx.business).permits("accounting","write"),
         "rewards":policy(ctx.business).permits("rewards","write"),
         "can_credit":ctx.allows("pos.credit"), "can_print":ctx.allows("pos.print"), "discounts":ctx.allows("pos.discount"), "registers":Register.objects.filter(business=ctx.business,warehouse__in=ctx.locations()),
         "warehouses":ctx.locations(),

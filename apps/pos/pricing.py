@@ -42,6 +42,7 @@ class Cart(serializers.Serializer):
 
 
 class WalletInput(serializers.Serializer):
+    card = currency(required=False)
     wallet = serializers.ChoiceField(choices=("bkash", "nagad"), required=False)
     wallet_amount = currency(required=False)
     wallet_fee = currency(required=False)

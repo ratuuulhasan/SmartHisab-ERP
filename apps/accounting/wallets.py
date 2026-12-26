@@ -53,7 +53,7 @@ def require_funds(ctx, name, value, day):
         raise ValidationError("Insufficient wallet balance in this branch.")
 
 
-def refund(ctx, source, doc, method, reference, value, exchanged):
+def refund(ctx, source, doc, method, reference, value, exchanged, reserved_card=0):
     if not value:
         if reference:
             raise ValidationError("No wallet refund is due.")
@@ -83,5 +83,5 @@ def refund(ctx, source, doc, method, reference, value, exchanged):
         previous = Settlement.objects.filter(business=ctx.business, document__source=source)
         settled = previous.aggregate(n=Sum("document__total", default=0))["n"]
         available = source.total - settled - outstanding(source.receipt) - exchanged
-        if reference or value > available - remaining:
+        if reference or value > available - remaining - reserved_card:
             raise ValidationError("Refund the wallet portion to its original wallet.")

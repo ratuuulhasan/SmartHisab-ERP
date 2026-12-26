@@ -678,7 +678,11 @@ try {
     await waitFor("document.querySelector('#total')?.textContent.includes('79.80')");
     await evaluate("document.querySelector('.pos-step button:first-child').click()");
     await waitFor("document.querySelector('#total')?.textContent.includes('59.85')");
+    await evaluate("document.querySelector('#all-card').click()");
+    assert.ok(await evaluate("document.querySelector('#card').value==='59.85' && document.querySelector('#bank').value==='0'"));
     await evaluate("document.querySelector('#all-bank').click()");
+    assert.ok(await evaluate("document.querySelector('#card').value==='0'"));
+    console.log('PASS Chrome UI-33.14 separate card and bank tenders');
     assert.ok(await evaluate("document.querySelector('#bank').value==='59.85' && document.querySelector('#cash').value==='0'"));
     await evaluate("const over=document.querySelector('#bank'); over.value='60';over.dispatchEvent(new Event('input'))");
     assert.ok(await evaluate("document.querySelector('#checkout').disabled && document.querySelector('#settlement').innerText.includes('cannot exceed')"));

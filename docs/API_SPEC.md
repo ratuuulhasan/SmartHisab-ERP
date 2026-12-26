@@ -1,5 +1,7 @@
 # API contract
 
+UI-33-14 · POS checkout and collection accept optional nonnegative decimal `card` in BDT, separate from `bank`. Omit wallet fields for card payments. Sales return or exchange payout `card` requires owner POST with `card_verified` true after independent approval. Session-only `/pos/<business>/<branch>/cards/` accepts payment (receipt PK), fee and verified checkbox. Idempotent per receipt. No card credentials. [Guide](UI_33_CARDS.md).
+
 UI-33-06 · POST /api/v1/corrections/<business>/<branch>/requests/ accepts optional loss_kind damage or expiry only for kind adjust. Supply reason, key, warehouse and lines with negative qty and no unit_cost. For tracked lines provide tracking with one SKU | code | positive quantity per line. Omit loss_kind for legacy adjustments. Existing review and post actions unchanged. The losses report adds Loss type before Quantity and a third cost summary table.
 
 UI-33-05 · POS checkout and collect accept wallet (bkash or nagad), wallet_amount, wallet_fee and wallet_reference together. Keep the same key on retry. HTTP 202 with status pending, request ID and url means wait for approval. Rejected replay returns status rejected without receipt. Approved replay returns the existing receipt. pos-wallets is a session and CSRF protected review page. Owner POST requires payment, decision and verified=on for approve. No external processor call.

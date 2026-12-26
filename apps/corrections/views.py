@@ -100,7 +100,8 @@ def detail_page(request,ctx,row,error=None):
         steps += ["approve","reject"]
     if row.state in {"draft","approved"} and origin and (ctx.allows(GRANTS["approve"]) or row.creator_id==request.user.pk):
         steps.append("cancel")
-    if row.state=="approved" and origin and ctx.allows(GRANTS["post"]):
+    if (row.state=="approved" and origin and ctx.allows(GRANTS["post"])
+            and (row.payload.get("payout") != "card" or ctx.owner)):
         steps.append("dispatch" if row.kind=="transfer" else "post")
     if row.state=="dispatched":
         if row.destination.branch_id==ctx.branch.pk and ctx.allows(GRANTS["receive"]):
@@ -135,6 +136,8 @@ def detail(request,business,branch,pk):
 @require_POST
 def transition(request,business,branch,pk,name):
     data = {"key":request.POST.get("key")}
+    if name == "post" and request.POST.get("card_verified") == "on":
+        data["card_verified"] = True
     if name == "post" and request.POST.get("wallet_reference"):
         data["wallet_reference"] = request.POST["wallet_reference"]
     if name=="post" and request.POST.get("shift"):

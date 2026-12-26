@@ -406,3 +406,11 @@ Baseline 47 passed, 2 failed. At a simulated Dhaka midnight the POS sale and exc
 UI-33-13 · Expanded run 58 passed in 80.86s on disposable PostgreSQL. Django check clean, no migration changes. Verified separate 10 and 20 BDT reporting days, receipt replay, linked exchange date and reconciled inventory and journals. Chrome running.
 
 UI-33-13 · 2026-12-26 · BDT and Dhaka midnight behavior verified locally. PostgreSQL 58 passed in 80.86s, Chrome 71 checkpoints, Django clean, no migration. 38.2 remains open pending owner confirmation of release scope. 12 original partials open. Release NOT READY. See docs/UI_33_BUSINESS_DATE.md. Next confirm 38.2 before changing currency or cutoff policies. Proposed UI-33.14 · 25.3 decide whether card settlement needs a separate account.
+
+UI-33-14 · 2026-12-26 · 25.3 owner decision. Record card immediately, settle net to bank on owner confirmation with actual fee, owner-confirmed card refunds via Bank only. Preserve historical bank rows and unrelated requirements-dev.txt. See docs/UI_33_CARDS.md.
+
+Initial disposable card run 64 passed and one failed while the deposit template was still being built. Added the manual confirmation page, card controls, receipt breakdown and branch balance. Expanded tests pending.
+
+UI-33-14 · 67 tests passed in 79.81s. Chrome passed 72 checkpoints including separate bank and card selection. Inventory verified at 1587 controls, 148 routes and 121 models. Added upgrade, combined card and wallet refund reservations, export and money UI checks.
+
+UI-33-14 · 2026-12-26 · 25.3 manual card and wallet controls verified locally. Disposable PostgreSQL 73 passed in 66.00s including concurrent confirmation and schema round trip. Chrome 72 checkpoints including separate card and bank controls. Django clean, no migration drift. Inventory 1587 controls, 148 routes, 121 models. 11 original partials open. Release NOT READY. See docs/UI_33_CARDS.md. Migrations tested on disposable PostgreSQL only. Next proposed UI-33.15 · 38.3 verify language switching and validation on physical Android and shop laptop. 38.2 currency scope still awaits confirmation.

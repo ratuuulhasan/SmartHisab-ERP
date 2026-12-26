@@ -104,6 +104,7 @@ BN = {
     "Closing Dr":"সমাপনী ডেবিট","Closing Cr":"সমাপনী ক্রেডিট","Opening (Dr − Cr)":"প্রারম্ভিক (ডেবিট − ক্রেডিট)",
     "Recognized results":"স্বীকৃত আয় ও ব্যয়","Class":"শ্রেণি","Income / (expense)":"আয় / (ব্যয়)",
     "Cash and bank":"নগদ ও ব্যাংক","Cash, bank and wallets":"নগদ, ব্যাংক ও ওয়ালেট",
+    "Card clearing":"কার্ডের পাওনা", "Card fees":"কার্ডের চার্জ", "card_settle":"কার্ডের টাকা ব্যাংকে জমা",
     "bKash wallet":"বিকাশ ওয়ালেট", "Nagad wallet":"নগদ ওয়ালেট", "Wallet fees":"ওয়ালেট চার্জ","Classification":"শ্রেণিবিন্যাস","All postings":"সব লেনদেন",
     "Document":"নথি","Operation":"কার্যক্রম","Reason":"কারণ","Debit":"ডেবিট","Credit":"ক্রেডিট",
     "Balance (Dr − Cr)":"জের (ডেবিট − ক্রেডিট)","All accounts":"সব হিসাব","All contacts":"সব যোগাযোগ",

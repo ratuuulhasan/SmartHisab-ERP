@@ -38,6 +38,13 @@ def workspace(ctx, query):
     )
     result = rows.aggregate(cash=balance("Cash"), bank=balance("Bank"),
                             bkash=balance("bKash wallet"), nagad=balance("Nagad wallet"))
+    result["card_pending"] = JournalTransfer.objects.filter(
+        business=ctx.business, document__business=ctx.business, document__branch=ctx.branch,
+        document__date__lte=today, document__postingevent__isnull=False,
+    ).filter(Q(debit__name="Card clearing") | Q(credit__name="Card clearing")).aggregate(
+        net=balance("Card clearing"))["net"]
+    from apps.subscriptions.policy import policy
+    result["can_view_cards"] = ctx.owner and policy(ctx.business).permits("pos", "read")
     result.update(ctx=ctx, shop_wallets=settings.SHOP_WALLETS_ENABLED, today=today, week=today - timedelta(days=6), month=today.replace(day=1),
                   can_post=ctx.allows("books.post"), can_match=ctx.allows("books.bank"))
     if settings.SHOP_WALLETS_ENABLED or result["bkash"] or result["nagad"]:

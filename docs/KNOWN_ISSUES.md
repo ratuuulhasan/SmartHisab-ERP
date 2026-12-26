@@ -1,5 +1,7 @@
 # Open issues
 
+UI-33-14 · Manual per-receipt settlement only. Separate wallet approvals. One payout per return. No processor, automatic bank verification, chargeback, bulk deposit or generic card settlement reversal. [Boundaries](UI_33_CARDS.md).
+
 UI-33-13 · Existing shop ledger supports only BDT and Asia/Dhaka. No historical posting dates were reviewed or changed. [Local scope](UI_33_BUSINESS_DATE.md).
 
 UI-33-12 · WooCommerce uses local simulation. Independent store read-back and actual webhook delivery remain unverified. No historical orders were rewritten. [Open checks](UI_33_WOO.md).

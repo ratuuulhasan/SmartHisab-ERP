@@ -63,7 +63,7 @@ function walletFields(prefix) {
     return fields;
 }
 function settlement() {
-    for (const id of ["exact", "all-bank", "checkout"]) el(id).disabled = !quote;
+    for (const id of ["exact", "all-bank", "all-card", "checkout"]) if (el(id)) el(id).disabled = !quote;
     const note = el("settlement");
     const choose = el("choose-customer");
     const pay = el("checkout");
@@ -71,7 +71,7 @@ function settlement() {
     pay.textContent = tr("Complete sale");
     note.classList.remove("attention");
     if (!quote) { note.textContent = ""; return; }
-    if (["cash","credit","bank"].some(id => !el(id).validity.valid)) {
+    if (["cash","credit","bank","card"].some(id => el(id) && !el(id).validity.valid)) {
         note.textContent = tr("Check the highlighted amounts.");
         note.classList.add("attention");
         el("checkout").disabled = true;
@@ -80,7 +80,10 @@ function settlement() {
     const cents = value => Math.round(Number(value || 0) * 100);
     const credit = cents(el("credit").value);
     let wallet;
-    try { wallet = walletFields("sale"); }
+    try {
+        wallet = walletFields("sale");
+        if (wallet.wallet && Number(el("card")?.value)) throw new Error(tr("Record card and wallet payments separately."));
+    }
     catch (error) {
         note.textContent = error.message;
         note.classList.add("attention");
@@ -88,7 +91,7 @@ function settlement() {
         return;
     }
     if (wallet.wallet) pay.textContent = tr("Send for owner approval");
-    const nonCash = cents(el("bank").value) + credit + cents(wallet.wallet_amount);
+    const nonCash = cents(el("bank").value) + cents(el("card")?.value) + credit + cents(wallet.wallet_amount);
     const residual = cents(quote.total) - cents(el("cash").value) - nonCash;
     const customer = el("customer").value;
     if (nonCash > cents(quote.total) || (credit && !customer)) {
@@ -323,7 +326,10 @@ for (const form of station.querySelectorAll("[data-action]")) {
         const data = Object.fromEntries(new FormData(form));
         if (form.dataset.action === "collect") {
             for (const key of ["wallet","wallet_amount","wallet_reference","wallet_fee"]) delete data[key];
-            return payment("collect/",{...data,...walletFields("collect")});
+            const wallet = walletFields("collect");
+            if (!Number(data.card)) delete data.card;
+            if (wallet.wallet && data.card) throw new Error(tr("Record card and wallet payments separately."));
+            return payment("collect/",{...data,...wallet});
         }
         await request(form.dataset.action+"/",data); location.reload();
     }));
@@ -357,19 +363,20 @@ if (el("scan")) {
         });
     });
     for (const id of ["discount","customer","promotion"]) el(id)?.addEventListener("input",preview);
-    for (const id of ["cash","bank","credit"]) el(id).addEventListener("input",settlement);
+    for (const id of ["cash","bank","credit","card"]) el(id)?.addEventListener("input",settlement);
     el("sale-wallet")?.addEventListener("input",settlement);
     function fillAmount(method) {
         if (!quote) return;
         for (const input of document.querySelectorAll("#sale-wallet [name]")) input.value = input.name === "wallet_fee" ? "0" : "";
-        for (const id of ["cash","bank","credit"]) el(id).value = id === method ? quote.total : "0";
+        for (const id of ["cash","bank","credit","card"]) if (el(id)) el(id).value = id === method ? quote.total : "0";
         settlement();
     }
     el("exact").onclick = () => fillAmount("cash");
+    el("all-card")?.addEventListener("click", () => fillAmount("card"));
     el("all-bank").onclick = () => fillAmount("bank");
     el("checkout").addEventListener("click",action(async () => {
         if (!quote) throw new Error(tr("Review cart quantities and the calculated total."));
-        await payment("checkout/",{...body(),...saved,...walletFields("sale"),expected:quote.total,cash:el("cash").value || "0",bank:el("bank").value || "0",credit:el("credit").value || "0"});
+        await payment("checkout/",{...body(),...saved,...walletFields("sale"),...(Number(el("card")?.value) ? {card:el("card").value} : {}),expected:quote.total,cash:el("cash").value || "0",bank:el("bank").value || "0",credit:el("credit").value || "0"});
     }));
     el("save").addEventListener("click",action(async () => {
         await request("save/",{cart:body(),...saved,label:el("label").value,kind:el("kind").value}); location.reload();

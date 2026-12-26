@@ -27,7 +27,7 @@ class Proposal(serializers.Serializer):
     loss_kind = serializers.ChoiceField(choices=["damage", "expiry"], required=False)
     reason = serializers.CharField(max_length=300)
     lines = Line(many=True,min_length=1,max_length=100)
-    payout = serializers.ChoiceField(choices=["cash","bank","credit","bkash","nagad"],required=False)
+    payout = serializers.ChoiceField(choices=["cash","bank","card","credit","bkash","nagad"],required=False)
     replacement = Replacement(required=False)
 
     def validate(self,data):

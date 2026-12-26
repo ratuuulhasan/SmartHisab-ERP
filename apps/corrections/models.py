@@ -54,5 +54,6 @@ class Settlement(Owned):
     applied_due = amount()
     cash = amount()
     bank = amount()
+    card = amount()
     credit = amount()
     exchanged = amount()

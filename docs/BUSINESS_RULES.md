@@ -1,5 +1,7 @@
 # Posting and commercial rules
 
+UI-33-14 · [Card clearing rules](UI_33_CARDS.md) apply to new shop payments. Keep card gross outside cash and Bank until owner confirmation. Limit card refunds to original card amounts including collections. Reserve both card and wallet amounts against other refund channels.
+
 UI-33-13 · POS sales, collections and stock corrections use the Dhaka business date checked at posting. An exchange replacement uses the checked return date and is independently period-validated. Replays retain the original date. [Cutoff and tests](UI_33_BUSINESS_DATE.md).
 
 UI-33-06 · [Stock loss rules](UI_33_LOSSES.md). Classify damage and expired batches separately. Expiry starts the day after recorded expiry. Select tracked lots explicitly. Approval and posting are separate. Debit Stock loss and credit Stock at posted issue cost. Keep returns and count differences distinct.

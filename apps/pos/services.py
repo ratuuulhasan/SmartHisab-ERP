@@ -111,6 +111,13 @@ def _post(ctx,user,op,raw, *, exchange_credit=Decimal(0), approval=None, exchang
     data = validated(Checkout if op == "sale" else Collection,raw)
     from apps.accounting import wallets
     wallet = wallets.prepare(data)
+    card = data.get("card", Decimal(0))
+    if not card:
+        data.pop("card", None)  # Preserve pre-card idempotency digests.
+    elif wallet:
+        raise ValidationError("Record card and wallet payments separately.")
+    else:
+        require_access(ctx.business, "accounting", "write")
     if not data.get("credit"):
         data.pop("credit",None)
     digest = hashlib.sha256(json.dumps([ctx.branch.pk,user.pk,op,data],default=str,sort_keys=True).encode()).hexdigest()
@@ -143,7 +150,7 @@ def _post(ctx,user,op,raw, *, exchange_credit=Decimal(0), approval=None, exchang
         original = get_object_or_404(visible,business=ctx.business,document__in=ctx.documents(Document.objects.all()),
                                      document__operation="sale",document_id=data["invoice"])
         customer,source = original.document.contact, original.document
-        total = money(data["cash"] + data["bank"] + wallet)
+        total = money(data["cash"] + data["bank"] + card + wallet)
         if total <= 0 or total > outstanding(original):
             raise ValidationError("Collection exceeds the open invoice balance or is zero.")
     credit = data.get("credit", Decimal(0))
@@ -152,10 +159,10 @@ def _post(ctx,user,op,raw, *, exchange_credit=Decimal(0), approval=None, exchang
         require_access(ctx.business,"corrections","write")
         if not customer or credit > store_balance(customer):
             raise ValidationError("Insufficient customer store credit.")
-    if data["bank"] + wallet + credit + exchange_credit > total:
+    if data["bank"] + card + wallet + credit + exchange_credit > total:
         raise ValidationError("Non-cash payment exceeds the total.")
-    cash = min(data["cash"], total - data["bank"] - wallet - credit - exchange_credit)
-    due = total - cash - data["bank"] - wallet - credit - exchange_credit
+    cash = min(data["cash"], total - data["bank"] - card - wallet - credit - exchange_credit)
+    due = total - cash - data["bank"] - card - wallet - credit - exchange_credit
     if due:
         if not ctx.allows("pos.credit") or not customer:
             raise PermissionDenied("A credit grant and customer are required.")
@@ -189,6 +196,7 @@ def _post(ctx,user,op,raw, *, exchange_credit=Decimal(0), approval=None, exchang
         entry(doc,"Receivables","Output tax",sum(row["tax"] for row in rows))
     entry(doc,"Cash","Receivables",cash)
     entry(doc,"Bank","Receivables",data["bank"])
+    entry(doc,"Card clearing","Receivables",card)
     if wallet:
         wallets.evidence(doc, data["wallet"], data["wallet_reference"], wallet, data["wallet_fee"])
         entry(doc, wallets.WALLETS[data["wallet"]], "Receivables", wallet - data["wallet_fee"])
@@ -196,7 +204,7 @@ def _post(ctx,user,op,raw, *, exchange_credit=Decimal(0), approval=None, exchang
     entry(doc,"Store credit","Receivables",credit)
     entry(doc,"Return clearing","Receivables",exchange_credit)
     receipt = Receipt.objects.create(business=ctx.business,document=doc,shift=shift,
-        number=f"{shift.register.prefix}-{doc.pk}",cash=cash,bank=data["bank"],credit=credit+exchange_credit,due=due,change=data["cash"]-cash,
+        number=f"{shift.register.prefix}-{doc.pk}",cash=cash,bank=data["bank"],card=card,credit=credit+exchange_credit,due=due,change=data["cash"]-cash,
         snapshot=snapshot({"business":ctx.business.name,"branch":ctx.branch.name,"customer":customer.name if customer else "",
                            "notes":data.get("notes",""),"lines":rows,"discount":sum(r["invoice_discount"] for r in rows),
                            "promotion":data.get("promotion",""),

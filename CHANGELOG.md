@@ -1,5 +1,7 @@
 # Changelog
 
+UI-33-14 · 2026-12-26 · Separate POS card payments, pending deposits, owner confirmation, bank fees, receipts, portable data and owner-verified card refunds. Apply all three card migrations before restarting.
+
 UI-33-13 · 2026-12-26 · Clarify shop currency and midnight cutoff in setup. Keep POS and correction documents on the date validated by the accounting period check. Keep both exchange documents together at midnight.
 
 UI-33-12 · 2026-12-26 · Prevent ambiguous WooCommerce variable orders from being mapped as simple products. Added local signed order, stock refresh, retry and tenant isolation checks.

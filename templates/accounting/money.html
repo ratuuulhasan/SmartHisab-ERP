@@ -10,6 +10,10 @@
 <section><small>{% if language == 'bn' %}খাতা অনুযায়ী ব্যাংকে{% else %}Bank in the books{% endif %}</small><strong id="money-bank">৳ {{ bank|floatformat:"2g" }}</strong>
 <p>{% if language == 'bn' %}ব্যাংকের স্টেটমেন্টের সঙ্গে মিলিয়ে নিন।{% else %}Check this against your bank statement.{% endif %}</p>
 <a href="{% querystring account='Bank' flow=None q=None page=None %}">{% if language == 'bn' %}ব্যাংকের লেনদেন{% else %}Bank transactions{% endif %} →</a></section>
+{% if can_view_cards or card_pending %}
+<section><small>{% if language == 'bn' %}কার্ডের টাকা জমা মেলানো বাকি{% else %}Card deposits pending{% endif %}</small><strong>৳ {{ card_pending|floatformat:"2g" }}</strong>
+{% if can_view_cards %}<a href="{% url 'pos-cards' ctx.business.pk ctx.branch.pk %}">{% if language == 'bn' %}ব্যাংকে জমা মিলিয়ে নিন{% else %}Check card deposits{% endif %} →</a>{% endif %}</section>
+{% endif %}
 {% if shop_wallets or bkash or nagad %}
 <section><small>bKash</small><strong id="money-bkash">৳ {{ bkash|floatformat:"2g" }}</strong><a href="{% querystring account='bKash wallet' flow=None q=None page=None %}">{% if language == 'bn' %}বিকাশের লেনদেন{% else %}bKash transactions{% endif %} →</a></section>
 <section><small>Nagad</small><strong id="money-nagad">৳ {{ nagad|floatformat:"2g" }}</strong><a href="{% querystring account='Nagad wallet' flow=None q=None page=None %}">{% if language == 'bn' %}নগদের লেনদেন{% else %}Nagad transactions{% endif %} →</a></section>

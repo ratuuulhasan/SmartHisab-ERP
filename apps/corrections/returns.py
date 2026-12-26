@@ -130,8 +130,10 @@ def settle(ctx,user,req,doc,lines,shift_id,reference=None):
             shift = get_object_or_404(pos.own_shifts(ctx,user),pk=shift_id,closed=None)
             if remainder > pos.shift_cash(shift):
                 raise ValidationError("Insufficient cash in the open drawer.")
-        wallets.refund(ctx, req.source, doc, method, reference, remainder, exchange)
-        account = {"cash":"Cash","bank":"Bank","credit":"Store credit", **wallets.WALLETS}[method]
+        from apps.pos.cards import validate_refund
+        reserved = validate_refund(ctx, req.source, method, remainder, exchange)
+        wallets.refund(ctx, req.source, doc, method, reference, remainder, exchange, reserved)
+        account = {"cash":"Cash","bank":"Bank","card":"Bank","credit":"Store credit", **wallets.WALLETS}[method]
         entry(doc,"Return clearing",account,remainder)
     else:
         for line in lines:

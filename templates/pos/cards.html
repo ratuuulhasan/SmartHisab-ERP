@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{% if language == 'bn' %}কার্ডের টাকা{% else %}Card deposits{% endif %}{% endblock %}
+{% block content %}
+<a href="{% url 'pos' ctx.business.pk ctx.branch.pk %}">← POS · {{ ctx.branch.name }}</a>
+<h1>{% if language == 'bn' %}কার্ডের টাকা{% else %}Card deposits{% endif %}</h1>
+<p>{% if language == 'bn' %}ব্যাংকের বিবরণী দেখে একবারে একটি রসিদের জমা নিশ্চিত করুন। এতে শুধু হিসাব লেখা হবে।{% else %}Match each receipt to your bank statement. Confirmation records the deposit in your books only.{% endif %}</p>
+<section><h2>{% if language == 'bn' %}জমা মেলানো বাকি (চার্জের আগে){% else %}Awaiting deposit before fees{% endif %} · ৳ {{ pending|floatformat:2 }}</h2>
+<nav class="buy-tools"><a href="{{ request.path }}">{% if language == 'bn' %}বাকি{% else %}Pending{% endif %}</a>
+<a href="?history=1">{% if language == 'bn' %}ব্যাংকে জমা হয়েছে{% else %}Settled{% endif %}</a></nav>
+{% if error %}<p role="alert">{% if language == 'bn' %}জমা লেখা যায়নি। চার্জ, আগের জমা ও হিসাবের তারিখ মিলিয়ে নিন।{% else %}Deposit not recorded. Check the fee, previous deposits and open accounting period.{% endif %}</p>{% endif %}
+{% for row in page %}
+<article class="card">
+{% if history %}
+<h3>{{ row.source.receipt.number }} · {{ row.date }}</h3>
+<p>{% if language == 'bn' %}কার্ডে{% else %}Card{% endif %} ৳ {{ row.total }} · {% if language == 'bn' %}চার্জ{% else %}Fee{% endif %} ৳ {{ row.fee|floatformat:2 }} · {% if language == 'bn' %}ব্যাংকে জমা{% else %}Bank deposit{% endif %} ৳ {{ row.net|floatformat:2 }}</p>
+{% else %}
+<h3>{{ row.number }} · {{ row.document.date }} · ৳ {{ row.card }}</h3>
+{% if can_settle %}
+<form method="post">{% csrf_token %}<input type="hidden" name="payment" value="{{ row.pk }}">
+<label>{% if language == 'bn' %}প্রকৃত চার্জ (না থাকলে ০){% else %}Actual fee (enter 0 if none){% endif %} ৳
+<input name="fee" type="number" step=".01" min="0" required inputmode="decimal"></label>
+<label><input type="checkbox" name="verified" required> {% if language == 'bn' %}চার্জ বাদে বাকি টাকা ব্যাংকে জমা হয়েছে, মিলিয়ে দেখেছি{% else %}I verified the deposit after fees on my bank statement{% endif %}</label>
+<button>{% if language == 'bn' %}ব্যাংকে জমা লিখুন{% else %}Record bank deposit{% endif %}</button></form>
+{% endif %}{% endif %}</article>
+{% empty %}<p>{% if language == 'bn' %}এই তালিকায় কোনো রসিদ নেই।{% else %}No receipts in this list.{% endif %}</p>{% endfor %}
+{% if page.has_previous %}<a href="{% querystring page=page.previous_page_number %}">{% if language == 'bn' %}আগের পাতা{% else %}Previous{% endif %}</a>{% endif %}
+{% if page.has_next %}<a href="{% querystring page=page.next_page_number %}">{% if language == 'bn' %}পরের পাতা{% else %}Next{% endif %}</a>{% endif %}
+</section>
+{% endblock %}

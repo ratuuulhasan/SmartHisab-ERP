@@ -155,7 +155,7 @@ def _command(user,session,business,branch,name,raw,pk):
     data = {k:v for k,v in raw.items() if k!="key"}
     if name=="create":
         data = snapshot(validated(Proposal,data))
-    if name!="create" and set(data)-({"shift", "wallet_reference"} if name=="post" else set()):
+    if name!="create" and set(data)-({"shift", "wallet_reference", "card_verified"} if name=="post" else set()):
         raise ValidationError("Unexpected transition fields.")
     if name == "post" and "wallet_reference" in data:
         from apps.accounting.wallets import normalize
@@ -200,6 +200,11 @@ def _command(user,session,business,branch,name,raw,pk):
             required = "dispatched" if name in {"receive","recall"} else "approved"
             if req.state!=required or (req.kind=="transfer")!=(name in {"dispatch","receive","recall"}):
                 raise ValidationError("Transition is unavailable in the current state.")
+            if req.payload.get("payout") == "card":
+                if not ctx.owner or data.get("card_verified") is not True:
+                    raise PermissionDenied("The owner must verify the bank refund.")
+            elif "card_verified" in data:
+                raise ValidationError("Unexpected card confirmation.")
             if "wallet_reference" in data and req.payload.get("payout") not in ("bkash", "nagad"):
                 raise ValidationError("Unexpected wallet reference.")
             doc = effect(ctx,user,req,name,key,digest,data.get("shift"),data.get("wallet_reference"))
