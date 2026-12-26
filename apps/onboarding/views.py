@@ -5,6 +5,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
 from apps.pos.models import Register
+from apps.catalogue.models import Variant
 from apps.tenants.context import switch_branch
 from .forms import TITLES, step_form, tr
 from .guidance import guide, previews
@@ -47,6 +48,11 @@ def wizard(request, business):
         ready = evidence(ctx, progress)
         if step == 6:
             registers = Register.objects.filter(business=ctx.business, warehouse=progress.warehouse)
+    has_stock_items = False
+    if step == 10 and allowed and not switch:
+        has_stock_items = Variant.objects.filter(
+            business=ctx.business, product__business=ctx.business, product__active=True,
+            product__kind__in=["simple", "variable"]).exists()
     checklist = [
         (index, tr(*title), index in progress.completed, index in progress.skipped,
          step == 13 and index in progress.skipped and terms.permits(OPTIONAL[index], "write"))
@@ -60,6 +66,7 @@ def wizard(request, business):
         "checklist": checklist, "form": form, "error": error, "switch": switch,
         "title": tr(*TITLES[step - 1]) if step <= 12 else tr("Setup summary", "সেটআপের সারাংশ"),
         "reviewed": len(progress.completed) + len(progress.skipped),
-        "allowed": allowed, "ready": ready, "registers": registers,
+        "allowed": allowed, "ready": ready, "has_stock_items": has_stock_items,
+        "can_create_product": terms.permits("catalogue", "write") and ctx.allows("product.edit"), "registers": registers,
         "pos": terms.permits("pos", "write"), "bn": request.LANGUAGE_CODE == "bn",
     }, status=400 if error else 200)

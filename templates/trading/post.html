@@ -1,8 +1,9 @@
 {% extends "base.html" %}{% load static industry_ui %}{% block title %}{% include "trading/kind.html" with kind=op %}{% endblock %}
-{% block content %}
+{% block content %}{% include "onboarding/return.html"  %}
 <a href="{% url 'trade' ctx.business.pk ctx.branch.pk %}?purchases=1">← {% if language == 'bn' %}কেনাকাটা{% else %}Purchases{% endif %}</a>
 <h1>{% include "trading/kind.html" with kind=op %} · {{ ctx.branch.name }}</h1>
-{% if op == "order" %}<p>{% if language == 'bn' %}সরবরাহকারী ও গুদাম বাছুন। মাল বুঝে নেওয়ার পর মজুত বাড়বে।{% else %}Choose the supplier and warehouse. Stock changes only when you receive the goods.{% endif %}</p>
+{% if setup_return %}<p>{% if language == 'bn' %}শুধু {{ setup_return.warehouse.name }} গুদামে আগে লেখা হয়নি এমন পণ্য নিন। হাতে থাকা পরিমাণ ও প্রতি এককের কেনা দাম লিখুন। নিশ্চিত করলে আসল মজুত ও হিসাব বদলাবে।{% else %}Only enter items with no previous stock movements in {{ setup_return.warehouse.name }}. Enter quantity on hand and cost per unit. Confirming changes real stock and accounts.{% endif %}</p>
+{% elif op == "order" %}<p>{% if language == 'bn' %}সরবরাহকারী ও গুদাম বাছুন। মাল বুঝে নেওয়ার পর মজুত বাড়বে।{% else %}Choose the supplier and warehouse. Stock changes only when you receive the goods.{% endif %}</p>
 {% elif op == "receive" %}<p>{% if language == 'bn' %}আজ যতটুকু পেয়েছেন ততটুকুই লিখুন। বাকিটা অর্ডারে থাকবে।{% else %}Enter only the quantity received today. The rest stays on order.{% endif %}</p>
 {% elif op == "payment" %}<p>{% if language == 'bn' %}টাকা দেওয়ার আগে সরবরাহকারী ও বিল মিলিয়ে নিন।{% else %}Check the supplier and bill before recording the payment.{% endif %}</p>{% endif %}
 {% if error %}<p role="alert">{% if language == 'bn' %}তথ্য সংরক্ষণ হয়নি। {% if op == 'receive' %}প্রতি পণ্যে টাকা বা শতাংশে ছাড় দিন, দুটো একসঙ্গে নয়। ছাড় যেন ওই পণ্যের মোট দামের বেশি না হয়। {% endif %}তারিখ, পণ্যের পরিমাণ ও টাকার অঙ্ক মিলিয়ে আবার চেষ্টা করুন।{% else %}Not saved. Check the date, items and amounts. {{ error.0|default:"Review the required fields." }}{% endif %}</p>{% endif %}

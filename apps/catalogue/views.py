@@ -5,6 +5,7 @@ from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.paginator import Paginator
 from django.db.models import OuterRef, Prefetch
 from apps.subscriptions.policy import policy
+from apps.onboarding.links import destination, linked_setup
 from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.cache import never_cache
@@ -64,6 +65,7 @@ def detail(request, business_id, pk):
     plan = policy(ctx.business)
     stock = matrix(ctx, product, items, plan, request.GET.get("warehouse"))
     return render(request, "catalogue/detail.html", {"ctx":ctx, "product":product, "items":items, "rules":rules, "stock":stock,
+        "setup_return": linked_setup(request, ctx, 9, 10),
         "parts":product.components.select_related("variant"), "images":product.images.filter(business=ctx.business).defer("jpeg"), **flags(ctx, plan)})
 
 
@@ -117,6 +119,7 @@ def editor(request, business_id, action, target=None):
     if needs_target != bool(target):
         raise Http404
     ctx = services.context(request.user, request.session, business_id, services.action_grant(action), "write")
+    guided = linked_setup(request, ctx, 9, 10) if action == "create" else None
     if request.method == "GET":
         form = services.form_for(ctx, action, initial=initial(ctx, action, target))
     else:
@@ -126,11 +129,11 @@ def editor(request, business_id, action, target=None):
             if action in services.MASTERS:
                 return redirect("catalogue-setup", business_id)
             product_id = row.pk if isinstance(row, Product) else row.variant.product_id if isinstance(row, PriceRule) else row.product_id
-            return redirect("catalogue-detail", business_id, product_id)
+            return redirect(destination("catalogue-detail", [business_id, product_id], guided))
     titles = {"create":"Create product and first variant", "edit":"Edit product", "variant":"Add variant",
               "edit-variant":"Edit variant", "price":"Add price rule", "edit-price":"Edit price rule", "image":"Add product image",
               "components":"Edit combo components","remove-image":"Remove product image"}
-    return render(request, "catalogue/form.html", {"ctx":ctx, "form":present(form), "action":action, "title":label(titles.get(action, "Add "+action))})
+    return render(request, "catalogue/form.html", {"ctx":ctx, "setup_return":guided, "form":present(form), "action":action, "title":label(titles.get(action, "Add "+action))})
 
 
 @login_required
@@ -206,6 +209,7 @@ def import_preview(request, business_id):
             form.add_error("file"," ".join(exc.messages))
     history = imports.ProductImport.objects.filter(business=ctx.business,branch=ctx.branch,actor=request.user).order_by("-pk")
     return render(request, "catalogue/import.html", {"ctx":ctx, "form":form, "results":results,"batch":batch,
+        "setup_return": linked_setup(request, ctx, 9),
         "history":Paginator(history,20).get_page(request.GET.get("page")), "can_apply":ctx.branch and ctx.allows("product.edit")})
 
 

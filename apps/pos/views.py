@@ -50,7 +50,8 @@ def station(request,business,branch):
     drafts = SavedCart.objects.filter(
         Q(invoice__isnull=True) | Q(invoice__in=ctx.documents(Document.objects.all())),
         business=ctx.business, branch=ctx.branch, cashier=request.user)
-    return render(request,"pos/station.html",{"ctx":ctx,"shop_wallets":settings.SHOP_WALLETS_ENABLED,"selected":selected,"shift":active,"expected":shift_cash(active) if active else None,
+    from apps.onboarding.links import linked_setup
+    return render(request,"pos/station.html",{"ctx":ctx,"setup_return":linked_setup(request, ctx, 12),"shop_wallets":settings.SHOP_WALLETS_ENABLED,"selected":selected,"shift":active,"expected":shift_cash(active) if active else None,
         "last":shifts.exclude(closed=None).order_by("-closed").first(), "setup":ctx.allows("pos.setup"),
         "rewards":policy(ctx.business).permits("rewards","write"),
         "can_credit":ctx.allows("pos.credit"), "can_print":ctx.allows("pos.print"), "discounts":ctx.allows("pos.discount"), "registers":Register.objects.filter(business=ctx.business,warehouse__in=ctx.locations()),

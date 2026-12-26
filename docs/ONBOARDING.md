@@ -12,14 +12,14 @@ Sign in at /app/ as the business owner, select the business and choose Open busi
 6. Choose the register or create one and set its invoice prefix. Close open shifts before changing a prefix.
 7. Set the business POS tax percentage and inclusive flag. A product tax rule takes precedence, including an explicit zero.
 8. Confirm Cash and Bank accounts. Missing accounts start without postings.
-9. Use the catalogue to import or create products. Return to confirm a variant on an active product.
-10. Record opening stock through the inventory workflow. Confirmation requires a positive movement in this warehouse. This can include prior receipts.
+9. Use the catalogue to import or create products. Select Return to setup after saving, then confirm a variant on an active product.
+10. Review stock in the selected warehouse. Guided opening entry uses this warehouse only. Save, review the document, then select Return to setup. Confirmation requires a positive movement in this warehouse. This can include prior receipts. See the [bilingual walkthrough](UI_33_SETUP.md).
 11. Add staff through team management. Confirmation requires an active non-owner member with an active user.
 12. Review first-sale guidance. No sample sale, journal or stock is posted by the wizard.
 
 The dashboard shows the current step separately from steps reviewed. The reviewed count includes deferred steps. Reopening one removes it from that count until confirmed or deferred again. Invalid form entries remain on the same step only if the branch and version still match.
 
-Steps 6–11 can be skipped. Revisit skipped items from the summary after gaining the corresponding permission. Refresh after completing linked work. Completed steps are historical confirmations. Manage subsequent changes in the appropriate module.
+Steps 6–11 can be skipped. Revisit skipped items from the summary after gaining the corresponding permission. Return from the linked module and confirm the step. If a link is stale, resume from Home. Completed steps are historical confirmations. Manage subsequent changes in the appropriate module.
 
 For Phase 14.3 public trial registration use [the verified signup guide](SIGNUP.md). The following manual process covers operator setups and legacy installations without public offers. Public signup creates the initial branch, warehouse and eligible defaults automatically. Never repeat those setup steps for a provisioned shop.
 

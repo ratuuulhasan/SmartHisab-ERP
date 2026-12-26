@@ -19,16 +19,18 @@
 {% elif step == 9 %}
 <p>{% if language == 'bn' %}ভ্যারিয়েন্টসহ একটি পণ্য যোগ করুন অথবা পণ্যের তালিকা আমদানি করুন। পণ্যটি চালু আছে কি না দেখে নিন।{% else %}Add a product with a variant or import your product list. Make sure the product is active.{% endif %}</p>
 <div class="setup-example"><strong>{{ guide.name }}</strong><p>{{ guide.tip }}</p></div>
-<nav><a href="{% url 'catalogue-new' ctx.business.pk 'create' %}">＋ {% if language == 'bn' %}পণ্য যোগ করুন{% else %}Add product{% endif %}</a>
-<a href="{% url 'catalogue-import' ctx.business.pk %}">{% if language == 'bn' %}ফাইল থেকে পণ্য আনুন{% else %}Import products{% endif %}</a></nav>
+<nav><a href="{% url 'catalogue-new' ctx.business.pk 'create' %}?setup={{ progress.version }}">＋ {% if language == 'bn' %}পণ্য যোগ করুন{% else %}Add product{% endif %}</a>
+<a href="{% url 'catalogue-import' ctx.business.pk %}?setup={{ progress.version }}">{% if language == 'bn' %}ফাইল থেকে পণ্য আনুন{% else %}Import products{% endif %}</a></nav>
 {% elif step == 10 %}
 <p>{% if language == 'bn' %}গুদাম{% else %}Warehouse{% endif %} · <strong>{{ progress.warehouse.name }}</strong></p>
 <p>{% if language == 'bn' %}হাতে থাকা মাল গুনে নিন। পণ্য কোড, একক ও কেনার দাম মেলান। আগে লেখা মজুত আবার যোগ করবেন না।{% else %}Count what you already have. Match the item code, unit and cost. Do not enter stock already recorded here.{% endif %}</p>
-<nav><a href="{% url 'trade' ctx.business.pk ctx.branch.pk %}?stock=items">{% if language == 'bn' %}মজুত দেখুন{% else %}Check stock{% endif %}</a>
-<a href="{% url 'trade-post' ctx.business.pk ctx.branch.pk 'opening' %}">{% if language == 'bn' %}শুরুর মজুত লিখুন{% else %}Open stock entry{% endif %}</a></nav>
+<nav><a href="{% url 'trade' ctx.business.pk ctx.branch.pk %}?stock=items&amp;warehouse={{ progress.warehouse_id }}&amp;setup={{ progress.version }}">{% if language == 'bn' %}মজুত দেখুন{% else %}Check stock{% endif %}</a>
+{% if has_stock_items %}<a href="{% url 'trade-post' ctx.business.pk ctx.branch.pk 'opening' %}?setup={{ progress.version }}">{% if language == 'bn' %}শুরুর মজুত লিখুন{% else %}Open stock entry{% endif %}</a>
+{% elif can_create_product %}<a href="{% url 'catalogue-new' ctx.business.pk 'create' %}?setup={{ progress.version }}">{% if bn %}আগে মজুত রাখার পণ্য যোগ করুন{% else %}Add a stocked product first{% endif %}</a>
+{% else %}<p>{% if bn %}মজুত লেখার মতো পণ্য নেই। এখন এই ধাপটি এড়িয়ে যেতে পারেন।{% else %}No stock items yet. You can skip this step for now.{% endif %}</p>{% endif %}</nav>
 {% elif step == 11 %}
 <p>{% if language == 'bn' %}দায়িত্ব তৈরি করে নিবন্ধিত কর্মীকে শাখা ও গুদামের অনুমতি দিন। একা কাজ করলে এই ধাপ পরে করতে পারেন।{% else %}Create a role, then assign a registered staff member to the right branch and warehouses. Working alone? Skip for now.{% endif %}</p>
-<nav><a href="{% url 'manage' 'role' %}">{% if language == 'bn' %}দায়িত্ব তৈরি করুন{% else %}Add role{% endif %}</a><a href="{% url 'manage' 'member' %}">{% if language == 'bn' %}কর্মীকে অনুমতি দিন{% else %}Assign staff access{% endif %}</a></nav>
+<nav><a href="{% url 'manage' 'role' %}?setup={{ progress.version }}">{% if language == 'bn' %}দায়িত্ব তৈরি করুন{% else %}Add role{% endif %}</a><a href="{% url 'manage' 'member' %}?setup={{ progress.version }}">{% if language == 'bn' %}কর্মীকে অনুমতি দিন{% else %}Assign staff access{% endif %}</a></nav>
 {% elif step == 12 %}
 {% if pos %}
 <h2>{% if language == 'bn' %}প্রথম বিক্রি যেভাবে করবেন{% else %}Your first sale{% endif %}</h2>
@@ -37,6 +39,6 @@
 <li>{% if language == 'bn' %}বারকোড স্ক্যান করুন বা পণ্য খুঁজুন। ধরন, পরিমাণ, ছাড়, কর ও মোট টাকা মেলান।{% else %}Scan or find the product. Check the variant, quantity, discount, tax and total.{% endif %}</li>
 <li>{% if language == 'bn' %}আসল বিক্রির সময় পাওয়া টাকা ও বাকি লিখুন। একবার নিশ্চিত করে রসিদ দিন।{% else %}For a real sale, record the payment and any balance due. Confirm once and issue a receipt.{% endif %}</li></ul>
 <p class="notice">{% if language == 'bn' %}এটি আপনার আসল ব্যবসা। শেখার জন্য এখানে বিক্রি চূড়ান্ত করবেন না। নির্দেশিকা শেষ করলে কোনো বিক্রি হবে না।{% else %}This is your real business. Do not post a practice sale here. Finishing this guide creates no sale.{% endif %}</p>
-<nav><a href="{% url 'pos' ctx.business.pk ctx.branch.pk %}">{% if language == 'bn' %}বিক্রির পেজ খুলুন{% else %}Open point of sale{% endif %} →</a></nav>
+<nav><a href="{% url 'pos' ctx.business.pk ctx.branch.pk %}?setup={{ progress.version }}">{% if language == 'bn' %}বিক্রির পেজ খুলুন{% else %}Open point of sale{% endif %} →</a></nav>
 {% else %}<p>{% if language == 'bn' %}বিক্রি করতে প্যাকেজে পিওএস সুবিধা লাগবে।{% else %}Your plan needs POS access before you can sell.{% endif %}</p>{% endif %}
 {% endif %}

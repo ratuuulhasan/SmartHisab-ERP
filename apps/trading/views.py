@@ -15,6 +15,7 @@ from rest_framework.response import Response
 
 from apps.catalogue.models import PriceGroup, Variant
 from apps.subscriptions.policy import policy
+from apps.onboarding.links import destination, linked_setup
 from django.core.exceptions import PermissionDenied
 from config.api_errors import error_response
 from apps.tenants.models import AccessEvent
@@ -105,7 +106,8 @@ def workspace(request, business, branch):
     ctx = services.scope(request.user, request.session, business, branch)
     if "stock" in request.GET:
         from .inventory import stock_context
-        return render(request, "trading/inventory.html", stock_context(request, ctx))
+        return render(request, "trading/inventory.html", {**stock_context(request, ctx),
+            "setup_return": linked_setup(request, ctx, 10)})
     docs = branch_documents(ctx)
     if request.GET.get("people") == "1":
         return render(request, "trading/people.html", directory(request, ctx, docs))
@@ -121,7 +123,6 @@ def workspace(request, business, branch):
 
 @login_required
 def ledger(request, business, branch, pk):
-    from apps.subscriptions.policy import policy
     ctx = services.scope(request.user, request.session, business, branch)
     party = get_object_or_404(Contact, business=ctx.business, pk=pk)
     data = statement(request, ctx, party, branch_documents(ctx))
@@ -151,7 +152,8 @@ def detail(request, business, branch, pk):
     if doc.operation in {"receive","opening_ap"}:
         due = services.account_due(doc)
     order_rows = remaining_lines(doc)
-    return render(request, "trading/detail.html", {"ctx":ctx,"doc":doc,"due":due,"order_rows":order_rows,
+    return render(request, "trading/detail.html", {"ctx":ctx,"doc":doc,"due":due,
+                  "setup_return": linked_setup(request, ctx, 10) if doc.operation == "opening" else None,"order_rows":order_rows,
                   "voided":doc.followups.filter(operation="reverse").exists(),
                   "can_receive":any(qty > 0 for _, qty in order_rows), **permissions(ctx)})
 
@@ -181,6 +183,12 @@ def editor(request, business, branch, operation):
         from django.http import Http404
         raise Http404
     ctx = services.scope(request.user, request.session, business, branch, services.GRANTS[operation])
+    guided = None
+    if operation == "opening" and "setup" in request.GET:
+        guided = linked_setup(request, ctx, 10)
+        if not guided or (request.method == "POST" and
+                          request.POST.get("warehouse") != str(guided.warehouse_id)):
+            raise PermissionDenied
     fields = services.FIELDS[operation]
     error = None
     key = request.POST.get("key") or uuid.uuid4()
@@ -206,10 +214,12 @@ def editor(request, business, branch, operation):
         if not error:
             try:
                 doc = services.post(request.user, request.session, business, branch, operation, data)
-                return redirect("trade-doc", business, branch, doc.pk)
+                return redirect(destination("trade-doc", [business, branch, doc.pk], guided))
             except (ValidationError, serializers.ValidationError) as exc:
                 error = getattr(exc, "detail", None) or exc.messages
     options = choices(ctx, operation)
+    if guided:
+        options["warehouses"] = [guided.warehouse]
     source_id = request.GET.get("source")
     if operation in ("receive", "payment") and source_id:
         if not source_id.isascii() or not source_id.isdigit() or len(source_id) > 19 or int(source_id) >= 2**63:
@@ -224,7 +234,7 @@ def editor(request, business, branch, operation):
             options["balance"] = services.account_due(source)
     entered = list(zip_longest(*(request.POST.getlist(k)[:100] for k in ("variant", "qty", "unit_cost", "discount", "discount_percent")), fillvalue=""))
     return render(request, "trading/post.html", {"ctx":ctx, "op":operation,"label":services.LABELS[operation],"fields":fields,"key":key,
-                  "today":timezone.localdate().isoformat(), "error":error,
+                  "today":timezone.localdate().isoformat(), "error":error, "setup_return":guided,
                   "entered":entered or [("", "", "", "", "")], **permissions(ctx), **options})
 
 

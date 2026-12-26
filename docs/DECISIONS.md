@@ -1,5 +1,7 @@
 # Decision record
 
+UI-33-09 · Scope guided entry to saved owner progress and warehouse using a version marker, with fixed internal return links. Save through the existing services and require separate confirmation in setup. No retrospective change to historical evidence or ledger rules.
+
 UI-33-08 · Keep translated error text at the presentation boundary. Preserve English API messages, field names, product codes and original decimal strings. Ask before discarding edits on covered forms. Do not copy unfinished form values into persistent storage. Existing POS blocking and recovery take precedence.
 
 UI-33-07 · Derive fixed provider status codes on the existing superuser-only health request, without storing results, exposing settings values or invoking provider adapters. Keep simulated connectors distinct from real configuration.

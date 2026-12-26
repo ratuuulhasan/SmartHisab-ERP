@@ -1,5 +1,7 @@
 # Changelog
 
+UI-33-09 · Added setup return links after product creation and opening stock. Guided opening uses the saved warehouse. Added a product creation route for empty inventory, guided team return and first-sale warning.
+
 UI-33-08 · Translated selected POS, stock, refund and payment validation, retained SKU and quantity details and added language switch warnings on edited POS and correction forms.
 
 UI-33-07 · Added English and Bangla configuration indicators for subscription sandbox, account and customer messaging and simulated connectors on Platform Admin → System health.

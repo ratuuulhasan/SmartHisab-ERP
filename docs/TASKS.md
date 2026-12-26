@@ -1,5 +1,7 @@
 # Task backlog
 
+UI-33-09 · [Local shop setup navigation](UI_33_SETUP.md) verified. D.3 awaits real owner acceptance. Next proposed UI-33.10 / I.3 clarify subscription churn, suspension and reactivation across month boundaries before changing metrics.
+
 UI-33-08 · [Local validation and switching](UI_33_LANGUAGE.md) verified. 38.3 remains partial pending physical devices. Next proposed UI-33.9 / D.3 owner onboarding, product and stock return paths. Real owner acceptance remains separate.
 
 UI-33-07 · Local 07.3 [provider indicators](UI_33_CONFIGURATION.md) completed. Next proposed UI-33.8 / 38.3 bilingual validation and language switching. Device acceptance needs real devices.

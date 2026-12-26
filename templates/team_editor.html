@@ -1,6 +1,6 @@
 {% extends "base.html" %}{% load books_ui %}
 {% block title %}{% if language == 'bn' %}কর্মী ও দায়িত্ব{% else %}Team & roles{% endif %}{% endblock %}
-{% block content %}
+{% block content %}{% include "onboarding/return.html"  %}
 <div class="team-editor">
 <a href="{% url 'workspace:home' %}#team">← {% if language == 'bn' %}কর্মী ও দায়িত্ব{% else %}Team & roles{% endif %}</a>
 <p class="eyebrow">{{ ctx.business.name }}</p>

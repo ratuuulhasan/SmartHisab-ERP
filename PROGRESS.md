@@ -362,3 +362,13 @@ UI-33-08 · JavaScript syntax checks passed for preferences, POS and Chrome prob
 UI-33-08 · 84 PostgreSQL tests passed in 89.18s. Django check clean, no migration drift. New modal probe needs Chrome Page events enabled before the first language confirmation. Rechecking browser separately.
 
 UI-33-08 · 2026-12-26 · Local bilingual validation and language-switch guards. PostgreSQL 84 passed in 89.18s, Django check clean and no migration drift. Chrome first timed out at 240s waiting for the confirmation. Enabled Page events earlier in the probe and passed 67 checkpoints including 360px Bangla due collection and English adjustment cancellation. Inventory 1545 controls, 146 routes, 121 models. 38.3 remains partial pending physical devices. Release NOT READY. See docs/UI_33_LANGUAGE.md. Next proposed UI-33.9 / D.3 owner onboarding, product and stock return paths. Real owner acceptance remains separate.
+
+UI-33-09 · 2026-12-26 · D.3 from 955d394. Verified steps 9 and 10 currently send owners through Home and opening defaults to the first warehouse. Add scoped setup return paths, bind guided opening to the selected warehouse, preserve explicit confirmation and test bilingual round trips. Preserve requirements-dev.txt.
+
+UI-33-09 · Added guided return links, saved warehouse enforcement and explicit owner confirmation. Tests exercise first product, opening valuation, retry, prior branch and expired setup markers. Browser acceptance running on disposable data.
+
+UI-33-09 · Static inventory matched 1550 controls, 146 routes and 121 models. Added empty-stock and staff navigation coverage, pending final run. See docs/UI_33_SETUP.md for owner procedure and human test criteria.
+
+UI-33-09 · Chrome 68 checkpoints passed including Bangla product creation, guided opening and explicit confirmation. PostgreSQL initial run 58 passed in 120.37s. Final suite includes the later empty-stock and role test.
+
+UI-33-09 · 2026-12-26 · Guided setup return verified locally. PostgreSQL 59 passed in 91.52s. Django check clean, no migration drift. Chrome 68 checkpoints including the Bangla product and opening round trip. Inventory 1550 controls, 146 routes, 121 models. D.3 remains partial until observed with a first-time owner. Release NOT READY. See docs/UI_33_SETUP.md. Next proposed UI-33.10 / I.3 clarify subscription churn, suspension and reactivation across month boundaries before changing metrics.

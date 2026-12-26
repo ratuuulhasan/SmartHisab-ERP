@@ -1,0 +1,8 @@
+{% if setup_return %}
+<aside class="notice setup-return">
+<a class="btn secondary" href="{% url 'workspace:setup' ctx.business.pk %}">← {% if language == 'bn' %}সেটআপে ফিরুন{% else %}Return to setup{% endif %} · {{ setup_return.step }}/12</a>
+{% if setup_return.step == 12 %}<span>{% if language == 'bn' %}এখানে বিক্রি করলে আসল হিসাব বদলাবে। অনুশীলনের জন্য বিক্রি করবেন না।{% else %}Sales here affect real accounts. Do not post a practice sale.{% endif %}</span>
+{% elif saved %}<span>{% if language == 'bn' %}সেটআপে ফিরে তথ্য মিলিয়ে ধাপটি নিশ্চিত করুন।{% else %}Review and confirm this step back in setup.{% endif %}</span>
+{% else %}<span>{% if language == 'bn' %}তথ্য রাখতে আগে সংরক্ষণ করুন।{% else %}Save your changes before returning.{% endif %}</span>{% endif %}
+</aside>
+{% endif %}

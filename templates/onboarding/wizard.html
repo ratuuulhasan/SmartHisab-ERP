@@ -49,7 +49,7 @@
 {% endif %}
 {% if step >= 9 and step <= 11 %}
 {% if ready %}<p class="setup-ready">✓ {% if step == 9 %}{% if language == 'bn' %}সক্রিয় পণ্যের ভ্যারিয়েন্ট পাওয়া গেছে।{% else %}Found an active product with a variant.{% endif %}{% elif step == 10 %}{% if language == 'bn' %}এই গুদামে আগেই মাল এসেছে। আরও যোগ করার আগে মিলিয়ে নিন।{% else %}Stock has already entered this warehouse. Check before adding more.{% endif %}{% else %}{% if language == 'bn' %}সক্রিয় কর্মী আছেন। তাঁর দায়িত্ব, শাখা ও গুদাম আলাদা করে মিলিয়ে নিন।{% else %}An active team member exists. Check their role and locations separately.{% endif %}{% endif %}</p>
-{% else %}<p>{% if language == 'bn' %}কাজ সংরক্ষণ করে হোমে ফিরুন। তারপর ‘সেটআপ চালিয়ে যান’ চাপুন।{% else %}After saving there, return through Home → Resume setup.{% endif %} <a href="{{ request.path }}">{% if language == 'bn' %}আবার যাচাই করুন{% else %}Check again{% endif %}</a></p>{% endif %}
+{% else %}<p>{% if language == 'bn' %}কাজ সংরক্ষণ করে ‘সেটআপে ফিরুন’ চাপুন। তারপর তথ্য মিলিয়ে নিশ্চিত করুন।{% else %}Save your work, then use Return to setup to check and confirm this step.{% endif %} <a href="{{ request.path }}">{% if language == 'bn' %}আবার যাচাই করুন{% else %}Check again{% endif %}</a></p>{% endif %}
 {% endif %}
 {% endif %}
 <div class="setup-buttons">

@@ -1,7 +1,8 @@
-{% extends "base.html" %}{% block title %}{{ title }}{% endblock %}{% block content %}
+{% extends "base.html" %}{% block title %}{{ title }}{% endblock %}{% block content %}{% include "onboarding/return.html"  %}
 <a href="{% url 'catalogue' ctx.business.pk %}">← {% if language == 'bn' %}পণ্য{% else %}Products{% endif %}</a><h1>{{ title }}</h1>
 <p>{{ ctx.business.name }}{% if ctx.branch %} · {{ ctx.branch.name }}{% endif %}</p>
-{% if action == 'create' or action == 'variant' %}<p class="muted">{% if language == 'bn' %}প্রতিটি সাইজ ও রঙের জন্য আলাদা কোড দিন। আগে পণ্যের সেটিংস থেকে সাইজ, রং ও একক যোগ করুন।{% else %}Use a different SKU for each size and colour. Add sizes, colours and units in catalogue settings first.{% endif %}</p>
+{% if setup_return %}<p class="muted">{% if language == 'bn' %}এক ধরনের পণ্য হলে নাম, একক, পণ্যের আলাদা কোড ও বিক্রির দাম দিন। এখানে পণ্য সংরক্ষণ করলে মজুত বাড়বে না।{% else %}For one item, enter its name, unit, unique SKU and selling price. Saving a product does not add stock.{% endif %}</p>
+{% elif action == 'create' or action == 'variant' %}<p class="muted">{% if language == 'bn' %}প্রতিটি সাইজ ও রঙের জন্য আলাদা কোড দিন। আগে পণ্যের সেটিংস থেকে সাইজ, রং ও একক যোগ করুন।{% else %}Use a different SKU for each size and colour. Add sizes, colours and units in catalogue settings first.{% endif %}</p>
 <a href="{% url 'catalogue-setup' ctx.business.pk %}">{% if language == 'bn' %}পণ্যের সেটিংস{% else %}Catalogue settings{% endif %}</a>
 {% elif form.variants %}<p>{% if language == 'bn' %}পণ্যের কোড বেছে ছাপার আগে লেবেল দেখে নিন। একবারে সর্বোচ্চ ২০০টি লেবেল ছাপা যায়।{% else %}Choose a product code and preview the labels before printing. Maximum 200 labels per batch.{% endif %}</p>{% endif %}
 <section class="catalogue-editor"><form method="post" enctype="multipart/form-data" class="buy-editor">{% csrf_token %}

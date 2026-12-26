@@ -196,7 +196,10 @@ def main():
                     "tests/test_subscription_sandbox.py", "tests/test_subscriptions.py")
                 return
             if "--setup-ui" in sys.argv:
-                run(sys.executable, "-m", "pytest", "-q", "tests/test_onboarding.py",
+                run(sys.executable, "manage.py", "check")
+                run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")
+                run(sys.executable, "-m", "pytest", "-q", "--tb=short", "tests/test_onboarding.py",
+                    "tests/test_warehouse_access.py", "tests/test_catalogue.py", "tests/test_trading.py",
                     "tests/test_signup.py", "tests/test_industry.py", "tests/test_business_simulation.py")
                 return
             if "--staff-ui" in sys.argv:

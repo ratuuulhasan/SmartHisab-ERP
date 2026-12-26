@@ -224,3 +224,121 @@ def test_bilingual_setup_previews_and_restricted_tools(client, configured_trial)
     summary = client.get(url)
     assert b'value="revisit"' not in summary.content and b'href="/pos/' not in summary.content
     assert not Document.objects.exists() and not Unit.objects.exists()
+
+
+def test_guided_product_opening_and_first_sale(client, configured_trial):
+    from uuid import uuid4
+    from django.utils import timezone
+    from apps.catalogue.models import Variant
+    from apps.trading.models import Balance, Movement
+
+    owner = User.objects.create_user("first-owner@example.invalid")
+    business = open_business(owner, "First shoes")
+    url = enter(client, owner, business)
+    submit(client, url, name=business.name)
+    submit(client, url, industry="shoe")
+    submit(client, url, name="Shop")
+    branch = Branch.objects.get(business=business)
+    other = Warehouse.objects.create(business=business, branch=branch, name="Other")
+    selected = Warehouse.objects.create(business=business, branch=branch, name="Selected")
+    submit(client, url, location=selected.pk)
+    submit(client, url, currency="BDT", timezone="Asia/Dhaka")
+    submit(client, url, name="Till", prefix="SH")
+    submit(client, url, rate="0")
+    submit(client, url, confirm="on")
+    step = client.get(url)
+    assert not step.context["ready"]
+    marker = "?setup=" + str(step.context["progress"].version)
+    create = reverse("catalogue-new", args=[business.pk, "create"])
+    assert (create + marker).encode() in step.content
+    assert b"setup-return" not in client.get(create).content
+    assert b"setup-return" in client.get(reverse("catalogue-import", args=[business.pk])+marker).content
+    unit = Unit.objects.filter(business=business).first()
+    data = dict(branch_id=branch.pk, kind="simple", name="Blue shoe", unit=unit.pk, retail="1200", sku="SH-42")
+    result = client.post(create+marker, data)
+    assert result.status_code == 302 and result.url.endswith(marker)
+    page = client.get(result.url)
+    assert b"Return to setup" in page.content and url.encode() in page.content
+    assert not Movement.objects.filter(business=business).exists()
+    assert client.get(url).context["ready"] and Progress.objects.get().step == 9
+    submit(client, url)
+    assert b"setup-return" not in client.get(result.url).content
+    step = client.get(url)
+    assert not step.context["ready"]
+    marker = "?setup=" + str(step.context["progress"].version)
+    opening = reverse("trade-post", args=[business.pk, branch.pk, "opening"])
+    assert (opening + marker).encode() in step.content
+    assert list(client.get(opening+marker).context["warehouses"]) == [selected]
+    assert set(client.get(opening).context["warehouses"]) == {other, selected}
+    data = dict(key=str(uuid4()), date=timezone.localdate().isoformat(), warehouse=other.pk,
+                variant=Variant.objects.get(business=business).pk, qty="3", unit_cost="800")
+    assert client.post(opening+marker, data).status_code == 403
+    assert not Document.objects.filter(business=business).exists()
+    data["warehouse"] = selected.pk
+    posted = client.post(opening+marker, data)
+    assert posted.status_code == 302 and posted.url.endswith(marker)
+    assert client.post(opening+marker, data).url == posted.url
+    assert b"Return to setup" in client.get(posted.url).content
+    balance = Balance.objects.get(business=business)
+    assert balance.warehouse == selected and balance.qty == 3 and balance.value == 2400
+    assert Movement.objects.filter(business=business).count() == 1
+    assert client.get(url).context["ready"] and Progress.objects.get().step == 10
+    submit(client, url)
+    assert client.post(opening+marker, {**data, "key": str(uuid4())}).status_code == 403
+    assert b"setup-return" not in client.get(posted.url).content
+    submit(client, url, action="skip")
+    guide = client.get(url)
+    assert b"practice sale" in guide.content
+    pos = reverse("pos", args=[business.pk, branch.pk]) + "?setup=" + str(guide.context["progress"].version)
+    assert pos.encode() in guide.content and b"Return to setup" in client.get(pos).content
+    submit(client, url)
+    assert not Document.objects.filter(business=business, operation="sale").exists()
+    assert Progress.objects.get().step == 13
+
+
+def test_setup_links_require_active_owner_branch_and_plan(client, shop):
+    owner, business, branch, warehouse, *_ = shop
+    url = reuse(client, shop)
+    for _ in range(3):
+        submit(client, url, action="skip")
+    progress = Progress.objects.get(business=business)
+    path = reverse("catalogue-new", args=[business.pk, "create"])
+    marker = "?setup=" + str(progress.version)
+    assert b"setup-return" in client.get(path + marker).content
+    assert b"setup-return" not in client.get(path + "?setup=https://invalid.example").content
+    other = Branch.objects.create(business=business, name="Another")
+    client.post("/switch/branch/", {"business": business.pk, "id": other.pk})
+    assert client.get(url).context["switch"]
+    assert b"setup-return" not in client.get(path + marker).content
+    submit(client, url, action="resume")
+    Account.objects.filter(business=business).update(cancelled=True)
+    assert client.get(path + marker).status_code == 403
+
+
+def test_guided_empty_stock_and_team_navigation(client, configured_trial):
+    owner = User.objects.create_user("solo-shop@example.invalid")
+    business = open_business(owner, "Starter")
+    url = enter(client, owner, business)
+    submit(client, url, name=business.name)
+    submit(client, url, industry="clothing")
+    submit(client, url, name="Main")
+    submit(client, url, name="Floor")
+    submit(client, url, currency="BDT", timezone="Asia/Dhaka")
+    for _ in range(4):
+        submit(client, url, action="skip")
+    stock = client.get(url)
+    assert stock.context["step"] == 10 and b"Add a stocked product first" in stock.content
+    assert b"Open stock entry" not in stock.content
+    marker = "?setup=" + str(stock.context["progress"].version)
+    assert b"setup-return" in client.get(reverse("catalogue-new", args=[business.pk, "create"])+marker).content
+    submit(client, url, action="skip")
+    stage = client.get(url)
+    marker = "?setup=" + str(stage.context["progress"].version)
+    role = reverse("manage", args=["role"]) + marker
+    assert role.encode() in stage.content and b"Return to setup" in client.get(role).content
+    response = client.post(role, {"business": business.pk, "branch": client.session["branch"],
+                                  "name": "Counter", "grants": ["pos.sell"]})
+    assert response.status_code == 302 and response.url == url
+    assert not client.get(url).context["ready"]
+    assert Progress.objects.get(business=business).step == 11
+    assert not Document.objects.filter(business=business).exists()

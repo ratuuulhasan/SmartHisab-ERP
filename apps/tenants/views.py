@@ -125,6 +125,8 @@ def manage(request, action, target=None):
             initial["name"] = get_object_or_404(rows, pk=target).name
     else:
         raise Http404
+    from apps.onboarding.links import linked_setup
+    guided = linked_setup(request, ctx, 11) if action in ("member", "role") else None
     args = [request.POST if request.method == "POST" else None]
     if action == "member":
         form = MemberForm(*args, context=ctx, initial=initial)
@@ -144,8 +146,10 @@ def manage(request, action, target=None):
         except ValidationError as exc:
             form.add_error(None, " ".join(exc.messages))
         else:
+            if guided:
+                return redirect("workspace:setup", ctx.business.pk)
             return redirect("workspace:home")
     if action in ("member", "role"):
         from .presentation import team_editor
-        return render(request, "team_editor.html", {"ctx": ctx, **team_editor(form, action, target)})
+        return render(request, "team_editor.html", {"ctx": ctx, "setup_return": guided, **team_editor(form, action, target)})
     return render(request, "form.html", {"form": form, "ctx": ctx, "action": action, "editing": bool(target or action == "business")})

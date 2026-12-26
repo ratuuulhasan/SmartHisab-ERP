@@ -1,5 +1,5 @@
 {% extends "base.html" %}{% load static pos_labels i18n %}{% block title %}{{ "Point of sale"|pos_label }}{% endblock %}
-{% block content %}<link rel="stylesheet" href="{% static 'pos.css' %}">
+{% block content %}{% include "onboarding/return.html" %}<link rel="stylesheet" href="{% static 'pos.css' %}">
 {% pos_language as labels %}{{ labels|json_script:"pos-labels" }}
 {% if shop_wallets %}<a class="btn secondary" href="{% url 'pos-wallets' ctx.business.pk ctx.branch.pk %}">{% if language == 'bn' %}ওয়ালেট পেমেন্ট যাচাই{% else %}Review wallet payments{% endif %}</a>{% endif %}
 <div id="station" data-api="{% url 'pos-items' ctx.business.pk ctx.branch.pk %}" data-cashier="{{ user.pk }}" data-shift="{{ shift.pk|default:'' }}" data-can-credit="{{ can_credit|yesno:'1,0' }}" data-discounts="{{ discounts|yesno:'1,0' }}">

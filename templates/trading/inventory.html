@@ -1,7 +1,7 @@
-{% extends "base.html" %}{% block title %}{% if language == 'bn' %}মজুত{% else %}Stock{% endif %}{% endblock %}{% block content %}
+{% extends "base.html" %}{% block title %}{% if language == 'bn' %}মজুত{% else %}Stock{% endif %}{% endblock %}{% block content %}{% include "onboarding/return.html"  %}
 <div class="pagehead"><div><small>{{ ctx.branch.name }}</small><h1>{% if language == 'bn' %}গুদাম অনুযায়ী মজুত{% else %}Stock by warehouse{% endif %}</h1>
 <p class="muted">{% if language == 'bn' %}গুদাম বাছুন। মজুত কখন বদলেছে দেখতে পণ্যের কোডে চাপুন।{% else %}Choose a warehouse. Open an item code to check stock movements.{% endif %}</p></div>
-{% if opening %}<a class="btn" href="{% url 'trade-post' ctx.business.pk ctx.branch.pk 'opening' %}">+ {% if language == 'bn' %}শুরুর মজুত{% else %}Opening stock{% endif %}</a>{% endif %}</div>
+{% if opening %}<a class="btn" href="{% url 'trade-post' ctx.business.pk ctx.branch.pk 'opening' %}{% if setup_return %}?setup={{ setup_return.version }}{% endif %}">+ {% if language == 'bn' %}শুরুর মজুত{% else %}Opening stock{% endif %}</a>{% endif %}</div>
 <nav class="buy-tools">
 {% if catalogue %}<a href="{% url 'catalogue' ctx.business.pk %}">{% if language == 'bn' %}পণ্য{% else %}Products{% endif %}</a>{% endif %}
 {% if menu.limits %}<a href="{{ menu.limits }}">{% if language == 'bn' %}মজুতের সীমা ঠিক করুন{% else %}Set stock limits{% endif %}</a>{% endif %}
@@ -9,7 +9,7 @@
 <a href="{% url 'correction-new' ctx.business.pk ctx.branch.pk 'transfer' %}">{% if language == 'bn' %}মাল পাঠান{% else %}Transfer stock{% endif %}</a>
 <a href="{% url 'correction-new' ctx.business.pk ctx.branch.pk 'adjust' %}">{% if language == 'bn' %}মজুত ঠিক করুন{% else %}Adjust stock{% endif %}</a>
 <a href="{% url 'correction-new' ctx.business.pk ctx.branch.pk 'count' %}">{% if language == 'bn' %}মাল গুনুন{% else %}Count stock{% endif %}</a>{% endif %}</nav>
-<form method="get" class="buy-filter">
+<form method="get" class="buy-filter">{% if setup_return %}<input type="hidden" name="setup" value="{{ setup_return.version }}">{% endif %}
 <label>{% if language == 'bn' %}কী দেখবেন{% else %}Show{% endif %}<select name="stock"><option value="items">{% if language == 'bn' %}পণ্য অনুযায়ী মজুত{% else %}Stock by item{% endif %}</option>
 {% if alerts %}<option value="low"{% if request.GET.stock == "low" %} selected{% endif %}>{% if language == 'bn' %}কম বা শেষ{% else %}Low or empty{% endif %}</option>{% endif %}
 {% if expiry %}<option value="expiry"{% if request.GET.stock == "expiry" %} selected{% endif %}>{% if language == 'bn' %}মেয়াদের সতর্কতা{% else %}Expiry alerts{% endif %}</option>{% endif %}</select></label>

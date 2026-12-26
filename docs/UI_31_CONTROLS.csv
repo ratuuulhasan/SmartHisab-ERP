@@ -327,12 +327,12 @@ templates/catalogue/detail.html,14,a,"<a href=""{% url 'catalogue-edit' ctx.busi
 templates/catalogue/detail.html,14,url,{% url 'catalogue-edit' ctx.business.pk 'edit-price' r.pk %}
 templates/catalogue/form.html,2,a,"<a href=""{% url 'catalogue' ctx.business.pk %}"">"
 templates/catalogue/form.html,2,url,{% url 'catalogue' ctx.business.pk %}
-templates/catalogue/form.html,5,a,"<a href=""{% url 'catalogue-setup' ctx.business.pk %}"">"
-templates/catalogue/form.html,5,url,{% url 'catalogue-setup' ctx.business.pk %}
-templates/catalogue/form.html,7,form,"<form method=""post"" enctype=""multipart/form-data"" class=""buy-editor"">"
-templates/catalogue/form.html,8,form-render,{{ form.as_p }}
-templates/catalogue/form.html,8,input,"<input type=""hidden"" name=""branch_id"" value=""{{ ctx.branch.pk }}"">"
-templates/catalogue/form.html,9,button,"<button type=""submit"">"
+templates/catalogue/form.html,6,a,"<a href=""{% url 'catalogue-setup' ctx.business.pk %}"">"
+templates/catalogue/form.html,6,url,{% url 'catalogue-setup' ctx.business.pk %}
+templates/catalogue/form.html,8,form,"<form method=""post"" enctype=""multipart/form-data"" class=""buy-editor"">"
+templates/catalogue/form.html,9,form-render,{{ form.as_p }}
+templates/catalogue/form.html,9,input,"<input type=""hidden"" name=""branch_id"" value=""{{ ctx.branch.pk }}"">"
+templates/catalogue/form.html,10,button,"<button type=""submit"">"
 templates/catalogue/import.html,3,a,"<a href=""{% url 'catalogue' ctx.business.pk %}"">"
 templates/catalogue/import.html,3,url,{% url 'catalogue' ctx.business.pk %}
 templates/catalogue/import.html,4,a,"<a href=""{% url 'catalogue-template' ctx.business.pk 'csv' %}"">"
@@ -344,8 +344,8 @@ templates/catalogue/import.html,7,button,<button>
 templates/catalogue/import.html,7,form,"<form method=""post"" enctype=""multipart/form-data"">"
 templates/catalogue/import.html,9,button,"<button name=""batch"" value=""{{ b.pk }}"">"
 templates/catalogue/import.html,9,form,"<form method=""post"">"
-templates/catalogue/import.html,10,a,"<a href=""?page={{ history.next_page_number }}"">"
-templates/catalogue/import.html,10,a,"<a href=""?page={{ history.previous_page_number }}"">"
+templates/catalogue/import.html,10,a,"<a href=""?page={{ history.next_page_number }}{% if setup_return %}&amp;setup={{ setup_return.version }}{% endif %}"">"
+templates/catalogue/import.html,10,a,"<a href=""?page={{ history.previous_page_number }}{% if setup_return %}&amp;setup={{ setup_return.version }}{% endif %}"">"
 templates/catalogue/import.html,10,nav,<nav>
 templates/catalogue/labels.html,6,a,"<a href=""{% url 'catalogue-labels' ctx.business.pk %}"">"
 templates/catalogue/labels.html,6,button,"<button type=""button"" onclick=""window.print()"">"
@@ -530,24 +530,28 @@ templates/integrations/workspace.html,6,button,<button>
 templates/integrations/workspace.html,6,form,"<form method=""post"">"
 templates/integrations/workspace.html,6,form-render,{{ form|shop_form }}
 templates/integrations/workspace.html,9,a,"<a href=""mapping/{{ m.pk }}/"">"
-templates/onboarding/help.html,22,a,"<a href=""{% url 'catalogue-new' ctx.business.pk 'create' %}"">"
+templates/onboarding/help.html,22,a,"<a href=""{% url 'catalogue-new' ctx.business.pk 'create' %}?setup={{ progress.version }}"">"
 templates/onboarding/help.html,22,nav,<nav>
 templates/onboarding/help.html,22,url,{% url 'catalogue-new' ctx.business.pk 'create' %}
-templates/onboarding/help.html,23,a,"<a href=""{% url 'catalogue-import' ctx.business.pk %}"">"
+templates/onboarding/help.html,23,a,"<a href=""{% url 'catalogue-import' ctx.business.pk %}?setup={{ progress.version }}"">"
 templates/onboarding/help.html,23,url,{% url 'catalogue-import' ctx.business.pk %}
-templates/onboarding/help.html,27,a,"<a href=""{% url 'trade' ctx.business.pk ctx.branch.pk %}?stock=items"">"
+templates/onboarding/help.html,27,a,"<a href=""{% url 'trade' ctx.business.pk ctx.branch.pk %}?stock=items&amp;warehouse={{ progress.warehouse_id }}&amp;setup={{ progress.version }}"">"
 templates/onboarding/help.html,27,nav,<nav>
 templates/onboarding/help.html,27,url,{% url 'trade' ctx.business.pk ctx.branch.pk %}
-templates/onboarding/help.html,28,a,"<a href=""{% url 'trade-post' ctx.business.pk ctx.branch.pk 'opening' %}"">"
+templates/onboarding/help.html,28,a,"<a href=""{% url 'trade-post' ctx.business.pk ctx.branch.pk 'opening' %}?setup={{ progress.version }}"">"
 templates/onboarding/help.html,28,url,{% url 'trade-post' ctx.business.pk ctx.branch.pk 'opening' %}
-templates/onboarding/help.html,31,a,"<a href=""{% url 'manage' 'member' %}"">"
-templates/onboarding/help.html,31,a,"<a href=""{% url 'manage' 'role' %}"">"
-templates/onboarding/help.html,31,nav,<nav>
-templates/onboarding/help.html,31,url,{% url 'manage' 'member' %}
-templates/onboarding/help.html,31,url,{% url 'manage' 'role' %}
-templates/onboarding/help.html,40,a,"<a href=""{% url 'pos' ctx.business.pk ctx.branch.pk %}"">"
-templates/onboarding/help.html,40,nav,<nav>
-templates/onboarding/help.html,40,url,{% url 'pos' ctx.business.pk ctx.branch.pk %}
+templates/onboarding/help.html,29,a,"<a href=""{% url 'catalogue-new' ctx.business.pk 'create' %}?setup={{ progress.version }}"">"
+templates/onboarding/help.html,29,url,{% url 'catalogue-new' ctx.business.pk 'create' %}
+templates/onboarding/help.html,33,a,"<a href=""{% url 'manage' 'member' %}?setup={{ progress.version }}"">"
+templates/onboarding/help.html,33,a,"<a href=""{% url 'manage' 'role' %}?setup={{ progress.version }}"">"
+templates/onboarding/help.html,33,nav,<nav>
+templates/onboarding/help.html,33,url,{% url 'manage' 'member' %}
+templates/onboarding/help.html,33,url,{% url 'manage' 'role' %}
+templates/onboarding/help.html,42,a,"<a href=""{% url 'pos' ctx.business.pk ctx.branch.pk %}?setup={{ progress.version }}"">"
+templates/onboarding/help.html,42,nav,<nav>
+templates/onboarding/help.html,42,url,{% url 'pos' ctx.business.pk ctx.branch.pk %}
+templates/onboarding/return.html,3,a,"<a class=""btn secondary"" href=""{% url 'workspace:setup' ctx.business.pk %}"">"
+templates/onboarding/return.html,3,url,{% url 'workspace:setup' ctx.business.pk %}
 templates/onboarding/token.html,2,input,"<input type=""hidden"" name=""version"" value=""{{ progress.version }}"">"
 templates/onboarding/token.html,3,input,"<input type=""hidden"" name=""step"" value=""{{ step }}"">"
 templates/onboarding/token.html,4,input,"<input type=""hidden"" name=""branch"" value=""{{ ctx.branch.pk|default:'' }}"">"
@@ -1199,7 +1203,7 @@ templates/trading/detail.html,12,a,"<a href=""{% url 'correction-new' ctx.busine
 templates/trading/detail.html,12,url,{% url 'correction-new' ctx.business.pk ctx.branch.pk 'purchase_return' %}
 templates/trading/detail.html,13,a,"<a href=""{% url 'trade-doc' ctx.business.pk ctx.branch.pk doc.source_id %}"">"
 templates/trading/detail.html,13,url,{% url 'trade-doc' ctx.business.pk ctx.branch.pk doc.source_id %}
-templates/trading/inventory.html,4,a,"<a class=""btn"" href=""{% url 'trade-post' ctx.business.pk ctx.branch.pk 'opening' %}"">"
+templates/trading/inventory.html,4,a,"<a class=""btn"" href=""{% url 'trade-post' ctx.business.pk ctx.branch.pk 'opening' %}{% if setup_return %}?setup={{ setup_return.version }}{% endif %}"">"
 templates/trading/inventory.html,4,url,{% url 'trade-post' ctx.business.pk ctx.branch.pk 'opening' %}
 templates/trading/inventory.html,5,nav,"<nav class=""buy-tools"">"
 templates/trading/inventory.html,6,a,"<a href=""{% url 'catalogue' ctx.business.pk %}"">"
@@ -1212,6 +1216,7 @@ templates/trading/inventory.html,10,url,{% url 'correction-new' ctx.business.pk 
 templates/trading/inventory.html,11,a,"<a href=""{% url 'correction-new' ctx.business.pk ctx.branch.pk 'count' %}"">"
 templates/trading/inventory.html,11,url,{% url 'correction-new' ctx.business.pk ctx.branch.pk 'count' %}
 templates/trading/inventory.html,12,form,"<form method=""get"" class=""buy-filter"">"
+templates/trading/inventory.html,12,input,"<input type=""hidden"" name=""setup"" value=""{{ setup_return.version }}"">"
 templates/trading/inventory.html,13,option,"<option value=""items"">"
 templates/trading/inventory.html,13,select,"<select name=""stock"">"
 templates/trading/inventory.html,14,option,"<option value=""low""{% if request.GET.stock == ""low"" %} selected{% endif %}>"
@@ -1288,36 +1293,36 @@ templates/trading/people.html,29,a,"<a href=""{% url 'trade-contact-edit' ctx.bu
 templates/trading/people.html,29,url,{% url 'trade-contact-edit' ctx.business.pk ctx.branch.pk party.pk %}
 templates/trading/post.html,3,a,"<a href=""{% url 'trade' ctx.business.pk ctx.branch.pk %}?purchases=1"">"
 templates/trading/post.html,3,url,{% url 'trade' ctx.business.pk ctx.branch.pk %}
-templates/trading/post.html,9,form,"<form method=""post"" class=""buy-editor"">"
-templates/trading/post.html,9,input,"<input type=""hidden"" name=""key"" value=""{{ key }}"">"
-templates/trading/post.html,11,input,"<input name=""date"" type=""date"" value=""{{ request.POST.date|default:today }}"" required>"
-templates/trading/post.html,12,option,"<option value=""{{ w.pk }}""{% if request.POST.warehouse == w.pk|stringformat:""s"" %} selected{% endif %}>"
-templates/trading/post.html,12,select,"<select name=""warehouse"" required>"
-templates/trading/post.html,13,option,"<option value="""">"
-templates/trading/post.html,13,option,"<option value=""{{ c.pk }}""{% if request.POST.contact == c.pk|stringformat:""s"" %} selected{% endif %}>"
-templates/trading/post.html,13,select,"<select name=""contact"" required>"
-templates/trading/post.html,14,a,"<a href=""{% url 'trade-contact' ctx.business.pk ctx.branch.pk %}?supplier=1"">"
-templates/trading/post.html,14,url,{% url 'trade-contact' ctx.business.pk ctx.branch.pk %}
-templates/trading/post.html,15,option,"<option value="""">"
-templates/trading/post.html,15,option,"<option value=""{{ d.pk }}""{% if request.POST.source == d.pk|stringformat:""s"" %} selected{% endif %}>"
-templates/trading/post.html,15,select,"<select name=""source"" required>"
-templates/trading/post.html,17,input,"<input name=""amount"" type=""number"" inputmode=""decimal"" min="".01"" step="".01"" required value=""{{ request.POST.amount }}"">"
-templates/trading/post.html,18,option,"<option value=""Bank""{% if request.POST.account == 'Bank' %} selected{% endif %}>"
-templates/trading/post.html,18,option,"<option value=""Cash"">"
-templates/trading/post.html,18,option,"<option value=""Supplier credit""{% if request.POST.account == 'Supplier credit' %} selected{% endif %}>"
-templates/trading/post.html,18,select,"<select name=""account"">"
-templates/trading/post.html,20,option,"<option value="""">"
-templates/trading/post.html,20,option,"<option value=""{{ v.pk }}""{% if item == v.pk|stringformat:""s"" %} selected{% endif %}>"
-templates/trading/post.html,20,select,"<select name=""variant"" required>"
-templates/trading/post.html,21,input,"<input name=""qty"" value=""{{ qty }}"" type=""number"" inputmode=""decimal"" step="".000001"" min="".000001"" required>"
-templates/trading/post.html,22,input,"<input placeholder=""{% if language == 'bn' %}যেমন ৮৫০{% else %}e.g. 850{% endif %}"" name=""unit_cost"" value=""{{ cost }}"" type=""number"" inputmode=""decimal"" step="".000001"" min=""0"" required>"
-templates/trading/post.html,26,input,"<input name=""discount"" type=""number"" min=""0"" step="".01"" inputmode=""decimal"" placeholder=""0.00"" value=""{{ discount }}"">"
-templates/trading/post.html,28,input,"<input name=""discount_percent"" type=""number"" min=""0"" max=""100"" step="".0001"" inputmode=""decimal"" placeholder=""0"" value=""{{ percent }}"">"
-templates/trading/post.html,31,button,"<button type=""button"" data-remove>"
-templates/trading/post.html,32,button,"<button type=""button"" class=""secondary"" id=""add-line"">"
-templates/trading/post.html,35,input,"<input name=""vat_rate"" type=""number"" min=""0"" max=""100"" step="".0001"" inputmode=""decimal"" value=""{{ request.POST.vat_rate|default:'0' }}"" aria-describedby=""vat-help"">"
-templates/trading/post.html,37,input,"<input name=""landed"" type=""number"" step="".01"" min=""0"" value=""{{ request.POST.landed|default:'0' }}"">"
-templates/trading/post.html,38,button,"<button type=""submit"">"
+templates/trading/post.html,10,form,"<form method=""post"" class=""buy-editor"">"
+templates/trading/post.html,10,input,"<input type=""hidden"" name=""key"" value=""{{ key }}"">"
+templates/trading/post.html,12,input,"<input name=""date"" type=""date"" value=""{{ request.POST.date|default:today }}"" required>"
+templates/trading/post.html,13,option,"<option value=""{{ w.pk }}""{% if request.POST.warehouse == w.pk|stringformat:""s"" %} selected{% endif %}>"
+templates/trading/post.html,13,select,"<select name=""warehouse"" required>"
+templates/trading/post.html,14,option,"<option value="""">"
+templates/trading/post.html,14,option,"<option value=""{{ c.pk }}""{% if request.POST.contact == c.pk|stringformat:""s"" %} selected{% endif %}>"
+templates/trading/post.html,14,select,"<select name=""contact"" required>"
+templates/trading/post.html,15,a,"<a href=""{% url 'trade-contact' ctx.business.pk ctx.branch.pk %}?supplier=1"">"
+templates/trading/post.html,15,url,{% url 'trade-contact' ctx.business.pk ctx.branch.pk %}
+templates/trading/post.html,16,option,"<option value="""">"
+templates/trading/post.html,16,option,"<option value=""{{ d.pk }}""{% if request.POST.source == d.pk|stringformat:""s"" %} selected{% endif %}>"
+templates/trading/post.html,16,select,"<select name=""source"" required>"
+templates/trading/post.html,18,input,"<input name=""amount"" type=""number"" inputmode=""decimal"" min="".01"" step="".01"" required value=""{{ request.POST.amount }}"">"
+templates/trading/post.html,19,option,"<option value=""Bank""{% if request.POST.account == 'Bank' %} selected{% endif %}>"
+templates/trading/post.html,19,option,"<option value=""Cash"">"
+templates/trading/post.html,19,option,"<option value=""Supplier credit""{% if request.POST.account == 'Supplier credit' %} selected{% endif %}>"
+templates/trading/post.html,19,select,"<select name=""account"">"
+templates/trading/post.html,21,option,"<option value="""">"
+templates/trading/post.html,21,option,"<option value=""{{ v.pk }}""{% if item == v.pk|stringformat:""s"" %} selected{% endif %}>"
+templates/trading/post.html,21,select,"<select name=""variant"" required>"
+templates/trading/post.html,22,input,"<input name=""qty"" value=""{{ qty }}"" type=""number"" inputmode=""decimal"" step="".000001"" min="".000001"" required>"
+templates/trading/post.html,23,input,"<input placeholder=""{% if language == 'bn' %}যেমন ৮৫০{% else %}e.g. 850{% endif %}"" name=""unit_cost"" value=""{{ cost }}"" type=""number"" inputmode=""decimal"" step="".000001"" min=""0"" required>"
+templates/trading/post.html,27,input,"<input name=""discount"" type=""number"" min=""0"" step="".01"" inputmode=""decimal"" placeholder=""0.00"" value=""{{ discount }}"">"
+templates/trading/post.html,29,input,"<input name=""discount_percent"" type=""number"" min=""0"" max=""100"" step="".0001"" inputmode=""decimal"" placeholder=""0"" value=""{{ percent }}"">"
+templates/trading/post.html,32,button,"<button type=""button"" data-remove>"
+templates/trading/post.html,33,button,"<button type=""button"" class=""secondary"" id=""add-line"">"
+templates/trading/post.html,36,input,"<input name=""vat_rate"" type=""number"" min=""0"" max=""100"" step="".0001"" inputmode=""decimal"" value=""{{ request.POST.vat_rate|default:'0' }}"" aria-describedby=""vat-help"">"
+templates/trading/post.html,38,input,"<input name=""landed"" type=""number"" step="".01"" min=""0"" value=""{{ request.POST.landed|default:'0' }}"">"
+templates/trading/post.html,39,button,"<button type=""submit"">"
 templates/trading/purchases.html,6,a,"<a class=""btn"" href=""{% url 'trade-post' ctx.business.pk ctx.branch.pk 'order' %}"">"
 templates/trading/purchases.html,6,url,{% url 'trade-post' ctx.business.pk ctx.branch.pk 'order' %}
 templates/trading/purchases.html,7,nav,"<nav class=""buy-tools"">"
