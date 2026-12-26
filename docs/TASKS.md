@@ -1,5 +1,7 @@
 # Task backlog
 
+UI-33-10 · I.3 [monthly comparison](UI_33_RETENTION.md) locally verified. 13 of 20 UI-33 criteria remain open. Next proposed UI-33.11 / 30.3 define permitted customer timeline events, consent and branch scope.
+
 UI-33-09 · [Local shop setup navigation](UI_33_SETUP.md) verified. D.3 awaits real owner acceptance. Next proposed UI-33.10 / I.3 clarify subscription churn, suspension and reactivation across month boundaries before changing metrics.
 
 UI-33-08 · [Local validation and switching](UI_33_LANGUAGE.md) verified. 38.3 remains partial pending physical devices. Next proposed UI-33.9 / D.3 owner onboarding, product and stock return paths. Real owner acceptance remains separate.

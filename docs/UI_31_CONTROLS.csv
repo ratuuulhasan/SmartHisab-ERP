@@ -960,15 +960,16 @@ templates/subscriptions/account.html,34,a,"<a href=""{% url 'billing-action' bus
 templates/subscriptions/account.html,34,url,{% url 'billing-action' business.pk 'cancellation' %}
 templates/subscriptions/analytics.html,6,a,"<a href=""#collections"">"
 templates/subscriptions/analytics.html,6,a,"<a href=""#refunds"">"
+templates/subscriptions/analytics.html,6,a,"<a href=""#retention"">"
 templates/subscriptions/analytics.html,6,a,"<a href=""#verified"">"
 templates/subscriptions/analytics.html,6,nav,<nav>
-templates/subscriptions/analytics.html,34,a,"<a href=""{% url 'platform:verify' p.pk %}"">"
-templates/subscriptions/analytics.html,34,url,{% url 'platform:verify' p.pk %}
-templates/subscriptions/analytics.html,35,a,"<a href=""?page={{ payments.previous_page_number }}#verified"">"
-templates/subscriptions/analytics.html,35,nav,<nav>
-templates/subscriptions/analytics.html,36,a,"<a href=""?page={{ payments.next_page_number }}#verified"">"
-templates/subscriptions/analytics.html,39,a,"<a class=""btn"" href=""{% url 'platform:refund' %}"">"
-templates/subscriptions/analytics.html,39,url,{% url 'platform:refund' %}
+templates/subscriptions/analytics.html,35,a,"<a href=""{% url 'platform:verify' p.pk %}"">"
+templates/subscriptions/analytics.html,35,url,{% url 'platform:verify' p.pk %}
+templates/subscriptions/analytics.html,36,a,"<a href=""?page={{ payments.previous_page_number }}#verified"">"
+templates/subscriptions/analytics.html,36,nav,<nav>
+templates/subscriptions/analytics.html,37,a,"<a href=""?page={{ payments.next_page_number }}#verified"">"
+templates/subscriptions/analytics.html,40,a,"<a class=""btn"" href=""{% url 'platform:refund' %}"">"
+templates/subscriptions/analytics.html,40,url,{% url 'platform:refund' %}
 templates/subscriptions/business.html,4,a,"<a href=""{% url 'platform:dashboard' %}#businesses"">"
 templates/subscriptions/business.html,4,url,{% url 'platform:dashboard' %}
 templates/subscriptions/business.html,8,a,"<a href=""#access"">"

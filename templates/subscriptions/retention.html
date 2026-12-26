@@ -1,0 +1,34 @@
+<section id="retention" aria-labelledby="retention-title">
+<h2 id="retention-title">{% if language == 'bn' %}মাসে কত গ্রাহক ধরে রেখেছেন{% else %}Monthly customer retention{% endif %}</h2>
+<p>{% if language == 'bn' %}ঢাকার সময় অনুযায়ী মাসের শুরু ও শেষে সক্রিয় পেইড ব্যবসা তুলনা করা হয়েছে। চলতি মাসের হিসাব এখন পর্যন্ত।{% else %}Active paid businesses at the start and end of each month in Dhaka. The current month runs through now.{% endif %}</p>
+{% if history_gaps %}<p class="notice" role="status">{% if language == 'bn' %}বর্তমান অবস্থার সঙ্গে আগের রেকর্ড মিলছে না এমন ব্যবসা {{ history_gaps }}টি। আগের মাসের হিসাব আনুমানিক।{% else %}Current access differs from recorded history for {{ history_gaps }} businesses. Treat historical counts as estimates.{% endif %}</p>{% endif %}
+<div class="scroll-table" role="region" tabindex="0" aria-labelledby="retention-title">
+<table><thead><tr>
+{% if language == 'bn' %}
+<th scope="col">মাস</th><th scope="col">শুরুতে</th><th scope="col">রয়ে গেছে</th><th scope="col">হারিয়েছেন</th><th scope="col">নতুন সক্রিয়</th><th scope="col">ফিরেছে</th><th scope="col">শেষে</th>
+{% else %}
+<th scope="col">Month</th><th scope="col">Opening</th><th scope="col">Retained</th><th scope="col">Lost</th><th scope="col">New active</th><th scope="col">Returned</th><th scope="col">Closing</th>
+{% endif %}
+</tr></thead><tbody>
+{% for row in months %}<tr>
+<th scope="row">{{ row.month|date:"M Y" }}{% if row.partial %} <small>{% if language == 'bn' %}চলতি{% else %}To date{% endif %}</small>{% endif %}</th>
+<td>{{ row.opening }}</td>
+<td>{{ row.retained }}{% if row.retention != None %} <small>({{ row.retention|floatformat:2 }}%)</small>{% endif %}</td>
+<td>{{ row.lost }}{% if row.churn != None %} <small>({{ row.churn|floatformat:2 }}%)</small>{% endif %}</td>
+<td>{{ row.new_active }}</td><td>{{ row.returned }}</td><td>{{ row.closing }}</td>
+</tr>{% endfor %}
+</tbody></table></div>
+<p>{% if language == 'bn' %}শুরুতে সক্রিয় থেকে শেষে স্থগিত, বাতিল, মেয়াদোত্তীর্ণ বা অতিরিক্ত সময়ে থাকলে হারানো হিসেবে ধরা হয়। আগেও পেইড ছিলেন, শুরুতে সক্রিয় ছিলেন না কিন্তু শেষে সক্রিয়, এমন গ্রাহককে ‘ফিরেছে’ ধরা হয়। দুই সময়েই সক্রিয় থাকলে মাঝখানে বিরতি হলেও গ্রাহক রয়ে গেছেন।{% else %}Loss includes suspension, cancellation, expiry and grace at close. Returned means previously paid, inactive at opening and active at close. Active at both points counts as retained even after a temporary break.{% endif %}</p>
+<h3 id="renewal-title">{% if language == 'bn' %}পেমেন্ট ও হারানো গ্রাহকের বিস্তারিত{% else %}Payments and loss breakdown{% endif %}</h3>
+<div class="scroll-table" role="region" tabindex="0" aria-labelledby="renewal-title">
+<table><thead><tr>
+{% if language == 'bn' %}
+<th scope="col">মাস</th><th scope="col">প্রথম পেমেন্ট</th><th scope="col">নবায়ন করেছে</th><th scope="col">হারানোর মধ্যে স্থগিত</th><th scope="col">হারানোর মধ্যে বাতিল</th>
+{% else %}
+<th scope="col">Month</th><th scope="col">First payment</th><th scope="col">Renewed</th><th scope="col">Lost to suspension</th><th scope="col">Lost to cancellation</th>
+{% endif %}
+</tr></thead><tbody>
+{% for row in months %}<tr><th scope="row">{{ row.month|date:"M Y" }}</th><td>{{ row.first_payments }}</td><td>{{ row.renewed }}</td><td>{{ row.suspended }}</td><td>{{ row.cancelled }}</td></tr>{% endfor %}
+</tbody></table></div>
+<p>{% if language == 'bn' %}পেমেন্ট যাচাইয়ের মাসে প্রতিটি ব্যবসা প্রতি কলামে একবার গোনা হয়। প্রথম পেমেন্টের পর একই মাসে আবার পেমেন্ট করলে দুই কলামেই আসবে। আগাম পেমেন্টের মেয়াদ পরে শুরু হতে পারে। আগের স্থগিত ও বাতিলের হিসাব সংরক্ষিত রেকর্ডের ওপর নির্ভর করে।{% else %}Each business counts once per payment column by verification month. A first payment and a later renewal can both count. Prepaid coverage may start later. Historical access depends on recorded status changes.{% endif %}</p>
+</section>

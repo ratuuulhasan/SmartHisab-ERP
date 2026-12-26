@@ -190,6 +190,13 @@ def main():
                     "tests/test_tenants.py", "tests/test_warehouse_access.py", "tests/test_reporting.py",
                     "tests/test_overview.py", "tests/test_onboarding.py")
                 return
+            if "--retention" in sys.argv:
+                run(sys.executable, "manage.py", "check")
+                run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")
+                run(sys.executable, "-m", "pytest", "-q", "--tb=short", "tests/test_retention.py",
+                    "tests/test_subscription_portal.py", "tests/test_manual_checkout.py",
+                    "tests/test_support_analytics.py", "tests/test_subscription_sandbox.py", "tests/test_subscriptions.py")
+                return
             if "--portal-ui" in sys.argv:
                 run(sys.executable, "-m", "pytest", "-q", "tests/test_subscription_portal.py",
                     "tests/test_manual_checkout.py", "tests/test_support_analytics.py",

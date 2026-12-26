@@ -12,6 +12,7 @@ Scope is the 20 rows whose UI-31 status equals Partial in [the historical invent
 |06.3|[UI-33.2 maintenance](UI_33_MAINTENANCE.md), tests/test_maintenance.py|Local pause and resume, operator controls, callbacks and queues. No guarantee of complete system quiescence.|
 |22.3|[UI-33.6 stock loss controls](UI_33_LOSSES.md), tests/test_stock_losses.py|Explicit damage and expiry, exact tracked lots, approval, issue cost, loss report and journal tie-out verified locally. No historical inference.|
 |07.3|[UI-33.7 provider settings](UI_33_CONFIGURATION.md), tests/test_platform_health.py|Operator-only presence and status checks. Keep credentials outside the UI. No live verification implied.|
+|I.3|[UI-33.10 retention](UI_33_RETENTION.md), tests/test_retention.py|Monthly active-paid comparison, suspension, return and distinct renewals verified locally. Missing history may affect estimates.|
 
 ## Open work in priority order
 
@@ -27,7 +28,6 @@ Priority indicates work order and dependency, not an assertion of a confirmed in
 |25.3|P2 wallet scope verified locally|[UI-33.5](UI_33_WALLETS.md) adds separate manual shop wallet controls, owner review, fees, withdrawals and capped refunds. Card remains grouped with Bank. No external settlement verification.|
 |38.3|P2 partial|[UI-33.8](UI_33_LANGUAGE.md) local checks cover dynamic validation and cancelled form language switches. Verify on physical Android and shop laptop before closure.|
 |D.3|P2 partial|[UI-33.9](UI_33_SETUP.md) verifies guided product and stock return paths locally. Observe an actual first-time shop owner and record completion before closing.|
-|I.3|P2 partial|apps/subscriptions/analytics.py computes coverage churn. Define historical suspension semantics and verify reactivation across month boundaries before changing reported metrics.|
 |30.3|P3 partial|tests/test_staff_production.py covers segments. Define permitted timeline events and verify consent, chronological ordering and branch isolation.|
 |33.1|P3 blocked on test store|tests/test_integrations.py mocks WooCommerce. Test product, variation and stock round trips with credentials on an isolated store.|
 |33.2|P3 blocked on 33.1|Verify real test order ingestion, mapping conflicts, idempotent retries and reconciliation on that store.|
@@ -38,4 +38,4 @@ Priority indicates work order and dependency, not an assertion of a confirmed in
 
 Run python scripts/check_postgres.py --ui33, python scripts/check_browser.py and python -m scripts.ui_inventory --check in the configured environment. The first two use disposable local data. No schema, new grants, accounting posting or deployment changes.
 
-PostgreSQL 32 passed in 37.24s, Django check clean, no migration drift. Chrome passed 62 checkpoints including the posted overview at 320, 390, 768 and 1366 px. Inventory validated 1504 controls, 145 routes and 119 models. Local criteria met for 01.3 (prior evidence), 09.3 and 34.3. UI-33.2 adds 06.3 for the defined local scope. 16 remained open at UI-33.2. UI-33.6 closes 22.3 locally, leaving 15 open including the partial 25.3 card scope. UI-33.7 closes 07.3 locally, leaving 14 open. No commercial approval.
+PostgreSQL 32 passed in 37.24s, Django check clean, no migration drift. Chrome passed 62 checkpoints including the posted overview at 320, 390, 768 and 1366 px. Inventory validated 1504 controls, 145 routes and 119 models. Local criteria met for 01.3 (prior evidence), 09.3 and 34.3. UI-33.2 adds 06.3 for the defined local scope. 16 remained open at UI-33.2. UI-33.6 closes 22.3 locally, leaving 15 open including the partial 25.3 card scope. UI-33.7 closes 07.3 locally, leaving 14 open. UI-33.10 closes I.3 locally, leaving 13 open. No commercial approval.

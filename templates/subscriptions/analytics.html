@@ -3,7 +3,7 @@
 {% block content %}
 <header class="operator-head"><h1>{% if language == 'bn' %}সাবস্ক্রিপশনের হিসাব{% else %}Subscription analytics{% endif %}</h1>
 <p>{% if language == 'bn' %}শুধু প্ল্যাটফর্মের সাবস্ক্রিপশন। প্রতিটি মুদ্রায় আদায় ও ফেরতের হিসাব আলাদা করে দেখুন।{% else %}Platform subscriptions only. Compare collections and refunds in each currency separately.{% endif %}</p></header>
-<nav><a href="#collections">{% if language == 'bn' %}গত ৩০ দিন{% else %}Last 30 days{% endif %}</a><a href="#verified">{% if language == 'bn' %}যাচাই করা পেমেন্ট{% else %}Verified payments{% endif %}</a><a href="#refunds">{% if language == 'bn' %}ফেরত দেওয়া টাকা{% else %}Confirmed refunds{% endif %}</a></nav>
+<nav><a href="#retention">{% if language == 'bn' %}মাসের হিসাব{% else %}Monthly retention{% endif %}</a><a href="#collections">{% if language == 'bn' %}গত ৩০ দিন{% else %}Last 30 days{% endif %}</a><a href="#verified">{% if language == 'bn' %}যাচাই করা পেমেন্ট{% else %}Verified payments{% endif %}</a><a href="#refunds">{% if language == 'bn' %}ফেরত দেওয়া টাকা{% else %}Confirmed refunds{% endif %}</a></nav>
 <section><h2>{% if language == 'bn' %}বর্তমান সাবস্ক্রিপশন{% else %}Current subscriptions{% endif %}</h2>
 <div class="operator-grid">
 <div>{% if language == 'bn' %}নিবন্ধিত ব্যবসা{% else %}Registered businesses{% endif %}<strong>{{ registered }}</strong></div>
@@ -13,13 +13,14 @@
 <div>{% if language == 'bn' %}মেয়াদ শেষ{% else %}Expired{% endif %}<strong>{{ expired }}</strong></div></div>
 <p>{% if language == 'bn' %}ওয়েবসাইটে যাচাই করা ট্রায়াল থেকে পেইড প্যাকেজ নিয়েছেন{% else %}Verified website trials converted to paid plans, all time{% endif %} · {{ conversion.paid }} / {{ conversion.trials }}
 {% if conversion.rate != None %}({{ conversion.rate }}%){% endif %}</p></section>
+{% include "subscriptions/retention.html" %}
 <section id="collections"><h2>{% if language == 'bn' %}গত ৩০ দিন{% else %}Last 30 days{% endif %}</h2><p>{{ start }} – {{ now }}</p>
 <div class="operator-grid">
 <div>{% if language == 'bn' %}নতুন পেইড সাবস্ক্রিপশন{% else %}New paid subscriptions{% endif %}<strong>{{ new }}</strong></div>
 <div>{% if language == 'bn' %}প্যাকেজ বদলসহ নবায়ন{% else %}Renewals including plan changes{% endif %}<strong>{{ renewals }}</strong></div>
 <div>{% if language == 'bn' %}বাতিল পেমেন্ট আবেদন{% else %}Rejected submissions{% endif %}<strong>{{ failed }}</strong></div></div>
 <p>{% if language == 'bn' %}আনুমানিক গ্রাহক হারানোর হার{% else %}Estimated customer churn{% endif %} · {{ lost }} / {{ opening }} {% if churn != None %} ({{ churn|floatformat:2 }}%){% endif %}</p>
-<p>{% if language == 'bn' %}৩০ দিন আগে পেইড মেয়াদ ছিল কিন্তু আজ চালু নেই এমন ব্যবসা গোনা হয়েছে। আগের স্থগিতের তথ্য নেই। শুরুর সংখ্যা শুধু মেয়াদ দেখে নেওয়া। এখন অতিরিক্ত সময়ে থাকা, স্থগিত ও বাতিল ব্যবসাও হারানো হিসেবে ধরা হয়েছে।{% else %}Of businesses with paid coverage 30 days ago, this counts those without active paid coverage today. Historical suspensions are unavailable. The starting count uses coverage dates alone. Businesses currently in grace, suspended or cancelled count as lost.{% endif %}</p></section>
+<p>{% if language == 'bn' %}৩০ দিন আগে পেইড মেয়াদ ছিল কিন্তু আজ চালু নেই এমন ব্যবসা গোনা হয়েছে। এই অনুমানে আগের স্থগিতের তথ্য ধরা হয়নি। শুরুর সংখ্যা শুধু মেয়াদ দেখে নেওয়া। এখন অতিরিক্ত সময়ে থাকা, স্থগিত ও বাতিল ব্যবসাও হারানো হিসেবে ধরা হয়েছে।{% else %}Of businesses with paid coverage 30 days ago, this counts those without active paid coverage today. Historical suspensions are unavailable in this older estimate. The starting count uses coverage dates alone. Businesses currently in grace, suspended or cancelled count as lost.{% endif %}</p></section>
 {% for currency,row in totals %}<section><h2>{{ currency }}</h2>
 <div class="operator-grid">
 <div>{% if language == 'bn' %}আনুমানিক নিয়মিত মাসিক আয়{% else %}Monthly recurring revenue{% endif %} (MRR)<strong>{{ row.mrr|floatformat:2 }}</strong></div>

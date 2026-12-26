@@ -1,5 +1,7 @@
 # Decision record
 
+UI-33-10 · Owner chose active paid status at both monthly endpoints, counting suspension, grace, cancellation and expiry as losses. Count returned businesses separately and count each renewing business once per month. Use six Dhaka calendar months including month to date. Keep previous 30-day receipt measures unchanged.
+
 UI-33-09 · Scope guided entry to saved owner progress and warehouse using a version marker, with fixed internal return links. Save through the existing services and require separate confirmation in setup. No retrospective change to historical evidence or ledger rules.
 
 UI-33-08 · Keep translated error text at the presentation boundary. Preserve English API messages, field names, product codes and original decimal strings. Ask before discarding edits on covered forms. Do not copy unfinished form values into persistent storage. Existing POS blocking and recovery take precedence.

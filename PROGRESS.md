@@ -372,3 +372,11 @@ UI-33-09 · Static inventory matched 1550 controls, 146 routes and 121 models. A
 UI-33-09 · Chrome 68 checkpoints passed including Bangla product creation, guided opening and explicit confirmation. PostgreSQL initial run 58 passed in 120.37s. Final suite includes the later empty-stock and role test.
 
 UI-33-09 · 2026-12-26 · Guided setup return verified locally. PostgreSQL 59 passed in 91.52s. Django check clean, no migration drift. Chrome 68 checkpoints including the Bangla product and opening round trip. Inventory 1550 controls, 146 routes, 121 models. D.3 remains partial until observed with a first-time owner. Release NOT READY. See docs/UI_33_SETUP.md. Next proposed UI-33.10 / I.3 clarify subscription churn, suspension and reactivation across month boundaries before changing metrics.
+
+UI-33-10 · 2026-12-26 · Start I.3 at e738403. Owner selected active-paid endpoints, losses including suspension and grace, separate returns and distinct renewing businesses. Use existing coverage, audited business actions and verified receipts. Preserve 30-day figures and requirements-dev.txt.
+
+UI-33-10 · Built six-month Dhaka calendar comparison and separate verified payment counts. Audit mismatches visibly flagged. Preserve operator-only guard, sandbox separation and trailing 30-day metrics. Local verification pending.
+
+UI-33-10 · Static inventory verified 1551 controls, 146 routes, 121 models. Added month boundary and history caveats in docs/UI_33_RETENTION.md. Waiting for PostgreSQL and browser verification.
+
+UI-33-10 · 2026-12-26 · I.3 monthly retention verified locally. PostgreSQL 56 passed in 82.84s. Four queries for the monthly calculation in the fixture. Django check clean, no migration drift. Chrome 69 checkpoints including bilingual retention tables. Inventory 1551 controls, 146 routes, 121 models. Historical accuracy depends on recorded events. Release NOT READY. See docs/UI_33_RETENTION.md. Next proposed UI-33.11 / 30.3 define permitted customer timeline events, consent and branch scope.

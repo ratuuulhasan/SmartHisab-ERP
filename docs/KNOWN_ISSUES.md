@@ -1,5 +1,7 @@
 # Open issues
 
+UI-33-10 · Historical access reconstruction relies on recorded actions and default initial access. Unrecorded changes that later cancel out cannot be detected. Production history completeness and scale unverified. Keep the trailing estimate separate.
+
 UI-33-09 · D.3 needs first-time human owner observation. Existing active variants and prior receipts can satisfy steps 9 and 10. Stale guided opening links require reopening the step. See [acceptance steps](UI_33_SETUP.md).
 
 UI-33-08 · Physical phone and shop laptop language acceptance remains open. Browser-native prompt buttons follow device settings. The discard warning applies only to covered edited forms and the in-app language button. New or unmapped validation may still require translation. [Device checks](UI_33_LANGUAGE.md).

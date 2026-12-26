@@ -13,6 +13,7 @@ from apps.tenants.models import Business
 from .billing import operator
 from .models import ConfirmedRefund, Coverage, Invoice, Payment
 from .policy import audit, term_policy
+from .retention import monthly_retention
 
 
 @transaction.atomic
@@ -87,6 +88,7 @@ def report(actor):
     new = window.exclude(invoice__business_id__in=verified.filter(reviewed_at__lt=start)
                          .values("invoice__business_id")).values("invoice__business_id").distinct().count()
     return {
+        **monthly_retention(actor, now),
         "start": start, "now": now, "registered": sum(states.values()), "trials": states["trial"],
         "active": states["paid"], "expired": states["expired"], "grace": states["grace"],
         "new": new, "renewals": window.count() - new, "conversion": metrics(actor)[0],

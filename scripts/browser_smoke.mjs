@@ -1009,7 +1009,14 @@ try {
     await waitFor("document.body?.innerText.includes('Operator reply')");
     await command('Page.navigate', {url: BASE_URL + '/platform/analytics/'}, sessionId);
     await waitFor("document.body?.innerText.includes('Net 99.00')");
+    assert.ok(await evaluate("document.querySelectorAll('#retention tbody tr').length===12 && document.querySelector('#retention-title').textContent.includes('Monthly customer retention')"));
     await inspectRetail('subscription analytics');
+    await evaluate("document.querySelector('.locale button').click()");
+    await waitFor("document.querySelector('#retention-title')?.textContent.includes('গ্রাহক ধরে রেখেছেন')");
+    await inspectRetail('Bangla retention');
+    await evaluate("document.querySelector('.locale button').click()");
+    await waitFor("document.querySelector('#retention-title')?.textContent.includes('Monthly customer retention')");
+    console.log('PASS Chrome UI-33.10 monthly subscription retention and bilingual renewal tables');
     console.log('PASS Chrome ticket submission, platform reply and subscription collections');
     await command('Page.navigate', {url: BASE_URL + '/platform/'}, sessionId);
     await waitFor("Boolean(document.querySelector('a[href=\"/platform/sandbox/\"]'))");
