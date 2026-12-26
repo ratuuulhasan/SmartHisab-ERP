@@ -398,3 +398,11 @@ UI-33-12 · 2026-12-26 · Local checks only per owner. No WooCommerce store. Tes
 Local baseline 28 passed, one regression reproduced. A variable parent with variation_id 0 was accepted as a product. Route ambiguous lines to review before writing any order mapping. Check guest simple products and independent branch and tenant connections.
 
 UI-33-12 · 2026-12-26 · Local WooCommerce verification complete. PostgreSQL 30 passed in 34.40s, Django check clean, no migration drift. Variable orders without a variation now require review. 33.1 and 33.2 remain blocked on real transport and an authorized isolated store. 12 original partials open. Release NOT READY. See docs/UI_33_WOO.md. Next proposed UI-33.13 · 38.2 confirm whether the BDT and Asia/Dhaka scope remains sufficient. No change to currency or financial cutoffs authorized.
+
+UI-33-13 · 2026-12-26 · Resume 38.2 at a11ec4f. Confirm the current BDT/Asia-Dhaka release scope. Check onboarding, UTC boundary, daily reports, POS and exchange period dates in disposable PostgreSQL. Preserve requirements-dev.txt.
+
+Baseline 47 passed, 2 failed. At a simulated Dhaka midnight the POS sale and exchange return both used the next day after validating the prior period. Pin each posting to its checked date and pass the return date internally to the separately validated replacement. No change to the cutoff or existing records.
+
+UI-33-13 · Expanded run 58 passed in 80.86s on disposable PostgreSQL. Django check clean, no migration changes. Verified separate 10 and 20 BDT reporting days, receipt replay, linked exchange date and reconciled inventory and journals. Chrome running.
+
+UI-33-13 · 2026-12-26 · BDT and Dhaka midnight behavior verified locally. PostgreSQL 58 passed in 80.86s, Chrome 71 checkpoints, Django clean, no migration. 38.2 remains open pending owner confirmation of release scope. 12 original partials open. Release NOT READY. See docs/UI_33_BUSINESS_DATE.md. Next confirm 38.2 before changing currency or cutoff policies. Proposed UI-33.14 · 25.3 decide whether card settlement needs a separate account.

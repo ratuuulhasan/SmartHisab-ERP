@@ -32,7 +32,7 @@ Priority indicates work order and dependency, not an assertion of a confirmed in
 |33.1|P3 blocked on test store|[UI-33.12](UI_33_WOO.md) verifies local size-specific refresh and stable mappings. Test product, variation and stock round trips with credentials on an isolated store.|
 |33.2|P3 blocked on 33.1|[UI-33.12](UI_33_WOO.md) checks local retry and missing variation review. Verify real test order ingestion, mapping conflicts, idempotent retries and reconciliation on that store.|
 |36.2|P3 blocked on scope and providers|tests/test_integrations.py uses merchant and courier fixtures. Delivery stays excluded. Require approval and sandbox evidence before expanding scope.|
-|38.2|P3 scope decision|apps/onboarding/forms.py restricts BDT and Asia/Dhaka. Keep that scope until currency conversion, financial cutoffs and migration tests are agreed.|
+|38.2|P3 scope decision|[UI-33.13](UI_33_BUSINESS_DATE.md) verifies BDT, Asia/Dhaka, midnight reporting and exchange consistency locally. Confirm the release scope before closing.|
 
 ## Verification
 

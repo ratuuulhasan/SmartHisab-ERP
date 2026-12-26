@@ -121,7 +121,8 @@ def settle(ctx,user,req,doc,lines,shift_id,reference=None):
             if Document.objects.filter(business=ctx.business,key=data["key"]).exists():
                 raise ValidationError("Replacement key is already in use.")
             exchange = min(remainder,Decimal(data["expected"]))
-            replacement = pos._post(ctx,user,"sale",data,exchange_credit=exchange).document
+            replacement = pos._post(ctx, user, "sale", data, exchange_credit=exchange,
+                                    exchange_date=doc.date).document
             remainder -= exchange
         if method=="credit" and remainder and not doc.contact_id:
             raise ValidationError("Store credit requires a named customer.")

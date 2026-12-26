@@ -107,7 +107,7 @@ def post(user, session, business, branch, op, raw):
             time.sleep(.03 * (attempt + 1))
 
 
-def _post(ctx,user,op,raw, *, exchange_credit=Decimal(0), approval=None):
+def _post(ctx,user,op,raw, *, exchange_credit=Decimal(0), approval=None, exchange_date=None):
     data = validated(Checkout if op == "sale" else Collection,raw)
     from apps.accounting import wallets
     wallet = wallets.prepare(data)
@@ -160,7 +160,9 @@ def _post(ctx,user,op,raw, *, exchange_credit=Decimal(0), approval=None):
         if not ctx.allows("pos.credit") or not customer:
             raise PermissionDenied("A credit grant and customer are required.")
         check_credit(customer,due)
-    require_open(ctx.business, timezone.localdate())
+    # A linked replacement belongs to the return's accounting day, even across midnight.
+    posting_date = exchange_date if exchange_date is not None else timezone.localdate()
+    require_open(ctx.business, posting_date)
     if wallet and approval is None:
         from apps.accounting.models import WalletEntry
         match = dict(business=ctx.business, provider=data["wallet"], reference=data["wallet_reference"])
@@ -173,7 +175,7 @@ def _post(ctx,user,op,raw, *, exchange_credit=Decimal(0), approval=None):
         return request
     doc = Document.objects.create(business=ctx.business,branch=ctx.branch,warehouse=shift.register.warehouse,
                                   actor=user,contact=customer,source=source,operation=op,key=data["key"],
-                                  digest=digest,date=timezone.localdate(),total=total)
+                                  digest=digest,date=posting_date,total=total)
     if op == "sale":
         from apps.industry.tracking import prepare, finish
         # Replays return before document creation. Failures roll back this event.

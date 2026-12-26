@@ -50,8 +50,8 @@ def step_form(ctx, progress, data=None):
                 label=tr("New location name", "নতুন স্থানের নাম"),
                 initial="Main outlet" if step == 3 else "Main warehouse")
     elif step == 5:
-        fields["currency"] = forms.ChoiceField(choices=[("BDT", "BDT · ৳")], label=tr("Currency", "মুদ্রা"))
-        fields["timezone"] = forms.ChoiceField(choices=[("Asia/Dhaka", "Asia/Dhaka")],
+        fields["currency"] = forms.ChoiceField(choices=[("BDT", tr("Bangladeshi taka (BDT)", "বাংলাদেশি টাকা (৳)"))], label=tr("Currency", "মুদ্রা"))
+        fields["timezone"] = forms.ChoiceField(choices=[("Asia/Dhaka", tr("Dhaka (UTC+06:00)", "ঢাকা (UTC+০৬:০০)"))],
                                                label=tr("Time zone", "সময় অঞ্চল"))
     elif step == 6:
         rows = Register.objects.filter(business=shop, warehouse=progress.warehouse).order_by("pk")

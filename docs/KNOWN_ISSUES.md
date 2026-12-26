@@ -1,5 +1,7 @@
 # Open issues
 
+UI-33-13 · Existing shop ledger supports only BDT and Asia/Dhaka. No historical posting dates were reviewed or changed. [Local scope](UI_33_BUSINESS_DATE.md).
+
 UI-33-12 · WooCommerce uses local simulation. Independent store read-back and actual webhook delivery remain unverified. No historical orders were rewritten. [Open checks](UI_33_WOO.md).
 
 UI-33-11 · Scheduled dates do not establish that contact occurred. Follow-ups use the current lead link. A new profile revision hides prior messages. Restricted warehouse access omits reversals of accounting collections. [Timeline limits](UI_33_TIMELINE.md).

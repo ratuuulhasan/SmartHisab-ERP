@@ -7,7 +7,7 @@
 {% elif step == 4 %}
 <p>{% if form.location %}{% if language == 'bn' %}এই শাখায় মাল যে গুদামে আসে সেটি বাছুন।{% else %}Choose where stock arrives at this branch.{% endif %}{% else %}{% if language == 'bn' %}মাল যেখানে রাখেন সেই জায়গার নাম দিন। যেমন, দোকানঘর।{% else %}Name the place where you keep stock, for example Shop floor.{% endif %}{% endif %}</p>
 {% elif step == 5 %}
-<p>{% if bn %}বর্তমান হিসাবের মুদ্রা ও রিপোর্টের সময় অঞ্চল নিশ্চিত করুন।{% else %}Confirm the supported accounting currency and reporting time zone. This leaves historical transactions unchanged.{% endif %}</p>
+<p>{% if bn %}সব শাখার হিসাব বাংলাদেশি টাকায় হয়। ঢাকা সময় রাত ১২টা থেকে নতুন দিনের বিক্রি গোনা হয়। তথ্য মিলিয়ে পরের ধাপে যান।{% else %}All branches use Bangladeshi taka. A new sales day starts at midnight in Dhaka. Check these settings and continue.{% endif %}</p>
 {% elif step == 6 %}
 <p>{% if bn %}পরবর্তী চালানে উপসর্গের পর স্বয়ংক্রিয় নথি নম্বর বসবে।{% else %}Future invoices use the register prefix followed by the document ID. Close any active shift before changing its prefix.{% endif %}</p>
 {% for register in registers %}<p>{{ register.name }} · {{ register.prefix }}</p>{% endfor %}

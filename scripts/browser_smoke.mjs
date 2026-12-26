@@ -201,6 +201,11 @@ try {
     }
     await inspectRetail('shop type previews');
     for (let step = 2; step <= 12; step++) {
+        if (step===5) {
+            assert.ok(await evaluate("document.querySelector('#id_currency')?.value==='BDT' && document.querySelector('#id_timezone')?.value==='Asia/Dhaka' && document.body.innerText.includes('midnight in Dhaka')"));
+            await inspectRetail('business day confirmation');
+            console.log('PASS Chrome UI-33.13 BDT and Dhaka midnight confirmation');
+        }
         if (step===9) assert.ok(await evaluate("document.querySelector('.setup-example')?.innerText.includes('each pair')"));
         if (step===12) assert.ok(await evaluate("document.querySelector('.setup-action')?.innerText.includes('practice sale')"));
         const action = step >= 6 && step < 12 ? 'skip' : 'save';

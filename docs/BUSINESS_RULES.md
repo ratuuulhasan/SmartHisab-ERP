@@ -1,5 +1,7 @@
 # Posting and commercial rules
 
+UI-33-13 · POS sales, collections and stock corrections use the Dhaka business date checked at posting. An exchange replacement uses the checked return date and is independently period-validated. Replays retain the original date. [Cutoff and tests](UI_33_BUSINESS_DATE.md).
+
 UI-33-06 · [Stock loss rules](UI_33_LOSSES.md). Classify damage and expired batches separately. Expiry starts the day after recorded expiry. Select tracked lots explicitly. Approval and posting are separate. Debit Stock loss and credit Stock at posted issue cost. Keep returns and count differences distinct.
 
 UI-33-05 · Shop wallet receipts wait for explicit owner approval. Hold the entire split tender until posting. Net wallet plus actual expense equals gross tender. Return only to the original wallet up to the remaining gross amount and available funds. No provider fee reversal assumed. See [wallet procedures](UI_33_WALLETS.md).

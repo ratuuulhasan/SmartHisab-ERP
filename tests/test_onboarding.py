@@ -70,7 +70,10 @@ def test_complete_resume_and_revisit(client, configured_trial):
     submit(client, url, name="A", status=403)
     submit(client, url, action="resume")
     submit(client, url, name="Central")
+    assert "midnight in Dhaka" in client.get(url).content.decode()
     submit(client, url, currency="USD", timezone="Asia/Dhaka", status=400)
+    submit(client, url, currency="BDT", timezone="UTC", status=400)
+    assert client.get(url).context["progress"].step == 5
     submit(client, url, currency="BDT", timezone="Asia/Dhaka")
     submit(client, url, name="Front", prefix="TEST")
     invalid = submit(client, url, rate="101", status=400)
@@ -214,6 +217,8 @@ def test_bilingual_setup_previews_and_restricted_tools(client, configured_trial)
     submit(client, url, industry="electronics")
     submit(client, url, name="Main")
     submit(client, url, name="Store")
+    page = client.get(url).content.decode()
+    assert "ঢাকা সময় রাত ১২টা" in page and "বাংলাদেশি টাকা" in page
     submit(client, url, currency="BDT", timezone="Asia/Dhaka")
     for _ in range(6):
         page = client.get(url)

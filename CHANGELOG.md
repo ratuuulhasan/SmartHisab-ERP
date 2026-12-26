@@ -1,5 +1,7 @@
 # Changelog
 
+UI-33-13 · 2026-12-26 · Clarify shop currency and midnight cutoff in setup. Keep POS and correction documents on the date validated by the accounting period check. Keep both exchange documents together at midnight.
+
 UI-33-12 · 2026-12-26 · Prevent ambiguous WooCommerce variable orders from being mapped as simple products. Added local signed order, stock refresh, retry and tenant isolation checks.
 
 UI-33-11 · 2026-12-26 · Added bilingual customer history from CRM profiles and customer ledgers. Filter branch activity by follow-ups, consent, eligible messages and posted transactions. No migrations or posting changes.

@@ -1,5 +1,7 @@
 # Decision record
 
+UI-33-13 · Use one server-selected accounting day per POS or correction posting. Pass the return date internally for an exchange and recheck the period. Existing BDT and Asia/Dhaka rules remain unchanged. [Details](UI_33_BUSINESS_DATE.md).
+
 UI-33-12 · Check the connection's published product type before accepting a parent-only order line. Simple product orders can omit variation IDs. Ambiguous variable lines go to review without mapping the order.
 
 UI-33-11 · 2026-12-26 · Project customer history from existing records without a second ledger. Scope by selected branch and CRM grant. Recheck purchasing, warehouse visibility and current message consent on each read. Display document amounts, never a computed balance. [Rules](UI_33_TIMELINE.md).
