@@ -2,6 +2,7 @@
 <a href="{% url 'trade' ctx.business.pk ctx.branch.pk %}?people=1">← {% if language == 'bn' %}ক্রেতা ও সরবরাহকারী{% else %}Customers & suppliers{% endif %}</a>
 <header class="pagehead"><div><small>{{ ctx.branch.name }}</small><h1>{{ party }}</h1></div>
 {% if edit %}<a class="btn" href="{% url 'trade-contact-edit' ctx.business.pk ctx.branch.pk party.pk %}?people=1">{% if language == 'bn' %}তথ্য বদলান{% else %}Edit contact{% endif %}</a>{% endif %}</header>
+{% if customer_history %}<a class="btn secondary customer-history" href="{% url 'crm-history' ctx.business.pk ctx.branch.pk party.pk %}">{% if language == 'bn' %}ক্রেতার ইতিহাস{% else %}Customer history{% endif %}</a>{% endif %}
 {% if partial_scope %}<p class="notice">{% if language == 'bn' %}শুধু আপনার অনুমতি থাকা লেনদেন দেখানো হচ্ছে। হিসাব আংশিক হতে পারে।{% else %}Only transactions you can access are included. These balances may be partial.{% endif %}</p>{% endif %}
 <div class="party-balances">
 {% if party.customer %}<section><h2>{% if language == 'bn' %}এই শাখায় পাবেন{% else %}Customer due in branch{% endif %}</h2><strong class="person-in">৳ {{ receivable|floatformat:2 }}</strong>

@@ -1,5 +1,7 @@
 # Project status · 2026-12-25
 
+UI-33-11 · 2026-12-26 · 30.3 customer history verified locally. Disposable PostgreSQL 60 passed in 65.91s. Django checks clean, no migration drift. Chrome 70 checkpoints including bilingual history at four widths. Inventory 1565 controls, 147 routes, 121 models. 12 of 20 UI-33 original partials remain open. Release NOT READY. Next proposed UI-33.12 · 33.1 / 33.2 WooCommerce round trips require an authorized isolated store. Hosted recovery, merchant and pilot evidence remain outstanding.
+
 UI-33-10 · 2026-12-26 · I.3 monthly retention verified locally. PostgreSQL 56 passed in 82.84s. Four queries for the monthly calculation in the fixture. Django check clean, no migration drift. Chrome 69 checkpoints including bilingual retention tables. Inventory 1551 controls, 146 routes, 121 models. Historical accuracy depends on recorded events. Release NOT READY. Next proposed UI-33.11 / 30.3 define permitted customer timeline events, consent and branch scope.
 
 UI-33-09 · 2026-12-26 · Guided setup return verified locally. PostgreSQL 59 passed in 91.52s. Django check clean, no migration drift. Chrome 68 checkpoints including the Bangla product and opening round trip. Inventory 1550 controls, 146 routes, 121 models. D.3 remains partial until observed with a first-time owner. Release NOT READY. Next proposed UI-33.10 / I.3 clarify subscription churn, suspension and reactivation across month boundaries before changing metrics.

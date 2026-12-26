@@ -1,5 +1,7 @@
 # Changelog
 
+UI-33-11 · 2026-12-26 · Added bilingual customer history from CRM profiles and customer ledgers. Filter branch activity by follow-ups, consent, eligible messages and posted transactions. No migrations or posting changes.
+
 UI-33-10 · Platform analytics now includes bilingual monthly retention, loss, reactivation, first payment and unique renewal counts with a historical access warning. No migration.
 
 UI-33-09 · Added setup return links after product creation and opening stock. Guided opening uses the saved warehouse. Added a product creation route for empty inventory, guided team return and first-sale warning.

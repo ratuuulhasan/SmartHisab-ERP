@@ -462,13 +462,25 @@ templates/engagement/form.html,2,form,"<form method=""post"">"
 templates/engagement/form.html,2,url,{% url 'crm' ctx.business.pk ctx.branch.pk %}
 templates/engagement/gift.html,2,a,"<a href=""{% url 'crm' ctx.business.pk ctx.branch.pk %}"">"
 templates/engagement/gift.html,2,url,{% url 'crm' ctx.business.pk ctx.branch.pk %}
+templates/engagement/history.html,6,nav,"<nav class=""buy-tools"">"
+templates/engagement/history.html,7,a,"<a href=""{% url 'crm' ctx.business.pk ctx.branch.pk %}"">"
+templates/engagement/history.html,7,url,{% url 'crm' ctx.business.pk ctx.branch.pk %}
+templates/engagement/history.html,8,a,"<a href=""{% url 'trade-ledger' ctx.business.pk ctx.branch.pk customer_id %}"">"
+templates/engagement/history.html,8,url,{% url 'trade-ledger' ctx.business.pk ctx.branch.pk customer_id %}
+templates/engagement/history.html,18,nav,"<nav class=""buy-tools"">"
+templates/engagement/history.html,19,a,"<a href=""{{ request.path }}""{% if not selected %} aria-current=""page""{% endif %}>"
+templates/engagement/history.html,21,a,"<a href=""?kind={{ group }}""{% if selected == group %} aria-current=""page""{% endif %}>"
+templates/engagement/history.html,40,a,"<a href=""?kind={{ selected }}&amp;page={{ page.previous_page_number }}"">"
+templates/engagement/history.html,41,a,"<a href=""?kind={{ selected }}&amp;page={{ page.next_page_number }}"">"
 templates/engagement/home.html,3,a,"<a href=""{% url 'crm-action' ctx.business.pk ctx.branch.pk op %}"">"
 templates/engagement/home.html,3,nav,<nav>
 templates/engagement/home.html,3,url,{% url 'crm-action' ctx.business.pk ctx.branch.pk op %}
+templates/engagement/home.html,4,a,"<a class=""customer-history"" href=""{% url 'crm-history' ctx.business.pk ctx.branch.pk p.contact_id %}"">"
 templates/engagement/home.html,4,a,"<a href=""?profiles={{ profiles.next_page_number }}"">"
 templates/engagement/home.html,4,a,"<a href=""?profiles={{ profiles.previous_page_number }}"">"
 templates/engagement/home.html,4,a,"<a href=""{% url 'crm-action' ctx.business.pk ctx.branch.pk 'profile' %}?profile={{ p.pk }}"">"
 templates/engagement/home.html,4,url,{% url 'crm-action' ctx.business.pk ctx.branch.pk 'profile' %}
+templates/engagement/home.html,4,url,{% url 'crm-history' ctx.business.pk ctx.branch.pk p.contact_id %}
 templates/engagement/home.html,5,button,<button>
 templates/engagement/home.html,5,form,"<form method=""get"">"
 templates/engagement/home.html,5,option,"<option value=""{{ p.pk }}"">"
@@ -1239,26 +1251,28 @@ templates/trading/ledger.html,2,a,"<a href=""{% url 'trade' ctx.business.pk ctx.
 templates/trading/ledger.html,2,url,{% url 'trade' ctx.business.pk ctx.branch.pk %}
 templates/trading/ledger.html,4,a,"<a class=""btn"" href=""{% url 'trade-contact-edit' ctx.business.pk ctx.branch.pk party.pk %}?people=1"">"
 templates/trading/ledger.html,4,url,{% url 'trade-contact-edit' ctx.business.pk ctx.branch.pk party.pk %}
-templates/trading/ledger.html,11,a,"<a href=""{% url 'pos' ctx.business.pk ctx.branch.pk %}?sales=1&amp;customer={{ party.pk }}"">"
-templates/trading/ledger.html,11,nav,"<nav class=""buy-tools"">"
-templates/trading/ledger.html,11,url,{% url 'pos' ctx.business.pk ctx.branch.pk %}
-templates/trading/ledger.html,12,a,"<a href=""{% url 'pos' ctx.business.pk ctx.branch.pk %}?sales=1&amp;customer={{ party.pk }}&amp;payment=unpaid"">"
+templates/trading/ledger.html,5,a,"<a class=""btn secondary customer-history"" href=""{% url 'crm-history' ctx.business.pk ctx.branch.pk party.pk %}"">"
+templates/trading/ledger.html,5,url,{% url 'crm-history' ctx.business.pk ctx.branch.pk party.pk %}
+templates/trading/ledger.html,12,a,"<a href=""{% url 'pos' ctx.business.pk ctx.branch.pk %}?sales=1&amp;customer={{ party.pk }}"">"
+templates/trading/ledger.html,12,nav,"<nav class=""buy-tools"">"
 templates/trading/ledger.html,12,url,{% url 'pos' ctx.business.pk ctx.branch.pk %}
-templates/trading/ledger.html,16,a,"<a href=""{% url 'trade' ctx.business.pk ctx.branch.pk %}?purchases=1&amp;supplier={{ party.pk }}"">"
-templates/trading/ledger.html,16,nav,"<nav class=""buy-tools"">"
-templates/trading/ledger.html,16,url,{% url 'trade' ctx.business.pk ctx.branch.pk %}
-templates/trading/ledger.html,17,a,"<a href=""{% url 'trade' ctx.business.pk ctx.branch.pk %}?purchases=1&amp;kind=due&amp;supplier={{ party.pk }}"">"
+templates/trading/ledger.html,13,a,"<a href=""{% url 'pos' ctx.business.pk ctx.branch.pk %}?sales=1&amp;customer={{ party.pk }}&amp;payment=unpaid"">"
+templates/trading/ledger.html,13,url,{% url 'pos' ctx.business.pk ctx.branch.pk %}
+templates/trading/ledger.html,17,a,"<a href=""{% url 'trade' ctx.business.pk ctx.branch.pk %}?purchases=1&amp;supplier={{ party.pk }}"">"
+templates/trading/ledger.html,17,nav,"<nav class=""buy-tools"">"
 templates/trading/ledger.html,17,url,{% url 'trade' ctx.business.pk ctx.branch.pk %}
-templates/trading/ledger.html,20,form,"<form class=""buy-filter"" method=""get"">"
-templates/trading/ledger.html,20,input,"<input type=""number"" name=""number"" min=""1"" value=""{{ request.GET.number }}"">"
-templates/trading/ledger.html,21,input,"<input type=""date"" name=""start"" value=""{{ request.GET.start }}"">"
-templates/trading/ledger.html,22,input,"<input type=""date"" name=""end"" value=""{{ request.GET.end }}"">"
-templates/trading/ledger.html,23,a,"<a href=""{{ request.path }}"">"
-templates/trading/ledger.html,23,button,<button>
-templates/trading/ledger.html,27,a,"<a href=""{% url 'trade-doc' ctx.business.pk ctx.branch.pk pair.document.pk %}"">"
-templates/trading/ledger.html,27,url,{% url 'trade-doc' ctx.business.pk ctx.branch.pk pair.document.pk %}
-templates/trading/ledger.html,28,a,"<a href=""{% url 'book-action' ctx.business.pk ctx.branch.pk 'book_collect' %}?source={{ pair.document.pk }}"">"
-templates/trading/ledger.html,28,url,{% url 'book-action' ctx.business.pk ctx.branch.pk 'book_collect' %}
+templates/trading/ledger.html,18,a,"<a href=""{% url 'trade' ctx.business.pk ctx.branch.pk %}?purchases=1&amp;kind=due&amp;supplier={{ party.pk }}"">"
+templates/trading/ledger.html,18,url,{% url 'trade' ctx.business.pk ctx.branch.pk %}
+templates/trading/ledger.html,21,form,"<form class=""buy-filter"" method=""get"">"
+templates/trading/ledger.html,21,input,"<input type=""number"" name=""number"" min=""1"" value=""{{ request.GET.number }}"">"
+templates/trading/ledger.html,22,input,"<input type=""date"" name=""start"" value=""{{ request.GET.start }}"">"
+templates/trading/ledger.html,23,input,"<input type=""date"" name=""end"" value=""{{ request.GET.end }}"">"
+templates/trading/ledger.html,24,a,"<a href=""{{ request.path }}"">"
+templates/trading/ledger.html,24,button,<button>
+templates/trading/ledger.html,28,a,"<a href=""{% url 'trade-doc' ctx.business.pk ctx.branch.pk pair.document.pk %}"">"
+templates/trading/ledger.html,28,url,{% url 'trade-doc' ctx.business.pk ctx.branch.pk pair.document.pk %}
+templates/trading/ledger.html,29,a,"<a href=""{% url 'book-action' ctx.business.pk ctx.branch.pk 'book_collect' %}?source={{ pair.document.pk }}"">"
+templates/trading/ledger.html,29,url,{% url 'book-action' ctx.business.pk ctx.branch.pk 'book_collect' %}
 templates/trading/pages.html,1,nav,"<nav class=""pagehead"" aria-label=""{% if language == 'bn' %}পাতা{% else %}Pages{% endif %}"">"
 templates/trading/pages.html,2,a,"<a href=""{% querystring page=page.previous_page_number %}"">"
 templates/trading/pages.html,3,a,"<a href=""{% querystring page=page.next_page_number %}"">"

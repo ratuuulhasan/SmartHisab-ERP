@@ -8,6 +8,7 @@ Pattern,Name,Handler
 /integrations/<int:business>/<int:branch>/,integrations,apps.integrations.views.workspace
 /api/v1/webhooks/<str:provider>/<uuid:ident>/,integration-webhook,apps.integrations.webhooks.receive
 /engagement/<int:business>/<int:branch>/,crm,apps.engagement.views.home
+/engagement/<int:business>/<int:branch>/customers/<int:pk>/history/,crm-history,apps.engagement.timeline.history
 /engagement/<int:business>/<int:branch>/<slug:op>/,crm-action,apps.engagement.views.action
 /api/v1/engagement/<int:business>/<int:branch>/<slug:op>/,,apps.engagement.views.api_action
 /shop/<uuid:token>/,crm-public,apps.engagement.views.public

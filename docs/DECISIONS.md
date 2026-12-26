@@ -1,5 +1,7 @@
 # Decision record
 
+UI-33-11 · 2026-12-26 · Project customer history from existing records without a second ledger. Scope by selected branch and CRM grant. Recheck purchasing, warehouse visibility and current message consent on each read. Display document amounts, never a computed balance. [Rules](UI_33_TIMELINE.md).
+
 UI-33-10 · Owner chose active paid status at both monthly endpoints, counting suspension, grace, cancellation and expiry as losses. Count returned businesses separately and count each renewing business once per month. Use six Dhaka calendar months including month to date. Keep previous 30-day receipt measures unchanged.
 
 UI-33-09 · Scope guided entry to saved owner progress and warehouse using a version marker, with fixed internal return links. Save through the existing services and require separate confirmation in setup. No retrospective change to historical evidence or ledger rules.

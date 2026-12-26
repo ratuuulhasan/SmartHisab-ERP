@@ -380,3 +380,15 @@ UI-33-10 · Built six-month Dhaka calendar comparison and separate verified paym
 UI-33-10 · Static inventory verified 1551 controls, 146 routes, 121 models. Added month boundary and history caveats in docs/UI_33_RETENTION.md. Waiting for PostgreSQL and browser verification.
 
 UI-33-10 · 2026-12-26 · I.3 monthly retention verified locally. PostgreSQL 56 passed in 82.84s. Four queries for the monthly calculation in the fixture. Django check clean, no migration drift. Chrome 69 checkpoints including bilingual retention tables. Inventory 1551 controls, 146 routes, 121 models. Historical accuracy depends on recorded events. Release NOT READY. See docs/UI_33_RETENTION.md. Next proposed UI-33.11 / 30.3 define permitted customer timeline events, consent and branch scope.
+
+UI-33-11 · 2026-12-26 · Resumed 30.3 from efbfd4f. Existing segments already covered. Add a read-only branch customer timeline, preserving CRM, contact ledger, warehouse and messaging scopes. Keep private fields out. Preserve requirements-dev.txt.
+
+UI-33-11 · Timeline and access tests written. Inventory regenerated and checked (1565 controls, 147 routes, 121 models). Node syntax clean. PostgreSQL and Chrome verification in progress.
+
+Initial timeline run 4 failed, 55 passed. Corrected PostgreSQL union types and Django expression metadata for nullable fields. Browser stopped at profile creation, so create a buyer in the same isolated shop before testing the link.
+
+Corrected PostgreSQL run 59 passed in 55.97s, Django checks clean, no model changes. Added a separate check for the transition from approved return to posted return.
+
+Expanded PostgreSQL suite 60 passed in 65.91s including approved versus posted returns. Chrome fixture must use the People entry point (?people=1) for the existing redirect to the ledger. Retesting this path.
+
+UI-33-11 · 2026-12-26 · 30.3 customer history verified locally. Disposable PostgreSQL 60 passed in 65.91s. Django checks clean, no migration drift. Chrome 70 checkpoints including bilingual history at four widths. Inventory 1565 controls, 147 routes, 121 models. 12 of 20 UI-33 original partials remain open. Release NOT READY. See docs/UI_33_TIMELINE.md. Next proposed UI-33.12 · 33.1 / 33.2 WooCommerce round trips require an authorized isolated store. Hosted recovery, merchant and pilot evidence remain outstanding.

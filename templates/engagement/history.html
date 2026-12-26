@@ -1,0 +1,44 @@
+{% extends "base.html" %}{% load books_ui %}
+{% block title %}{% if language == 'bn' %}ক্রেতার ইতিহাস{% else %}Customer history{% endif %}{% endblock %}
+{% block content %}
+<h1 id="history-title">{% if language == 'bn' %}ক্রেতার ইতিহাস{% else %}Customer history{% endif %}</h1>
+<p><strong>{{ customer }}</strong> · {{ ctx.business.name }} · {{ ctx.branch.name }}</p>
+<nav class="buy-tools">
+  <a href="{% url 'crm' ctx.business.pk ctx.branch.pk %}">{{ "Customer engagement"|ui }}</a>
+  {% if ledger %}<a href="{% url 'trade-ledger' ctx.business.pk ctx.branch.pk customer_id %}">{% if language == 'bn' %}ক্রেতার খাতা দেখুন{% else %}Open customer ledger{% endif %}</a>{% endif %}
+</nav>
+{% if partial %}<p role="note">{% if language == 'bn' %}শুধু আপনার অনুমোদিত লেনদেন দেখানো হচ্ছে।{% else %}Only transactions you can access are shown.{% endif %}</p>{% endif %}
+<section>
+<h2>{% if language == 'bn' %}বর্তমান অনুমতি{% else %}Current contact preferences{% endif %}</h2>
+{% if has_profile %}{% include "engagement/preferences.html" %}{% else %}<p>{% if language == 'bn' %}এই শাখায় অনুমতি সংরক্ষিত নেই।{% else %}No preferences recorded at this branch.{% endif %}</p>{% endif %}
+</section>
+<section>
+<h2>{% if language == 'bn' %}তারিখ অনুযায়ী দেখুন{% else %}Activity by date{% endif %}</h2>
+<p>{% if language == 'bn' %}যোগাযোগ ও বার্তার তারিখ নির্ধারিত সময় বোঝায়। কাজ শেষ হওয়ার সময় আলাদা হতে পারে।{% else %}Follow-ups and messages use scheduled dates. Completion dates may differ.{% endif %}</p>
+<nav class="buy-tools">
+<a href="{{ request.path }}"{% if not selected %} aria-current="page"{% endif %}>{% if language == 'bn' %}সব{% else %}All{% endif %}</a>
+{% for group in groups %}
+<a href="?kind={{ group }}"{% if selected == group %} aria-current="page"{% endif %}>
+{% if group == "ledger" %}{% if language == 'bn' %}লেনদেন{% else %}Transactions{% endif %}
+{% elif group == "follow" %}{% if language == 'bn' %}যোগাযোগ{% else %}Follow-ups{% endif %}
+{% elif group == "consent" %}{% if language == 'bn' %}অনুমতি{% else %}Consent{% endif %}
+{% else %}{% if language == 'bn' %}বার্তা{% else %}Messages{% endif %}{% endif %}</a>
+{% endfor %}
+</nav>
+{% if page %}
+<div class="scroll-table" tabindex="0"><table id="history-events">
+<thead><tr><th scope="col">{{ "Date"|ui }}</th><th scope="col">{% if language == 'bn' %}কাজ{% else %}Activity{% endif %}</th><th scope="col">{% if language == 'bn' %}বিস্তারিত{% else %}Details{% endif %}</th></tr></thead>
+<tbody>{% for row in page %}<tr>
+<td>{{ row.event_day|date:"d M Y" }}</td><td>{{ row.label }}</td>
+<td>{% if row.category == 'ledger' %}{{ row.event_amount|floatformat:2 }} {{ row.currency_code }}
+{% elif row.category == 'follow' %}
+{% if row.completed %}{% if language == 'bn' %}সম্পন্ন{% else %}Done{% endif %}
+{% elif row.event_day < today %}{% if language == 'bn' %}সময় পেরিয়েছে{% else %}Overdue{% endif %}
+{% else %}{% if language == 'bn' %}বাকি আছে{% else %}Open{% endif %}{% endif %}
+{% elif row.category == 'consent' %}{% include "engagement/preferences.html" with email=row.email_allowed sms=row.sms_allowed %}
+{% else %}{{ row.state }}{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+{% if page.has_previous %}<a href="?kind={{ selected }}&amp;page={{ page.previous_page_number }}">{{ "Previous"|ui }}</a>{% endif %}
+{% if page.has_next %}<a href="?kind={{ selected }}&amp;page={{ page.next_page_number }}">{{ "Next"|ui }}</a>{% endif %}
+{% else %}<p>{% if language == 'bn' %}এখানে দেখানোর মতো কোনো তথ্য নেই।{% else %}No activity to show here.{% endif %}</p>{% endif %}
+</section>
+{% endblock %}

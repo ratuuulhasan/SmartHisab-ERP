@@ -1,5 +1,7 @@
 # Security boundaries
 
+UI-33-11 · Customer history is private, GET only and never cached. Filter choices use the same authorized sources as the combined page. No free-form evidence, campaign body, contact destination, follow-up note or payment identifier appears in the projection. [Access rules](UI_33_TIMELINE.md).
+
 UI-26 · POS lookup never grants catalogue or stock rights. Require product.view and catalogue read for a private photo and recheck on every request. Quantities require purchasing read, trade.view and assigned warehouses. Scope POS stock to the user's open register. Reject non-assigned warehouse selectors for authorized product stock viewers. Do not expose valuation, all-location counts, private photo bytes or links via the public catalogue.
 
 AUTH-01 · Role alone no longer requires MFA in any environment. Preserve enrolled devices and active membership policies. Password compromise now suffices for an unenrolled operator without a policy. Require independent risk review before release. Bind staff and superuser flags to each login session and require fresh login on change. Existing privileged sessions without that snapshot must sign in again.

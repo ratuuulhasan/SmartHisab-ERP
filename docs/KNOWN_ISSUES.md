@@ -1,5 +1,7 @@
 # Open issues
 
+UI-33-11 · Scheduled dates do not establish that contact occurred. Follow-ups use the current lead link. A new profile revision hides prior messages. Restricted warehouse access omits reversals of accounting collections. [Timeline limits](UI_33_TIMELINE.md).
+
 UI-33-10 · Historical access reconstruction relies on recorded actions and default initial access. Unrecorded changes that later cancel out cannot be detected. Production history completeness and scale unverified. Keep the trailing estimate separate.
 
 UI-33-09 · D.3 needs first-time human owner observation. Existing active variants and prior receipts can satisfy steps 9 and 10. Stale guided opening links require reopening the step. See [acceptance steps](UI_33_SETUP.md).

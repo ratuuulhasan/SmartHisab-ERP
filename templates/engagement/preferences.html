@@ -1,0 +1,1 @@
+{% if language == 'bn' %}ইমেইল {{ email|yesno:"অনুমোদিত,অনুমোদিত নয়" }} · এসএমএস {{ sms|yesno:"অনুমোদিত,অনুমোদিত নয়" }}{% else %}Email {{ email|yesno:"allowed,not allowed" }} · SMS {{ sms|yesno:"allowed,not allowed" }}{% endif %}

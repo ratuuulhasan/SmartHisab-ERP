@@ -190,6 +190,13 @@ def main():
                     "tests/test_tenants.py", "tests/test_warehouse_access.py", "tests/test_reporting.py",
                     "tests/test_overview.py", "tests/test_onboarding.py")
                 return
+            if "--timeline" in sys.argv:
+                run(sys.executable, "manage.py", "check")
+                run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")
+                run(sys.executable, "-m", "pytest", "-q", "--tb=short", "tests/test_customer_timeline.py",
+                    "tests/test_engagement.py", "tests/test_warehouse_access.py", "tests/test_pos.py",
+                    "tests/test_corrections.py", "tests/test_accounting.py")
+                return
             if "--retention" in sys.argv:
                 run(sys.executable, "manage.py", "check")
                 run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")

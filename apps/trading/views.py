@@ -126,6 +126,8 @@ def ledger(request, business, branch, pk):
     ctx = services.scope(request.user, request.session, business, branch)
     party = get_object_or_404(Contact, business=ctx.business, pk=pk)
     data = statement(request, ctx, party, branch_documents(ctx))
+    data["customer_history"] = (party.customer and ctx.allows("crm.manage")
+                                and policy(ctx.business).permits("crm", "read"))
     credit = {}
     if ctx.owner and policy(ctx.business).permits("corrections"):
         if party.customer:
