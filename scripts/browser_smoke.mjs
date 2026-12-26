@@ -926,11 +926,14 @@ try {
     await inspectRetail('operator');
     await evaluate("document.querySelector('.ops-alert a[href*=health]').click()");
     await waitFor("document.querySelector('.health-cards')?.innerText.includes('PostgreSQL')");
-    assert.ok(await evaluate("document.querySelectorAll('.health-columns .health-row').length===8 && document.querySelector('.health-columns').innerText.includes('No report')"));
+    assert.ok(await evaluate("document.querySelectorAll('.health-view > .health-columns .health-row').length===8 && document.querySelector('.health-columns').innerText.includes('No report')"));
+    assert.ok(await evaluate("document.querySelector('#provider-status h2')?.innerText==='Provider settings' && document.querySelectorAll('#provider-status .health-row').length===12"));
     await inspectRetail('health checks');
     await evaluate("document.querySelector('#language').value='bn';document.querySelector('#language').form.requestSubmit()");
     await waitFor("document.querySelector('.operator-head h1')?.innerText.includes('সিস্টেমের অবস্থা')");
+    assert.ok(await evaluate("document.querySelector('#provider-status h2')?.innerText==='সংযোগের সেটিংস' && document.querySelector('#provider-status').innerText.includes('সরাসরি সংযোগ নেই')"));
     await inspectRetail('Bangla health checks');
+    console.log('PASS Chrome UI-33.7 bilingual private provider settings');
     await evaluate("document.querySelector('.operator-head a[href=\"/platform/\"]').click()");
     await waitFor("Boolean(document.querySelector('#q'))");
     console.log('PASS Chrome UI-32.4 private system health, unknown evidence and bilingual mobile checks');

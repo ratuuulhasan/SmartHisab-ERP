@@ -1,5 +1,7 @@
 # Changelog
 
+UI-33-07 · Added English and Bangla configuration indicators for subscription sandbox, account and customer messaging and simulated connectors on Platform Admin → System health.
+
 UI-33-06 · Added classified stock damage and expiry, explicit lot validation, review details and cost breakdowns. No migrations or historical rewrites.
 
 UI-33-05 · Added owner-reviewed shop wallet payments and collections, charge accounting, original-wallet refunds, transfer references, decision history, bilingual POS controls and branch reconciliation. New PostgreSQL migrations accounting.0006 and pos.0005. No live payment integration.

@@ -1,5 +1,7 @@
 # Decision record
 
+UI-33-07 · Derive fixed provider status codes on the existing superuser-only health request, without storing results, exposing settings values or invoking provider adapters. Keep simulated connectors distinct from real configuration.
+
 UI-33-06 · 2026-12-26 · Keep one loss category per existing immutable adjustment payload. Preserve free text and legacy signed quantities. Do not apply automatic FEFO to classified losses. Match expiry cutoff to existing sale eligibility. No schema change or additional privileges.
 
 UI-33-05 · 2026-12-26 · Owner selected pending wallet receipts, actual charges per payment and original-wallet capped refunds. Defer the entire checkout or collection until approval to avoid partial journals or premature stock movements. Treat fees as expenses. Limit withdrawals to Cash or Bank with a separate reference. Keep SaaS billing independent.

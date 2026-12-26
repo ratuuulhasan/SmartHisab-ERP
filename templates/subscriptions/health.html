@@ -32,6 +32,7 @@
 {% for key,count in queues.items %}<div class="health-row"><span>{% include "subscriptions/health_name.html" %}</span><strong{% if count %} class="health-watch"{% endif %}>{{ count }}</strong></div>{% endfor %}
 <p>{% if language == 'bn' %}আবার চেষ্টা করার আগে পেমেন্ট বা বার্তা আগেই পৌঁছেছে কি না যাচাই করুন। বিলে শুধু আগের দিনের বকেয়া সময়সূচি গোনা হয়।{% else %}Reconcile payments and deliveries before retrying. Bill schedules count only when overdue from a prior day.{% endif %}</p>
 </section></div>
+{% include "subscriptions/provider_status.html" %}
 <section><h2>{% if language == 'bn' %}সাম্প্রতিক সমস্যার তালিকা{% else %}Recent issues{% endif %}</h2>
 <p>{% if language == 'bn' %}গত ৭ দিনের সর্বশেষ ৪০টি ঘর। ঘণ্টায় সার্ভারের মোট ত্রুটি অথবা পরীক্ষায় পাওয়া সর্বোচ্চ আটকে থাকা কাজ।{% else %}Latest 40 hourly groups over seven days. Counts show server errors or the peak backlog observed by scheduled checks.{% endif %}</p>
 {% for row in recent %}<div class="health-row"><span>{% include "subscriptions/health_name.html" with key=row.kind %}<small>{{ row.started|date:"Y-m-d H:00 T" }}</small></span><strong>{{ row.count }}</strong></div>

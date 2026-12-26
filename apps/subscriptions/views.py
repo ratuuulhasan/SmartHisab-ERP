@@ -61,7 +61,8 @@ def edit_form(request, title, form, save, success, *, portal=False):
 @never_cache
 @require_GET
 def system_health(request):
-    return render(request, "subscriptions/health.html", health.details())
+    from .provider_status import configuration
+    return render(request, "subscriptions/health.html", {**health.details(), "provider_groups": configuration()})
 
 
 @platform

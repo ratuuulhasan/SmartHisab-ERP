@@ -342,3 +342,13 @@ UI-33-06 · Static UI inventory passed (1541 controls, 146 routes, 121 models). 
 UI-33-06 · PostgreSQL 55 tests passed in 136.60s. Django system check clean, no migration drift. Verified 2 units removed from a 6-unit stock valued at BDT 36 leave BDT 24, loss BDT 12. Chrome result pending.
 
 UI-33-06 · 2026-12-26 · 22.3 verified locally. Damage and expiry adjustments use explicit tracked lots and existing approval, stock and journal controls. PostgreSQL 55 passed in 136.60s. Django check clean and no migration drift. Chrome 64 checkpoints including adjustment choices. UI inventory 1541 controls, 146 routes and 121 models. No migration. Release NOT READY. See docs/UI_33_LOSSES.md. Next proposed UI-33.7 / 07.3 operator configuration status without secret values. Await scope approval.
+
+UI-33-07 · 2026-12-26 · Start 07.3 from ef74dd0. Add read-only provider status to the protected health page. Check absent, partial and synthetic settings, restricted access, redaction and bilingual display. Preserve requirements-dev.txt.
+
+UI-33-07 · Built bilingual settings indicators under the existing health guard. Added synthetic tests for masked output, incomplete values, sandbox restrictions, simulation labels and zero status queries. Verification pending.
+
+UI-33-07 · UI inventory matched 1541 controls, 146 routes and 121 models. Browser probe syntax and git diff checks clean. Added status definitions and operator procedure to docs/UI_33_CONFIGURATION.md.
+
+UI-33-07 · Disposable PostgreSQL 27 passed in 92.00s, Django check clean and no migration drift. Synthetic provider checks passed, including no extra database queries in configuration(). Awaiting Chrome.
+
+UI-33-07 · 2026-12-26 · Operator-only provider indicators verified locally for 07.3. PostgreSQL 27 passed in 92.00s. Django check clean and no migration drift. Chrome 65 checkpoints including English and Bangla provider settings. Inventory 1541 controls, 146 routes and 121 models. No live service validation. Release NOT READY. See docs/UI_33_CONFIGURATION.md. Next proposed UI-33.8 / 38.3 bilingual validation and language switching. Device acceptance needs real devices.

@@ -1,5 +1,7 @@
 # Task backlog
 
+UI-33-07 · Local 07.3 [provider indicators](UI_33_CONFIGURATION.md) completed. Next proposed UI-33.8 / 38.3 bilingual validation and language switching. Device acceptance needs real devices.
+
 UI-33-06 · Completed local 22.3 [stock loss controls](UI_33_LOSSES.md). Next proposed UI-33.7 / 07.3 operator configuration status without secret values. Await scope approval.
 
 UI-33-05 · Completed defined local wallet scope. [Evidence](UI_33_WALLETS.md). Next proposed UI-33.6 / 22.3 structured damage and expiry adjustments. Await authorization.
