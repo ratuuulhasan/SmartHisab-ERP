@@ -1,5 +1,7 @@
 # Decision record
 
+UI-33.24 · Validate refund references and decimal amounts inside record_refund before idempotency lookup. Keep statements, evidence and shop ledgers separate. No automatic payment activation or historical updates.
+
 UI-33.23 · Use operator-provided GnuPG for a separate synthetic drill. Keep the test identity disposable. Require integrity verification before decryption and verify the recovered catalog before database creation. No production health update from local evidence.
 
 UI-33.22 · Keep staging preflight read-only. Only the disposable TLS harness exercises ten cron jobs and verifies monitor evidence. Reject stale bKash sandbox settings. Test old inventory schemas through migration state. [Evidence](UI_33_HOSTING_REVIEW.md).

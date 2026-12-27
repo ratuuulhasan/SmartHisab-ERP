@@ -1,5 +1,7 @@
 # Support and subscription analytics · P14-09
 
+UI-33.24 · [Manual statement worksheet](UI_33_BILLING_REVIEW.md). Refund references are stripped and uppercased before lookup. Use a verified transaction reference and amounts with at most two decimal places.
+
 The original trailing 30-day churn estimate uses the old coverage-only opening. [Monthly retention](UI_33_RETENTION.md) uses dated business status events and a separate calendar calculation. Current status alone cannot reconstruct prior suspensions.
 
 Requires P14-07 owner billing and P14-08 conversion tracking. Apply subscriptions.0010_support_center before serving requests. No additional packages, jobs or provider credentials.

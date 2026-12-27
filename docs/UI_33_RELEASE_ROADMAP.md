@@ -50,6 +50,8 @@ UI-33.22 · [Local package rehearsal](UI_33_HOSTING_REVIEW.md) complete. No chan
 
 UI-33.23 · [Local encrypted recovery](UI_33_ENCRYPTED_RECOVERY.md) matched the synthetic cutoff. 39.3 still needs offsite custody, representative hosted recovery and signed objectives.
 
+UI-33.24 · [Manual payment and refund review](UI_33_BILLING_REVIEW.md) verified locally. F02 still needs independent statement reconciliation and published offer checks.
+
 ## Local verification · 27 December 2026
 
 - Baseline python scripts/check_postgres.py --release-gates passed 81 tests in 90.29 s.

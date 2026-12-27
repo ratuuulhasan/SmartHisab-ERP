@@ -22,7 +22,11 @@ def record_refund(actor, payment, reference, amount, confirmed):
     receipt = Payment.objects.select_for_update().filter(pk=payment, status="verified").first()
     if not receipt or not confirmed:
         raise ValidationError("Check the verified payment and external confirmation.")
-    reference = reference.upper()
+    # Direct service callers must follow the same rules as the operator form.
+    if not isinstance(reference, str):
+        raise ValidationError("Check the external refund reference.")
+    reference = ConfirmedRefund._meta.get_field("reference").clean(reference.strip(), None).upper()
+    amount = ConfirmedRefund._meta.get_field("amount").clean(amount, None)
     refunds = ConfirmedRefund.objects.filter(payment=receipt)
     prior = refunds.filter(reference=reference, amount=amount).first()
     if prior:

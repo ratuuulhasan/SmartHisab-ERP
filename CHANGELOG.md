@@ -1,5 +1,7 @@
 # Changelog
 
+UI-33.24 · 28 December 2026 · Normalized manual refund references and enforced amount precision at the service boundary. Added [billing lifecycle and concurrent reconciliation tests](docs/UI_33_BILLING_REVIEW.md).
+
 UI-33.23 · 28 December 2026 · Added [encrypted PostgreSQL and media recovery rehearsal](docs/UI_33_ENCRYPTED_RECOVERY.md), invalid bundle tests and runbook checks. No application migration.
 
 UI-33.22 · 28 December 2026 · Extended staging checks and cron rehearsal, repaired historical stock fixtures, added focused upgrade and rollback runner. [Local report](docs/UI_33_HOSTING_REVIEW.md). No deployment.

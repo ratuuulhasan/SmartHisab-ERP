@@ -20,7 +20,7 @@ def main():
                    PGDATABASE="postgres", MFA_MASTER_KEY=secrets.token_urlsafe(64), PGPASSWORD=secrets.token_urlsafe(36),
                    DJANGO_SETTINGS_MODULE="config.settings.development")
 
-        if any(flag in sys.argv for flag in ("--recovery", "--encrypted-recovery", "--export-review", "--finance-review", "--performance", "--hot-paths", "--api-review", "--deployment-review", "--audit")):
+        if any(flag in sys.argv for flag in ("--recovery", "--encrypted-recovery", "--export-review", "--finance-review", "--performance", "--hot-paths", "--api-review", "--deployment-review", "--billing-review", "--audit")):
             # A libpq service profile or host address must not redirect the disposable drill.
             for key in ("PGHOSTADDR", "PGSERVICE", "PGSERVICEFILE", "PGOPTIONS"):
                 env.pop(key, None)
@@ -242,6 +242,15 @@ def main():
                     "tests/test_contracts.py", "tests/test_reporting.py", "tests/test_warehouse_access.py",
                     "tests/test_identity.py", "tests/test_pos.py", "tests/test_export_review.py",
                     "tests/performance_local.py::test_hot_paths", "tests/performance_local.py::test_inventory_formats")
+                return
+            if "--billing-review" in sys.argv:
+                run(sys.executable, "manage.py", "check")
+                run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")
+                run(sys.executable, "-m", "pytest", "-v", "--tb=short", "tests/test_billing_review.py",
+                    "tests/test_manual_checkout.py", "tests/test_subscriptions.py", "tests/test_subscription_portal.py",
+                    "tests/test_support_analytics.py", "tests/test_retention.py", "tests/test_release_gates.py",
+                    "tests/test_subscription_sandbox.py::test_manual_only_with_stale_sandbox_config",
+                    "tests/phase22_acceptance.py")
                 return
             if "--finance-review" in sys.argv:
                 run(sys.executable, "manage.py", "check")
