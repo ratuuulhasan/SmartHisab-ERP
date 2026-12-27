@@ -93,12 +93,32 @@ def rehearse(root, tmp):
         verify("Mail sink mismatch", EMAIL_HOST="unexpected.invalid")
         verify("PostgreSQL target", PGDATABASE="unexpected")
         verify("Close registration", DJANGO_ENROLLMENT_APPROVAL="unexpected")
+        verify("remove delivery and provider connections", BKASH_SANDBOX_APP_KEY="fixture-only")
         verify("dedicated release", DJANGO_PRIVATE_MEDIA_ROOT=str(tmp / "public_html"))
         verify("restricted runtime role", PGUSER="migrator", PGPASSWORD=migration)
         verify()
         manage("migrate", "--check")
-        manage("job_health", "--minutes", "30")
-        manage("clearsessions")
+        # Only on this empty, isolated cluster with mock delivery. check_staging stays read-only.
+        for job in (
+            "schedule_subscription_expiry --limit 200",
+            "schedule_subscription_renewals --limit 200",
+            "schedule_expenses",
+            "job_health --record",
+            "run_engagement_jobs --limit 100",
+            "run_integration_jobs --refresh --limit 100",
+            "expire_signups",
+            "expire_demos",
+            "send_subscription_reminders --limit 50",
+            "clearsessions",
+        ):
+            manage(*job.split())
+            print("PASS runtime cron", job, flush=True)
+        manage("shell", "-c",
+               "from apps.subscriptions.models import HealthSample\n"
+               "if not HealthSample.objects.filter(kind='monitor', count=0).exists():\n"
+               "    raise RuntimeError('Missing clean monitoring sample')\n"
+               "print('PASS recorded empty-queue monitoring heartbeat')")
+
         run("psql", "-X", "-v", "ON_ERROR_STOP=1", input="""
             BEGIN;
             INSERT INTO django_session (session_key, session_data, expire_date)

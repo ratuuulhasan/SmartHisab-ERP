@@ -28,7 +28,8 @@ def check(args):
     require(settings.ALLOWED_HOSTS == [args.host] and settings.PUBLIC_ORIGIN == "https://" + args.host,
             "Staging host mismatch.")
     require(settings.EMAIL_HOST == args.mail_sink and settings.EMAIL_USE_TLS, "Mail sink mismatch.")
-    require(settings.REQUIRE_ENROLLMENT_APPROVAL and not settings.ENROLLMENT_APPROVAL
+    require(settings.REQUIRE_VERIFIED_TRIAL and settings.REQUIRE_ENROLLMENT_APPROVAL
+            and not settings.ENROLLMENT_APPROVAL and not any(settings.BKASH_SANDBOX_SECRETS)
             and not settings.ENABLE_PROVIDER_SIMULATIONS and not settings.SUBSCRIPTION_SANDBOX_BUSINESS
             and not settings.SUBSCRIPTION_SANDBOX_ORIGIN
             and not any(any(values) for values in settings.SUBSCRIPTION_SANDBOX_SECRETS.values())
@@ -44,7 +45,7 @@ def check(args):
         require(folder.is_dir() and not folder.is_relative_to(root) and not root.is_relative_to(folder),
                 "Use dedicated release, private and collected directories outside the document root.")
     require(os.access(settings.MEDIA_ROOT, os.W_OK), "Runtime cannot write private media.")
-    for name in ("website.css", "pos.js", "vendor/chartjs/chart.umd.min.js"):
+    for name in ("website.css", "website.js", "pos.css", "pos.js", "vendor/chartjs/chart.umd.min.js"):
         source = settings.BASE_DIR / "static" / name
         require(source.read_bytes() == (settings.STATIC_ROOT / name).read_bytes(), "Stale collected assets.")
     print("PASS private staging configuration and collected asset samples")
@@ -88,10 +89,14 @@ def check(args):
         require(cur.fetchone()[0] == 0, "Invalid database index.")
         print(f"PASS PostgreSQL {row[2]}, runtime role baseline, migration history and valid indexes")
         client = Client(HTTP_HOST=args.host)
-        require(client.get("/robots.txt").status_code == 301, "Missing redirect.")
+        redirect = client.get("/robots.txt")
+        require(redirect.status_code == 301 and redirect.url == settings.PUBLIC_ORIGIN + "/robots.txt",
+                "Missing or incorrect HTTPS redirect.")
         response = client.get("/robots.txt", secure=True)
         require(response.status_code == 200 and (settings.PUBLIC_ORIGIN + "/sitemap.xml").encode() in response.content,
                 "Check canonical origin.")
+        require(response.get("Strict-Transport-Security", "").split(";")[0] == f"max-age={settings.SECURE_HSTS_SECONDS}"
+                and settings.SECURE_HSTS_SECONDS > 0, "Missing HTTPS transport policy.")
         for url in ("/app/", "/platform/"):
             response = client.get(url, secure=True)
             require(response.status_code == 302 and "noindex" in response.get("X-Robots-Tag", "")
