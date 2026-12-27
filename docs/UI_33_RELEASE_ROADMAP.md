@@ -38,7 +38,7 @@ The [Phase 22 tracker](PHASE_22_ISSUE_TRACKER.md) last recorded 12 unresolved on
 - F02 manual billing and independent confirmation that excluded integrations stay unavailable.
 - F15 [pilot entry, daily checks and exit](pilot/ACCEPTANCE.md). Obtain separate authorization before enrollment. Proposed five consecutive reconciled trading days per store, zero unexplained differences, no open critical/high incidents, owner, finance, security and operations sign-off. Then reassess release.
 
-Next proposed UI-33.18 · assemble the redacted access and export evidence pack for P22-08-R1A, including reviewer instructions and outstanding decisions. Independent review remains external. No deployment or enrollment authorized.
+UI-33.18 · [Access and export evidence pack](UI_33_EXPORT_REVIEW.md) prepared for P22-08-R1A. Independent review remains external. No deployment or enrollment authorized.
 
 ## Local verification · 27 December 2026
 

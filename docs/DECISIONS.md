@@ -1,5 +1,7 @@
 # Decision record
 
+UI-33.18 · Preserve the historical 114-model inventory. Track [121 application models](UI_33_EXPORT_FIELDS.csv) separately. Changes require review of field scope, conditional output, legacy keys and nested payloads. No new export permissions.
+
 UI-33.17 · 2026-12-27 · Owner approves BDT/Asia/Dhaka only and manual subscription verification. No advertising or live use of WooCommerce or courier. Keep automatic subscription providers isolated behind the existing simulation setting. Shop payment methods unchanged. See [release scope](UI_33_RELEASE_ROADMAP.md).
 
 UI-33-16 · Local verification and test preparation only. Keep the first-sale guide non-posting. In an isolated synthetic trial, explicitly submit a checkout after setup, then verify persisted results independently of the receipt UI.

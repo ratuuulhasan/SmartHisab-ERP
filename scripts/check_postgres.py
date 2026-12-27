@@ -20,7 +20,7 @@ def main():
                    PGDATABASE="postgres", MFA_MASTER_KEY=secrets.token_urlsafe(64), PGPASSWORD=secrets.token_urlsafe(36),
                    DJANGO_SETTINGS_MODULE="config.settings.development")
 
-        if "--recovery" in sys.argv:
+        if "--recovery" in sys.argv or "--export-review" in sys.argv:
             # A libpq service profile or host address must not redirect the disposable drill.
             for key in ("PGHOSTADDR", "PGSERVICE", "PGSERVICEFILE", "PGOPTIONS"):
                 env.pop(key, None)
@@ -225,6 +225,16 @@ def main():
                 run(sys.executable, "-m", "pytest", "-q", "--tb=short", "tests/test_retention.py",
                     "tests/test_subscription_portal.py", "tests/test_manual_checkout.py",
                     "tests/test_support_analytics.py", "tests/test_subscription_sandbox.py", "tests/test_subscriptions.py")
+                return
+            if "--export-review" in sys.argv:
+                run(sys.executable, "manage.py", "check")
+                run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")
+                run(sys.executable, "-m", "pytest", "-v", "--tb=short", "tests/phase22_acceptance.py",
+                    "tests/test_export_review.py", "tests/test_warehouse_access.py", "tests/test_reporting.py",
+                    "tests/test_release_gates.py::test_portable_data_is_scoped_and_media_matches",
+                    "tests/test_subscriptions.py::test_expiry_without_cron_and_independent_export",
+                    "tests/test_support_analytics.py::test_private_ticket_roundtrip",
+                    "tests/test_manual_checkout.py")
                 return
             if "--release-scope" in sys.argv:
                 run(sys.executable, "manage.py", "check")

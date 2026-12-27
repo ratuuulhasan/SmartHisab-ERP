@@ -1,0 +1,122 @@
+Model,Table scope,Direct columns,Conditional output,Other concrete fields
+accounting.AccountDetail,business_id,id business_id account_id code flow active,,
+accounting.BankMatch,business_id,id business_id statement_id pair_id reference date value,,
+accounting.ExpenseDraft,Excluded,,,business_id decided_at document_id due id key rejected schedule_id
+accounting.ExpenseSchedule,Excluded,,,active branch_id business_id category_id estimate first_due id label next_due
+accounting.FiscalYear,business_id,id business_id start end closed,,
+accounting.Memo,business_id,id business_id document_id reason,,
+accounting.Period,business_id,id business_id year_id start end locked,,
+accounting.Statement,business_id,id business_id branch_id start end opening closing actor_id,,digest key
+accounting.WalletEntry,business_id,id business_id document_id provider reference amount fee,,
+authentication.AuthAttempt,Excluded,,,count expires key
+authentication.Factor,Excluded,,,last_step nonce recovery reset_digest reset_until user_id
+authentication.FactorEvent,Excluded,,,action id occurred_at operator ticket user_id
+authentication.FactorPolicy,Excluded,,,business_id required
+authentication.User,Excluded,,,date_joined email first_name id is_active is_staff is_superuser last_login last_name password
+catalogue.Attribute,business_id,id business_id name,,
+catalogue.Brand,business_id,id business_id name,,
+catalogue.Category,business_id,id business_id name,,
+catalogue.Component,business_id,id business_id product_id variant_id quantity,,
+catalogue.Option,business_id,id business_id attribute_id name,,
+catalogue.PriceGroup,business_id,id business_id name,,
+catalogue.PriceRule,business_id,id business_id variant_id group_id branch_id min_quantity amount starts ends,,
+catalogue.Product,business_id,id business_id name kind category_id brand_id unit_id active,,
+catalogue.ProductImage,business_id,id business_id product_id jpeg alt,,
+catalogue.ProductImport,business_id,id business_id actor_id branch_id created applied state count,,errors rows
+catalogue.Selection,business_id,id business_id variant_id option_id,,
+catalogue.Unit,business_id,id business_id name dimension root_id factor,,
+catalogue.Variant,business_id,id business_id product_id sku barcode combination retail cost minimum,,
+corrections.Action,business_id,id business_id request_id actor_id name state document_id created,,digest key
+corrections.Request,business_id,id business_id kind state warehouse_id destination_id source_id creator_id reason payload created,,
+corrections.ReturnLine,business_id,id business_id document_id source_id variant_id qty net tax disposition snapshot,,
+corrections.Settlement,business_id,id business_id document_id replacement_id shift_id applied_due cash bank card credit exchanged,,
+engagement.Benefit,business_id,id business_id branch_id document_id source_id kind profile_id member_id card_id basis points value,,
+engagement.CommissionRule,business_id,id business_id branch_id member_id percent,,
+engagement.ConsentEvent,business_id,id business_id branch_id profile_id actor_id evidence email_consent sms_consent revision created,,
+engagement.CustomerGroup,business_id,id business_id branch_id name,,
+engagement.Delivery,business_id,id business_id branch_id actor_id profile_id template_id revision due next_attempt state claimed attempts,,key
+engagement.FollowUp,business_id,id business_id branch_id lead_id due note actor_id done,,
+engagement.GiftCard,business_id,id business_id branch_id,,digest
+engagement.Lead,business_id,id business_id branch_id name stage contact_id,,
+engagement.Listing,business_id,id business_id branch_id variant_id title category visible,,
+engagement.MessageTemplate,business_id,id business_id branch_id name channel body,,
+engagement.Profile,business_id,id business_id branch_id contact_id group_id enrolled email phone email_consent sms_consent revision,,
+engagement.Promotion,business_id,id business_id branch_id code group_id starts ends percent active,,
+engagement.Publication,business_id,id business_id branch_id title active prices,,token
+engagement.RewardRule,business_id,id business_id branch_id points_per_hundred point_value,,
+industry.CaseEvent,case__branch__business_id,id case_id actor_id state note created,,
+industry.CommandLog,branch__business_id,id branch_id actor_id operation target created,,digest key
+industry.DiningTable,branch__business_id,id branch_id name,,
+industry.Employee,branch__business_id,id branch_id member_id title,,
+industry.Identity,business_id,id business_id variant_id code unique_unit expiry,,
+industry.Payroll,employee__branch__business_id,id employee_id month salary allowance withheld tender maker_id first_id second_id rejected_by_id payment_id,,
+industry.ProductionRun,recipe__branch__business_id,id recipe_id document_id units,,
+industry.Recipe,branch__business_id,id branch_id name output_id materials,,
+industry.SalesTarget,employee__branch__business_id,id employee_id month target,,
+industry.ServiceCase,branch__business_id,id branch_id identity_id sale_id kind state problem,,
+industry.Settings,business_id,id business_id sector modules,,
+industry.Ticket,table__branch__business_id,id table_id state invoice_id created,,
+industry.TicketLine,ticket__table__branch__business_id,id ticket_id variant_id qty modifier,,
+industry.Trace,identity__business_id,id identity_id document_id movement_id delta returned warranty_until,,
+industry.Tracking,variant__business_id,id variant_id mode warranty_days,,
+industry.Workday,employee__branch__business_id,id employee_id day status,,
+integrations.Connection,branch__business_id,id branch_id provider operator_id enabled,,public_id
+integrations.Job,connection__branch__business_id,id connection_id actor_id operation state attempts ready,,detail key lease payload
+integrations.Mapping,connection__branch__business_id,id connection_id kind local remote,,snapshot
+integrations.MockObject,Excluded,,,connection_id id kind payload reference
+onboarding.Progress,business_id,business_id branch_id warehouse_id template completed skipped version updated rate inclusive,,
+pos.ProductTax,business_id,id business_id product_id rate inclusive,,
+pos.Receipt,business_id,id business_id document_id shift_id number snapshot cash bank card credit due change,,
+pos.Register,business_id,id business_id warehouse_id name prefix,,
+pos.SavedCart,business_id,id business_id branch_id cashier_id kind label payload revision invoice_id created,,
+pos.Shift,business_id,id business_id register_id cashier_id opened closed opening counted expected,,
+pos.VarianceApproval,business_id,id business_id shift_id reviewer_id reason reviewed,,
+pos.WalletRequest,Excluded,,,business_id created decided digest document_id id key operation payload provider reference reviewer_id shift_id status
+signup.Application,Excluded,,,accepted attempts business_id campaign email email_digest expires id lead_id offer_id owner phone phone_digest phone_verified referral_id sector shop terms_id tracking_consent verified
+signup.DemoBusiness,Excluded,,,expires id sector token_hash version
+signup.DemoSale,Excluded,,,amount id item quantity store_id
+signup.Offer,Excluded,,,branch edition_id id prefix visible warehouse
+signup.Referral,Excluded,,,active code id label
+signup.SalesLead,Excluded,,,business_name campaign consent_at email id kind message name referral_id source status tracking_consent version
+signup.SalesNote,Excluded,,,author_id created id lead_id note
+subscriptions.Account,business_id,business_id cancelled state next_check renewal_price_id renewal_lead_days invoice_due,,
+subscriptions.Announcement,Excluded,,,body created id title
+subscriptions.BillingProfile,business_id,business_id name address email_reminders reminder_days,,
+subscriptions.BkashCheckout,Excluded,,,attempt_id created execute_claimed execute_hash id outcome payment_id signature_hash
+subscriptions.ConfirmedRefund,payment__invoice__business_id,id payment_id reference amount recorded_by_id recorded,,
+subscriptions.Coupon,Excluded,,,code ends id percent
+subscriptions.Coverage,business_id,id business_id edition_id kind starts ends,,
+subscriptions.Edition,Excluded,,,expired_export expired_read features grace_days id limits package_id published revision sellable trial_days
+subscriptions.Event,Excluded,,,action actor_id at business_id detail id
+subscriptions.ExpiryNotice,Excluded,,,claimed coverage_id created days delivery id
+subscriptions.HealthSample,Excluded,,,count id kind seen slot started
+subscriptions.Invoice,business_id,id billing_address change_kind setup_fee billed_to plan_label business_id price_id coupon_code subtotal discount total currency status created coverage_id,,key
+subscriptions.MeterEvent,business_id,id business_id coverage_id resource delta,,key
+subscriptions.Package,Excluded,,,id name
+subscriptions.Payment,invoice__business_id,id method invoice_id reference amount currency status submitted_by_id reviewed_by_id reviewed_at,"reason only if rejected, otherwise empty",evidence evidence_hash
+subscriptions.PlatformSettings,Excluded,,,bank_instructions color id maintenance mobile_instructions name trial_id
+subscriptions.Price,Excluded,,,amount currency edition_id id months setup_fee
+subscriptions.Reply,ticket__business_id,id attachment from_platform ticket_id author_id body created,,
+subscriptions.SandboxAttempt,Excluded,,,due id invoice_id merchant provider reason reference state transaction_hash tries updated
+subscriptions.SandboxEvent,Excluded,,,attempt_id digest id identity received
+subscriptions.SupportGrant,Excluded,,,approved_by_id business_id ends id operator_id purpose revoked
+subscriptions.Ticket,business_id,id category priority business_id subject closed,,
+tenants.AccessEvent,business_id,id business_id actor_id action target_id occurred_at,,
+tenants.Branch,business_id,id business_id name,,
+tenants.BranchAccess,business_id,id business_id membership_id branch_id,,
+tenants.Business,pk,id name active owner_id,,
+tenants.Membership,business_id,id business_id user_id role_id active,,
+tenants.Role,business_id,id business_id name grants,,
+tenants.Warehouse,business_id,id business_id name branch_id,,
+tenants.WarehouseAccess,business_id,id business_id assignment_id warehouse_id branch_id,,
+trading.Balance,business_id,id business_id warehouse_id variant_id qty value,,
+trading.Contact,business_id,id business_id name customer supplier supplier_group credit_limit price_group_id,,
+trading.ControlAccount,business_id,id business_id name kind,,
+trading.Document,business_id,id business_id branch_id warehouse_id contact_id source_id actor_id operation date created currency total landed,,digest key
+trading.JournalTransfer,business_id,id business_id document_id debit_id credit_id amount,,
+trading.Movement,business_id,id business_id document_id warehouse_id variant_id qty value unit_cost freight,,purchase_terms
+trading.OrderLine,business_id,id business_id document_id variant_id qty unit_cost,,
+trading.PostingEvent,business_id,id business_id document_id created,,
+trading.StockThreshold,Excluded,,,business_id id minimum product_id warehouse_id
+website.Entry,Excluded,,,id kind language slug version
+website.Revision,Excluded,,,author_id created data entry_id id image state

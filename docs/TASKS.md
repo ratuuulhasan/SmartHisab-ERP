@@ -1,5 +1,7 @@
 # Task backlog
 
+UI-33-18 · Local [P22-08-R1A evidence pack](UI_33_EXPORT_REVIEW.md) complete. 46 tests passed. Independent sign-off pending. UI-33-19 proposed · F03 portability decisions for four omitted tenant models.
+
 UI-33-17 · Local scope controls and [roadmap](UI_33_RELEASE_ROADMAP.md) complete. 81 targeted checks passed. J.2, 39.3, 08.2, 38.3 and D.3 remain open. Proposed UI-33-18 · prepare P22-08-R1A review pack.
 
 UI-33-16 · 2026-12-27 · First-owner local acceptance and manual preparation complete. Disposable PostgreSQL 59 passed in 200.42s, Django clean, no migration drift. Chrome 74 checkpoints plus independent receipt, inventory and journal checks. D.3 requires observation of an actual first-time owner. 11 original partials open. Release NOT READY. [Observer form](UI_33_FIRST_OWNER.md). Next proposed UI-33.17 · confirm release scope for the 11 open criteria and identify available external evidence. Do not close D.3 or 38.3 from automated checks.

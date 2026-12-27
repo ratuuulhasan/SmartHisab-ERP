@@ -1,5 +1,7 @@
 # Changelog
 
+UI-33.18 · 2026-12-27 · Added export review runner, concurrent membership revocation and staff restrictions tests, schema regression check and [reviewer pack](docs/UI_33_EXPORT_REVIEW.md). No runtime changes.
+
 UI-33.17 · 2026-12-27 · Hardened manual-only subscription billing when simulations are off. Added PostgreSQL release-scope checks and [first release roadmap](docs/UI_33_RELEASE_ROADMAP.md). No migration.
 
 UI-33-16 · 2026-12-27 · Extend trial setup acceptance through a first cash sale, receipt reload and PostgreSQL reconciliation. Check stale prices and repeated checkout requests. Add a Bangla first-time owner observation sheet. No runtime change.

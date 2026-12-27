@@ -1,5 +1,7 @@
 # Project status · 2026-12-25
 
+UI-33.18 · 2026-12-27 · [Export review pack](UI_33_EXPORT_REVIEW.md) prepared. Disposable PostgreSQL passed 46 tests in 60.51 s, including separate-connection owner revocation and schema drift checks. Django checks clear. No migration changes. P22-08-R1A remains open. Pilot HOLD, commercial release NOT READY.
+
 UI-33.17 · 2026-12-27 · [First release scope](UI_33_RELEASE_ROADMAP.md) recorded. Simulation-off now blocks subscription sandbox discovery, callbacks, queue and worker even with stale settings. Disposable PostgreSQL --release-scope passed 81 tests in 89.95 s. Django checks clean, no migration drift. Pilot HOLD, release NOT READY. Of 11 open UI criteria, 38.2 accepted locally, 5 required and 5 deferred.
 
 UI-33-16 · 2026-12-27 · First-owner local acceptance and manual preparation complete. Disposable PostgreSQL 59 passed in 200.42s, Django clean, no migration drift. Chrome 74 checkpoints plus independent receipt, inventory and journal checks. D.3 requires observation of an actual first-time owner. 11 original partials open. Release NOT READY. Next proposed UI-33.17 · confirm release scope for the 11 open criteria and identify available external evidence. Do not close D.3 or 38.3 from automated checks.
