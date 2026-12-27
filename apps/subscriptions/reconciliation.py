@@ -56,6 +56,8 @@ def start(user, session, pk, target, provider):
 
 @transaction.atomic
 def notify(provider, merchant, reference, identity, fingerprint):
+    if not settings.ENABLE_PROVIDER_SIMULATIONS:
+        raise PermissionDenied
     attempt = get_object_or_404(SandboxAttempt.objects.select_for_update(of=("self",)), provider=provider,
                                 invoice__business_id=int(settings.SUBSCRIPTION_SANDBOX_BUSINESS),
                                 reference=reference, merchant=digest(merchant))
@@ -84,6 +86,8 @@ def requeue(actor, pk):
 
 @transaction.atomic
 def claim():
+    if not settings.ENABLE_PROVIDER_SIMULATIONS:
+        return None
     now = timezone.now()
     candidates = SandboxAttempt.objects.select_for_update(skip_locked=True).filter(
         due__lte=now, state__in=["waiting", "checking"])

@@ -174,7 +174,8 @@ class FixtureOnly(Adapter):
 
 
 def available(business_id):
-    if (str(business_id) != settings.SUBSCRIPTION_SANDBOX_BUSINESS
+    if (not settings.ENABLE_PROVIDER_SIMULATIONS
+            or str(business_id) != settings.SUBSCRIPTION_SANDBOX_BUSINESS
             or not re.fullmatch(r"[1-9][0-9]{0,17}", str(business_id))):
         return {}
     result = {}

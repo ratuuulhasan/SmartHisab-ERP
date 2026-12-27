@@ -1,5 +1,7 @@
 # Open issues
 
+UI-33.17 · [Open evidence](UI_33_RELEASE_ROADMAP.md) includes authorized staging, encrypted host recovery, alerts, physical devices and first owner. Published CMS claims and actual manual settlement still require independent verification. Deferred provider work remains unverified.
+
 UI-33-16 · Setup and POS now have same-owner browser evidence. No first-time participant or physical device observation. D.3 remains open. [Observer form](UI_33_FIRST_OWNER.md).
 
 UI-33-15 · 38.3 remains open pending real Android and shop laptop checks. Browser-native dialog captions and keyboard behavior depend on the device. The switch guard does not intercept refresh or other navigation. [Device checklist](UI_33_DEVICE_CHECKS.md).

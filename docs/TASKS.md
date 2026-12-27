@@ -1,5 +1,7 @@
 # Task backlog
 
+UI-33-17 · Local scope controls and [roadmap](UI_33_RELEASE_ROADMAP.md) complete. 81 targeted checks passed. J.2, 39.3, 08.2, 38.3 and D.3 remain open. Proposed UI-33-18 · prepare P22-08-R1A review pack.
+
 UI-33-16 · 2026-12-27 · First-owner local acceptance and manual preparation complete. Disposable PostgreSQL 59 passed in 200.42s, Django clean, no migration drift. Chrome 74 checkpoints plus independent receipt, inventory and journal checks. D.3 requires observation of an actual first-time owner. 11 original partials open. Release NOT READY. [Observer form](UI_33_FIRST_OWNER.md). Next proposed UI-33.17 · confirm release scope for the 11 open criteria and identify available external evidence. Do not close D.3 or 38.3 from automated checks.
 
 UI-33-15 · 2026-12-27 · Local language guard checks passed. PostgreSQL 92 passed in 120.51s. Chrome 73 checkpoints including touch and keyboard cancellation, focus, discard and empty deposit history. No migration. 38.3 still requires physical Android and shop laptop evidence. 11 original partials open. Release NOT READY. [Checklist](UI_33_DEVICE_CHECKS.md). Next record real device results. Proposed UI-33.16 · D.3 observe first-time owner setup in an isolated test shop.

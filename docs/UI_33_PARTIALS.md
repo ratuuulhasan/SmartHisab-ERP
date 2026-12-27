@@ -2,6 +2,8 @@
 
 Scope is the 20 rows whose UI-31 status equals Partial in [the historical inventory](UI_31_FEATURES.csv). Counts in that snapshot stay unchanged. F.3 started as Missing and remains separately tracked in [UI-32 gateways](UI_32_GATEWAYS.md). Local verification covers only the named criterion. No merchant, hosted recovery, human pilot or release sign-off.
 
+[UI-33.17 decision](UI_33_RELEASE_ROADMAP.md) · 10 local, 5 required with external evidence pending, 5 deferred. Verification entries below reflect their original dates.
+
 ## Local work
 
 |ID|Criterion and evidence|Acceptance boundary|
@@ -15,6 +17,7 @@ Scope is the 20 rows whose UI-31 status equals Partial in [the historical invent
 |I.3|[UI-33.10 retention](UI_33_RETENTION.md), tests/test_retention.py|Monthly active-paid comparison, suspension, return and distinct renewals verified locally. Missing history may affect estimates.|
 |30.3|[UI-33.11 history](UI_33_TIMELINE.md), tests/test_customer_timeline.py, tests/test_staff_production.py|Customer segments and scoped activity history verified locally. Current consent revision gates messages.|
 |25.3|[UI-33.5 wallets](UI_33_WALLETS.md) and [UI-33.14 cards](UI_33_CARDS.md)|Manual merchant balances, owner-confirmed deposits, fees and capped refunds verified locally. No external verification.|
+|38.2|[UI-33.13](UI_33_BUSINESS_DATE.md) and owner decision on 27 December|BDT and Asia/Dhaka only. Local midnight and exchange checks apply within this scope.|
 
 ## Open work in priority order
 
@@ -25,14 +28,20 @@ Priority indicates work order and dependency, not an assertion of a confirmed in
 |39.3|P1 blocked on host|[UI-33.3 local drill](UI_33_RECOVERY.md) matched all fixture tables, sequences and media, measured the cutoff gap and verified posting. Full encrypted recovery, timing and cutover on authorized hosting remain open.|
 |J.2|P1 blocked on staging|scripts/rehearse_staging.py provides a local drill. Obtain host authorization and verify Passenger, TLS, cron, failure rollback and restore.|
 |08.2|P1 partial|[UI-33.4](UI_33_MONITORING.md) verifies local trace, redaction, queue warnings, clear counts and health slots. Confirm recipient routing, retention and access controls on the target host.|
-|05.3|P1 blocked on merchant|tests/test_subscription_sandbox.py covers local lookup. Require F.2 evidence plus reconciliation, renewal and duplicate callback acceptance before live activation.|
-|F.2|P1 blocked on providers|SSLCommerz and aamarPay fixtures only. Verify successful, failed and mismatched settlement with approved sandbox profiles and provider approval.|
 |38.3|P2 partial|[UI-33.8](UI_33_LANGUAGE.md) and [UI-33.15](UI_33_DEVICE_CHECKS.md) cover local validation, touch and keyboard cancellation, focus and explicit discard. Verify on physical Android and shop laptop before closure.|
 |D.3|P2 partial|[UI-33.9 setup](UI_33_SETUP.md) and [UI-33.16 checkout](UI_33_FIRST_OWNER.md) verified locally. Use the observation sheet with a first-time shop owner before closing.|
+
+## Deferred from first release
+
+No production operation or advertising. These five require new scope approval and their own verification.
+
+|ID|Priority and state|Evidence and next acceptance check|
+|---|---|---|
+|05.3|P1 blocked on merchant|tests/test_subscription_sandbox.py covers local lookup. Require F.2 evidence plus reconciliation, renewal and duplicate callback acceptance before live activation.|
+|F.2|P1 blocked on providers|SSLCommerz and aamarPay fixtures only. Verify successful, failed and mismatched settlement with approved sandbox profiles and provider approval.|
 |33.1|P3 blocked on test store|[UI-33.12](UI_33_WOO.md) verifies local size-specific refresh and stable mappings. Test product, variation and stock round trips with credentials on an isolated store.|
 |33.2|P3 blocked on 33.1|[UI-33.12](UI_33_WOO.md) checks local retry and missing variation review. Verify real test order ingestion, mapping conflicts, idempotent retries and reconciliation on that store.|
 |36.2|P3 blocked on scope and providers|tests/test_integrations.py uses merchant and courier fixtures. Delivery stays excluded. Require approval and sandbox evidence before expanding scope.|
-|38.2|P3 scope decision|[UI-33.13](UI_33_BUSINESS_DATE.md) verifies BDT, Asia/Dhaka, midnight reporting and exchange consistency locally. Confirm the release scope before closing.|
 
 ## Verification
 

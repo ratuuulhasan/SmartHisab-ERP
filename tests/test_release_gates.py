@@ -84,15 +84,31 @@ def test_mock_integrations_disabled_for_production(shop, settings, client):
     _, connection = setup(shop, "woo")
     job = Job.objects.create(connection=connection, actor=shop[0], key="disabled", operation="order", payload={})
     settings.ENABLE_PROVIDER_SIMULATIONS = False
-    with pytest.raises(Http404):
-        services.connect(services.scope(*context(shop)), "woo")
     login(client, shop)
     url = f"/integrations/{shop[1].pk}/{shop[2].pk}/"
     page = client.get(url)
     assert page.status_code == 200 and b"messaging" in page.content
     assert b"shipment" not in page.content and b"courier" not in page.content
-    with pytest.raises(Http404):
-        services.connect(services.scope(*context(shop)), "courier")
+    assert b"WooCommerce" not in page.content and b'value="woo"' not in page.content
+    for provider in ("woo", "payment", "courier"):
+        with pytest.raises(Http404):
+            services.connect(services.scope(*context(shop)), provider)
     assert not services.run_one()
     job.refresh_from_db()
     assert job.state == "pending" and job.attempts == 0
+
+
+def test_first_release_offers_hide_simulations(client, listing, settings):
+    from apps.signup.offers import comparison
+    from apps.subscriptions.models import Feature
+
+    settings.ENABLE_PROVIDER_SIMULATIONS = False
+    cards = comparison()
+    assert cards and "integrations" in cards[0]["edition"].features
+    assert dict(Feature.choices)["integrations"] not in cards[0]["features"]
+    for language in ("bn", "en"):
+        response = client.get("/pricing/", HTTP_ACCEPT_LANGUAGE=language)
+        assert response.status_code == 200 and b"Retail edition" in response.content
+        text = response.content.decode().casefold()
+        for claim in ("woocommerce", "courier", "কুরিয়ার", "কুরিয়ার"):
+            assert claim not in text

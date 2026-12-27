@@ -1,5 +1,7 @@
 # Subscription gateway verification · P14-06
 
+**UI-33.17 · First release** · Use production settings with ENABLE_PROVIDER_SIMULATIONS false. Leave test credentials unset. Use manual platform verification for subscription payments. Keep WooCommerce and courier disabled and out of published content. Provider examples below apply only to isolated tests. See [scope and evidence](UI_33_RELEASE_ROADMAP.md).
+
 ## Boundary
 
 This is an opt-in BDT sandbox for a single designated test business. The separate Phase 10 payment simulation handles merchant POS receipts. No sandbox result issues real coverage, marks a subscription invoice paid, creates a manual receipt or changes revenue. Continue using [manual verification](MANUAL_CHECKOUT.md) for real transfers.

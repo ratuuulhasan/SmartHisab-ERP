@@ -1,5 +1,7 @@
 # Install SmartHisab ERP on Python-enabled cPanel
 
+**UI-33.17 · First release** · Use production settings with ENABLE_PROVIDER_SIMULATIONS false. Leave test credentials unset. Use manual platform verification for subscription payments. Keep WooCommerce and courier disabled and out of published content. Provider examples below apply only to isolated tests. See [scope and evidence](UI_33_RELEASE_ROADMAP.md).
+
 ## Phase 22.9 private staging
 
 Start with the [local staging rehearsal](PHASE_22_9_STAGING.md). Only local preparation was authorized. The owner confirmed no staging host is available. Use separate migration and runtime credentials, private edge access and a mail sink. The runtime check requires read-only django_migrations and session DML. Do not expose customer services while P22-08-R1 is open. Resolve all earlier example paths to the specific approved revision.

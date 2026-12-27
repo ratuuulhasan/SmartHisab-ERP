@@ -7,7 +7,7 @@ from django.conf import settings
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied, RequestDataTooBig, ValidationError
 from django.core.paginator import Paginator
-from django.http import HttpResponse, JsonResponse
+from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_exempt
@@ -29,6 +29,8 @@ def checkout(request, pk, target, provider):
 @login_required
 @never_cache
 def queue(request):
+    if not settings.ENABLE_PROVIDER_SIMULATIONS:
+        raise Http404
     billing.operator(request.user)
     rows = SandboxAttempt.objects.select_related("invoice__business").order_by("-updated")
     return render(request, "subscriptions/sandbox.html", {"page": Paginator(rows, 40).get_page(request.GET.get("page"))})
@@ -37,6 +39,8 @@ def queue(request):
 @login_required
 @require_POST
 def retry(request, target):
+    if not settings.ENABLE_PROVIDER_SIMULATIONS:
+        raise Http404
     reconciliation.requeue(request.user, target)
     return redirect("platform:sandbox")
 
@@ -44,6 +48,8 @@ def retry(request, target):
 @csrf_exempt
 @never_cache
 def returned(request):
+    if not settings.ENABLE_PROVIDER_SIMULATIONS:
+        raise Http404
     return HttpResponse("Sandbox only. Return to your subscription page for reconciliation status.",
                         content_type="text/plain")
 

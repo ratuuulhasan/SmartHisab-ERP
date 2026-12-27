@@ -1,5 +1,7 @@
 # SmartHisab ERP commercial release review
 
+**27 December 2026 · Pilot HOLD · NOT READY.** [UI-33.17](UI_33_RELEASE_ROADMAP.md) narrows the offer to BDT, Dhaka time and manual subscription verification. Automatic subscription payment, WooCommerce and courier are excluded. Require independent checks of enforcement, published content and manual settlement. No new host or pilot evidence. Earlier review follows.
+
 **Pilot HOLD · Commercial release NOT READY** · 21 December 2026. F08 is resolved by scope. Eight remain partial (F05, F07, F09, F10, F11, F12, F13, F14) and four blocked (F01, F02, F03, F15). Twelve unresolved, including all seven High P0 gates. No real customer enrollment, trading days, independent acceptance or staging host.
 
 **P22-08-R1 · Local fix verified at ccf6fcc.** The owner JSON v2 export omits proof bytes and hashes. Its reason is empty unless the payment was rejected. All 77 release checks passed in 156.04 s, including both previous failures and six new status and download cases. P22-08-R1A still requires independent security review. [Current commercial checklist](RELEASE_CHECKLIST.md). No version promoted.

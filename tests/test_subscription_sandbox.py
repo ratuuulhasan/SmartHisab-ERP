@@ -226,3 +226,32 @@ def test_sandbox_http_boundary(monkeypatch):
     with pytest.raises(gateways.Mismatch):
         gateways.exchange("sandbox.aamarpay.com", "/test", {})
     assert connection.return_value.close.call_count == 3
+
+
+def test_manual_only_with_stale_sandbox_config(client, sandbox, settings):
+    admin, _, shop, _, transport = sandbox
+    assert begin(client, sandbox).status_code == 302
+    attempt = SandboxAttempt.objects.get()
+    transport.reset_mock()
+    settings.ENABLE_PROVIDER_SIMULATIONS = False
+    settings.DEBUG = False
+    settings.BKASH_SANDBOX_SECRETS = ("test",) * 4
+    assert gateways.available(shop.pk) == {}
+    page = client.get(f"/billing/{shop.pk}/")
+    assert page.status_code == 200 and b"bill-sandbox" not in page.content
+    for provider in ("bkash", "nagad", "aamarpay", "sslcommerz"):
+        assert begin(client, sandbox, provider).status_code == 403
+    assert relay(client, attempt.reference) == 403
+    assert client.get("/api/v1/subscriptions/sandbox/return/").status_code == 404
+    assert client.get("/api/v1/subscriptions/sandbox/bkash/return/").status_code == 403
+    verified_session(client, admin)
+    page = client.get("/platform/")
+    assert page.status_code == 200 and b"/platform/sandbox/" not in page.content
+    assert client.get("/platform/sandbox/").status_code == 404
+    assert client.post(f"/platform/sandbox/retry/{attempt.pk}/").status_code == 404
+    SandboxAttempt.objects.filter(pk=attempt.pk).update(due=timezone.now())
+    assert reconciliation.reconcile_one() is False
+    attempt.refresh_from_db()
+    assert attempt.tries == 0 and attempt.state == "waiting"
+    assert not SandboxEvent.objects.exists() and not Payment.objects.exists()
+    transport.assert_not_called()

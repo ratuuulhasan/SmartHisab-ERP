@@ -1,6 +1,7 @@
 from functools import wraps
 from uuid import uuid4
 
+from django.conf import settings as django_settings
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.paginator import Paginator
@@ -81,6 +82,7 @@ def dashboard(request):
         rows = rows.filter(name__icontains=search)
     receipts = Payment.objects.filter(status="verified").values("currency").annotate(total=Sum("amount")).order_by("currency")
     return render(request, "subscriptions/platform.html", {
+        "sandbox_enabled": django_settings.ENABLE_PROVIDER_SIMULATIONS,
         "monitoring": health.summary(now),
         "businesses": Paginator(rows, 30).get_page(request.GET.get("page")), "search": search,
         "business_count": sum(states.values()), "states": [{"state": k, "total": v} for k, v in sorted(states.items())],

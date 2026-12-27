@@ -1,5 +1,7 @@
 # Phase 10 integration operations
 
+**UI-33.17 · First release** · Use production settings with ENABLE_PROVIDER_SIMULATIONS false. Leave test credentials unset. Use manual platform verification for subscription payments. Keep WooCommerce and courier disabled and out of published content. Provider examples below apply only to isolated tests. See [scope and evidence](UI_33_RELEASE_ROADMAP.md).
+
 Subscription billing has separate [Phase 14.6 sandbox instructions](SUBSCRIPTION_SANDBOX.md). Do not reuse tenant integration webhook secrets for it.
 
 ## Environment and ownership

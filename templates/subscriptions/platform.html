@@ -56,7 +56,7 @@
     <p>{% if language == 'bn' %}প্রতিটি লেনদেনের নম্বর ব্যাংক বা সেবাদাতার বিবরণীর সঙ্গে মেলান।{% else %}Match each reference with an independent statement.{% endif %}</p>
     {% if pending_count > 50 %}<small>{% if language == 'bn' %}প্রথম ৫০টি অনুরোধ দেখানো হচ্ছে।{% else %}First 50 pending submissions shown.{% endif %}</small>{% endif %}
     <ul class="records">{% for p in payments %}<li><a href="{% url 'platform:verify' p.pk %}">{{ p.invoice.business.name }} · {{ p.reference }}</a><b>{{ p.currency }} {{ p.amount }}</b></li>{% empty %}<li>{% if language == 'bn' %}যাচাই করার মতো পেমেন্ট নেই।{% else %}No pending payments.{% endif %}</li>{% endfor %}</ul>
-    <a href="{% url 'platform:sandbox' %}">{% if language == 'bn' %}পরীক্ষামূলক পেমেন্ট মেলান{% else %}Sandbox reconciliation{% endif %} →</a>
+    {% if sandbox_enabled %}<a href="{% url 'platform:sandbox' %}">{% if language == 'bn' %}পরীক্ষামূলক পেমেন্ট মেলান{% else %}Sandbox reconciliation{% endif %} →</a>{% endif %}
   </section>
   <section id="requests">
     <h2>{% if language == 'bn' %}চলমান সহায়তার অনুরোধ{% else %}Open support tickets{% endif %}</h2>
