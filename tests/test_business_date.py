@@ -31,10 +31,11 @@ def midnight(monkeypatch, module):
 
 
 def test_midnight_post_replay_and_reports(client, shop, counter, monkeypatch):
-    api, _ = urls(client, shop)
     shift, first, _ = counter
     data = sale(shift, first)
     day = midnight(monkeypatch, pos)
+    # Sign in at 23:59:59 so the simulated jump from wall time cannot expire the session.
+    api, _ = urls(client, shop)
     receipt = pos.post(*context(shop), "sale", data)
     tomorrow = day + timedelta(days=1)
     assert timezone.localdate() == tomorrow

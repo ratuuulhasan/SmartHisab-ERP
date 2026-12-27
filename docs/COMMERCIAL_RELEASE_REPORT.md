@@ -1,5 +1,7 @@
 # SmartHisab ERP commercial release review
 
+UI-33.26 · 28 December 2026 · [Commercial review](UI_33_FINAL_READINESS.md) complete. Pilot HOLD, commercial release NOT READY. Eight partial, four blocked, F08 resolved by scope. All seven High P0 findings open. Release scope 81 passed after correcting test clock setup. No deployment.
+
 **27 December 2026 · Pilot HOLD · NOT READY.** [UI-33.17](UI_33_RELEASE_ROADMAP.md) narrows the offer to BDT, Dhaka time and manual subscription verification. Automatic subscription payment, WooCommerce and courier are excluded. Require independent checks of enforcement, published content and manual settlement. No new host or pilot evidence. Earlier review follows.
 
 **Pilot HOLD · Commercial release NOT READY** · 21 December 2026. F08 is resolved by scope. Eight remain partial (F05, F07, F09, F10, F11, F12, F13, F14) and four blocked (F01, F02, F03, F15). Twelve unresolved, including all seven High P0 gates. No real customer enrollment, trading days, independent acceptance or staging host.

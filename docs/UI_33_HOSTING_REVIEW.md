@@ -1,5 +1,7 @@
 # UI-33.22 · Local cPanel readiness · 28 December 2026
 
+UI-33.26 · [Rehearsal at 1267c75](UI_33_FINAL_READINESS.md) supersedes the pre-refund archive below. No hosting approval.
+
 **F01 blocked. No staging host or deployment authorization. Pilot HOLD and commercial release NOT READY.** Source baseline 576b62e. PostgreSQL only, Python and Passenger WSGI, no Docker. No real mail, customers, live cron schedule or external integrations.
 
 ## Reproduction

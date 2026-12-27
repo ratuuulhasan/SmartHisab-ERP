@@ -480,3 +480,9 @@ UI-33.25 · Start at f8ae29d. Local tests and later hands-on preparation only. P
 UI-33.25 · Setup suite 59 passed in 109.86s. No migration drift or Django issues. Investigating the local inbox probe and checking both languages with published synthetic terms.
 
 UI-33.25 · 28 December 2026 · [Local practice session](docs/UI_33_DEVICE_SESSION.md) ready. 59 tests passed, 74 Chrome checkpoints passed and two synthetic HTTP registrations verified English and Bangla. D.3 and 38.3 still require human and physical device evidence. Pilot HOLD, release NOT READY. Next collect supervised observations when available. No deployment.
+
+UI-33.26 · Review at 1267c75. Reconcile UI-31 with UI-32/33 and Phase 22. Static inventory and pip check passed. Package source drift since 7794191 includes the refund fix. Rehearse a new archive locally. Preserve requirements-dev.txt.
+
+UI-33.26 · Current extracted archive passed local TLS rehearsal with two HSTS warnings. Release scope initially 80 passed and one 403. Test login preceded a simulated time jump longer than the session lifetime. Moved test login to 23:59:59 Dhaka time before both postings. No access rule changes. Rerunning.
+
+UI-33.26 · 28 December 2026 · [Commercial review](docs/UI_33_FINAL_READINESS.md) complete. Pilot HOLD, commercial release NOT READY. Eight partial, four blocked, F08 resolved by scope. All seven High P0 findings open. Release scope 81 passed after correcting test clock setup. No deployment. Current archive 69128a6c93a7. Next P22-08-R1A independent review.

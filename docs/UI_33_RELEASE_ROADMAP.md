@@ -1,5 +1,7 @@
 # UI-33.17 · First release scope and evidence
 
+UI-33.26 · [Current first-release gap review](UI_33_FINAL_READINESS.md) reconciles all original status groups and Phase 22 priorities. Pilot HOLD.
+
 UI-33.25 · [Local practice session](UI_33_DEVICE_SESSION.md) for D.3 and 38.3. Obtain separate supervised results before closing either requirement.
 
 Decision on 2026-12-27. The owner selected BDT and Asia/Dhaka, manual subscription payments verified by the platform operator, and no WooCommerce or courier offer in this release. This does not change shop POS tenders or authorize a pilot. Keep fixtures in isolated development only.
