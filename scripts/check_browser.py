@@ -13,6 +13,38 @@ sys.path.insert(0, str(ROOT))
 os.environ["DJANGO_SETTINGS_MODULE"] = "config.settings.development"
 
 
+def verify_first_sale():
+    """Independent expected values for the isolated new owner's shoe sale."""
+    from apps.onboarding.models import Progress
+    from apps.pos.models import Receipt
+    from apps.pos.services import shift_cash
+    from apps.trading.models import Balance, Document, Movement, PostingEvent
+
+    setup = Progress.objects.get(business__owner__email="trial@example.invalid")
+    shop = setup.business
+    assert setup.step == 13 and 9 in setup.completed and 10 in setup.completed
+    assert setup.warehouse.branch_id == setup.branch_id
+    docs = Document.objects.filter(business=shop)
+    opening = docs.get(operation="opening")
+    sale = docs.get(operation="sale")
+    assert sale.actor_id == shop.owner_id and sale.currency == "BDT"
+    assert sale.branch_id == opening.branch_id == setup.branch_id
+    assert sale.warehouse_id == opening.warehouse_id == setup.warehouse_id
+    assert sale.total == 1200 and opening.total == 2400
+    receipt = Receipt.objects.get(business=shop)
+    assert receipt.document_id == sale.pk and receipt.cash == 1200 and receipt.due == 0
+    assert receipt.shift.opening == 0 and shift_cash(receipt.shift) == 1200
+    stock = Balance.objects.get(business=shop, warehouse=setup.warehouse, variant__sku="FIRST-42")
+    assert (stock.qty, stock.value) == (2, 1600)
+    changes = Movement.objects.filter(business=shop, warehouse=setup.warehouse, variant=stock.variant)
+    assert list(changes.order_by("pk").values_list("qty", "value")) == [(3, 2400), (-1, -800)]
+    assert PostingEvent.objects.filter(business=shop, document__in=[sale, opening]).count() == 2
+    assert sorted(sale.journal.values_list("debit__name", "credit__name", "amount")) == [
+        ("Cash", "Receivables", 1200), ("Cost of goods sold", "Stock", 800),
+        ("Receivables", "Sales", 1200)]
+    print("PASS UI-33.16 single receipt, stock 2, inventory BDT 1600, cash 1200, gross profit 400")
+
+
 def main():
     import django
     from django.core.management import call_command
@@ -105,6 +137,7 @@ def main():
                                         TEST_MAIL=str(settings.EMAIL_FILE_PATH),
                                         OWN_BUSINESS=str(first.pk), FOREIGN_BUSINESS=str(other.pk), SHOE_BRANCH=str(outlet.pk),
                                         SHOE_PRODUCT=str(shoes.pk)))
+                verify_first_sale()
             finally:
                 server.shutdown()
                 worker.join()

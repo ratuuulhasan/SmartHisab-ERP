@@ -22,3 +22,5 @@ Run python scripts/check_postgres.py --setup-ui, python scripts/check_browser.py
 Ask a first-time owner to use a separate test business. Record language, device, where help was needed, whether they returned after adding a product and opening stock, whether quantity and value match, and whether they understood that checkout posts a real sale. Keep personal data out of notes. No real customer completion inferred from browser automation.
 
 UI-33-09 · 2026-12-26 · Guided setup return verified locally. PostgreSQL 59 passed in 91.52s. Django check clean, no migration drift. Chrome 68 checkpoints including the Bangla product and opening round trip. Inventory 1550 controls, 146 routes, 121 models. D.3 remains partial until observed with a first-time owner. Release NOT READY.
+
+UI-33.16 · [Same-owner checkout evidence and Bangla observation sheet](UI_33_FIRST_OWNER.md). Human acceptance remains pending.

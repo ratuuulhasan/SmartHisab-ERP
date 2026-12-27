@@ -300,6 +300,36 @@ def test_guided_product_opening_and_first_sale(client, configured_trial):
     assert not Document.objects.filter(business=business, operation="sale").exists()
     assert Progress.objects.get().step == 13
 
+    # Completing the guide never posts. Follow the real POS path in the test shop only.
+    from apps.pos.models import Receipt
+    from apps.pos.services import shift_cash
+    from apps.trading.models import JournalTransfer
+    from tests.test_accounting import reports
+
+    def action(operation, payload):
+        route = reverse("pos-command", args=[business.pk, branch.pk, operation])
+        return client.post(route, payload, content_type="application/json")
+
+    register = Register.objects.get(warehouse=selected)
+    shift = action("open", {"register": register.pk, "opening": "0"}).json()["id"]
+    payload = dict(key=str(uuid4()), shift=shift, lines=[{"variant": balance.variant_id, "qty": "1"}],
+                   cash="1200", expected="1200")
+    assert action("checkout", {**payload, "expected": "999"}).status_code == 400
+    balance.refresh_from_db()
+    assert balance.qty == 3 and not Receipt.objects.filter(business=business).exists()
+    response = action("checkout", payload)
+    assert response.status_code == 200
+    assert action("checkout", payload).json() == response.json()
+    invoice = Receipt.objects.get(business=business)
+    assert invoice.document_id == response.json()["id"] and invoice.due == 0
+    assert shift_cash(invoice.shift) == 1200
+    assert client.get(response.json()["url"]).status_code == 200
+    balance.refresh_from_db()
+    assert (balance.qty, balance.value) == (2, 1600)
+    assert Movement.objects.filter(business=business).count() == 2
+    assert JournalTransfer.objects.filter(business=business, document=invoice.document).count() == 3
+    assert reports((owner, business, branch), "profit")[0]["rows"][-1][-1] == 400
+
 
 def test_setup_links_require_active_owner_branch_and_plan(client, shop):
     owner, business, branch, warehouse, *_ = shop

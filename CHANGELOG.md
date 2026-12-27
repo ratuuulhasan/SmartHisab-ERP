@@ -1,5 +1,7 @@
 # Changelog
 
+UI-33-16 · 2026-12-27 · Extend trial setup acceptance through a first cash sale, receipt reload and PostgreSQL reconciliation. Check stale prices and repeated checkout requests. Add a Bangla first-time owner observation sheet. No runtime change.
+
 UI-33-15 · 2026-12-27 · Warn before discarding edited payment and return confirmations on language change. Return focus on cancellation. Added bilingual guard, validation and non-posting regression checks.
 
 UI-33-14 · 2026-12-26 · Separate POS card payments, pending deposits, owner confirmation, bank fees, receipts, portable data and owner-verified card refunds. Apply all three card migrations before restarting.

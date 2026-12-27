@@ -424,3 +424,9 @@ UI-33-15 · Added language-discard guards to card deposits, wallet reviews and c
 UI-33-15 · Chrome passed touch cancellation, focus, explicit discard, keyboard cancellation and no deposit. The following mobile navigation check inherited the desktop width. Restore a 390px mobile viewport before opening the public page and rerun.
 
 UI-33-15 · 2026-12-27 · Local language guard checks passed. PostgreSQL 92 passed in 120.51s. Chrome 73 checkpoints including touch and keyboard cancellation, focus, discard and empty deposit history. No migration. 38.3 still requires physical Android and shop laptop evidence. 11 original partials open. Release NOT READY. See docs/UI_33_DEVICE_CHECKS.md. Next record real device results. Proposed UI-33.16 · D.3 observe first-time owner setup in an isolated test shop.
+
+UI-33-16 · 2026-12-27 · D.3 at 6917ac6. Local tests and manual preparation only. Extend the isolated trial owner's Chrome journey beyond setup into opening a shift, first checkout, receipt refresh and reconciliation. Preserve requirements-dev.txt.
+
+UI-33-16 · Added local trial owner checkout with receipt refresh and independent database assertions. Extended onboarding regression for a stale price and idempotent retry. Prepared docs/UI_33_FIRST_OWNER.md with separate participant task and observer record. Both local suites running.
+
+UI-33-16 · 2026-12-27 · First-owner local acceptance and manual preparation complete. Disposable PostgreSQL 59 passed in 200.42s, Django clean, no migration drift. Chrome 74 checkpoints plus independent receipt, inventory and journal checks. D.3 requires observation of an actual first-time owner. 11 original partials open. Release NOT READY. See docs/UI_33_FIRST_OWNER.md. Next proposed UI-33.17 · confirm release scope for the 11 open criteria and identify available external evidence. Do not close D.3 or 38.3 from automated checks.

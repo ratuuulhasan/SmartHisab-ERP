@@ -1,5 +1,7 @@
 # Decision record
 
+UI-33-16 · Local verification and test preparation only. Keep the first-sale guide non-posting. In an isolated synthetic trial, explicitly submit a checkout after setup, then verify persisted results independently of the receipt UI.
+
 UI-33-15 · 2026-12-27 · Reuse the in-memory language switch guard on card deposits, wallet reviews and correction transitions. Cancel returns focus to the latest edited field if visible. Confirming a language change discards unsaved edits without submitting the payment form. No form details are saved to browser storage.
 
 UI-33-14 · Immediate card sales and collections. Owner-confirmed deposits clear gross to Bank net plus actual fee. Owner-verified card refunds only from Bank. Legacy Bank stays unchanged. [Design](UI_33_CARDS.md).
