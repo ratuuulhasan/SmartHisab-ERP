@@ -1,5 +1,7 @@
 # Open issues
 
+UI-33.19 · Four table omissions listed below addressed in the [local candidate](UI_33_OWNER_PORTABILITY.md). Independent sign-off remains pending on the current projection, free-text and nested data, retention and deployment controls. Owner downloads can contain personal and financial information. Restore readiness remains separate.
+
 UI-33.18 · F03 and F05 remain open. [Owner export review](UI_33_EXPORT_REVIEW.md) identifies missing dedicated tables for expense schedules, drafts, wallet requests and stock thresholds. Decide portability and minimization before expansion. Staging cache, session behavior and independent review still pending.
 
 UI-33.17 · [Open evidence](UI_33_RELEASE_ROADMAP.md) includes authorized staging, encrypted host recovery, alerts, physical devices and first owner. Published CMS claims and actual manual settlement still require independent verification. Deferred provider work remains unverified.

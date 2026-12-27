@@ -1,5 +1,7 @@
 # Phase 22 issue tracker
 
+UI-33.19 · 27 December 2026 · [Owner export](UI_33_OWNER_PORTABILITY.md) adds four tenant-scoped projections and bilingual privacy guidance. Disposable PostgreSQL --export-review passed 82 tests in 84.58 s. Django checks clear, no migration drift. P22-08-R1A independent review remains open. Pilot HOLD, release NOT READY.
+
 UI-33.18 · 2026-12-27 · [Export review pack](UI_33_EXPORT_REVIEW.md) prepared. Disposable PostgreSQL passed 46 tests in 60.51 s, including separate-connection owner revocation and schema drift checks. Django checks clear. No migration changes. P22-08-R1A remains open. Pilot HOLD, commercial release NOT READY.
 
 **Pilot HOLD · Commercial release NOT READY** · 21 December 2026. F08 is resolved by scope. Eight remain partial (F05, F07, F09, F10, F11, F12, F13, F14) and four blocked (F01, F02, F03, F15). Twelve unresolved, including all seven High P0 gates. No real customer enrollment, trading days, independent acceptance or staging host.

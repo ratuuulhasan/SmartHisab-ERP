@@ -124,6 +124,11 @@ FIELDS = {
     "industry.TicketLine": "id ticket_id variant_id qty modifier",
     "industry.CommandLog": "id branch_id actor_id operation target created",
     "onboarding.Progress": "business_id branch_id warehouse_id template completed skipped version updated rate inclusive",
+    "accounting.ExpenseSchedule": "id business_id branch_id category_id label estimate first_due next_due active",
+    "accounting.ExpenseDraft": "id business_id schedule_id due document_id rejected decided_at",
+    "trading.StockThreshold": "id business_id warehouse_id product_id minimum",
+    # Only decision history here. Posted money and references belong to WalletEntry.
+    "pos.WalletRequest": "id business_id shift_id operation provider status created decided document_id",
 }
 
 

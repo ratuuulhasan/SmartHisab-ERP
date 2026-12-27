@@ -1,5 +1,7 @@
 # Changelog
 
+UI-33.19 · 2026-12-27 · Added recurring expense schedules and decisions, stock thresholds and shop wallet request history to the existing private owner export. Added a bilingual privacy notice and [field documentation](docs/UI_33_OWNER_PORTABILITY.md). No migrations.
+
 UI-33.18 · 2026-12-27 · Added export review runner, concurrent membership revocation and staff restrictions tests, schema regression check and [reviewer pack](docs/UI_33_EXPORT_REVIEW.md). No runtime changes.
 
 UI-33.17 · 2026-12-27 · Hardened manual-only subscription billing when simulations are off. Added PostgreSQL release-scope checks and [first release roadmap](docs/UI_33_RELEASE_ROADMAP.md). No migration.

@@ -1,5 +1,7 @@
 # API contract
 
+UI-33.19 · GET /billing/<business>/export/ retains format_version 2. Four additive tables cover expense schedules and drafts, product thresholds and wallet decision history. Read by table and column names. See [projection semantics and omissions](UI_33_OWNER_PORTABILITY.md).
+
 UI-33-14 · POS checkout and collection accept optional nonnegative decimal `card` in BDT, separate from `bank`. Omit wallet fields for card payments. Sales return or exchange payout `card` requires owner POST with `card_verified` true after independent approval. Session-only `/pos/<business>/<branch>/cards/` accepts payment (receipt PK), fee and verified checkbox. Idempotent per receipt. No card credentials. [Guide](UI_33_CARDS.md).
 
 UI-33-06 · POST /api/v1/corrections/<business>/<branch>/requests/ accepts optional loss_kind damage or expiry only for kind adjust. Supply reason, key, warehouse and lines with negative qty and no unit_cost. For tracked lines provide tracking with one SKU | code | positive quantity per line. Omit loss_kind for legacy adjustments. Existing review and post actions unchanged. The losses report adds Loss type before Quantity and a third cost summary table.

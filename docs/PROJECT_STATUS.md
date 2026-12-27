@@ -1,5 +1,7 @@
 # Project status · 2026-12-25
 
+UI-33.19 · 27 December 2026 · [Owner export](UI_33_OWNER_PORTABILITY.md) adds four tenant-scoped projections and bilingual privacy guidance. Disposable PostgreSQL --export-review passed 82 tests in 84.58 s. Django checks clear, no migration drift. P22-08-R1A independent review remains open. Pilot HOLD, release NOT READY. Next proposed UI-33.20 · prepare F07 finance review with independent expected amounts for purchases, VAT, landed cost, returns, payment fees and recurring expenses.
+
 UI-33.18 · 2026-12-27 · [Export review pack](UI_33_EXPORT_REVIEW.md) prepared. Disposable PostgreSQL passed 46 tests in 60.51 s, including separate-connection owner revocation and schema drift checks. Django checks clear. No migration changes. P22-08-R1A remains open. Pilot HOLD, commercial release NOT READY.
 
 UI-33.17 · 2026-12-27 · [First release scope](UI_33_RELEASE_ROADMAP.md) recorded. Simulation-off now blocks subscription sandbox discovery, callbacks, queue and worker even with stale settings. Disposable PostgreSQL --release-scope passed 81 tests in 89.95 s. Django checks clean, no migration drift. Pilot HOLD, release NOT READY. Of 11 open UI criteria, 38.2 accepted locally, 5 required and 5 deferred.

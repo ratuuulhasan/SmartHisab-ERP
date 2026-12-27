@@ -40,6 +40,8 @@ The [Phase 22 tracker](PHASE_22_ISSUE_TRACKER.md) last recorded 12 unresolved on
 
 UI-33.18 · [Access and export evidence pack](UI_33_EXPORT_REVIEW.md) prepared for P22-08-R1A. Independent review remains external. No deployment or enrollment authorized.
 
+UI-33.19 · [Owner portability](UI_33_OWNER_PORTABILITY.md) adds four scoped tables for independent review. No change to the five external UI criteria or pilot gate.
+
 ## Local verification · 27 December 2026
 
 - Baseline python scripts/check_postgres.py --release-gates passed 81 tests in 90.29 s.

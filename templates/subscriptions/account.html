@@ -29,7 +29,9 @@
 <button class="secondary">{% if language == 'bn' %}অনুমতি তুলে নিন{% else %}Revoke access{% endif %}</button></form></div>{% endfor %}
 </section>
 <section><h2>{% if language == 'bn' %}ব্যবসার তথ্য ও বাতিলের আবেদন{% else %}Business records and cancellation{% endif %}</h2>
-{% if export_allowed %}<a href="{% url 'workspace-export' business.pk %}">{% if language == 'bn' %}ব্যবসার তথ্য নামান{% else %}Export workspace records{% endif %} ↓</a>{% endif %}
+{% if export_allowed %}
+<p id="export-privacy">{% if language == 'bn' %}এই JSON ফাইলে সব শাখার হিসাব ও ব্যক্তিগত তথ্য থাকতে পারে। নিরাপদে রাখুন। সবার ব্যবহারের কম্পিউটারে কপি রেখে যাবেন না।{% else %}This JSON file can contain financial and personal information from all branches. Store it securely and remove copies from shared computers.{% endif %}</p>
+<a aria-describedby="export-privacy" href="{% url 'workspace-export' business.pk %}">{% if language == 'bn' %}ব্যবসার তথ্য নামান{% else %}Export workspace records{% endif %} ↓</a>{% endif %}
 <p>{% if language == 'bn' %}বাতিলের আবেদন করলে নির্ধারিত বিল তৈরি বন্ধ হবে। পর্যালোচনা পর্যন্ত বর্তমান মেয়াদ ও বিল বহাল থাকবে।{% else %}A cancellation request stops scheduled invoices. Current terms and invoices remain until review.{% endif %}</p>
 <a href="{% url 'billing-action' business.pk 'cancellation' %}">{% if language == 'bn' %}বাতিলের আবেদন করুন{% else %}Request cancellation{% endif %} →</a></section>
 </div>{% endblock %}

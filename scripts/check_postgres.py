@@ -230,7 +230,9 @@ def main():
                 run(sys.executable, "manage.py", "check")
                 run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")
                 run(sys.executable, "-m", "pytest", "-v", "--tb=short", "tests/phase22_acceptance.py",
-                    "tests/test_export_review.py", "tests/test_warehouse_access.py", "tests/test_reporting.py",
+                    "tests/test_export_review.py", "tests/test_owner_portability.py",
+                    "tests/test_warehouse_access.py", "tests/test_reporting.py",
+                    "tests/test_recurring.py", "tests/test_shop_wallets.py", "tests/test_overview.py",
                     "tests/test_release_gates.py::test_portable_data_is_scoped_and_media_matches",
                     "tests/test_subscriptions.py::test_expiry_without_cron_and_independent_export",
                     "tests/test_support_analytics.py::test_private_ticket_roundtrip",

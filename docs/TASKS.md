@@ -1,5 +1,7 @@
 # Task backlog
 
+UI-33-19 · Local implementation and regression checks complete. UI-33.19 · 27 December 2026 · [Owner export](UI_33_OWNER_PORTABILITY.md) adds four tenant-scoped projections and bilingual privacy guidance. Disposable PostgreSQL --export-review passed 82 tests in 84.58 s. Django checks clear, no migration drift. P22-08-R1A independent review remains open. Pilot HOLD, release NOT READY. Next proposed UI-33.20 · prepare F07 finance review with independent expected amounts for purchases, VAT, landed cost, returns, payment fees and recurring expenses.
+
 UI-33-18 · Local [P22-08-R1A evidence pack](UI_33_EXPORT_REVIEW.md) complete. 46 tests passed. Independent sign-off pending. UI-33-19 proposed · F03 portability decisions for four omitted tenant models.
 
 UI-33-17 · Local scope controls and [roadmap](UI_33_RELEASE_ROADMAP.md) complete. 81 targeted checks passed. J.2, 39.3, 08.2, 38.3 and D.3 remain open. Proposed UI-33-18 · prepare P22-08-R1A review pack.

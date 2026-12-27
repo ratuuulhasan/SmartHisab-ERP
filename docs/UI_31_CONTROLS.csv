@@ -988,10 +988,10 @@ templates/subscriptions/account.html,25,url,{% url 'billing-action' business.pk 
 templates/subscriptions/account.html,28,form,"<form method=""post"" action=""{% url 'support-revoke' business.pk g.pk %}"" data-confirm=""{% if language == 'bn' %}এখনই এই সহায়তাকারীর সারাংশ দেখার অনুমতি বন্ধ করবেন?{% else %}End this operator’s access"
 templates/subscriptions/account.html,28,url,{% url 'support-revoke' business.pk g.pk %}
 templates/subscriptions/account.html,29,button,"<button class=""secondary"">"
-templates/subscriptions/account.html,32,a,"<a href=""{% url 'workspace-export' business.pk %}"">"
-templates/subscriptions/account.html,32,url,{% url 'workspace-export' business.pk %}
-templates/subscriptions/account.html,34,a,"<a href=""{% url 'billing-action' business.pk 'cancellation' %}"">"
-templates/subscriptions/account.html,34,url,{% url 'billing-action' business.pk 'cancellation' %}
+templates/subscriptions/account.html,34,a,"<a aria-describedby=""export-privacy"" href=""{% url 'workspace-export' business.pk %}"">"
+templates/subscriptions/account.html,34,url,{% url 'workspace-export' business.pk %}
+templates/subscriptions/account.html,36,a,"<a href=""{% url 'billing-action' business.pk 'cancellation' %}"">"
+templates/subscriptions/account.html,36,url,{% url 'billing-action' business.pk 'cancellation' %}
 templates/subscriptions/analytics.html,6,a,"<a href=""#collections"">"
 templates/subscriptions/analytics.html,6,a,"<a href=""#refunds"">"
 templates/subscriptions/analytics.html,6,a,"<a href=""#retention"">"

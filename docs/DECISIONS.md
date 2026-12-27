@@ -1,5 +1,7 @@
 # Decision record
 
+UI-33.19 · Use additive owner-only JSON v2 tables. Link posted amounts via document_id. Never treat pending wallet requests or scheduled estimates as posted money. Keep unverified references, raw wallet input, reviewer IDs on requests, digests and idempotency keys out of these projections. [Field contract](UI_33_OWNER_PORTABILITY.md).
+
 UI-33.18 · Preserve the historical 114-model inventory. Track [121 application models](UI_33_EXPORT_FIELDS.csv) separately. Changes require review of field scope, conditional output, legacy keys and nested payloads. No new export permissions.
 
 UI-33.17 · 2026-12-27 · Owner approves BDT/Asia/Dhaka only and manual subscription verification. No advertising or live use of WooCommerce or courier. Keep automatic subscription providers isolated behind the existing simulation setting. Shop payment methods unchanged. See [release scope](UI_33_RELEASE_ROADMAP.md).

@@ -1,5 +1,7 @@
 # UI-33.18 · Owner export and access review · 27 December 2026
 
+**UI-33.19 update** · Review the [four added projections](UI_33_OWNER_PORTABILITY.md) on the current candidate. The current [field inventory](UI_33_EXPORT_FIELDS.csv) includes 93 projected and 28 excluded application models. For the original 89/32 snapshot and results below, use commit 4f7eba2. Independent approval remains outstanding.
+
 **P22-08-R1A remains open under F05 and F03.** This is an engineering evidence pack for an independent reviewer. Pilot on hold and release not ready. Application source under review is b04a5c6. Use the commit containing this pack for the test runner, tests and inventory. No application or migration changes.
 
 ## Reproduce privately

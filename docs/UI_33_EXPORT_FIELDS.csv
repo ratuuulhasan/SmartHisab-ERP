@@ -1,8 +1,8 @@
 Model,Table scope,Direct columns,Conditional output,Other concrete fields
 accounting.AccountDetail,business_id,id business_id account_id code flow active,,
 accounting.BankMatch,business_id,id business_id statement_id pair_id reference date value,,
-accounting.ExpenseDraft,Excluded,,,business_id decided_at document_id due id key rejected schedule_id
-accounting.ExpenseSchedule,Excluded,,,active branch_id business_id category_id estimate first_due id label next_due
+accounting.ExpenseDraft,business_id,id business_id schedule_id due document_id rejected decided_at,,key
+accounting.ExpenseSchedule,business_id,id business_id branch_id category_id label estimate first_due next_due active,,
 accounting.FiscalYear,business_id,id business_id start end closed,,
 accounting.Memo,business_id,id business_id document_id reason,,
 accounting.Period,business_id,id business_id year_id start end locked,,
@@ -71,7 +71,7 @@ pos.Register,business_id,id business_id warehouse_id name prefix,,
 pos.SavedCart,business_id,id business_id branch_id cashier_id kind label payload revision invoice_id created,,
 pos.Shift,business_id,id business_id register_id cashier_id opened closed opening counted expected,,
 pos.VarianceApproval,business_id,id business_id shift_id reviewer_id reason reviewed,,
-pos.WalletRequest,Excluded,,,business_id created decided digest document_id id key operation payload provider reference reviewer_id shift_id status
+pos.WalletRequest,business_id,id business_id shift_id operation provider status created decided document_id,,digest key payload reference reviewer_id
 signup.Application,Excluded,,,accepted attempts business_id campaign email email_digest expires id lead_id offer_id owner phone phone_digest phone_verified referral_id sector shop terms_id tracking_consent verified
 signup.DemoBusiness,Excluded,,,expires id sector token_hash version
 signup.DemoSale,Excluded,,,amount id item quantity store_id
@@ -117,6 +117,6 @@ trading.JournalTransfer,business_id,id business_id document_id debit_id credit_i
 trading.Movement,business_id,id business_id document_id warehouse_id variant_id qty value unit_cost freight,,purchase_terms
 trading.OrderLine,business_id,id business_id document_id variant_id qty unit_cost,,
 trading.PostingEvent,business_id,id business_id document_id created,,
-trading.StockThreshold,Excluded,,,business_id id minimum product_id warehouse_id
+trading.StockThreshold,business_id,id business_id warehouse_id product_id minimum,,
 website.Entry,Excluded,,,id kind language slug version
 website.Revision,Excluded,,,author_id created data entry_id id image state
