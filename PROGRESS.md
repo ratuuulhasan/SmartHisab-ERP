@@ -462,3 +462,9 @@ UI-33-22 · Synthetic restore checked 129 tables, 120 sequences and two media fi
 UI-33-22 · Repaired upgrade fixture passed deployment review (23 tests, 28.66 s), previous 576b62e invoice and inventory readback, redaction and production startup. Committed staging inputs 7794191 and built a local 419-file package. Extracted-tree check pending.
 
 UI-33.22 · 28 December 2026 · [Local hosting review](docs/UI_33_HOSTING_REVIEW.md) complete. Extracted package 7794191 passed PostgreSQL TLS, production WSGI and ten runtime cron checks. Deployment suite 23 passed, recovery suite 9 passed with overlap. W005 and W021 remain. F01 and P22-09H blocked. Pilot HOLD, release NOT READY. No deployment. Proposed UI-33.23 · F03 local encrypted backup and recovery readiness review. No hosted actions.
+
+UI-33-23 · Start at 63992a3. Extend the existing synthetic recovery drill with the operator-provided GnuPG tool. Require separated test key custody, independent digest check, negative restore tests, decrypted database and media verification. No real credentials, deployed backups or remote access. Preserve requirements-dev.txt.
+
+UI-33-23 · First encrypted round trip passed, 16 tests in 23.17 s, seven components matched. Require an explicit GnuPG NO_SECKEY result with empty plaintext for the public-only negative case. Recheck both recovery modes.
+
+UI-33.23 · 28 December 2026 · [Encrypted recovery](docs/UI_33_ENCRYPTED_RECOVERY.md) verified on disposable PostgreSQL. The same 16 tests passed in encrypted and original recovery modes. F03 and 39.3 open pending offsite recovery and approval. Pilot HOLD, commercial release NOT READY. Encrypted through validation 8.824 s, 16 tests in 28.81 s. Original mode 16 passed in 22.43 s. Five runbook snippets parsed only. Proposed UI-33.24 · F02 local manual subscription payment reconciliation and first-release control evidence. No live provider calls.

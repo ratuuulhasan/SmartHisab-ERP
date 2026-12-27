@@ -1,5 +1,7 @@
 # UI-33.3 · Private media and ledger recovery · 39.3
 
+UI-33.23 · 28 December 2026 · [Encrypted recovery](UI_33_ENCRYPTED_RECOVERY.md) verified on disposable PostgreSQL. The same 16 tests passed in encrypted and original recovery modes. F03 and 39.3 open pending offsite recovery and approval. Pilot HOLD, commercial release NOT READY.
+
 ## Run locally
 
 With the project virtual environment active and compatible PostgreSQL tools on PATH, run the following from the repository root.

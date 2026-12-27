@@ -1,4 +1,4 @@
-"""Local, synthetic recovery exercise. Invoked by check_postgres --recovery only."""
+"""Local, synthetic recovery exercise. Invoked by check_postgres recovery modes only."""
 from datetime import datetime, timezone
 from hashlib import file_digest, sha256
 from pathlib import Path
@@ -57,11 +57,12 @@ def snapshot(root):
     return result
 
 
-def drill(run, env, root):
+def drill(run, env, root, *, keys=None):
     source, destination = root / "media", root / "restored"
     source.mkdir()
     archive, dump = root / "media.tar", root / "database.dump"
     manifest = root / "manifest.json"
+    env.pop("RECOVERY_DECRYPTED", None)
     env["RECOVERY_FIXTURE_ROOT"] = str(root)
     env["DJANGO_SECRET_KEY"] = os.urandom(48).hex()
     env["RECOVERY_LOGIN"] = os.urandom(24).hex()
@@ -79,14 +80,43 @@ def drill(run, env, root):
     run("pg_dump", "--format=custom", "--no-owner", "--no-acl", "--file", dump, "phase_one")
     with tarfile.open(archive, "x") as tar:
         tar.add(source, arcname=".")
-    hashes = {p: digest(p) for p in (archive, dump, manifest)}
+    components = (archive, dump, manifest)
+    if keys:
+        if __package__:
+            from .encrypted_recovery import MEMBERS, negative_checks, recover, seal
+        else:
+            from encrypted_recovery import MEMBERS, negative_checks, recover, seal
+        repo = Path(__file__).resolve().parents[1]
+        with (root / "revision").open("xb") as out:
+            run("git", "-c", "safe.directory=" + repo.as_posix(), "rev-parse", "HEAD", stdout=out)
+        with (root / "contents").open("xb") as out:
+            run("pg_restore", "--list", dump, stdout=out)
+        with (root / "migrations").open("xb") as out:
+            run(sys.executable, "manage.py", "showmigrations", "--plan", stdout=out)
+        (root / "cutoff").write_text(cutoff.isoformat(), encoding="ascii")
+        components = tuple(root / name for name in MEMBERS)
+        sealed, register = seal(root, keys)
+    hashes = {p.name: digest(p) for p in components}
     backup_seconds = perf_counter() - start
 
     # Model a known recovery gap without destroying the source.
     stage("later")
+    if keys:
+        negative_checks(keys, sealed, register)
     failure = perf_counter()
-    for path, expected in hashes.items():
-        check(digest(path) == expected, "Backup component changed")
+    workspace = root
+    if keys:
+        workspace = root / "decrypted"
+        recover(keys, sealed.read_bytes(), register, workspace)
+        dump, archive = workspace / dump.name, workspace / archive.name
+        env["RECOVERY_DECRYPTED"] = "1"
+    for name, expected in hashes.items():
+        check(digest(workspace / name) == expected, "Backup component changed")
+    if keys:
+        with (root / "recovered-contents").open("xb") as out:
+            run("pg_restore", "--list", dump, stdout=out)
+        check(digest(root / "recovered-contents") == hashes["contents"], "Restored catalog mismatch")
+        print("PASS encrypted bundle", sealed.stat().st_size, "bytes, all seven components verified", flush=True)
     run("createdb", "phase_restore")
     run("pg_restore", "--exit-on-error", "--single-transaction", "--no-owner", "--no-acl",
         "--dbname=phase_restore", dump)

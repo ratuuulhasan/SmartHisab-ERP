@@ -48,6 +48,8 @@ UI-33.21 · [F11 API and export performance](UI_33_API_REVIEW.md) verified local
 
 UI-33.22 · [Local package rehearsal](UI_33_HOSTING_REVIEW.md) complete. No change to J.2, 39.3 or 08.2 hosted evidence requirements.
 
+UI-33.23 · [Local encrypted recovery](UI_33_ENCRYPTED_RECOVERY.md) matched the synthetic cutoff. 39.3 still needs offsite custody, representative hosted recovery and signed objectives.
+
 ## Local verification · 27 December 2026
 
 - Baseline python scripts/check_postgres.py --release-gates passed 81 tests in 90.29 s.

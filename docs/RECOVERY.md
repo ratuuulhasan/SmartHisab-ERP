@@ -4,28 +4,37 @@ UI-32.4 · Follow [recording instructions](UI_32_HEALTH.md) after each independe
 
 The operations owner records the release commit, migration list, UTC cutoff, recovery objectives, retention period and key custodians. Use a private account directory outside web roots with umask 077. The host must provide compatible PostgreSQL tools, a trusted CA and encrypted storage. Product images, subscription payment evidence, ticket attachments and CMS images currently reside in PostgreSQL. Include the private media directory for file-backed content. See the [UI-33.3 synthetic recovery drill](UI_33_RECOVERY.md) for local checks. Rebuild collected static files from the matching release.
 
+## Local evidence and production boundary
+
+[UI-33.23](UI_33_ENCRYPTED_RECOVERY.md) exercises a local synthetic encrypted round trip. Its temporary keys and in-memory register are for tests only. Never use them to protect business data. The test bundle adds manifest.json for fixture comparison. The operational example below uses a separate protected register and control totals instead. Neither command installs a recurring backup job.
+
 ## Consistent encrypted backup
 
 1. Confirm off-host key recovery and available space. Pause cron and drains, block writes at the hosting layer, drain in-flight requests and record the final posting and invoice IDs, tenant counts, balance totals and open receivables. Keep application secrets and encryption keys in an independent protected store. Use a protected libpq password file or injected environment. Avoid logging connection strings.
-2. Run the following Bash example in the configured application environment on a trusted host with GnuPG, GNU tar and an encrypted temporary volume. Set BACKUP_WORK to a new empty private directory on that volume, BACKUP_DEST to a unique absolute archive filename, BACKUP_RECIPIENT to the verified recovery key fingerprint and RELEASE_COMMIT to the deployed revision. Set DJANGO_PRIVATE_MEDIA_ROOT explicitly. Use the host's managed encrypted snapshot facility if these tools are unavailable.
+2. Run the following Bash example in the configured application environment on a trusted host with GnuPG, GNU tar, GNU coreutils and an encrypted temporary volume. Set BACKUP_WORK to a new empty private directory on that volume, BACKUP_DEST to a unique absolute archive filename, BACKUP_RECIPIENT to the verified recovery key fingerprint and RELEASE_COMMIT to the deployed revision. Set DJANGO_PRIVATE_MEDIA_ROOT explicitly. Use the host's managed encrypted snapshot facility if these tools are unavailable.
 
 ```bash
 set -euo pipefail
 umask 077
 export PGSSLMODE=verify-full
 : "${BACKUP_WORK:?}" "${BACKUP_DEST:?}" "${BACKUP_RECIPIENT:?}" "${RELEASE_COMMIT:?}" "${DJANGO_PRIVATE_MEDIA_ROOT:?}"
-test ! -e "$BACKUP_DEST"
+test -d "$BACKUP_WORK"
+test ! -e "$BACKUP_DEST" && test ! -L "$BACKUP_DEST" || exit 1
+test ! -e "$BACKUP_DEST.partial" && test ! -L "$BACKUP_DEST.partial" || exit 1
 test -z "$(ls -A "$BACKUP_WORK")"
 test -d "$DJANGO_PRIVATE_MEDIA_ROOT"
+date -u > "$BACKUP_WORK/cutoff"
 pg_dump --format=custom --no-owner --no-acl --file="$BACKUP_WORK/database.dump"
 pg_restore --list "$BACKUP_WORK/database.dump" > "$BACKUP_WORK/contents"
 python manage.py showmigrations --plan > "$BACKUP_WORK/migrations"
 printf '%s\n' "$RELEASE_COMMIT" > "$BACKUP_WORK/revision"
-date -u > "$BACKUP_WORK/cutoff"
 tar -C "$DJANGO_PRIVATE_MEDIA_ROOT" -cf "$BACKUP_WORK/media.tar" .
 tar -C "$BACKUP_WORK" -cf - database.dump media.tar contents migrations revision cutoff |
   gpg --batch --encrypt --recipient "$BACKUP_RECIPIENT" --output "$BACKUP_DEST.partial"
-mv -n "$BACKUP_DEST.partial" "$BACKUP_DEST"
+test -s "$BACKUP_DEST.partial"
+mv -nT "$BACKUP_DEST.partial" "$BACKUP_DEST"
+test ! -e "$BACKUP_DEST.partial"
+test -s "$BACKUP_DEST"
 sha256sum "$BACKUP_DEST"
 ```
 
@@ -33,16 +42,35 @@ sha256sum "$BACKUP_DEST"
 
 ## Restore drill
 
-Use a fresh isolated host, database, role, file directory and settings. Disable provider egress, email, cron and public access. Verify the archive digest against the independent register and decrypt only a trusted backup onto an encrypted workspace. Inspect both tar listings before extraction. Reject unexpected paths, links or ownership. As an unprivileged recovery account extract the outer archive, then media.tar into the empty private directory with ownership and permission restoration disabled. Restrict private files to the recovery identity.
+Use a fresh isolated host, database, role, empty working directory and settings. Keep the working directory separate from the empty private media destination. Run the following blocks in the same private Bash session, pausing for review between blocks. Require a preconfigured trusted GnuPG recovery identity. Supply REGISTERED_SHA256 from the independent register before decryption. Never derive that expected value from the candidate download. Disable provider egress, email, cron and public access. Verify the archive digest against the independent register and decrypt only a trusted backup onto an encrypted workspace. Inspect both tar listings before extraction. Reject unexpected paths, links or ownership. As an unprivileged recovery account extract the outer archive, then media.tar into the empty private directory with ownership and permission restoration disabled. Restrict private files to the recovery identity.
 
 ```bash
-gpg --output recovery.tar --decrypt "$BACKUP_DEST"
-tar -tf recovery.tar
+set -euo pipefail
+umask 077
+export PGSSLMODE=verify-full
+: "${BACKUP_DEST:?}" "${REGISTERED_SHA256:?}" "${DJANGO_PRIVATE_MEDIA_ROOT:?}"
+test "$(sha256sum < "$BACKUP_DEST" | cut -d ' ' -f 1)" = "$REGISTERED_SHA256"
+test ! -e recovery.tar
+test -d "$DJANGO_PRIVATE_MEDIA_ROOT"
+test -z "$(ls -A "$DJANGO_PRIVATE_MEDIA_ROOT")"
+gpg --batch --output recovery.tar --decrypt "$BACKUP_DEST"
+tar -tvf recovery.tar
+```
+
+Stop and inspect the listing. Expect exactly database.dump, media.tar, contents, migrations, revision and cutoff as regular files. Verify the approved release and timestamp against the register after extraction.
+
+```bash
 tar --no-same-owner --no-same-permissions -xf recovery.tar
 tar -tvf media.tar
+```
+
+Stop and validate the media listing separately, then continue only on the fresh isolated target.
+
+```bash
 tar --no-same-owner --no-same-permissions -C "$DJANGO_PRIVATE_MEDIA_ROOT" -xf media.tar
 pg_restore --list database.dump
-psql -X -c 'SELECT current_database(), current_user, inet_server_addr()'
+: "${PGDATABASE:?}" "${PGHOST:?}" "${PGUSER:?}"
+psql -X -v ON_ERROR_STOP=1 -d "$PGDATABASE" -c 'SELECT current_database(), current_user, inet_server_addr()'
 ```
 
 Confirm the displayed endpoint is the isolated target and that the database is empty. Use the restored release's schema owner. Reapply restricted role grants before enabling the runtime user.

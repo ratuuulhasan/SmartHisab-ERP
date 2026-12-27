@@ -1,5 +1,7 @@
 # Changelog
 
+UI-33.23 · 28 December 2026 · Added [encrypted PostgreSQL and media recovery rehearsal](docs/UI_33_ENCRYPTED_RECOVERY.md), invalid bundle tests and runbook checks. No application migration.
+
 UI-33.22 · 28 December 2026 · Extended staging checks and cron rehearsal, repaired historical stock fixtures, added focused upgrade and rollback runner. [Local report](docs/UI_33_HOSTING_REVIEW.md). No deployment.
 
 UI-33.21 · 28 December 2026 · Optimized short PDF cells. Added API revocation and pagination checks, multipage PDF coverage and [local performance results](docs/UI_33_API_REVIEW.md). No database change.

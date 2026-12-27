@@ -166,6 +166,8 @@ def stage(action):
         (media / "after.txt").write_text("After cutoff", encoding="utf-8")
         check(Receipt.objects.count() == 2 and Balance.objects.get().qty == 3, "Missing post-cutoff transaction")
     elif action == "verify":
+        if os.environ.get("RECOVERY_DECRYPTED") == "1":
+            manifest = root / "decrypted" / "manifest.json"
         expected = json.loads(manifest.read_text(encoding="utf-8"))
         compare(snapshot(root / "restored"), expected)
         print("PASS matching manifest", {k: len(v) for k, v in expected.items()})
