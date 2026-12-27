@@ -442,3 +442,9 @@ UI-33.18 · 2026-12-27 · [Export review pack](docs/UI_33_EXPORT_REVIEW.md) prep
 UI-33-19 · Start from 4f7eba2. Add four allowlisted tables to the existing selected-owner JSON v2 export. Preserve permission and subscription checks, payment redaction, snapshots and delivery rechecks. Verify status, precision, privacy and tenant separation on disposable PostgreSQL. No migration or new route.
 
 UI-33.19 · 27 December 2026 · [Owner export](docs/UI_33_OWNER_PORTABILITY.md) adds four tenant-scoped projections and bilingual privacy guidance. Disposable PostgreSQL --export-review passed 82 tests in 84.58 s. Django checks clear, no migration drift. P22-08-R1A independent review remains open. Pilot HOLD, release NOT READY. UI inventory passed. Next proposed UI-33.20 · prepare F07 finance review with independent expected amounts for purchases, VAT, landed cost, returns, payment fees and recurring expenses.
+
+UI-33-20 · Start at 0ccc7a5. Prepare F07 linked transaction fixture, fixed BDT expectations, independent ledger and report comparisons, run disposable PostgreSQL controls. No independent approval inferred. Preserve requirements-dev.txt.
+
+UI-33-20 · Initial finance-review run 86 passed and one new test failed. It selected the rate breakdown in place of the VAT position. Corrected the selector and added separate rate, invoice turnover and dashboard assertions. Expected business amounts unchanged. Rechecking on disposable PostgreSQL.
+
+UI-33.20 · 27 December 2026 · [Finance review](docs/UI_33_FINANCE_REVIEW.md) passed 87 tests in 73.13 s on disposable PostgreSQL. Fifteen vouchers, stock, open items and reports reconciled locally. Django checks clear, no migration drift. F07 independent finance sign-off pending. Pilot HOLD, release NOT READY. Proposed UI-33.21 · F11 local API pagination, access revocation and export performance evidence. No hosted load tests.

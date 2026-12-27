@@ -20,7 +20,7 @@ def main():
                    PGDATABASE="postgres", MFA_MASTER_KEY=secrets.token_urlsafe(64), PGPASSWORD=secrets.token_urlsafe(36),
                    DJANGO_SETTINGS_MODULE="config.settings.development")
 
-        if "--recovery" in sys.argv or "--export-review" in sys.argv:
+        if any(flag in sys.argv for flag in ("--recovery", "--export-review", "--finance-review")):
             # A libpq service profile or host address must not redirect the disposable drill.
             for key in ("PGHOSTADDR", "PGSERVICE", "PGSERVICEFILE", "PGOPTIONS"):
                 env.pop(key, None)
@@ -225,6 +225,14 @@ def main():
                 run(sys.executable, "-m", "pytest", "-q", "--tb=short", "tests/test_retention.py",
                     "tests/test_subscription_portal.py", "tests/test_manual_checkout.py",
                     "tests/test_support_analytics.py", "tests/test_subscription_sandbox.py", "tests/test_subscriptions.py")
+                return
+            if "--finance-review" in sys.argv:
+                run(sys.executable, "manage.py", "check")
+                run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")
+                run(sys.executable, "-m", "pytest", "-v", "--tb=short", "tests/test_finance_review.py",
+                    "tests/test_purchase_vat.py", "tests/test_accounting.py", "tests/test_accounting_controls.py",
+                    "tests/test_corrections.py", "tests/test_cards.py", "tests/test_shop_wallets.py",
+                    "tests/test_recurring.py", "tests/test_variance_review.py", "tests/test_pos.py")
                 return
             if "--export-review" in sys.argv:
                 run(sys.executable, "manage.py", "check")

@@ -1,5 +1,7 @@
 # Task backlog
 
+UI-33-20 · Local worksheet and regression complete. UI-33.20 · 27 December 2026 · [Finance review](UI_33_FINANCE_REVIEW.md) passed 87 tests in 73.13 s on disposable PostgreSQL. Fifteen vouchers, stock, open items and reports reconciled locally. Django checks clear, no migration drift. F07 independent finance sign-off pending. Pilot HOLD, release NOT READY. Proposed UI-33.21 · F11 local API pagination, access revocation and export performance evidence. No hosted load tests.
+
 UI-33-19 · Local implementation and regression checks complete. UI-33.19 · 27 December 2026 · [Owner export](UI_33_OWNER_PORTABILITY.md) adds four tenant-scoped projections and bilingual privacy guidance. Disposable PostgreSQL --export-review passed 82 tests in 84.58 s. Django checks clear, no migration drift. P22-08-R1A independent review remains open. Pilot HOLD, release NOT READY. Next proposed UI-33.20 · prepare F07 finance review with independent expected amounts for purchases, VAT, landed cost, returns, payment fees and recurring expenses.
 
 UI-33-18 · Local [P22-08-R1A evidence pack](UI_33_EXPORT_REVIEW.md) complete. 46 tests passed. Independent sign-off pending. UI-33-19 proposed · F03 portability decisions for four omitted tenant models.

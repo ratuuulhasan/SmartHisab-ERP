@@ -42,6 +42,8 @@ UI-33.18 · [Access and export evidence pack](UI_33_EXPORT_REVIEW.md) prepared f
 
 UI-33.19 · [Owner portability](UI_33_OWNER_PORTABILITY.md) adds four scoped tables for independent review. No change to the five external UI criteria or pilot gate.
 
+UI-33.20 · [F07 worksheet and local results](UI_33_FINANCE_REVIEW.md) available. Independent finance acceptance remains open.
+
 ## Local verification · 27 December 2026
 
 - Baseline python scripts/check_postgres.py --release-gates passed 81 tests in 90.29 s.
