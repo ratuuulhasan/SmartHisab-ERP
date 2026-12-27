@@ -61,10 +61,10 @@ static/pos.js,385,confirm,"confirm(tr(""Replace the current cart with this saved
 static/pos.js,396,addEventListener,"addEventListener(""keydown"",event => {"
 static/preferences.js,16,addEventListener,"addEventListener(""click"", () => {"
 static/preferences.js,32,addEventListener,"addEventListener(""click"", () => window.print());"
-static/preferences.js,53,addEventListener,"addEventListener(""input"", track);"
-static/preferences.js,54,addEventListener,"addEventListener(""change"", track);"
-static/preferences.js,55,addEventListener,"addEventListener(""submit"", event => {"
-static/preferences.js,60,confirm,confirm(prompt)) event.preventDefault();
+static/preferences.js,56,addEventListener,"addEventListener(""input"", track);"
+static/preferences.js,57,addEventListener,"addEventListener(""change"", track);"
+static/preferences.js,58,addEventListener,"addEventListener(""submit"", event => {"
+static/preferences.js,65,confirm,confirm(prompt)) {
 static/reports.js,8,onclick,trigger.onclick = () => panel.showModal();
 static/reports.js,8,showModal,showModal();
 static/reports.js,13,addEventListener,"addEventListener('click', () => {"
@@ -399,7 +399,7 @@ templates/corrections/count_start.html,3,select,"<select name=""warehouse"" requ
 templates/corrections/count_start.html,4,button,<button>
 templates/corrections/detail.html,2,a,"<a href=""{% url 'corrections' ctx.business.pk ctx.branch.pk %}"">"
 templates/corrections/detail.html,2,url,{% url 'corrections' ctx.business.pk ctx.branch.pk %}
-templates/corrections/detail.html,11,form,"<form method=""post"" action=""{% url 'correction-step' ctx.business.pk ctx.branch.pk row.pk step %}"">"
+templates/corrections/detail.html,11,form,"<form method=""post"" data-language-guard action=""{% url 'correction-step' ctx.business.pk ctx.branch.pk row.pk step %}"">"
 templates/corrections/detail.html,11,input,"<input type=""hidden"" name=""key"" value=""{{ key }}"">"
 templates/corrections/detail.html,11,url,{% url 'correction-step' ctx.business.pk ctx.branch.pk row.pk step %}
 templates/corrections/detail.html,12,button,<button>
@@ -594,7 +594,7 @@ templates/pos/cards.html,4,url,{% url 'pos' ctx.business.pk ctx.branch.pk %}
 templates/pos/cards.html,8,a,"<a href=""{{ request.path }}"">"
 templates/pos/cards.html,8,nav,"<nav class=""buy-tools"">"
 templates/pos/cards.html,9,a,"<a href=""?history=1"">"
-templates/pos/cards.html,19,form,"<form method=""post"">"
+templates/pos/cards.html,19,form,"<form method=""post"" data-language-guard>"
 templates/pos/cards.html,19,input,"<input type=""hidden"" name=""payment"" value=""{{ row.pk }}"">"
 templates/pos/cards.html,21,input,"<input name=""fee"" type=""number"" step="".01"" min=""0"" required inputmode=""decimal"">"
 templates/pos/cards.html,22,input,"<input type=""checkbox"" name=""verified"" required>"
@@ -761,7 +761,7 @@ templates/pos/wallet_requests.html,7,nav,"<nav class=""buy-tools"">"
 templates/pos/wallet_requests.html,8,a,"<a href=""?history=1"">"
 templates/pos/wallet_requests.html,18,a,"<a href=""{% url 'pos-receipt' ctx.business.pk ctx.branch.pk row.document_id '80mm' %}"">"
 templates/pos/wallet_requests.html,18,url,{% url 'pos-receipt' ctx.business.pk ctx.branch.pk row.document_id '80mm' %}
-templates/pos/wallet_requests.html,21,form,"<form method=""post"">"
+templates/pos/wallet_requests.html,21,form,"<form method=""post"" data-language-guard>"
 templates/pos/wallet_requests.html,21,input,"<input type=""hidden"" name=""payment"" value=""{{ row.pk }}"">"
 templates/pos/wallet_requests.html,22,input,"<input type=""checkbox"" name=""verified"" required>"
 templates/pos/wallet_requests.html,23,button,"<button name=""decision"" value=""approve"">"

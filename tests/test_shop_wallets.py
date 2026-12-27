@@ -121,6 +121,7 @@ def test_wait_for_owner_and_print(client, shop, counter):
     with pytest.raises(ValidationError):
         operate(*context(shop), "close", {"shift": counter[0].pk, "counted": "25"})
     assert b"REF-123" in client.get(url).content
+    assert b'data-language-guard' in client.get(url, HTTP_ACCEPT_LANGUAGE="bn").content
     confirm = dict(payment=first.json()["request"], decision="approve")
     assert client.post(url, confirm).status_code == 403
     for _ in range(2):

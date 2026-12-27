@@ -1,5 +1,7 @@
 # Open issues
 
+UI-33-15 · 38.3 remains open pending real Android and shop laptop checks. Browser-native dialog captions and keyboard behavior depend on the device. The switch guard does not intercept refresh or other navigation. [Device checklist](UI_33_DEVICE_CHECKS.md).
+
 UI-33-14 · Manual per-receipt settlement only. Separate wallet approvals. One payout per return. No processor, automatic bank verification, chargeback, bulk deposit or generic card settlement reversal. [Boundaries](UI_33_CARDS.md).
 
 UI-33-13 · Existing shop ledger supports only BDT and Asia/Dhaka. No historical posting dates were reviewed or changed. [Local scope](UI_33_BUSINESS_DATE.md).

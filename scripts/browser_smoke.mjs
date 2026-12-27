@@ -18,6 +18,7 @@ const pending = new Map();
 let buffer = '';
 let nextId = 0;
 let languagePrompt = null;
+let discardEdits = false;
 let shiftDecision = null;
 chrome.stdio[4].setEncoding('utf8').on('data', chunk => {
     buffer += chunk;
@@ -28,7 +29,8 @@ chrome.stdio[4].setEncoding('utf8').on('data', chunk => {
         if (message.method === 'Page.javascriptDialogOpening' && languagePrompt !== null) {
             assert.equal(message.params.type, 'confirm');
             assert.equal(message.params.message, languagePrompt);
-            command('Page.handleJavaScriptDialog', {accept:false}, message.sessionId);
+            command('Page.handleJavaScriptDialog', {accept:discardEdits}, message.sessionId);
+            discardEdits = false;
             languagePrompt = null;
         }
         if (message.method === 'Page.javascriptDialogOpening' && shiftDecision !== null) {
@@ -318,6 +320,9 @@ try {
     await evaluate("document.querySelector('.bar .locale button').click()");
     assert.ok(await evaluate("document.querySelector('#status').textContent.includes('Save the cart') && document.querySelector('#cash').value==='10'"));
     await inspectRetail('cashier partial payment');
+    assert.ok(await evaluate("!document.querySelector('a[href$=\"/cards/\"]')"));
+    await evaluate("document.querySelector('#cash').value='5';document.querySelector('#card').value='5';document.querySelector('#card').dispatchEvent(new Event('input',{bubbles:true}))");
+    await waitFor("!document.querySelector('#checkout').disabled && document.querySelector('#checkout').innerText.includes('15.00')");
     await evaluate("document.querySelector('#checkout').click()");
     await waitFor("document.querySelector('.receipt')?.innerText.includes('15.00')");
     await command('Page.navigate',{url:shoesPage},sessionId);
@@ -329,6 +334,49 @@ try {
     await evaluate("document.querySelector('.profile form').requestSubmit()");
     await waitFor("Boolean(document.querySelector('#id_password'))");
     console.log('PASS Chrome cashier branch, shoe size filter, partial payment, customer focus and receipt');
+    // Reuse the isolated shoe shop, signing in as its owner through the ordinary login.
+    await evaluate(`document.querySelector('#id_username').value='other@example.invalid';document.querySelector('#id_password').value=${JSON.stringify(TEST_PASSWORD)};document.querySelector('#id_password').form.requestSubmit()`);
+    await waitFor("Boolean(document.querySelector('#business'))");
+    await evaluate(`document.querySelector('#business').value=${JSON.stringify(FOREIGN_BUSINESS)};document.querySelector('#business').form.requestSubmit()`);
+    await waitFor("Boolean(document.querySelector('#branch'))");
+    await evaluate("document.querySelector('#branch').selectedIndex=1;document.querySelector('#branch').form.requestSubmit()");
+    await waitFor("Boolean(document.querySelector('#rail a[href^=\"/pos/\"]'))");
+    await command('Page.navigate',{url:BASE_URL+'/pos/'+FOREIGN_BUSINESS+'/'+process.env.SHOE_BRANCH+'/cards/'},sessionId);
+    const feeSelector = 'form[data-language-guard] input[name=fee]';
+    await waitFor("Boolean(document.querySelector('input[name=fee]'))");
+    await inspectRetail('English card deposits');
+    await command('Page.enable', {}, sessionId);
+    await resizeShop(360,800);
+    await command('Emulation.setTouchEmulationEnabled',{enabled:true},sessionId);
+    await tap(feeSelector);
+    await command('Input.insertText',{text:'0.25'},sessionId);
+    languagePrompt = 'Switching language will discard your unsaved changes. Switch anyway?';
+    await tap('.bar .locale button');
+    await waitFor("document.activeElement.name==='fee' && document.activeElement.value==='0.25'");
+    assert.equal(languagePrompt,null);
+    await command('Emulation.setTouchEmulationEnabled',{enabled:false},sessionId);
+    discardEdits = true;
+    languagePrompt = 'Switching language will discard your unsaved changes. Switch anyway?';
+    await evaluate("document.querySelector('.bar .locale button').click()");
+    await waitFor("document.documentElement.lang==='bn' && document.querySelector('input[name=fee]')?.value===''");
+    assert.equal(languagePrompt,null);
+    await inspectRetail('Bangla card deposits');
+    await resizeShop(1366,768);
+    await evaluate("document.querySelector('input[name=verified]').click(); document.querySelector('.bar .locale button').focus()");
+    languagePrompt = 'ভাষা বদলালে এই ফর্মে লেখা তথ্য মুছে যাবে। তবুও ভাষা বদলাবেন?';
+    for (const type of ['keyDown','keyUp']) await command('Input.dispatchKeyEvent',{type,key:'Enter',code:'Enter',windowsVirtualKeyCode:13,text:'\r'},sessionId);
+    await waitFor("document.activeElement.name==='verified' && document.activeElement.checked");
+    assert.equal(languagePrompt,null);
+    await evaluate("document.querySelector('input[name=verified]').click();document.querySelector('.bar .locale button').click()");
+    await waitFor("document.documentElement.lang==='en' && document.querySelector('input[name=fee]')?.value===''");
+    await evaluate("document.querySelector('.buy-tools a[href*=history]').click()");
+    await waitFor("location.search==='?history=1' && document.body.innerText.includes('No receipts in this list.')");
+    await command('Page.navigate',{url:BASE_URL+'/app/'},sessionId);
+    await waitFor("Boolean(document.querySelector('.profile form'))");
+    await evaluate("document.querySelector('.profile form').requestSubmit()");
+    await waitFor("Boolean(document.querySelector('#id_password'))");
+    console.log('PASS Chrome UI-33.15 touch and keyboard language cancellation, focus, explicit discard and no deposit');
+    await resizeShop(390,844);
     await command('Page.navigate', {url: BASE_URL + '/'}, sessionId);
     await waitFor("document.querySelector('#menu')?.hidden === false");
     await command('Emulation.setDeviceMetricsOverride', {width: 1366, height: 850, deviceScaleFactor: 1, mobile: false}, sessionId);

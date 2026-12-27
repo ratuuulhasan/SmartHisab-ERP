@@ -1,5 +1,7 @@
 # Decision record
 
+UI-33-15 · 2026-12-27 · Reuse the in-memory language switch guard on card deposits, wallet reviews and correction transitions. Cancel returns focus to the latest edited field if visible. Confirming a language change discards unsaved edits without submitting the payment form. No form details are saved to browser storage.
+
 UI-33-14 · Immediate card sales and collections. Owner-confirmed deposits clear gross to Bank net plus actual fee. Owner-verified card refunds only from Bank. Legacy Bank stays unchanged. [Design](UI_33_CARDS.md).
 
 UI-33-13 · Use one server-selected accounting day per POS or correction posting. Pass the return date internally for an exchange and recheck the period. Existing BDT and Asia/Dhaka rules remain unchanged. [Details](UI_33_BUSINESS_DATE.md).

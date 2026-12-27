@@ -185,3 +185,26 @@ def test_card_and_wallet_collections_reserve_both_refunds(shop, counter, manager
         req = approved(shop, manager, "sale_return", [line(v, ".5")], source=receipt.document_id, payout=method)
         step(shop, "post", req, **proof)
     reconcile(shop)
+
+
+def test_switching_review_language_does_not_post(client, shop, counter, manager):
+    shift, item, _ = counter
+    receipt = pos.post(*context(shop), "sale", sale(shift, item, cash=0, card=10))
+    req = approved(shop, manager, "sale_return", [line(item, 1)], source=receipt.document_id, payout="card")
+    login(client, shop)
+    args = context(shop)[2:]
+    paths = [
+        (reverse("pos-cards", args=args), 'name="fee"', "প্রকৃত চার্জ", "Actual fee"),
+        (reverse("correction-detail", args=[*args, req.pk]), 'name="card_verified"',
+         "আমি যাচাই করেছি", "I verified the card refund"),
+    ]
+    count = Document.objects.count()
+    for path, field, bn, en in paths:
+        for lang, label in (("bn", bn), ("en", en)):
+            response = client.post(reverse("set_language"), {"next": path, "language": lang}, follow=True)
+            html = response.content.decode()
+            assert response.status_code == 200 and field in html and label in html
+            assert "data-language-guard" in html and f'<html lang="{lang}">' in html
+    req.refresh_from_db()
+    assert req.state == "approved" and Document.objects.count() == count
+    assert totals(shop)["card_pending"] == 10 and totals(shop)["bank"] == 0

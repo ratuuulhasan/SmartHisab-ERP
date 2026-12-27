@@ -111,6 +111,9 @@ def test_bilingual_stock_and_wallet_messages():
         "B.2 moved after the sheet was opened. Start a new count.": "B.2 পণ্যের মজুত বদলেছে",
         "Supply a unit cost for the first stock of A-42.": "A-42 পণ্যের প্রথম মজুত",
         "Refund exceeds the original wallet payment.": "ফেরত",
+        "The owner must verify the card refund from Bank.": "মালিকের যাচাই",
+        "Check the amount originally paid by card.": "কার্ডে কত টাকা",
+        "Record card and wallet payments separately.": "আলাদা লেনদেনে",
         "Check the cutoff_token field for this operation.": "গুদাম",
         "This accounting period is locked.": "হিসাব বন্ধ",
     }

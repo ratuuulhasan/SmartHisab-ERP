@@ -18,7 +18,7 @@
 {% if can_print %}<a href="{% url 'pos-receipt' ctx.business.pk ctx.branch.pk row.document_id '80mm' %}">{{ row.document.receipt.number }}</a>{% endif %}
 {% elif row.status == "rejected" %}<b>{% if language == 'bn' %}বাতিল{% else %}Rejected{% endif %}</b>
 {% elif can_review %}
-<form method="post">{% csrf_token %}<input type="hidden" name="payment" value="{{ row.pk }}">
+<form method="post" data-language-guard>{% csrf_token %}<input type="hidden" name="payment" value="{{ row.pk }}">
 <label><input type="checkbox" name="verified" required> {% if language == 'bn' %}ওয়ালেটে আইডি, টাকা ও চার্জ মিলিয়েছি{% else %}I checked the reference, amount and fee in the wallet{% endif %}</label>
 <button name="decision" value="approve">{% if language == 'bn' %}নিশ্চিত করে হিসাবভুক্ত করুন{% else %}Approve and post{% endif %}</button>
 <button formnovalidate name="decision" value="reject" class="secondary">{% if language == 'bn' %}বাতিল করুন{% else %}Reject{% endif %}</button></form>

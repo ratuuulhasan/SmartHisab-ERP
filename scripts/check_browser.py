@@ -47,7 +47,7 @@ def main():
         assignment = BranchAccess.objects.create(business=first,membership=member,branch=branch)
         WarehouseAccess.objects.create(business=first, branch=branch, assignment=assignment,
                                        warehouse=Warehouse.objects.get(branch=branch))
-        other = open_business(User.objects.create_user("other@example.invalid"), "Private shop")
+        other = open_business(User.objects.create_user("other@example.invalid", password), "Private shop")
         # Independent cashier fixture for variant selection and partial checkout.
         from apps.catalogue.models import Attribute, Option, Product, ProductImage, Selection, Variant
         from apps.pos.models import Register

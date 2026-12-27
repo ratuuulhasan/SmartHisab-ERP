@@ -282,7 +282,7 @@ def main():
                 run(sys.executable, "manage.py", "check")
                 run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")
                 run(sys.executable, "-m", "pytest", "-q", "--tb=short", "tests/test_language_ui.py",
-                    "tests/test_pos.py", "tests/test_stock_losses.py", "tests/test_shop_wallets.py",
+                    "tests/test_cards.py", "tests/test_pos.py", "tests/test_stock_losses.py", "tests/test_shop_wallets.py",
                     "tests/test_corrections.py", "tests/test_variance_review.py",
                     "tests/test_accounting.py", "tests/test_industry.py", "tests/test_cms.py",
                     "tests/test_identity.py", "tests/test_warehouse_access.py")

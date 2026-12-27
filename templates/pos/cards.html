@@ -16,7 +16,7 @@
 {% else %}
 <h3>{{ row.number }} · {{ row.document.date }} · ৳ {{ row.card }}</h3>
 {% if can_settle %}
-<form method="post">{% csrf_token %}<input type="hidden" name="payment" value="{{ row.pk }}">
+<form method="post" data-language-guard>{% csrf_token %}<input type="hidden" name="payment" value="{{ row.pk }}">
 <label>{% if language == 'bn' %}প্রকৃত চার্জ (না থাকলে ০){% else %}Actual fee (enter 0 if none){% endif %} ৳
 <input name="fee" type="number" step=".01" min="0" required inputmode="decimal"></label>
 <label><input type="checkbox" name="verified" required> {% if language == 'bn' %}চার্জ বাদে বাকি টাকা ব্যাংকে জমা হয়েছে, মিলিয়ে দেখেছি{% else %}I verified the deposit after fees on my bank statement{% endif %}</label>

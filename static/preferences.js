@@ -38,10 +38,13 @@ document.querySelector("[data-print]")?.addEventListener("click", () => window.p
     const changed = new Set();
     function track(event) {
         const field = event.target;
-        if (field.closest(watched) && field.matches("input,select,textarea")) changed.add(field);
+        if (field.closest(watched) && field.matches("input,select,textarea")) {
+            changed.delete(field);
+            changed.add(field);
+        }
     }
     function unsaved(field) {
-        if (!field.isConnected) return false;
+        if (!field.isConnected || field.disabled || field.type === "hidden") return false;
         if (field.tagName === "SELECT") {
             const original = Array.from(field.options).findIndex(option => option.defaultSelected);
             return field.selectedIndex !== Math.max(0, original);
@@ -53,11 +56,16 @@ document.querySelector("[data-print]")?.addEventListener("click", () => window.p
         document.addEventListener("input", track);
         document.addEventListener("change", track);
         document.addEventListener("submit", event => {
-            if (event.target !== switcher || event.defaultPrevented || !Array.from(changed).some(unsaved)) return;
+            if (event.target !== switcher || event.defaultPrevented) return;
+            const edited = Array.from(changed).reverse().find(unsaved);
+            if (!edited) return;
             const prompt = document.documentElement.lang === "bn"
                 ? "ভাষা বদলালে এই ফর্মে লেখা তথ্য মুছে যাবে। তবুও ভাষা বদলাবেন?"
                 : "Switching language will discard your unsaved changes. Switch anyway?";
-            if (!window.confirm(prompt)) event.preventDefault();
+            if (!window.confirm(prompt)) {
+                event.preventDefault();
+                if (edited.getClientRects().length) edited.focus();
+            }
         });
     }
 }

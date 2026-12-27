@@ -414,3 +414,13 @@ Initial disposable card run 64 passed and one failed while the deposit template 
 UI-33-14 · 67 tests passed in 79.81s. Chrome passed 72 checkpoints including separate bank and card selection. Inventory verified at 1587 controls, 148 routes and 121 models. Added upgrade, combined card and wallet refund reservations, export and money UI checks.
 
 UI-33-14 · 2026-12-26 · 25.3 manual card and wallet controls verified locally. Disposable PostgreSQL 73 passed in 66.00s including concurrent confirmation and schema round trip. Chrome 72 checkpoints including separate card and bank controls. Django clean, no migration drift. Inventory 1587 controls, 148 routes, 121 models. 11 original partials open. Release NOT READY. See docs/UI_33_CARDS.md. Migrations tested on disposable PostgreSQL only. Next proposed UI-33.15 · 38.3 verify language switching and validation on physical Android and shop laptop. 38.2 currency scope still awaits confirmation.
+
+UI-33-15 · 2026-12-26 · Resume 38.3 from b63eeee. Local Chrome and disposable PostgreSQL only. No attached Android session identified. Check touch and keyboard language changes, interrupted card deposit, wallet confirmation and correction forms. Preserve requirements-dev.txt.
+
+UI-33-15 · Added language-discard guards to card deposits, wallet reviews and correction transitions. Restore focus to the last visible edited input on cancellation. Testing mobile touch, keyboard, language redirects, translated errors and unchanged financial state.
+
+2026-12-27 · Resumed UI-33-15. PostgreSQL 92 passed in 120.51s, Django clean, no drift. Chrome reached the new keyboard check after cancelling the touch switch and discarding the fee. Fixed an over-escaped Enter key in the probe. Retesting Chrome only.
+
+UI-33-15 · Chrome passed touch cancellation, focus, explicit discard, keyboard cancellation and no deposit. The following mobile navigation check inherited the desktop width. Restore a 390px mobile viewport before opening the public page and rerun.
+
+UI-33-15 · 2026-12-27 · Local language guard checks passed. PostgreSQL 92 passed in 120.51s. Chrome 73 checkpoints including touch and keyboard cancellation, focus, discard and empty deposit history. No migration. 38.3 still requires physical Android and shop laptop evidence. 11 original partials open. Release NOT READY. See docs/UI_33_DEVICE_CHECKS.md. Next record real device results. Proposed UI-33.16 · D.3 observe first-time owner setup in an isolated test shop.

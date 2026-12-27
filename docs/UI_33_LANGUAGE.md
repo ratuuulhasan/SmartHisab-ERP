@@ -1,5 +1,7 @@
 # UI-33.8 · Validation and language changes
 
+UI-33.15 extends protection to manual card deposits, wallet verification and correction actions. See the [Bangla test steps and physical evidence record](UI_33_DEVICE_CHECKS.md).
+
 The language control uses Django's existing language cookie and return URL. No API error fields, model values, grants, amounts, transaction keys or posting behavior changed. Translate messages only while presenting a response. Keep SKU, quantity and user text intact. Template escaping and textContent protect dynamic values. Bangla POS has a generic retry prompt for unmapped English validation. It cannot diagnose every future server response.
 
 ## দোকানে ব্যবহার
