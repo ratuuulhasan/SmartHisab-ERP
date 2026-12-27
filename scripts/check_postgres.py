@@ -20,7 +20,7 @@ def main():
                    PGDATABASE="postgres", MFA_MASTER_KEY=secrets.token_urlsafe(64), PGPASSWORD=secrets.token_urlsafe(36),
                    DJANGO_SETTINGS_MODULE="config.settings.development")
 
-        if any(flag in sys.argv for flag in ("--recovery", "--encrypted-recovery", "--export-review", "--finance-review", "--performance", "--hot-paths", "--api-review", "--deployment-review", "--billing-review", "--browser", "--owner-session", "--audit")):
+        if any(flag in sys.argv for flag in ("--recovery", "--encrypted-recovery", "--export-review", "--access-review", "--finance-review", "--performance", "--hot-paths", "--api-review", "--deployment-review", "--billing-review", "--browser", "--owner-session", "--audit")):
             # A libpq service profile or host address must not redirect the disposable drill.
             for key in ("PGHOSTADDR", "PGSERVICE", "PGSERVICEFILE", "PGOPTIONS"):
                 env.pop(key, None)
@@ -266,11 +266,13 @@ def main():
                     "tests/test_corrections.py", "tests/test_cards.py", "tests/test_shop_wallets.py",
                     "tests/test_recurring.py", "tests/test_variance_review.py", "tests/test_pos.py")
                 return
-            if "--export-review" in sys.argv:
+            if "--export-review" in sys.argv or "--access-review" in sys.argv:
+                access_tests = ("tests/test_tenants.py", "tests/test_identity.py", "tests/test_mfa.py",
+                                "tests/test_api_review.py") if "--access-review" in sys.argv else ()
                 run(sys.executable, "manage.py", "check")
                 run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")
                 run(sys.executable, "-m", "pytest", "-v", "--tb=short", "tests/phase22_acceptance.py",
-                    "tests/test_export_review.py", "tests/test_owner_portability.py",
+                    "tests/test_export_review.py", "tests/test_owner_portability.py", *access_tests,
                     "tests/test_warehouse_access.py", "tests/test_reporting.py",
                     "tests/test_recurring.py", "tests/test_shop_wallets.py", "tests/test_overview.py",
                     "tests/test_release_gates.py::test_portable_data_is_scoped_and_media_matches",

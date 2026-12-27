@@ -1,5 +1,7 @@
 # Decision record
 
+UI-33.27 · Preserve the optional privileged MFA decision and existing owner export format. Separate local engineering tests from independent P22-08-R1A acceptance. Use fresh PostgreSQL sessions to check revocation between snapshot and delivery.
+
 UI-33.26 · Reconcile historical criteria and Phase 22 separately. Preserve the original inventories and restrict the updated local archive to rehearsal. Use the simulated Dhaka clock before creating the test login so session expiry and access checks remain intact.
 
 UI-33.25 · The owner authorized local testing and later hands-on preparation only. Use a fresh random database on a disposable loopback cluster, separate browser cookies, in-memory signup mail, synthetic published terms and no SMS. Limit the mailbox command to the trial fixture. No customer credentials or production configuration changes.

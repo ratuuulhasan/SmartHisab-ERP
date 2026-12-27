@@ -486,3 +486,9 @@ UI-33.26 · Review at 1267c75. Reconcile UI-31 with UI-32/33 and Phase 22. Stati
 UI-33.26 · Current extracted archive passed local TLS rehearsal with two HSTS warnings. Release scope initially 80 passed and one 403. Test login preceded a simulated time jump longer than the session lifetime. Moved test login to 23:59:59 Dhaka time before both postings. No access rule changes. Rerunning.
 
 UI-33.26 · 28 December 2026 · [Commercial review](docs/UI_33_FINAL_READINESS.md) complete. Pilot HOLD, commercial release NOT READY. Eight partial, four blocked, F08 resolved by scope. All seven High P0 findings open. Release scope 81 passed after correcting test clock setup. No deployment. Current archive 69128a6c93a7. Next P22-08-R1A independent review.
+
+UI-33.27 · Start at 04c5d73. Local P22-08-R1A regression only. Verify unrelated and unselected owners, platform-only user, inactive membership, cancellation during snapshot delivery, tenant/warehouse API boundaries and MFA. Preserve requirements-dev.txt. No external reviewer sign-off.
+
+UI-33.27 · Initial access review passed 123 in 156.92s. Added buffered and spooled same-owner switching checks for legacy data, branch and warehouse assignments, email scope and exact export audit attribution. Expanded run pending.
+
+UI-33.27 · 28 December 2026 · [Local access review](docs/UI_33_ACCESS_REVIEW.md) passed 125 tests in 162.94 s. No Django check issues or migration drift. Independent P22-08-R1A and hosted verification pending. Pilot HOLD, release NOT READY. Next proposed UI-33.28 local finance reconciliation while awaiting independent review.

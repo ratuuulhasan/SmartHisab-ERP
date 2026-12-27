@@ -1,5 +1,7 @@
 # Open issues
 
+UI-33.27 · [Access review](UI_33_ACCESS_REVIEW.md) leaves independent assessment of owner data and optional privileged MFA open. Host proxy, cache, session and direct media tests require an authorized target. F05 partial and F03 blocked.
+
 UI-33.26 · [Commercial gaps](UI_33_FINAL_READINESS.md) remain open. Archive 6b9bf9aade6c predates the refund fix. Current staging rehearsal 69128a6c93a7 has W005 and W021 pending target-domain policy. No hosted acceptance.
 
 UI-33.25 · D.3 and 38.3 remain open. No observed first-time owner or physical device run. The loopback launcher works on its host only. Separate synthetic transactions are required for the card and wallet device exercises. No pilot approval.
