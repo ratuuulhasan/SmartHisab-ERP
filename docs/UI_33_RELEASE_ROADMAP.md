@@ -1,5 +1,7 @@
 # UI-33.17 · First release scope and evidence
 
+UI-33.25 · [Local practice session](UI_33_DEVICE_SESSION.md) for D.3 and 38.3. Obtain separate supervised results before closing either requirement.
+
 Decision on 2026-12-27. The owner selected BDT and Asia/Dhaka, manual subscription payments verified by the platform operator, and no WooCommerce or courier offer in this release. This does not change shop POS tenders or authorize a pilot. Keep fixtures in isolated development only.
 
 Implementation contract: reuse ENABLE_PROVIDER_SIMULATIONS, already false for production. Require it for subscription sandbox discovery, provider notifications, callbacks, reconciliation work and operator presentation even when test credentials are present. Preserve manual verification, messaging and old records. No database change. Exercise existing manual billing, disabled adapters, tenant guards and simulated provider workflows on disposable PostgreSQL.

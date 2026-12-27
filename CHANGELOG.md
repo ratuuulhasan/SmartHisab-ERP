@@ -1,5 +1,7 @@
 # Changelog
 
+UI-33.25 · Added a disposable local shop launcher with synthetic trial signup, private test inbox and first-sale checks. No application, schema or live business changes.
+
 UI-33.24 · 28 December 2026 · Normalized manual refund references and enforced amount precision at the service boundary. Added [billing lifecycle and concurrent reconciliation tests](docs/UI_33_BILLING_REVIEW.md).
 
 UI-33.23 · 28 December 2026 · Added [encrypted PostgreSQL and media recovery rehearsal](docs/UI_33_ENCRYPTED_RECOVERY.md), invalid bundle tests and runbook checks. No application migration.

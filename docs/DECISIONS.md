@@ -1,5 +1,7 @@
 # Decision record
 
+UI-33.25 · The owner authorized local testing and later hands-on preparation only. Use a fresh random database on a disposable loopback cluster, separate browser cookies, in-memory signup mail, synthetic published terms and no SMS. Limit the mailbox command to the trial fixture. No customer credentials or production configuration changes.
+
 UI-33.24 · Validate refund references and decimal amounts inside record_refund before idempotency lookup. Keep statements, evidence and shop ledgers separate. No automatic payment activation or historical updates.
 
 UI-33.23 · Use operator-provided GnuPG for a separate synthetic drill. Keep the test identity disposable. Require integrity verification before decryption and verify the recovered catalog before database creation. No production health update from local evidence.

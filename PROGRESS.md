@@ -474,3 +474,9 @@ UI-33-24 · Start at 8e6f314. F02 local manual payments only. Exercise bank reje
 UI-33-24 · Initial billing suite 56 passed. A separate direct-service test reproduced duplicate refund recording when spacing changed. Apply model validation and normalize before retry lookup. Verify monetary precision, audit counts and totals. No actual funds or historical rows changed.
 
 UI-33.24 · 28 December 2026 · [Manual billing review](docs/UI_33_BILLING_REVIEW.md) passed 57 tests on disposable PostgreSQL in 72.10 s. Fixed direct-service refund replay with padded references and validated precision. Django checks clean, no migration drift. F02 independent statement and publication review pending. Pilot HOLD, release NOT READY. Gross BDT 204.90, refunds 5.00, net 199.90. No external transactions. Proposed UI-33.25 · prepare a supervised physical device and first-owner acceptance session against an isolated test shop, subject to participant and device availability.
+
+UI-33.25 · Start at f8ae29d. Local tests and later hands-on preparation only. Provide a disposable loopback registration session, verify local email delivery and first-sale checks. No participant, host or production data. Preserve unrelated requirements-dev.txt.
+
+UI-33.25 · Setup suite 59 passed in 109.86s. No migration drift or Django issues. Investigating the local inbox probe and checking both languages with published synthetic terms.
+
+UI-33.25 · 28 December 2026 · [Local practice session](docs/UI_33_DEVICE_SESSION.md) ready. 59 tests passed, 74 Chrome checkpoints passed and two synthetic HTTP registrations verified English and Bangla. D.3 and 38.3 still require human and physical device evidence. Pilot HOLD, release NOT READY. Next collect supervised observations when available. No deployment.

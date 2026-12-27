@@ -45,7 +45,79 @@ def verify_first_sale():
     print("PASS UI-33.16 single receipt, stock 2, inventory BDT 1600, cash 1200, gross profit 400")
 
 
-def main():
+def prepare_trial(password):
+    from apps.authentication.models import User
+    from apps.signup.models import Offer
+    from apps.subscriptions.models import Edition, Feature, Package, PlatformSettings
+    from apps.website.services import change
+
+    edition = Edition.objects.create(package=Package.objects.create(name="Browser trial"), revision=1,
+                                     trial_days=7, features=Feature.values)
+    PlatformSettings.objects.create(pk=1, trial=edition, bank_instructions="Isolated browser fixture")
+    edition.price_set.create(months=1, amount="99.00", currency="BDT")
+    publisher = User.objects.create_superuser("publisher@example.invalid", password)
+    Offer.objects.create(edition=edition, visible=True)
+    change(publisher, "en", "page", "terms", "save",
+           {"version": "0", "title": "Browser terms", "body": "Disposable browser fixture"}, {})
+    change(publisher, "en", "page", "terms", "publish", {"version": "1", "approved": "yes"}, {})
+
+
+def owner_session():
+    import re
+    from django.conf import settings
+    from django.contrib.staticfiles.handlers import StaticFilesHandler
+    from django.core import mail
+    from django.core.wsgi import get_wsgi_application
+    from django.db import connections
+    from django.core.exceptions import ObjectDoesNotExist, MultipleObjectsReturned
+    from wsgiref.simple_server import WSGIRequestHandler
+
+    class QuietHandler(WSGIRequestHandler):
+        def log_message(self, *args):
+            pass  # Do not record browser URLs or verification requests.
+
+    from apps.authentication.models import User
+    from apps.website.services import change
+
+    publisher = User.objects.get(email="publisher@example.invalid")
+    change(publisher, "bn", "page", "terms", "save",
+           {"version": "0", "title": "পরীক্ষার শর্ত", "body": "শুধু অনুশীলনের জন্য। আসল তথ্য দেবেন না।"}, {})
+    change(publisher, "bn", "page", "terms", "publish", {"version": "1", "approved": "yes"}, {})
+    settings.EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
+    settings.SIGNUP_VERIFY_PHONE = False
+    settings.SIGNUP_SMS_ADAPTER = ""
+    settings.SESSION_COOKIE_NAME = "practice_" + secrets.token_hex(8)
+    settings.CSRF_COOKIE_NAME = "practice_csrf_" + secrets.token_hex(8)
+    with make_server("127.0.0.1", 0, StaticFilesHandler(get_wsgi_application()),
+                     handler_class=QuietHandler) as server:
+        worker = Thread(target=server.serve_forever, daemon=True)
+        worker.start()
+        try:
+            print(f"TEST ONLY | Private window: http://127.0.0.1:{server.server_port}/pricing/")
+            print("Use trial@example.invalid and synthetic details only. No real payments.")
+            while True:
+                action = input("code = local test inbox | check = first sale | quit = end session > ").strip()
+                if action == "quit":
+                    break
+                if action == "code":
+                    message = next((m for m in reversed(getattr(mail, "outbox", []))
+                                    if m.to == ["trial@example.invalid"] and m.subject == "SmartHisab registration"), None)
+                    match = message and re.search(r": ([0-9]{8})\n", message.body)
+                    print("Local test only: " + match[1] if match else "No test registration code yet.")
+                elif action == "check":
+                    try:
+                        verify_first_sale()
+                    except (AssertionError, ObjectDoesNotExist, MultipleObjectsReturned):
+                        print("Incomplete or different from FIRST-42 exercise. Review before closing.")
+        except (EOFError, KeyboardInterrupt):
+            pass
+        finally:
+            server.shutdown()
+            worker.join()
+            connections.close_all()
+
+
+def main(manual=False):
     import django
     from django.core.management import call_command
     from django.core.wsgi import get_wsgi_application
@@ -59,15 +131,20 @@ def main():
         from apps.catalogue.models import Unit
         from apps.tenants.services import open_business
 
+        from django.conf import settings
+        if manual:
+            import re
+            db = settings.DATABASES["default"]
+            if (not __debug__ or not re.fullmatch(r"owner_session_[0-9a-f]{16}", db["NAME"])
+                    or db["HOST"] != "127.0.0.1" or db["USER"] != "phase_one"):
+                raise RuntimeError("Use scripts/check_postgres.py --owner-session")
+            settings.MEDIA_ROOT = Path(work) / "media"
         call_command("migrate", verbosity=0)
-        from apps.subscriptions.models import Edition, Feature, Package, PlatformSettings
-        edition = Edition.objects.create(package=Package.objects.create(name="Browser trial"), revision=1,
-                                         trial_days=7, features=Feature.values)
-        PlatformSettings.objects.create(pk=1, trial=edition, bank_instructions="Isolated browser fixture")
-        edition.price_set.create(months=1, amount="99.00", currency="BDT")
         password = secrets.token_urlsafe(30)
+        prepare_trial(password)
+        if manual:
+            return owner_session()
         actor = User.objects.create_user("browser@example.invalid", password)
-        publisher = User.objects.create_superuser("publisher@example.invalid", password)
         first = open_business(actor, "Browser test shop")
         Unit.objects.create(business=first, name="Each", dimension="count")
         branch = Branch.objects.create(business=first, name="Main outlet")
@@ -116,17 +193,10 @@ def main():
             stock.append({"variant": variant.pk, "qty": "2", "unit_cost": "10"})
         post(other.owner, {"business": other.pk, "branch": outlet.pk}, other.pk, outlet.pk, "opening",
              {"date": timezone.localdate().isoformat(), "key": str(uuid4()), "warehouse": depot.pk, "lines": stock})
-        from django.conf import settings
-        from apps.signup.models import Offer
-        from apps.website.services import change
         settings.EMAIL_FILE_PATH = Path(work) / "mail"
         settings.SUBSCRIPTION_SANDBOX_BUSINESS = str(first.pk)
         settings.SUBSCRIPTION_SANDBOX_SECRETS = {}
         settings.SUBSCRIPTION_TEST_RESULTS = {}
-        Offer.objects.create(edition=edition, visible=True)
-        change(publisher, "en", "page", "terms", "save",
-               {"version": "0", "title": "Browser terms", "body": "Disposable browser fixture"}, {})
-        change(publisher, "en", "page", "terms", "publish", {"version": "1", "approved": "yes"}, {})
         with make_server("127.0.0.1", 0, StaticFilesHandler(get_wsgi_application())) as server:
             worker = Thread(target=server.serve_forever, daemon=True)
             worker.start()

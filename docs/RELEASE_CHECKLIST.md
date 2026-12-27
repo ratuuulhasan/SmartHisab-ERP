@@ -1,5 +1,7 @@
 # SmartHisab ERP commercial release checklist · 2026-12-21
 
+UI-33.25 · [Local session guide](UI_33_DEVICE_SESSION.md). Leave D.3 and 38.3 unchecked pending consented first-use observations and physical device results. Pilot HOLD. Commercial release NOT READY.
+
 UI-33.24 · 28 December 2026 · [Manual billing review](UI_33_BILLING_REVIEW.md) passed 57 tests on disposable PostgreSQL in 72.10 s. Fixed direct-service refund replay with padded references and validated precision. Django checks clean, no migration drift. F02 independent statement and publication review pending. Pilot HOLD, release NOT READY.
 
 UI-33.23 · 28 December 2026 · [Encrypted recovery](UI_33_ENCRYPTED_RECOVERY.md) verified on disposable PostgreSQL. The same 16 tests passed in encrypted and original recovery modes. F03 and 39.3 open pending offsite recovery and approval. Pilot HOLD, commercial release NOT READY.

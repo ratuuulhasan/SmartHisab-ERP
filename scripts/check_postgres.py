@@ -20,7 +20,7 @@ def main():
                    PGDATABASE="postgres", MFA_MASTER_KEY=secrets.token_urlsafe(64), PGPASSWORD=secrets.token_urlsafe(36),
                    DJANGO_SETTINGS_MODULE="config.settings.development")
 
-        if any(flag in sys.argv for flag in ("--recovery", "--encrypted-recovery", "--export-review", "--finance-review", "--performance", "--hot-paths", "--api-review", "--deployment-review", "--billing-review", "--audit")):
+        if any(flag in sys.argv for flag in ("--recovery", "--encrypted-recovery", "--export-review", "--finance-review", "--performance", "--hot-paths", "--api-review", "--deployment-review", "--billing-review", "--browser", "--owner-session", "--audit")):
             # A libpq service profile or host address must not redirect the disposable drill.
             for key in ("PGHOSTADDR", "PGSERVICE", "PGSERVICEFILE", "PGOPTIONS"):
                 env.pop(key, None)
@@ -41,6 +41,12 @@ def main():
                 f"CREATE ROLE phase_one LOGIN CREATEDB PASSWORD '{password}';", text=True)
             run("createdb", "-O", "phase_one", "phase_one")
             env.update(PGDATABASE="phase_one", PGUSER="phase_one", PGPASSWORD=password)
+            if "--owner-session" in sys.argv:
+                name = "owner_session_" + secrets.token_hex(8)
+                run("createdb", "-O", "phase_one", name)
+                env.update(PGDATABASE=name, DJANGO_SECRET_KEY=secrets.token_urlsafe(48))
+                run(sys.executable, "-c", "from scripts.check_browser import main; main(manual=True)")
+                return
             if "--recovery" in sys.argv or "--encrypted-recovery" in sys.argv:
                 if __package__:
                     from .recovery_drill import drill

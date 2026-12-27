@@ -1,5 +1,7 @@
 # Open issues
 
+UI-33.25 · D.3 and 38.3 remain open. No observed first-time owner or physical device run. The loopback launcher works on its host only. Separate synthetic transactions are required for the card and wallet device exercises. No pilot approval.
+
 UI-33.24 · [Local refund fix](UI_33_BILLING_REVIEW.md) applies before new writes. Historical direct-service data has not been inspected. Check any legacy untrimmed or conflicting refund references against an independent register before accepting live totals. No provider, real payment or pilot verification.
 
 UI-33.23 · [Local recovery](UI_33_ENCRYPTED_RECOVERY.md) uses disposable same-machine keys, in-memory register and small fixtures. No verified hosted backup job, encrypted offsite retrieval, independent key custody or cutover. F03 remains open.
