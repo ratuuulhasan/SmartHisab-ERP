@@ -1,5 +1,7 @@
 # Install SmartHisab ERP on Python-enabled cPanel
 
+UI-33.22 · Use the [current local package and prerequisites](UI_33_HOSTING_REVIEW.md). The historical staging digest is superseded. Clear every sandbox variable including BKASH_SANDBOX_* for this rehearsal. Keep staging restricted at the edge. Do not install on a host without separate authorization.
+
 **UI-33.17 · First release** · Use production settings with ENABLE_PROVIDER_SIMULATIONS false. Leave test credentials unset. Use manual platform verification for subscription payments. Keep WooCommerce and courier disabled and out of published content. Provider examples below apply only to isolated tests. See [scope and evidence](UI_33_RELEASE_ROADMAP.md).
 
 ## Phase 22.9 private staging

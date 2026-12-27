@@ -46,6 +46,8 @@ UI-33.20 · [F07 worksheet and local results](UI_33_FINANCE_REVIEW.md) available
 
 UI-33.21 · [F11 API and export performance](UI_33_API_REVIEW.md) verified locally. Hosted capacity and external client lifecycle remain open.
 
+UI-33.22 · [Local package rehearsal](UI_33_HOSTING_REVIEW.md) complete. No change to J.2, 39.3 or 08.2 hosted evidence requirements.
+
 ## Local verification · 27 December 2026
 
 - Baseline python scripts/check_postgres.py --release-gates passed 81 tests in 90.29 s.

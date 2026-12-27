@@ -1,5 +1,7 @@
 # Decision record
 
+UI-33.22 · Keep staging preflight read-only. Only the disposable TLS harness exercises ten cron jobs and verifies monitor evidence. Reject stale bKash sandbox settings. Test old inventory schemas through migration state. [Evidence](UI_33_HOSTING_REVIEW.md).
+
 UI-33.21 · Keep the existing session API and legacy inventory response. Use direct PDF text only for fitting ASCII tokens with the same font and leading. Preserve wrapping, escaping, shaping and PDF locking. [Evidence](UI_33_API_REVIEW.md).
 
 UI-33.20 · Use fixed decimal amounts independent of application calculations and compare raw transfer pairs, document turnover, movement balances and statements. Keep F07 open until external finance acceptance.

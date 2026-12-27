@@ -20,7 +20,7 @@ def main():
                    PGDATABASE="postgres", MFA_MASTER_KEY=secrets.token_urlsafe(64), PGPASSWORD=secrets.token_urlsafe(36),
                    DJANGO_SETTINGS_MODULE="config.settings.development")
 
-        if any(flag in sys.argv for flag in ("--recovery", "--export-review", "--finance-review", "--performance", "--hot-paths", "--api-review")):
+        if any(flag in sys.argv for flag in ("--recovery", "--export-review", "--finance-review", "--performance", "--hot-paths", "--api-review", "--deployment-review", "--audit")):
             # A libpq service profile or host address must not redirect the disposable drill.
             for key in ("PGHOSTADDR", "PGSERVICE", "PGSERVICEFILE", "PGOPTIONS"):
                 env.pop(key, None)
@@ -385,7 +385,11 @@ def main():
                 "from apps.tenants.models import Branch, Warehouse\n"
                 "from apps.trading.models import Document, PostingEvent\n"
                 "from apps.trading.services import entry\n"
-                "from apps.trading.models import Balance, Movement\n"
+                "from apps.trading.models import Balance\n"
+                "from django.db import connection\n"
+                "from django.db.migrations.executor import MigrationExecutor\n"
+                "old=MigrationExecutor(connection).loader.project_state([('trading','0002_ledger_integrity')]).apps\n"
+                "Movement=old.get_model('trading','Movement')\n"
                 "v=Variant.objects.get(sku='UPGRADE'); b=v.business; branch=Branch.objects.get(business=b)\n"
                 "with transaction.atomic():\n"
                 "    w=Warehouse.objects.create(business=b, branch=branch, name='Prior stockroom')\n"
@@ -397,14 +401,14 @@ def main():
                 "    d=Document.objects.create(business=b, branch=branch, warehouse=w, actor=b.owner, "
                 "key=uuid4(), digest='a'*64, operation='opening', date=timezone.localdate(), total=12)\n"
                 "    Balance.objects.create(business=b,warehouse=w,variant=v,qty=3,value=12)\n"
-                "    Movement.objects.create(business=b,document=d,warehouse=w,variant=v,qty=3,value=12,unit_cost=4); entry(d,'Stock','Opening equity',12)\n"
+                "    Movement.objects.create(business_id=b.pk,document_id=d.pk,warehouse_id=w.pk,variant_id=v.pk,qty=3,value=12,unit_cost=4); entry(d,'Stock','Opening equity',12)\n"
                 "    PostingEvent.objects.create(business=b, document=d)")
             run(sys.executable, "manage.py", "migrate", "pos", "0002", "--noinput")
             run(sys.executable, "manage.py", "shell", "-c",
                 "from apps.trading.models import Balance, Document, PostingEvent\n"
                 "from apps.pos.models import Receipt, Shift\n"
                 "d=Document.objects.get(operation='opening'); balance=Balance.objects.get(variant__sku='UPGRADE')\n"
-                "assert balance.qty==d.movements.get().qty==3 and balance.value==d.journal.get().amount==12\n"
+                "assert balance.qty==d.movements.values_list('qty',flat=True).get()==3 and balance.value==d.journal.get().amount==12\n"
                 "assert PostingEvent.objects.filter(document=d).exists() and not Receipt.objects.exists() and not Shift.objects.exists()\n"
                 "print('PASS Phase 04 upgrade: opening stock, ledger, journal and event preserved')")
             run(sys.executable, "manage.py", "shell", "-c",
@@ -415,17 +419,18 @@ def main():
                 "from apps.pos.models import Register, Shift\n"
                 "from apps.trading.models import Document, PostingEvent\n"
                 "from apps.trading.services import entry\n"
-                "from apps.trading.models import Balance, Movement\n"
+                "from apps.trading.models import Balance\n"
                 "old=MigrationExecutor(connection).loader.project_state([('pos','0002_posting_integrity')]).apps\n"
                 "old_receipt=old.get_model('pos','Receipt')\n"
-                "d=Document.objects.get(operation='opening'); v=d.movements.get().variant\n"
+                "Movement=old.get_model('trading','Movement')\n"
+                "d=Document.objects.get(operation='opening'); variant_id=Movement.objects.get(document_id=d.pk).variant_id\n"
                 "with transaction.atomic():\n"
                 "    register=Register.objects.create(business=d.business,warehouse=d.warehouse,name='Prior till')\n"
                 "    shift=Shift.objects.create(business=d.business,register=register,cashier=d.actor)\n"
                 "    sale=Document.objects.create(business=d.business,branch=d.branch,warehouse=d.warehouse,actor=d.actor,operation='sale',key=uuid4(),digest='b'*64,date=d.date,total=25)\n"
-                "    Balance.objects.filter(warehouse=d.warehouse,variant=v).update(qty=2,value=8)\n"
-                "    Movement.objects.create(business=d.business,document=sale,warehouse=d.warehouse,variant=v,qty=-1,value=-4,unit_cost=4); entry(sale,'Cost of goods sold','Stock',4); entry(sale,'Receivables','Sales',25); entry(sale,'Cash','Receivables',25)\n"
-                "    old_receipt.objects.create(business_id=d.business_id,document_id=sale.pk,shift_id=shift.pk,number='PRIOR-1',cash=25,snapshot={'lines':[{'variant':v.pk,'qty':'1','net':'25.00','tax':'0.00','stock':[{'variant':v.pk,'qty':'1','cost':'4.00'}]}]})\n"
+                "    Balance.objects.filter(warehouse=d.warehouse,variant_id=variant_id).update(qty=2,value=8)\n"
+                "    Movement.objects.create(business_id=d.business_id,document_id=sale.pk,warehouse_id=d.warehouse_id,variant_id=variant_id,qty=-1,value=-4,unit_cost=4); entry(sale,'Cost of goods sold','Stock',4); entry(sale,'Receivables','Sales',25); entry(sale,'Cash','Receivables',25)\n"
+                "    old_receipt.objects.create(business_id=d.business_id,document_id=sale.pk,shift_id=shift.pk,number='PRIOR-1',cash=25,snapshot={'lines':[{'variant':variant_id,'qty':'1','net':'25.00','tax':'0.00','stock':[{'variant':variant_id,'qty':'1','cost':'4.00'}]}]})\n"
                 "    PostingEvent.objects.create(business=d.business,document=sale)")
             run(sys.executable, "manage.py", "migrate", "--noinput")
             run(sys.executable, "manage.py", "shell", "-c",
@@ -469,7 +474,8 @@ def main():
             run(sys.executable, "manage.py", "migrate", "--check")
             run(sys.executable, "manage.py", "check")
             run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")
-            if "--audit" in sys.argv:
+            deployment_review = "--deployment-review" in sys.argv
+            if "--audit" in sys.argv or deployment_review:
                 run(sys.executable, "manage.py", "shell", "-c",
                     "from scripts.audit_restore import media_fixture; media_fixture(create=True)")
                 archive = Path(temp) / "upgrade.dump"
@@ -486,12 +492,13 @@ def main():
                 for job in ("expire_signups", "expire_demos"):
                     run(sys.executable, "manage.py", job)
                 print("PASS eight cron commands on isolated restore", flush=True)
-                if "--rollback" in sys.argv:
+                if "--rollback" in sys.argv or deployment_review:
                     from zipfile import ZipFile
                     prior = Path(temp) / "previous"
                     bundle = Path(temp) / "previous.zip"
                     run("git", "-c", f"safe.directory={ROOT.as_posix()}", "archive", "--format=zip",
-                        "-o", bundle, "82779211925495de8621644269b71f5addf3a7cb")
+                        "-o", bundle, "576b62ea9762294576827b271d5f652e07bdb566" if deployment_review
+                        else "82779211925495de8621644269b71f5addf3a7cb")
                     with ZipFile(bundle) as source:
                         source.extractall(prior)
                     for args in (["migrate", "--check"], ["shell", "-c",
@@ -499,7 +506,8 @@ def main():
                             "assert Receipt.objects.get(number='PRIOR-1').document.total == 25; "
                             "assert Balance.objects.get(variant__sku='UPGRADE').value == 8"]):
                         subprocess.run([sys.executable, "manage.py", *args], cwd=prior, env=env, check=True)
-                    print("PASS prior Phase 12 code reads restored invoice and inventory", flush=True)
+                    version = "UI-33.21" if deployment_review else "Phase 12"
+                    print(f"PASS prior {version} code reads restored invoice and inventory", flush=True)
                 run(sys.executable, "manage.py", "shell", "-c", "from scripts.audit_restore import verify; verify()")
                 env["PGDATABASE"] = "phase_one"
                 production = dict(env, DJANGO_SETTINGS_MODULE="config.settings.production",
@@ -512,6 +520,10 @@ def main():
                 subprocess.run([sys.executable, "manage.py", "collectstatic", "--noinput"],
                                env=production, cwd=ROOT, check=True)
                 subprocess.run([sys.executable, "-m", "scripts.check_release"], env=production, cwd=ROOT, check=True)
+            if deployment_review:
+                run(sys.executable, "-m", "pytest", "-q", "--tb=short", "tests/test_platform_health.py",
+                    "tests/test_recovery_drill.py", "tests/test_release_gates.py", "tests/test_maintenance.py")
+                return
             run(sys.executable, "-m", "pytest", "-q")
         finally:
             run("pg_ctl", "-D", data, "-m", "fast", "-w", "stop")

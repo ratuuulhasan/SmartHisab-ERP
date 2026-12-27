@@ -1,5 +1,7 @@
 # SmartHisab ERP commercial release checklist · 2026-12-21
 
+UI-33.22 · 28 December 2026 · [Local hosting review](UI_33_HOSTING_REVIEW.md) complete. Extracted package 7794191 passed PostgreSQL TLS, production WSGI and ten runtime cron checks. Deployment suite 23 passed, recovery suite 9 passed with overlap. W005 and W021 remain. F01 and P22-09H blocked. Pilot HOLD, release NOT READY.
+
 **27 December 2026 · Pilot HOLD · NOT READY.** [UI-33.17](UI_33_RELEASE_ROADMAP.md) narrows the offer to BDT, Dhaka time and manual subscription verification. Automatic subscription payment, WooCommerce and courier are excluded. Require independent checks of enforcement, published content and manual settlement. No new host or pilot evidence. Earlier review follows.
 
 **Pilot HOLD · Commercial release NOT READY** · 21 December 2026. F08 is resolved by scope. Eight remain partial (F05, F07, F09, F10, F11, F12, F13, F14) and four blocked (F01, F02, F03, F15). Twelve unresolved, including all seven High P0 gates. No real customer enrollment, trading days, independent acceptance or staging host.

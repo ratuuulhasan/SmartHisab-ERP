@@ -1,5 +1,7 @@
 # Open issues
 
+UI-33.22 · [Local rehearsal](UI_33_HOSTING_REVIEW.md) cannot prove host Python and Passenger support, edge access, HTTPS, SMTP, cron delivery, encrypted recovery, monitoring or approval. HSTS subdomains and preload await domain review. No live authorization.
+
 UI-33.21 · [Local F11 sample](UI_33_API_REVIEW.md) shows high queue latency at 100 sessions. Full inventory JSON and PDF remain size-dependent. Hosted limits, real printing and external API credentials unverified.
 
 UI-33.20 · F07 requires independent signed review of the [finance worksheet](UI_33_FINANCE_REVIEW.md), VAT and variance treatment, settlement and approval evidence. No actual merchant or customer acceptance here.

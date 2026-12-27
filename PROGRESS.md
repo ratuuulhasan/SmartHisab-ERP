@@ -454,3 +454,11 @@ UI-33-21 · Resume a4d98a5. F11 local-only checks for API pagination, role revoc
 UI-33-21 · Initial local load 800/800 HTTP 200, 100-session p95 7816.1 ms. First API review 51 passed in 108.63 s. Under tracing the 1,000-row PDF took 18197.2 ms and peaked at 16275311 Python bytes. Optimize simple fitting PDF cells only, preserve shaped, wrapped and escaped text. Rerun same probes.
 
 UI-33.21 · 28 December 2026 · [Local F11 review](docs/UI_33_API_REVIEW.md) finished. 52 PostgreSQL tests passed in 85.82 s. Django checks clear, no migration drift. Separate 800-request run had zero HTTP errors but 100-session p95 was 7816.1 ms. F11 open, pilot HOLD, commercial release NOT READY. Under tracing, 1,000-row PDF 18197.2 → 3456.7 ms, peak Python allocations 16275311 → 2603122 bytes. No hosted testing. Proposed UI-33.22 · F01 review of production configuration and staging prerequisites, local only.
+
+UI-33-22 · Start at 576b62e. Local F01 only. Verify production startup, TLS, private files, first-release provider settings, runtime cron, monitoring and disposable recovery/rollback. No staging target, deployment or hosted approval. Preserve requirements-dev.txt.
+
+UI-33-22 · Synthetic restore checked 129 tables, 120 sequences and two media files. Local production rehearsal verified PostgreSQL over TLS 1.3, collected assets, ten restricted-role cron calls and monitor heartbeat. W005/W021 remain. First deployment-review hit a fixture reading purchase_terms before trading.0008. Updated stock fixtures to historical models and reran. No customer database or live job.
+
+UI-33-22 · Repaired upgrade fixture passed deployment review (23 tests, 28.66 s), previous 576b62e invoice and inventory readback, redaction and production startup. Committed staging inputs 7794191 and built a local 419-file package. Extracted-tree check pending.
+
+UI-33.22 · 28 December 2026 · [Local hosting review](docs/UI_33_HOSTING_REVIEW.md) complete. Extracted package 7794191 passed PostgreSQL TLS, production WSGI and ten runtime cron checks. Deployment suite 23 passed, recovery suite 9 passed with overlap. W005 and W021 remain. F01 and P22-09H blocked. Pilot HOLD, release NOT READY. No deployment. Proposed UI-33.23 · F03 local encrypted backup and recovery readiness review. No hosted actions.
