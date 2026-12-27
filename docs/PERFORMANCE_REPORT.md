@@ -1,5 +1,7 @@
 # SmartHisab ERP performance report
 
+UI-33.21 · 28 December 2026 · [Local F11 review](UI_33_API_REVIEW.md) finished. 52 PostgreSQL tests passed in 85.82 s. Django checks clear, no migration drift. Separate 800-request run had zero HTTP errors but 100-session p95 was 7816.1 ms. F11 open, pilot HOLD, commercial release NOT READY.
+
 ## Subsequent 22.6 sample
 
 The focused synthetic 501-business operator summary used 10 queries and 41.4 ms in one run. See [Phase 22.6 evidence](PHASE_22_6_EVIDENCE.md). This sample does not establish host capacity or replace the 22.5 workload measurements.

@@ -1,5 +1,7 @@
 # Project status · 2026-12-25
 
+UI-33.21 · 28 December 2026 · [Local F11 review](UI_33_API_REVIEW.md) finished. 52 PostgreSQL tests passed in 85.82 s. Django checks clear, no migration drift. Separate 800-request run had zero HTTP errors but 100-session p95 was 7816.1 ms. F11 open, pilot HOLD, commercial release NOT READY. Proposed UI-33.22 · F01 review of production configuration and staging prerequisites, local only.
+
 UI-33.20 · 27 December 2026 · [Finance review](UI_33_FINANCE_REVIEW.md) passed 87 tests in 73.13 s on disposable PostgreSQL. Fifteen vouchers, stock, open items and reports reconciled locally. Django checks clear, no migration drift. F07 independent finance sign-off pending. Pilot HOLD, release NOT READY. Proposed UI-33.21 · F11 local API pagination, access revocation and export performance evidence. No hosted load tests.
 
 UI-33.19 · 27 December 2026 · [Owner export](UI_33_OWNER_PORTABILITY.md) adds four tenant-scoped projections and bilingual privacy guidance. Disposable PostgreSQL --export-review passed 82 tests in 84.58 s. Django checks clear, no migration drift. P22-08-R1A independent review remains open. Pilot HOLD, release NOT READY. Next proposed UI-33.20 · prepare F07 finance review with independent expected amounts for purchases, VAT, landed cost, returns, payment fees and recurring expenses.

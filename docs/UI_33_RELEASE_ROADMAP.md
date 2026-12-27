@@ -44,6 +44,8 @@ UI-33.19 · [Owner portability](UI_33_OWNER_PORTABILITY.md) adds four scoped tab
 
 UI-33.20 · [F07 worksheet and local results](UI_33_FINANCE_REVIEW.md) available. Independent finance acceptance remains open.
 
+UI-33.21 · [F11 API and export performance](UI_33_API_REVIEW.md) verified locally. Hosted capacity and external client lifecycle remain open.
+
 ## Local verification · 27 December 2026
 
 - Baseline python scripts/check_postgres.py --release-gates passed 81 tests in 90.29 s.

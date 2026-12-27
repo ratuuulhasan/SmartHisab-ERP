@@ -448,3 +448,9 @@ UI-33-20 · Start at 0ccc7a5. Prepare F07 linked transaction fixture, fixed BDT 
 UI-33-20 · Initial finance-review run 86 passed and one new test failed. It selected the rate breakdown in place of the VAT position. Corrected the selector and added separate rate, invoice turnover and dashboard assertions. Expected business amounts unchanged. Rechecking on disposable PostgreSQL.
 
 UI-33.20 · 27 December 2026 · [Finance review](docs/UI_33_FINANCE_REVIEW.md) passed 87 tests in 73.13 s on disposable PostgreSQL. Fifteen vouchers, stock, open items and reports reconciled locally. Django checks clear, no migration drift. F07 independent finance sign-off pending. Pilot HOLD, release NOT READY. Proposed UI-33.21 · F11 local API pagination, access revocation and export performance evidence. No hosted load tests.
+
+UI-33-21 · Resume a4d98a5. F11 local-only checks for API pagination, role revocation, SQL, latency and export memory. Use disposable loopback PostgreSQL, preserve requirements-dev.txt. No staging or new external authentication.
+
+UI-33-21 · Initial local load 800/800 HTTP 200, 100-session p95 7816.1 ms. First API review 51 passed in 108.63 s. Under tracing the 1,000-row PDF took 18197.2 ms and peaked at 16275311 Python bytes. Optimize simple fitting PDF cells only, preserve shaped, wrapped and escaped text. Rerun same probes.
+
+UI-33.21 · 28 December 2026 · [Local F11 review](docs/UI_33_API_REVIEW.md) finished. 52 PostgreSQL tests passed in 85.82 s. Django checks clear, no migration drift. Separate 800-request run had zero HTTP errors but 100-session p95 was 7816.1 ms. F11 open, pilot HOLD, commercial release NOT READY. Under tracing, 1,000-row PDF 18197.2 → 3456.7 ms, peak Python allocations 16275311 → 2603122 bytes. No hosted testing. Proposed UI-33.22 · F01 review of production configuration and staging prerequisites, local only.

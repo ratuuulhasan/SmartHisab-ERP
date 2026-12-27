@@ -1,5 +1,7 @@
 # Open issues
 
+UI-33.21 · [Local F11 sample](UI_33_API_REVIEW.md) shows high queue latency at 100 sessions. Full inventory JSON and PDF remain size-dependent. Hosted limits, real printing and external API credentials unverified.
+
 UI-33.20 · F07 requires independent signed review of the [finance worksheet](UI_33_FINANCE_REVIEW.md), VAT and variance treatment, settlement and approval evidence. No actual merchant or customer acceptance here.
 
 UI-33.19 · Four table omissions listed below addressed in the [local candidate](UI_33_OWNER_PORTABILITY.md). Independent sign-off remains pending on the current projection, free-text and nested data, retention and deployment controls. Owner downloads can contain personal and financial information. Restore readiness remains separate.

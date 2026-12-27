@@ -56,16 +56,27 @@ def pdf(title,scope,tables):
         runs = re.split(r"([\u0980-\u09ff\u200c\u200d]+)",CONTROLS.sub("",str(value)))
         return Paragraph("".join(f'<font name="BooksBangla">{escape(run)}</font>' if i%2 else escape(run)
                                  for i,run in enumerate(runs)),style)
+    def cell(value, width):
+        # ReportLab draws single-line strings directly. Retain shaping, escaping
+        # and wrapping for everything except short, fitting ASCII tokens.
+        text = str(value)
+        if (re.fullmatch(r"[0-9a-zA-Z_.:/+-]{1,64}", text)
+                and pdfmetrics.stringWidth(text, style.fontName, style.fontSize) <= width - 12):
+            return text
+        return paragraph(text)
+
     stream = BytesIO()
     doc = SimpleDocTemplate(stream,pagesize=landscape(A4),leftMargin=24,rightMargin=24,topMargin=28,bottomMargin=28,title=title)
     story = [paragraph(title),paragraph(" · ".join(map(str,scope)))]
     for table in tables:
         story.extend([Spacer(1,10),paragraph(ui(table["title"]))])
         headings = [paragraph(ui(h)) for h in table["headings"]]
-        data = [headings,*([paragraph(ui(x) if table["headings"]==["Metric","BDT"] and i==0 else x)
-                            for i,x in enumerate(row)] for row in table["rows"])]
-        grid = LongTable(data,repeatRows=1,colWidths=[doc.width/len(headings)]*len(headings),splitInRow=1)
-        grid.setStyle(TableStyle([("VALIGN",(0,0),(-1,-1),"TOP"),("BACKGROUND",(0,0),(-1,0),colors.HexColor("#f4e6e9")),
+        width = doc.width / len(headings)
+        data = [headings, *([cell(ui(x) if table["headings"] == ["Metric", "BDT"] and i == 0 else x, width)
+                             for i, x in enumerate(row)] for row in table["rows"])]
+        grid = LongTable(data,repeatRows=1,colWidths=[width]*len(headings),splitInRow=1)
+        grid.setStyle(TableStyle([("FONT", (0, 0), (-1, -1), style.fontName, style.fontSize, style.leading),
+                                  ("VALIGN",(0,0),(-1,-1),"TOP"),("BACKGROUND",(0,0),(-1,0),colors.HexColor("#f4e6e9")),
                                   ("LINEBELOW",(0,0),(-1,-1),0.25,colors.lightgrey)]))
         story.append(grid)
     doc.build(story)

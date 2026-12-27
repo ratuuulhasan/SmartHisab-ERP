@@ -1,5 +1,7 @@
 # Changelog
 
+UI-33.21 · 28 December 2026 · Optimized short PDF cells. Added API revocation and pagination checks, multipage PDF coverage and [local performance results](docs/UI_33_API_REVIEW.md). No database change.
+
 UI-33.20 · 27 December 2026 · Added linked trading-day regression, --finance-review runner and [finance worksheet](docs/UI_33_FINANCE_REVIEW.md). No posting changes.
 
 UI-33.19 · 2026-12-27 · Added recurring expense schedules and decisions, stock thresholds and shop wallet request history to the existing private owner export. Added a bilingual privacy notice and [field documentation](docs/UI_33_OWNER_PORTABILITY.md). No migrations.

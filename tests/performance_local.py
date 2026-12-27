@@ -189,3 +189,67 @@ def test_hot_paths(shop, client, monkeypatch):
         print("CSV_BYTES_PEAK", length, tracemalloc.get_traced_memory()[1], flush=True)
     finally:
         tracemalloc.stop()
+
+
+@pytest.mark.django_db(transaction=True)
+def test_inventory_formats(shop, client):
+    """Local, synthetic request profiling. Validate bodies outside the measured interval."""
+    import csv
+    import tracemalloc
+    from io import BytesIO, StringIO
+
+    from openpyxl import load_workbook
+    from tests.test_api_review import inventory_rows
+
+    assert connection.vendor == "postgresql" and connection.settings_dict["HOST"] == "127.0.0.1"
+    assert connection.settings_dict["NAME"] == "test_phase_one"
+    base = login(client, shop) + "inventory/"
+    api = "/api/v1" + base
+    names = inventory_rows(shop, 0, 31)
+    assert client.get(api, {"page": 1}).status_code == 200
+
+    def measure(label, url):
+        count = 0
+
+        def observe(execute, sql, params, many, context):
+            nonlocal count
+            count += 1
+            return execute(sql, params, many, context)
+
+        tracemalloc.start()
+        try:
+            start = time.perf_counter()
+            with connection.execute_wrapper(observe):
+                response = client.get(url)
+                assert response.status_code == 200
+                assert {"private", "no-store"} <= set(response["Cache-Control"].split(", "))
+                body = b"".join(response.streaming_content) if response.streaming else response.content
+            ms = round((time.perf_counter() - start) * 1000, 1)
+            peak = tracemalloc.get_traced_memory()[1]
+        finally:
+            tracemalloc.stop()
+        print("FORMAT", label, len(names), count, ms, peak, len(body), response.streaming, flush=True)
+        return body, count
+
+    _, small = measure("page", api + "?page=1")
+    names.extend(inventory_rows(shop, 31, 1000))
+    page, large = measure("page", api + "?page=40")
+    assert large <= small + 1
+    assert [r[1] for r in json.loads(page)["tables"][0]["rows"]] == names[-25:]
+    legacy, _ = measure("legacy", api)
+    rows = json.loads(legacy)["tables"][0]["rows"]
+    assert [r[1] for r in rows] == names
+    for fmt in ("csv", "xlsx", "print", "pdf"):
+        body, _ = measure(fmt, base + f"export/{fmt}/")
+        if fmt == "csv":
+            assert list(csv.reader(StringIO(body.decode("utf-8-sig"))))[5:] == rows
+        elif fmt == "xlsx":
+            workbook = load_workbook(BytesIO(body), read_only=True)
+            try:
+                assert [r[1] for r in list(workbook.active.values)[5:]] == names
+            finally:
+                workbook.close()
+        elif fmt == "print":
+            assert body.count(b"ITEM-") == 2 * len(names)
+        else:
+            assert body.startswith(b"%PDF-") and body.rstrip().endswith(b"%%EOF")
