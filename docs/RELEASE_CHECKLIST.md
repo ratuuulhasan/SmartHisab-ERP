@@ -1,5 +1,7 @@
 # SmartHisab ERP commercial release checklist · 2026-12-21
 
+UI-33.28 · F07 requires independent reconciliation and approval of [both finance exercises](UI_33_FINANCE_CLOSE.md). Verify actual settlement, retained fees, VAT and returns with authorized evidence before approval. No pilot entry.
+
 UI-33.27 · [F05 and F03](UI_33_ACCESS_REVIEW.md) remain open. Obtain independent field and tenant decisions, privileged account risk acceptance, hosted session and proxy evidence and separate recovery sign-off.
 
 UI-33.26 · [Current evidence and owners](UI_33_FINAL_READINESS.md). Hold pilot entry. Replace the older pre-refund package for rehearsals. Require independent export and accounting evidence, reviewed commercial terms, host verification including HSTS policy, device results, manual settlement review and authorized pilot sign-off.

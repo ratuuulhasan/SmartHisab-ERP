@@ -1,11 +1,13 @@
 """Independent day-end expectations in docs/UI_33_FINANCE_REVIEW.md."""
 from collections import defaultdict
+from datetime import timedelta
 from decimal import Decimal as D
 from uuid import uuid4
 
 import pytest
 from django.db import connection
 from django.db.models import Sum
+from django.utils import timezone
 
 from apps.accounting import recurring
 from apps.accounting.models import ExpenseDraft
@@ -138,3 +140,92 @@ def test_one_trading_day(shop, counter, manager):
     assert summary["Net profit"] == D("9.95")
     assert summary["Customer due"] == 0 and summary["Supplier due"] == D("17.60")
     assert summary["Closing stock value"] == 28
+
+
+@pytest.mark.django_db(transaction=True)
+def test_following_day_refunds_and_settlements(shop, counter, manager, monkeypatch):
+    """Re-read the first close after next-day collections, settlement and two refunds."""
+    assert connection.vendor == "postgresql" and connection.settings_dict["NAME"].startswith("test_")
+    ctx = context(shop)
+    shift, a, b = counter
+    first = timezone.localdate()
+    contact = shop[4]
+    book(shop, "journal", debit="Bank", credit="Opening equity", amount=100)
+    order = command(shop, "order", warehouse=shop[3].pk, contact=contact.pk, lines=[line(b, 2, 5)])
+    purchase = command(shop, "receive", source=order.pk, vat_rate="5", lines=[line(b, 2)])
+    split = pos.post(*ctx, "sale", sale(shift, a, lines=[line(a, 2)], customer=contact.pk,
+                                         expected="20", cash="5", card="8"))
+    request = pos.post(*ctx, "sale", sale(shift, b, cash="0", wallet="bkash", wallet_amount="10",
+                                           wallet_reference="FIRSTDAY", wallet_fee="0.20"))
+    wallet = decide(*ctx, request.pk, "approve").document.receipt
+    assert account_due(purchase) == D("10.50") and pos.outstanding(split) == 7
+    assert totals(shop)["card_pending"] == 8
+    assert operate(*ctx, "close", {"shift": shift.pk, "counted": "30"}).expected == 30
+
+    def summary(start, end):
+        return dict(reports(shop, "dashboard", start=start, end=end)[0]["rows"])
+
+    def check_balance(day, expected):
+        assets, claims = reports(shop, "balance", start=day, end=day)
+        assert assets["rows"][-1][-1] == claims["rows"][-1][-1] == D(expected)
+
+    closing = summary(first, first)
+    assert closing["Net profit"] == D("16.80") and closing["Closing stock value"] == 19
+    assert closing["Customer due"] == 7 and closing["Supplier due"] == D("10.50")
+    check_balance(first, "149.30")
+    tomorrow = timezone.now() + timedelta(days=1)
+    monkeypatch.setattr(timezone, "now", lambda: tomorrow)
+    second = first + timedelta(days=1)
+    assert timezone.localdate() == second
+    next_shift = operate(*ctx, "open", {"register": shift.register_id, "opening": "0"})
+    collect = dict(shift=next_shift.pk, invoice=split.document_id, key=str(uuid4()), wallet="nagad",
+                   wallet_reference="NEXTDAY", wallet_amount="7", wallet_fee="0.10")
+    pending = pos.post(*ctx, "collection", collect)
+    assert pos.outstanding(split) == 7
+    decide(*ctx, pending.pk, "approve")
+    deposit = confirmation(split, "0.40")
+    assert settle(*ctx, deposit) == settle(*ctx, deposit)
+    payment = dict(key=str(uuid4()), source=purchase.pk, account="Bank", amount="10.50")
+    assert command(shop, "payment", **payment) == command(shop, "payment", **payment)
+    for receipt, item, tender, details in (
+        (split, a, "card", {"card_verified": True}),
+        (wallet, b, "bkash", {"wallet_reference": "BACKFIVE"}),
+    ):
+        req = approved(shop, manager, "sale_return", [line(item, "0.5")],
+                       source=receipt.document_id, payout=tender)
+        key = str(uuid4())
+        returned = step(shop, "post", req, key=key, **details).document
+        assert returned.total == 5 and returned.date == second
+        assert step(shop, "post", req, key=key, **details).document == returned
+
+    assert operate(*ctx, "close", {"shift": next_shift.pk, "counted": "0"}).expected == 0
+    assert pos.outstanding(split) == account_due(purchase) == totals(shop)["card_pending"] == 0
+    reconcile(shop)
+    assert summary(first, first) == closing
+    check_balance(first, "149.30")
+    check_balance(second, "132.80")
+    for day, ar, ap, stock, trial in (
+        (first, 7, D("10.50"), 19, D("162.50")),
+        (second, 0, 0, D("23.50"), 142),
+    ):
+        parties = reports(shop, "parties", start=day, end=day)[0]["rows"]
+        assert parties == [(contact.name, ar, ap, ar, ap, 0, 0)]
+        assert reports(shop, "stock", start=day, end=day)[1]["rows"] == [(stock, stock, 0)]
+        closing_trial = reports(shop, "trial", start=day, end=day)[0]["rows"][-1]
+        assert closing_trial[2] == closing_trial[3]
+        assert closing_trial[4] == closing_trial[5] == trial
+    assert {row.variant_id: (row.qty, row.value) for row in Balance.objects.filter(business=shop[1])} == {
+        a.pk: (D("1.5"), 6), b.pk: (D("3.5"), D("17.50"))}
+    assert summary(second, second)["Net profit"] == -6
+    combined = summary(first, second)
+    assert combined["Net sales"] == 20 and combined["Gross margin"] == D("11.50")
+    assert combined["Net profit"] == D("10.80")
+    assert combined["Supplier due"] == combined["Customer due"] == 0
+    assert reports(shop, "profit", start=first)[0]["rows"][-1][-1] == D("10.80")
+    assert reports(shop, "cash")[0]["rows"][-1][-1] == D("108.80")
+    assert ledger(shop) == {
+        "Opening equity": -122, "Stock": D("23.50"), "Cash": 5, "Bank": D("92.10"),
+        "bKash wallet": D("4.80"), "Nagad wallet": D("6.90"), "Input VAT": D("0.50"),
+        "Wallet fees": D("0.30"), "Card fees": D("0.40"), "Cost of goods sold": D("8.50"),
+        "Sales": -20,
+    }

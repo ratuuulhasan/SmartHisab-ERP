@@ -1,5 +1,7 @@
 # Decision record
 
+UI-33.28 · Keep the single-day baseline and two-day settlement exercise separate. Compare the prior close again after next-day postings, distinguish pending card clearing from bank, and check the drawer float separately from ledger cash. No change to accounting policy.
+
 UI-33.27 · Preserve the optional privileged MFA decision and existing owner export format. Separate local engineering tests from independent P22-08-R1A acceptance. Use fresh PostgreSQL sessions to check revocation between snapshot and delivery.
 
 UI-33.26 · Reconcile historical criteria and Phase 22 separately. Preserve the original inventories and restrict the updated local archive to rehearsal. Use the simulated Dhaka clock before creating the test login so session expiry and access checks remain intact.

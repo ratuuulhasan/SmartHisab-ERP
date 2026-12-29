@@ -1,5 +1,7 @@
 # Open issues
 
+UI-33.28 · F07 remains partial. The two synthetic business dates do not establish provider settlement, tax compliance or independent accounting approval. No unexplained difference in the [new case](UI_33_FINANCE_CLOSE.md).
+
 UI-33.27 · [Access review](UI_33_ACCESS_REVIEW.md) leaves independent assessment of owner data and optional privileged MFA open. Host proxy, cache, session and direct media tests require an authorized target. F05 partial and F03 blocked.
 
 UI-33.26 · [Commercial gaps](UI_33_FINAL_READINESS.md) remain open. Archive 6b9bf9aade6c predates the refund fix. Current staging rehearsal 69128a6c93a7 has W005 and W021 pending target-domain policy. No hosted acceptance.

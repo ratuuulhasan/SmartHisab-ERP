@@ -1,5 +1,7 @@
 # Changelog
 
+UI-33.28 · Added PostgreSQL regression coverage for prior-day balances after card settlement, wallet collection, supplier payment and partial refunds. No runtime or schema change.
+
 UI-33.27 · Added a PostgreSQL access review command and eight regression cases for protected exports, cancellation, business switching and audit attribution. No runtime or schema changes.
 
 UI-33.26 · Reconciled commercial blockers and refreshed the local staging rehearsal. Fixed a time-dependent midnight report test by logging in on the simulated clock. No runtime or schema change.

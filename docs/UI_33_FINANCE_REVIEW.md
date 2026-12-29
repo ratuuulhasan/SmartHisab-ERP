@@ -1,5 +1,7 @@
 # UI-33.20 · F07 finance review worksheet · 27 December 2026
 
+UI-33.28 · [Separate two-day reconciliation](UI_33_FINANCE_CLOSE.md) adds next-day collections, settlements, partial card and wallet refunds, retry checks and historical balances. Both worksheets require independent review.
+
 Local acceptance fixture in BDT. The following expectations are fixed before running the application. The scenario uses existing services on a disposable PostgreSQL database. No provider transactions or real customer records. Rates and amounts are synthetic examples. Accounting and tax treatment require independent approval.
 
 ## One trading day

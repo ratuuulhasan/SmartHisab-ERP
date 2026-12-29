@@ -492,3 +492,9 @@ UI-33.27 · Start at 04c5d73. Local P22-08-R1A regression only. Verify unrelated
 UI-33.27 · Initial access review passed 123 in 156.92s. Added buffered and spooled same-owner switching checks for legacy data, branch and warehouse assignments, email scope and exact export audit attribution. Expanded run pending.
 
 UI-33.27 · 28 December 2026 · [Local access review](docs/UI_33_ACCESS_REVIEW.md) passed 125 tests in 162.94 s. No Django check issues or migration drift. Independent P22-08-R1A and hosted verification pending. Pilot HOLD, release NOT READY. Next proposed UI-33.28 local finance reconciliation while awaiting independent review.
+
+UI-33.28 · 29 December 2026 · Start at afa5edf. Add a two-day close and replay check to the existing PostgreSQL finance suite. Before execution expect day one profit 16.80 and assets 149.30, day two loss 6, cumulative profit 10.80, stock 23.50, bank 92.10 and assets 132.80. Preserve requirements-dev.txt. No provider or external accountant involved.
+
+UI-33.28 · Final two-day case passed alone in 84.47 s (87 deselected), including added dated trial, receivable/payable and exact item quantity checks. Both historical and current control differences were zero. Waiting for the broader finance suite.
+
+UI-33.28 · 29 December 2026 · [Two-day reconciliation](docs/UI_33_FINANCE_CLOSE.md) matched. PostgreSQL finance suite 88 passed in 250.18 s. Expanded case rerun individually passed in 84.47 s. No Django issues or migration drift. F07 independent sign-off outstanding. Pilot HOLD, release NOT READY. Next proposed UI-33.29 UI and role coverage.
