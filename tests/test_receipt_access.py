@@ -1,4 +1,8 @@
 import pytest
+from django.urls import reverse
+
+from apps.pos import services
+from apps.pos.models import Receipt
 
 from apps.authentication.models import User
 from apps.pos.operations import operate
@@ -39,3 +43,25 @@ def test_sale_without_print_and_immediate_revocation(client, shop, counter):
             response = client.get(url)
             assert response.status_code == status
             assert "no-store" in response["Cache-Control"]
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("language,label", [("bn", "কাগজের মাপ"), ("en", "Paper size")])
+def test_receipt_size_switch_keeps_one_sale(client, shop, counter, language, label):
+    shift, item, _ = counter
+    receipt = services.post(*context(shop), "sale", sale(shift, item))
+    client.cookies["django_language"] = language
+    login(client, shop)
+    sizes = ("58mm", "80mm", "a4")
+    urls = {paper: reverse("pos-receipt", args=[shop[1].pk, shop[2].pk, receipt.document_id, paper])
+            for paper in sizes}
+    for paper in (*sizes, "58mm"):
+        response = client.get(urls[paper])
+        assert response.status_code == 200 and "no-store" in response["Cache-Control"]
+        html = response.content.decode()
+        assert label in html and receipt.number in html and item.sku in html
+        assert html.count('aria-current="page"') == 1
+        assert f'aria-current="page" href="{urls[paper]}"' in html
+        assert all(f'href="{url}"' in html for url in urls.values())
+    assert Receipt.objects.get(business=shop[1]) == receipt
+    assert services.shift_cash(shift) == 35

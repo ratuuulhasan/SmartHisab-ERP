@@ -508,3 +508,11 @@ UI-33.29 · Navigation tests 78 passed in 168.31s. First Chrome run timed out af
 UI-33.29 · Standalone Chrome reached 73 checkpoints before 240 s process timeout. Retain the default timeout, add CHROME_SUITE_TIMEOUT for the process watchdog and retry at 420 s. No change to per-control checks.
 
 UI-33.29 · 30 December 2026 · [Navigation review](docs/UI_33_NAVIGATION.md) passed 78 PostgreSQL tests and 75 Chrome checkpoints with a 420 s suite watchdog after two 240 s timeouts. Fixed public menu focus on resize. Both CMS destination tags and six bilingual role walks verified. F13 and F14 remain partial. Pilot HOLD, release NOT READY. No migration. Next proposed UI-33.30 physical devices and first-time use.
+
+UI-33.30 · 30 December 2026 · Starting at ed56f83. Local verification and hands-on preparation only. Receipt size links lack a selected indicator. Verify touch size changes, receipt identity, print layout and bilingual access in isolated fixtures. No physical or participant acceptance. Preserve requirements-dev.txt.
+
+UI-33.30 · PostgreSQL device regression 40 passed in 165.67s including two languages, paper links and revoked access. Django checks clean, no migration drift. Refreshed inventory 1,587 controls. Awaiting Chrome emulation.
+
+UI-33.30 · Chrome reached 37 checkpoints including new receipt size checks. Later POS language transition did not complete. Retry after waiting for loaded products and using the language button. No changes to app language or permission logic.
+
+UI-33.30 · 30 December 2026 · [Device and receipt preparation](docs/UI_33_DEVICE_ACCEPTANCE.md) passed 40 PostgreSQL tests and 76 Chrome checkpoints on rerun. Local scope only. Physical devices, printer and first-time participant evidence still outstanding. Pilot HOLD, commercial release NOT READY. No migration. Next proposed UI-33.31 local hosting readiness unless a staging host is authorized.

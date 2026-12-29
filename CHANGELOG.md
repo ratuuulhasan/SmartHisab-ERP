@@ -1,5 +1,7 @@
 # Changelog
 
+UI-33.30 · Show the selected receipt paper size and localized label, keep touch controls separate from print and respect the saved screen theme. Added local receipt regression and a Bangla device observation sheet.
+
 UI-33.29 · Preserve public menu keyboard focus across mobile and desktop widths. Added bilingual navigation and role regression tests and an optional overall browser suite timeout.
 
 UI-33.28 · Added PostgreSQL regression coverage for prior-day balances after card settlement, wallet collection, supplier payment and partial refunds. No runtime or schema change.

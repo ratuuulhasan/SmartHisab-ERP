@@ -274,6 +274,31 @@ try {
     await waitFor("!window.beforeReceiptReload && document.readyState==='complete' && document.querySelector('.receipt')?.innerText.includes('FIRST-42')");
     assert.equal(await evaluate("location.href"),firstReceipt);
     await inspectRetail('first owner receipt');
+    await resizeShop(320,720);
+    const receiptNumber = await evaluate("document.title");
+    await command('Emulation.setTouchEmulationEnabled',{enabled:true},sessionId);
+    for (const paper of ['58mm','a4','80mm']) {
+        await tap('.paper-picker a[href$="/' + paper + '/"]');
+        await waitFor(`location.pathname.endsWith('/${paper}/') && document.readyState==='complete' &&
+            document.querySelector('.paper-picker [aria-current=page]')?.href===location.href`);
+        assert.equal(await evaluate("document.title"),receiptNumber);
+        assert.ok(await evaluate(`(()=>{
+            const page = document.querySelector('.receipt');
+            return page.innerText.includes('FIRST-42') && page.innerText.includes('1200') &&
+                document.querySelectorAll('.paper-picker [aria-current]').length===1 &&
+                document.documentElement.scrollWidth<=innerWidth &&
+                [...document.querySelectorAll('.print-controls a,.print-controls button')].every(item=>{
+                    const box=item.getBoundingClientRect();
+                    return box.width>=44 && box.height>=44;
+                });
+        })()`), 'receipt controls at 320px: '+paper);
+        await command('Emulation.setEmulatedMedia',{media:'print'},sessionId);
+        assert.ok(await evaluate("getComputedStyle(document.querySelector('.print-controls')).display==='none'"));
+        await command('Emulation.setEmulatedMedia',{media:''},sessionId);
+    }
+    await command('Emulation.setTouchEmulationEnabled',{enabled:false},sessionId);
+    await resizeShop(1366,880);
+    console.log('PASS Chrome UI-33.30 touch paper choices, same first receipt, print-only content and 44px targets');
     await command('Page.navigate',{url:BASE_URL+'/app/'},sessionId);
     await waitFor("Boolean(document.querySelector('.profile form'))");
     console.log('PASS Chrome UI-33.16 same trial owner from setup to cash checkout, receipt and refresh');
@@ -702,9 +727,9 @@ try {
     await evaluate("const setup=document.querySelector('form[data-action=register]'); setup.closest('details').open=true; setup.elements.name.value='Front till'; setup.requestSubmit()");
     await waitFor("document.querySelector('[name=register]')?.options.length === 1");
     await evaluate("const open=document.querySelector('form[data-action=open]'); open.elements.opening.value='100'; open.requestSubmit()");
-    await waitFor("Boolean(document.querySelector('#scan'))");
-    await evaluate("document.querySelector('#language').value='bn';document.querySelector('#language').form.requestSubmit()");
-    await waitFor("document.querySelector('#checkout')?.textContent.includes('বিক্রয় সম্পন্ন করুন')");
+    await waitFor("document.readyState==='complete' && !!document.querySelector('#scan') && !!document.querySelector('#products button:not([hidden])')");
+    await evaluate("document.querySelector('.bar .locale button').click()");
+    await waitFor("document.documentElement.lang==='bn' && document.querySelector('#checkout')?.textContent.includes('বিক্রয় সম্পন্ন করুন')");
     await evaluate("document.querySelector('#search').value='TEST-UNKNOWN';document.querySelector('#scan').requestSubmit()");
     await waitFor("document.querySelector('#status')?.textContent.includes('অজানা বারকোড')");
     await command('Emulation.setDeviceMetricsOverride',{width:360,height:740,deviceScaleFactor:1,mobile:true},sessionId);

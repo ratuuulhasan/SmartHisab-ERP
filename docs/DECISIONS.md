@@ -1,5 +1,7 @@
 # Decision record
 
+UI-33.30 · Local checks and hands-on preparation only. Keep the same receipt and paper URLs, mark selection in the interface and distinguish browser print emulation from physical paper acceptance.
+
 UI-33.29 · Preserve role and destination guards. Resolve the two CMS template expressions in both languages with published synthetic destinations. Preserve keyboard focus across the public menu breakpoint. Treat static control locations separately from exercised controls.
 
 UI-33.28 · Keep the single-day baseline and two-day settlement exercise separate. Compare the prior close again after next-day postings, distinguish pending card clearing from bank, and check the drawer float separately from ledger cash. No change to accounting policy.

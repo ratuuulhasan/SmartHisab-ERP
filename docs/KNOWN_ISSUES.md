@@ -1,5 +1,7 @@
 # Open issues
 
+UI-33.30 · 38.3, D.3 and F13 still require physical hardware and observed first use. No actual printer, Android or first-time participant results. [Observation sheet](UI_33_DEVICE_ACCEPTANCE.md).
+
 UI-33.29 · F13 and F14 remain partial. [Navigation coverage](UI_33_NAVIGATION.md) does not certify every grant, state or device combination. No independent or customer acceptance. Earlier staging ZIPs lack the latest website.js.
 
 UI-33.28 · F07 remains partial. The two synthetic business dates do not establish provider settlement, tax compliance or independent accounting approval. No unexplained difference in the [new case](UI_33_FINANCE_CLOSE.md).

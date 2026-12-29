@@ -1,5 +1,7 @@
 # SmartHisab ERP commercial release checklist · 2026-12-21
 
+UI-33.30 · [Record device, first-owner and print results](UI_33_DEVICE_ACCEPTANCE.md) separately. Retain the physical acceptance gates. Include the updated receipt template and pos.css in any future authorized build.
+
 UI-33.29 · Review [rendered navigation and role evidence](UI_33_NAVIGATION.md), retain physical device and exhaustive control checks, rebuild any staging package and publish updated static assets only under future authorization.
 
 UI-33.28 · F07 requires independent reconciliation and approval of [both finance exercises](UI_33_FINANCE_CLOSE.md). Verify actual settlement, retained fees, VAT and returns with authorized evidence before approval. No pilot entry.

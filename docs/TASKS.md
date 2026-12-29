@@ -1,5 +1,7 @@
 # Task backlog
 
+UI-33-30 · Local scope complete. UI-33.30 · 30 December 2026 · [Device and receipt preparation](UI_33_DEVICE_ACCEPTANCE.md) passed 40 PostgreSQL tests and 76 Chrome checkpoints on rerun. Local scope only. Physical devices, printer and first-time participant evidence still outstanding. Pilot HOLD, commercial release NOT READY.
+
 UI-33-29 · Local review complete. UI-33.29 · 30 December 2026 · [Navigation review](UI_33_NAVIGATION.md) passed 78 PostgreSQL tests and 75 Chrome checkpoints with a 420 s suite watchdog after two 240 s timeouts. Fixed public menu focus on resize. Both CMS destination tags and six bilingual role walks verified. F13 and F14 remain partial. Pilot HOLD, release NOT READY.
 
 UI-33-28 · Local engineering checks complete. UI-33.28 · 29 December 2026 · [Two-day reconciliation](UI_33_FINANCE_CLOSE.md) matched. PostgreSQL finance suite 88 passed in 250.18 s. Expanded case rerun individually passed in 84.47 s. No Django issues or migration drift. F07 independent sign-off outstanding. Pilot HOLD, release NOT READY.

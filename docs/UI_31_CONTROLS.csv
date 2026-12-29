@@ -636,14 +636,14 @@ templates/pos/history.html,44,nav,"<nav class=""pagehead"" aria-label=""{% if la
 templates/pos/history.html,45,a,"<a href=""{% querystring page=invoices.previous_page_number %}"">"
 templates/pos/history.html,46,a,"<a href=""{% querystring page=invoices.next_page_number %}"">"
 templates/pos/history.html,48,a,"<a href=""?sales=1"">"
-templates/pos/receipt.html,3,a,"<a href=""{% url 'pos' ctx.business.pk ctx.branch.pk %}"">"
-templates/pos/receipt.html,3,a,"<a href=""{% url 'pos' ctx.business.pk ctx.branch.pk %}?sales=1"">"
-templates/pos/receipt.html,3,a,"<a href=""{% url 'pos-receipt' ctx.business.pk ctx.branch.pk doc.pk size %}"">"
-templates/pos/receipt.html,3,button,"<button onclick=""window.print()"">"
-templates/pos/receipt.html,3,nav,"<nav class=""print-controls"">"
-templates/pos/receipt.html,3,url,{% url 'pos' ctx.business.pk ctx.branch.pk %}
-templates/pos/receipt.html,3,url,{% url 'pos' ctx.business.pk ctx.branch.pk %}
-templates/pos/receipt.html,3,url,{% url 'pos-receipt' ctx.business.pk ctx.branch.pk doc.pk size %}
+templates/pos/receipt.html,4,nav,"<nav class=""print-controls"" aria-label=""{% if language == 'bn' %}রসিদের অপশন{% else %}Receipt options{% endif %}"">"
+templates/pos/receipt.html,5,a,"<a href=""{% url 'pos' ctx.business.pk ctx.branch.pk %}"">"
+templates/pos/receipt.html,5,a,"<a href=""{% url 'pos' ctx.business.pk ctx.branch.pk %}?sales=1"">"
+templates/pos/receipt.html,5,url,{% url 'pos' ctx.business.pk ctx.branch.pk %}
+templates/pos/receipt.html,5,url,{% url 'pos' ctx.business.pk ctx.branch.pk %}
+templates/pos/receipt.html,8,a,"<a {% if size == paper %}aria-current=""page"" {% endif %}href=""{% url 'pos-receipt' ctx.business.pk ctx.branch.pk doc.pk size %}"">"
+templates/pos/receipt.html,8,url,{% url 'pos-receipt' ctx.business.pk ctx.branch.pk doc.pk size %}
+templates/pos/receipt.html,10,button,"<button type=""button"" onclick=""window.print()"">"
 templates/pos/station.html,4,a,"<a class=""btn secondary"" href=""{% url 'pos-cards' ctx.business.pk ctx.branch.pk %}"">"
 templates/pos/station.html,4,a,"<a class=""btn secondary"" href=""{% url 'pos-wallets' ctx.business.pk ctx.branch.pk %}"">"
 templates/pos/station.html,4,url,{% url 'pos-cards' ctx.business.pk ctx.branch.pk %}
