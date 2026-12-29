@@ -14,6 +14,35 @@ def require(ok, message):
         raise GateError(message)
 
 
+def check_assets(root):
+    """Compare the dedicated staging static root to collectstatic's first-match inputs."""
+    from django.apps import apps
+    from django.contrib.staticfiles.finders import get_finders
+
+    expected = {}
+    ignored = list(apps.get_app_config("staticfiles").ignore_patterns)
+    for finder in get_finders():
+        for name, storage in finder.list(ignored):
+            relative = Path(getattr(storage, "prefix", None) or "") / name
+            expected.setdefault(relative, Path(storage.path(name)))
+
+    required = {"website.css", "website.js", "pos.css", "pos.js", "theme-init.js",
+                "vendor/chartjs/chart.umd.min.js"}
+    require(all(Path(name) in expected for name in required), "Incomplete static sources.")
+    pending = [root]
+    while pending:
+        for entry in pending.pop().iterdir():
+            require(not entry.is_symlink() and not entry.is_junction(), "Linked collected assets.")
+            if entry.is_dir():
+                pending.append(entry)
+                continue
+            source = expected.pop(entry.relative_to(root), None)
+            require(source is not None and entry.is_file(), "Unexpected collected assets.")
+            require(entry.stat().st_size == source.stat().st_size and entry.read_bytes() == source.read_bytes(),
+                    "Stale collected assets.")
+    require(not expected, "Missing collected assets.")
+
+
 def check(args):
     require(os.environ.get("DJANGO_SETTINGS_MODULE") == "config.settings.production",
             "Choose production settings explicitly.")
@@ -45,10 +74,8 @@ def check(args):
         require(folder.is_dir() and not folder.is_relative_to(root) and not root.is_relative_to(folder),
                 "Use dedicated release, private and collected directories outside the document root.")
     require(os.access(settings.MEDIA_ROOT, os.W_OK), "Runtime cannot write private media.")
-    for name in ("website.css", "website.js", "pos.css", "pos.js", "vendor/chartjs/chart.umd.min.js"):
-        source = settings.BASE_DIR / "static" / name
-        require(source.read_bytes() == (settings.STATIC_ROOT / name).read_bytes(), "Stale collected assets.")
-    print("PASS private staging configuration and collected asset samples")
+    check_assets(settings.STATIC_ROOT)
+    print("PASS private staging configuration and complete collected asset comparison")
 
     with transaction.atomic(), connection.cursor() as cur:
         cur.execute("SET TRANSACTION READ ONLY")

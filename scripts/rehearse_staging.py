@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 import secrets
+import shutil
 import socket
 import subprocess
 import sys
@@ -96,6 +97,17 @@ def rehearse(root, tmp):
         verify("remove delivery and provider connections", BKASH_SANDBOX_APP_KEY="fixture-only")
         verify("dedicated release", DJANGO_PRIVATE_MEDIA_ROOT=str(tmp / "public_html"))
         verify("restricted runtime role", PGUSER="migrator", PGPASSWORD=migration)
+        # Break only copies of this rehearsal's temporary assets.
+        assets = tmp / "assets"
+        stale = shutil.copytree(assets, tmp / "stale")
+        script = stale / "theme-init.js"
+        script.write_bytes(b" " * script.stat().st_size)
+        verify("Stale collected assets", DJANGO_STATIC_ROOT=str(stale))
+        missing = shutil.copytree(assets, tmp / "missing", ignore=shutil.ignore_patterns("theme-init.js"))
+        verify("Missing collected assets", DJANGO_STATIC_ROOT=str(missing))
+        extra = shutil.copytree(assets, tmp / "extra")
+        (extra / "unexpected.txt").write_text("synthetic", encoding="ascii")
+        verify("Unexpected collected assets", DJANGO_STATIC_ROOT=str(extra))
         verify()
         manage("migrate", "--check")
         # Only on this empty, isolated cluster with mock delivery. check_staging stays read-only.

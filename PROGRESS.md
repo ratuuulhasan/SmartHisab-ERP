@@ -516,3 +516,7 @@ UI-33.30 · PostgreSQL device regression 40 passed in 165.67s including two lang
 UI-33.30 · Chrome reached 37 checkpoints including new receipt size checks. Later POS language transition did not complete. Retry after waiting for loaded products and using the language button. No changes to app language or permission logic.
 
 UI-33.30 · 30 December 2026 · [Device and receipt preparation](docs/UI_33_DEVICE_ACCEPTANCE.md) passed 40 PostgreSQL tests and 76 Chrome checkpoints on rerun. Local scope only. Physical devices, printer and first-time participant evidence still outstanding. Pilot HOLD, commercial release NOT READY. No migration. Next proposed UI-33.31 local hosting readiness unless a staging host is authorized.
+
+UI-33.31 · 30 December 2026 · Start at 2de7ba2. Local-only hosting readiness. Measure 10/50/100 clients in isolation, verify every collected asset, build from committed sources and rehearse the extracted ZIP with temporary PostgreSQL TLS. No host, deployment or production traffic. Preserve requirements-dev.txt.
+
+UI-33.31 · 800 local requests, zero HTTP errors, p95 845.1/4319.6/7285.0 ms for 10/50/100 sessions sharing ten slots. The asset checker passed all 52 collected files and rejected same-length stale content locally. Commit the packaging inputs for the extracted ZIP test. Staging and commercial release remain blocked.
