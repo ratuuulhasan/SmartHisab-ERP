@@ -1,5 +1,7 @@
 # Install SmartHisab ERP on Python-enabled cPanel
 
+UI-33.31 · [Local package and target requirements](UI_33_HOSTING_CAPACITY.md). For staging use a clean dedicated collected static directory per build. The read-only checker compares every collected asset against the configured Django finders and rejects missing, changed, linked or additional files. Do not mix unrelated host files into that directory.
+
 UI-33.22 · Use the [current local package and prerequisites](UI_33_HOSTING_REVIEW.md). The historical staging digest is superseded. Clear every sandbox variable including BKASH_SANDBOX_* for this rehearsal. Keep staging restricted at the edge. Do not install on a host without separate authorization.
 
 **UI-33.17 · First release** · Use production settings with ENABLE_PROVIDER_SIMULATIONS false. Leave test credentials unset. Use manual platform verification for subscription payments. Keep WooCommerce and courier disabled and out of published content. Provider examples below apply only to isolated tests. See [scope and evidence](UI_33_RELEASE_ROADMAP.md).

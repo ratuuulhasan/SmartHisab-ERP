@@ -1,5 +1,7 @@
 # SmartHisab ERP performance report
 
+UI-33.31 · [Local capacity evidence](UI_33_HOSTING_CAPACITY.md) · 800 requests, zero HTTP errors. Ten active slots. For 10/50/100 sessions p95 was 845.1/4319.6/7285.0 ms. F11 open. No target-host limits inferred.
+
 UI-33.21 · 28 December 2026 · [Local F11 review](UI_33_API_REVIEW.md) finished. 52 PostgreSQL tests passed in 85.82 s. Django checks clear, no migration drift. Separate 800-request run had zero HTTP errors but 100-session p95 was 7816.1 ms. F11 open, pilot HOLD, commercial release NOT READY.
 
 ## Subsequent 22.6 sample

@@ -520,3 +520,7 @@ UI-33.30 · 30 December 2026 · [Device and receipt preparation](docs/UI_33_DEVI
 UI-33.31 · 30 December 2026 · Start at 2de7ba2. Local-only hosting readiness. Measure 10/50/100 clients in isolation, verify every collected asset, build from committed sources and rehearse the extracted ZIP with temporary PostgreSQL TLS. No host, deployment or production traffic. Preserve requirements-dev.txt.
 
 UI-33.31 · 800 local requests, zero HTTP errors, p95 845.1/4319.6/7285.0 ms for 10/50/100 sessions sharing ten slots. The asset checker passed all 52 collected files and rejected same-length stale content locally. Commit the packaging inputs for the extracted ZIP test. Staging and commercial release remain blocked.
+
+UI-33.31 · Local ZIP a984dc052121 from d75cce1 matched SHA-256. Extracted-tree TLS 1.3 rehearsal passed, 52 collected files matched and stale, missing and extra assets rejected. Ten empty-queue cron commands passed. W005 and W021 remain open. Waiting for deployment regression.
+
+UI-33.31 · 30 December 2026 · [Local hosting review](docs/UI_33_HOSTING_CAPACITY.md). Archive a984dc052121 from d75cce1, 52 assets matched, 30 deployment tests passed, 800 local requests without HTTP errors. No authorized host. F01 blocked, F11 partial, pilot HOLD and commercial release NOT READY. Next proposed UI-33.32 backup, recovery and monitoring. Keep ZIP and checksum local.

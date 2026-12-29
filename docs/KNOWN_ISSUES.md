@@ -1,5 +1,7 @@
 # Open issues
 
+UI-33.31 · [Hosting gaps](UI_33_HOSTING_CAPACITY.md). No authorized staging target. HSTS subdomain and preload decisions, actual proxy, mail, Passenger, cron, private aliases and capacity remain open. The local 100-session p95 was 7.285 seconds. No service guarantee.
+
 UI-33.30 · 38.3, D.3 and F13 still require physical hardware and observed first use. No actual printer, Android or first-time participant results. [Observation sheet](UI_33_DEVICE_ACCEPTANCE.md).
 
 UI-33.29 · F13 and F14 remain partial. [Navigation coverage](UI_33_NAVIGATION.md) does not certify every grant, state or device combination. No independent or customer acceptance. Earlier staging ZIPs lack the latest website.js.
