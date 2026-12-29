@@ -1,5 +1,7 @@
 # Changelog
 
+UI-33.29 · Preserve public menu keyboard focus across mobile and desktop widths. Added bilingual navigation and role regression tests and an optional overall browser suite timeout.
+
 UI-33.28 · Added PostgreSQL regression coverage for prior-day balances after card settlement, wallet collection, supplier payment and partial refunds. No runtime or schema change.
 
 UI-33.27 · Added a PostgreSQL access review command and eight regression cases for protected exports, cancellation, business switching and audit attribution. No runtime or schema changes.

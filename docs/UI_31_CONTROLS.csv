@@ -106,9 +106,9 @@ static/trade-lines.js,3,addEventListener,"addEventListener(""click"", () => butt
 static/trade-lines.js,5,addEventListener,"addEventListener(""click"", () => {"
 static/trade-lines.js,10,createElement,"createElement(""button"");"
 static/trade-lines.js,13,addEventListener,"addEventListener(""click"", () => row.remove());"
-static/website.js,15,addEventListener,"addEventListener(""click"", () => setOpen(links.hidden));"
-static/website.js,16,addEventListener,"addEventListener(""keydown"", event => {"
-static/website.js,22,addEventListener,"addEventListener(""change"", syncMenu);"
+static/website.js,20,addEventListener,"addEventListener(""click"", () => setOpen(links.hidden));"
+static/website.js,21,addEventListener,"addEventListener(""keydown"", event => {"
+static/website.js,27,addEventListener,"addEventListener(""change"", syncMenu);"
 templates/403.html,5,a,"<a class=""btn"" href=""{% url 'workspace:home' %}"">"
 templates/403.html,5,url,{% url 'workspace:home' %}
 templates/403.html,6,a,"<a class=""plain"" href=""{% url 'public:help' %}"">"

@@ -201,7 +201,9 @@ def main(manual=False):
             worker = Thread(target=server.serve_forever, daemon=True)
             worker.start()
             try:
-                subprocess.run(["node", ROOT / "scripts/browser_smoke.mjs"], check=True, timeout=240,
+                # Overall watchdog only. Individual UI waits remain bounded by the Chrome harness.
+                timeout = int(os.environ.get("CHROME_SUITE_TIMEOUT", "240"))
+                subprocess.run(["node", ROOT / "scripts/browser_smoke.mjs"], check=True, timeout=timeout,
                                env=dict(os.environ, BASE_URL=f"http://127.0.0.1:{server.server_port}",
                                         MFA_TEST_PYTHON=sys.executable, PROFILE=str(Path(work) / "chrome"), TEST_PASSWORD=password,
                                         TEST_MAIL=str(settings.EMAIL_FILE_PATH),

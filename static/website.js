@@ -8,8 +8,13 @@ function setOpen(open) {
 }
 
 function syncMenu() {
+    // Keep keyboard focus in the navigation when rotation hides the focused control.
+    const restoreMenu = compact.matches && links.contains(document.activeElement);
+    const restoreLink = !compact.matches && document.activeElement === menu;
     menu.hidden = !compact.matches;
     setOpen(!compact.matches);
+    if (restoreMenu) menu.focus();
+    if (restoreLink) links.querySelector("a[href], button:not([hidden])")?.focus();
 }
 
 menu.addEventListener("click", () => setOpen(links.hidden));

@@ -1,5 +1,7 @@
 # Open issues
 
+UI-33.29 · F13 and F14 remain partial. [Navigation coverage](UI_33_NAVIGATION.md) does not certify every grant, state or device combination. No independent or customer acceptance. Earlier staging ZIPs lack the latest website.js.
+
 UI-33.28 · F07 remains partial. The two synthetic business dates do not establish provider settlement, tax compliance or independent accounting approval. No unexplained difference in the [new case](UI_33_FINANCE_CLOSE.md).
 
 UI-33.27 · [Access review](UI_33_ACCESS_REVIEW.md) leaves independent assessment of owner data and optional privileged MFA open. Host proxy, cache, session and direct media tests require an authorized target. F05 partial and F03 blocked.

@@ -20,7 +20,7 @@ def main():
                    PGDATABASE="postgres", MFA_MASTER_KEY=secrets.token_urlsafe(64), PGPASSWORD=secrets.token_urlsafe(36),
                    DJANGO_SETTINGS_MODULE="config.settings.development")
 
-        if any(flag in sys.argv for flag in ("--recovery", "--encrypted-recovery", "--export-review", "--access-review", "--finance-review", "--performance", "--hot-paths", "--api-review", "--deployment-review", "--billing-review", "--browser", "--owner-session", "--audit")):
+        if any(flag in sys.argv for flag in ("--recovery", "--encrypted-recovery", "--export-review", "--access-review", "--finance-review", "--performance", "--hot-paths", "--api-review", "--deployment-review", "--billing-review", "--browser", "--owner-session", "--navigation-ui", "--audit")):
             # A libpq service profile or host address must not redirect the disposable drill.
             for key in ("PGHOSTADDR", "PGSERVICE", "PGSERVICEFILE", "PGOPTIONS"):
                 env.pop(key, None)
@@ -299,6 +299,15 @@ def main():
                 run(sys.executable, "-m", "pytest", "-q", "--tb=short", "tests/test_onboarding.py",
                     "tests/test_warehouse_access.py", "tests/test_catalogue.py", "tests/test_trading.py",
                     "tests/test_signup.py", "tests/test_industry.py", "tests/test_business_simulation.py")
+                return
+            if "--navigation-ui" in sys.argv:
+                run(sys.executable, "manage.py", "check")
+                run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")
+                run(sys.executable, "-m", "pytest", "-v", "--tb=short", "tests/test_ui_navigation.py",
+                    "tests/test_staff_ui.py", "tests/test_language_ui.py", "tests/test_website.py",
+                    "tests/test_cms.py", "tests/test_inventory_ui.py", "tests/test_people_ui.py",
+                    "tests/test_money_ui.py", "tests/test_purchases_ui.py", "tests/test_tenants.py",
+                    "tests/test_warehouse_access.py")
                 return
             if "--staff-ui" in sys.argv:
                 run(sys.executable, "-m", "pytest", "-q", "tests/test_staff_ui.py", "tests/test_tenants.py",

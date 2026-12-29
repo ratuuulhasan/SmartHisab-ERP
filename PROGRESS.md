@@ -498,3 +498,13 @@ UI-33.28 · 29 December 2026 · Start at afa5edf. Add a two-day close and replay
 UI-33.28 · Final two-day case passed alone in 84.47 s (87 deselected), including added dated trial, receivable/payable and exact item quantity checks. Both historical and current control differences were zero. Waiting for the broader finance suite.
 
 UI-33.28 · 29 December 2026 · [Two-day reconciliation](docs/UI_33_FINANCE_CLOSE.md) matched. PostgreSQL finance suite 88 passed in 250.18 s. Expanded case rerun individually passed in 84.47 s. No Django issues or migration drift. F07 independent sign-off outstanding. Pilot HOLD, release NOT READY. Next proposed UI-33.29 UI and role coverage.
+
+UI-33.29 · 29 December 2026 · Start at 464135c. F13/F14 local review. Check both dynamic CMS link tags, scoped role destinations and mobile keyboard focus, then run Chrome and focused PostgreSQL regression. Preserve requirements-dev.txt.
+
+UI-33.29 · Both dynamic URL tags are CMS header/footer destinations. Added bilingual publication and role sidebar tests plus breakpoint focus regression. Inventory initially stale after website.js moved three event handlers. Regenerated and checked the same 1,587 candidates. PostgreSQL and browser runs pending.
+
+UI-33.29 · Navigation tests 78 passed in 168.31s. First Chrome run timed out after 69 checkpoints with concurrent tests. Standalone run started using the same 240s timeout. No live target.
+
+UI-33.29 · Standalone Chrome reached 73 checkpoints before 240 s process timeout. Retain the default timeout, add CHROME_SUITE_TIMEOUT for the process watchdog and retry at 420 s. No change to per-control checks.
+
+UI-33.29 · 30 December 2026 · [Navigation review](docs/UI_33_NAVIGATION.md) passed 78 PostgreSQL tests and 75 Chrome checkpoints with a 420 s suite watchdog after two 240 s timeouts. Fixed public menu focus on resize. Both CMS destination tags and six bilingual role walks verified. F13 and F14 remain partial. Pilot HOLD, release NOT READY. No migration. Next proposed UI-33.30 physical devices and first-time use.

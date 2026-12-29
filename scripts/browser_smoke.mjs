@@ -405,6 +405,16 @@ try {
     await command('Emulation.setDeviceMetricsOverride', {width: 1366, height: 850, deviceScaleFactor: 1, mobile: false}, sessionId);
     await waitFor("document.querySelector('#links')?.hidden === false");
     assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"));
+    await evaluate("document.querySelector('#links a').focus()");
+    await resizeShop(390,844);
+    await waitFor("document.activeElement.id==='menu' && document.querySelector('#links').hidden");
+    await evaluate("document.querySelector('#menu').click();document.querySelector('#links a').focus()");
+    for (const type of ['keyDown','keyUp']) await command('Input.dispatchKeyEvent',
+        {type,key:'Escape',code:'Escape',windowsVirtualKeyCode:27},sessionId);
+    await waitFor("document.activeElement.id==='menu' && document.querySelector('#menu').getAttribute('aria-expanded')==='false'");
+    await resizeShop(1366,850);
+    await waitFor("document.activeElement===document.querySelector('#links a') && document.querySelector('#menu').hidden");
+    console.log('PASS Chrome UI-33.29 keyboard navigation across mobile and desktop breakpoints');
     await command('Emulation.clearDeviceMetricsOverride', {}, sessionId);
     console.log('PASS Chrome public mobile navigation, layout and industry details');
     await command('Page.navigate', { url: BASE_URL + '/accounts/login/' }, sessionId);
