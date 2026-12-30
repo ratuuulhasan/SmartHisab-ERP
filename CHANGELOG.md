@@ -1,5 +1,7 @@
 # Changelog
 
+UI-33.34 · Added an offline pilot evidence checklist, blank register and candidate matching tests. No runtime changes.
+
 UI-33.33 · Preserve reviewed asset bytes in Windows staging archives. Added offline package inventory checks and bilingual legal publication regression coverage.
 
 UI-33.32 · Added encrypted backup_snapshot for operator-paused writes and read-only recovery_status. Rehearsed both restore formats locally. No live schedule installed.

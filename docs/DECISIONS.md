@@ -1,5 +1,7 @@
 # Decision record
 
+UI-33.34 · 30 December 2026 · [Pilot entry review](UI_33_PILOT_ENTRY.md). Candidate 6b196a385475. File checks 23 passed. Blank register returned HOLD with 19 reference slots outstanding. No independent approvals supplied or customer days observed. Pilot HOLD, commercial release NOT READY. No register output authorizes deployment or enrollment.
+
 Preserve exact vendored bytes using command-scoped core.autocrlf=false during archive creation. UI-33.33 · 30 December 2026 · [Commercial verification](UI_33_COMMERCIAL_VERIFICATION.md). 78 PostgreSQL and 9 packaging tests passed. Use local ZIP 6b196a385475 instead of 236602bbb06b for future rehearsals. F02 and F15 blocked. Pilot HOLD. Commercial release NOT READY.
 
 UI-33.32 · Keep the six-part encrypted backup and recovery observations separate. The host orchestrates the cutoff, key custody, independent register and offsite verification. The watchdog cannot refresh its own heartbeat. Preserve existing health thresholds and the separate seven-part test fixture.

@@ -1,5 +1,7 @@
 # SmartHisab ERP controlled pilot plan
 
+UI-33.34 · 30 December 2026 · [Pilot entry review](UI_33_PILOT_ENTRY.md). Candidate 6b196a385475. File checks 23 passed. Blank register returned HOLD with 19 reference slots outstanding. No independent approvals supplied or customer days observed. Pilot HOLD, commercial release NOT READY.
+
 ## Phase 22.10 · Entry on hold
 
 See the [current evaluation](PHASE_22_10_PILOT.md) and blank [Bangla store record](pilot/STORE_RECORD.md). Use only a private copy after approval. PT09 uses synthetic data exclusively. The following earlier proposal is subject to current entry gates.

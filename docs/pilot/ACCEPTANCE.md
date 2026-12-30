@@ -1,5 +1,7 @@
 # Pilot acceptance checklist
 
+UI-33.34 · 30 December 2026 · [Pilot entry review](../UI_33_PILOT_ENTRY.md). Candidate 6b196a385475. File checks 23 passed. Blank register returned HOLD with 19 reference slots outstanding. No independent approvals supplied or customer days observed. Pilot HOLD, commercial release NOT READY.
+
 Phase 22.10 · **Entry blocked.** Review the [assessment](../PHASE_22_10_PILOT.md) before creating a restricted [store record](STORE_RECORD.md). No customer gate below was signed. Keep PT09 synthetic.
 
 **Current decision — HOLD.** Complete a private copy for the candidate and for each store. Use an evidence ID, reviewer role and date for every decision. Never convert a blank to a pass. Proposed thresholds require agreement before use.

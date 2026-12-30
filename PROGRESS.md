@@ -540,3 +540,7 @@ UI-33.33 · From c5dbdc5. Verify manual billing and bilingual policy publishing 
 UI-33.33 · ZIP 236602bbb06b contained CRLF versions of Bootstrap and Chart.js. The committed bytes match the inventory. Disabled checkout line conversion for git archive only. Rechecking 6b196a385475 and preserving the earlier artifact locally.
 
 UI-33.33 · 30 December 2026 · [Commercial verification](docs/UI_33_COMMERCIAL_VERIFICATION.md). 78 PostgreSQL and 9 packaging tests passed. Use local ZIP 6b196a385475 instead of 236602bbb06b for future rehearsals. F02 and F15 blocked. Pilot HOLD. Commercial release NOT READY. TLS rehearsal passed. Next proposed UI-33.34 independent evidence and pilot entry review. No deployment.
+
+UI-33.34 · From 9cffe02. Reconcile the 13 findings against pilot entry, verify missing evidence fails closed against the local candidate and keep signed records outside Git. No staging or customer activity.
+
+UI-33.34 · 30 December 2026 · [Pilot entry review](docs/UI_33_PILOT_ENTRY.md). Candidate 6b196a385475. File checks 23 passed. Blank register returned HOLD with 19 reference slots outstanding. No independent approvals supplied or customer days observed. Pilot HOLD, commercial release NOT READY. No migration, deployment or enrollment. Next proposed UI-33.35 F05 security reviewer handoff.

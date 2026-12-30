@@ -1,5 +1,7 @@
 # Open issues
 
+UI-33.34 · 30 December 2026 · [Pilot entry review](UI_33_PILOT_ENTRY.md). Candidate 6b196a385475. File checks 23 passed. Blank register returned HOLD with 19 reference slots outstanding. No independent approvals supplied or customer days observed. Pilot HOLD, commercial release NOT READY.
+
 UI-33.33 · 30 December 2026 · [Commercial verification](UI_33_COMMERCIAL_VERIFICATION.md). 78 PostgreSQL and 9 packaging tests passed. Use local ZIP 6b196a385475 instead of 236602bbb06b for future rehearsals. F02 and F15 blocked. Pilot HOLD. Commercial release NOT READY.
 
 UI-33.32 · [Local recovery evidence](UI_33_BACKUP_MONITORING.md) does not close hosted storage, key custody, offsite verification, alert delivery, recovery objectives or independent review. No live schedule installed. A host must drain all writers before capture. Use private encrypted scratch storage and a filesystem supporting hard links.
