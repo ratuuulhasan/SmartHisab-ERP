@@ -18,7 +18,7 @@ def binary():
 
 
 @contextmanager
-def test_keys():
+def test_keys(backup_env=None):
     """Use a fresh recovery identity and a different public-only backup home."""
     gpg = binary()
     conf = gpg.with_name("gpgconf" + gpg.suffix)
@@ -61,6 +61,9 @@ def test_keys():
             fingerprint = next(line.split(b":")[9].decode("ascii") for line in
                                invoke("restore", "--with-colons", "--fingerprint").splitlines()
                                if line.startswith(b"fpr:"))
+            if backup_env is not None:
+                backup_env.update(BACKUP_RECIPIENT=fingerprint, BACKUP_GNUPGHOME=directory_name("backup"),
+                                  GPG_BIN=str(gpg))
             yield invoke, fingerprint
         finally:
             subprocess.run([conf, "--homedir", directory_name("restore"), "--kill", "gpg-agent"],
@@ -70,15 +73,16 @@ def test_keys():
 MEMBERS = ("database.dump", "media.tar", "manifest.json", "contents", "migrations", "revision", "cutoff")
 
 
-def unpack(data, destination):
+def unpack(data, destination, *, scheduled=False):
     """Only accept the fixed drill layout. Never use member paths to choose output paths."""
+    members = tuple(name for name in MEMBERS if not scheduled or name != "manifest.json")
     with tarfile.open(fileobj=BytesIO(data), mode="r:") as archive:
         entries = archive.getmembers()
-        if (len(entries) != len(MEMBERS) or {item.name for item in entries} != set(MEMBERS)
+        if (len(entries) != len(members) or {item.name for item in entries} != set(members)
                 or any(not item.isfile() or item.issparse() for item in entries)):
             raise ValueError("Unexpected recovery bundle layout")
         destination.mkdir(mode=0o700)
-        for name in MEMBERS:
+        for name in members:
             with archive.extractfile(name) as source, (destination / name).open("xb") as target:
                 shutil.copyfileobj(source, target)
 
@@ -99,11 +103,11 @@ def seal(root, keys):
     return path, sha256(ciphertext).hexdigest()
 
 
-def recover(keys, ciphertext, expected_digest, destination):
+def recover(keys, ciphertext, expected_digest, destination, *, scheduled=False):
     if sha256(ciphertext).hexdigest() != expected_digest:
         raise ValueError("Encrypted backup checksum mismatch")
     invoke, _ = keys
-    unpack(invoke("restore", "--decrypt", data=ciphertext), destination)
+    unpack(invoke("restore", "--decrypt", data=ciphertext), destination, scheduled=scheduled)
 
 
 def negative_checks(keys, path, expected_digest):

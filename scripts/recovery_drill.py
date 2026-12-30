@@ -57,7 +57,7 @@ def snapshot(root):
     return result
 
 
-def drill(run, env, root, *, keys=None):
+def drill(run, env, root, *, keys=None, scheduled=False):
     source, destination = root / "media", root / "restored"
     source.mkdir()
     archive, dump = root / "media.tar", root / "database.dump"
@@ -77,15 +77,38 @@ def drill(run, env, root, *, keys=None):
     cutoff = datetime.now(timezone.utc)
     start = perf_counter()
     stage("snapshot")
-    run("pg_dump", "--format=custom", "--no-owner", "--no-acl", "--file", dump, "phase_one")
-    with tarfile.open(archive, "x") as tar:
-        tar.add(source, arcname=".")
-    components = (archive, dump, manifest)
+    if scheduled:
+        check(keys is not None, "Scheduled test requires temporary keys")
+        output = root / "backups"
+        output.mkdir(mode=0o700)
+        env["BACKUP_ROOT"] = str(output)
+        public = root / "public"
+        public.mkdir()
+        env["BACKUP_DOCUMENT_ROOT"] = str(public)
+        repo = Path(__file__).resolve().parents[1]
+        with (root / "revision").open("xb") as out:
+            run("git", "-c", "safe.directory=" + repo.as_posix(), "rev-parse", "HEAD", stdout=out)
+        env["RELEASE_COMMIT"] = (root / "revision").read_text().strip()
+        with (root / "register").open("xb") as out:
+            run(sys.executable, "manage.py", "shell", "--verbosity", "0", "-c",
+                "import os; from django.conf import settings; from django.core.management import call_command; "
+                "settings.MEDIA_ROOT = os.path.join(os.environ['RECOVERY_FIXTURE_ROOT'], 'media'); "
+                "call_command('backup_snapshot', writes_paused=True)", stdout=out)
+        record = json.loads((root / "register").read_bytes())
+        sealed, register = output / record["file"], record["sha256"]
+        check(list(output.iterdir()) == [sealed] and digest(sealed) == register, "Snapshot register mismatch")
+        components = ()
+    else:
+        run("pg_dump", "--format=custom", "--no-owner", "--no-acl", "--file", dump, "phase_one")
+        with tarfile.open(archive, "x") as tar:
+            tar.add(source, arcname=".")
+        components = (archive, dump, manifest)
     if keys:
         if __package__:
             from .encrypted_recovery import MEMBERS, negative_checks, recover, seal
         else:
             from encrypted_recovery import MEMBERS, negative_checks, recover, seal
+    if keys and not scheduled:
         repo = Path(__file__).resolve().parents[1]
         with (root / "revision").open("xb") as out:
             run("git", "-c", "safe.directory=" + repo.as_posix(), "rev-parse", "HEAD", stdout=out)
@@ -107,16 +130,23 @@ def drill(run, env, root, *, keys=None):
     workspace = root
     if keys:
         workspace = root / "decrypted"
-        recover(keys, sealed.read_bytes(), register, workspace)
+        recover(keys, sealed.read_bytes(), register, workspace, scheduled=scheduled)
         dump, archive = workspace / dump.name, workspace / archive.name
-        env["RECOVERY_DECRYPTED"] = "1"
+        if scheduled:
+            check((workspace / "revision").read_text() == env["RELEASE_COMMIT"], "Wrong revision")
+            check((workspace / "cutoff").read_text() == record["cutoff"], "Wrong cutoff")
+            check("[X]" in (workspace / "migrations").read_text(), "No migration evidence")
+            hashes["contents"] = digest(workspace / "contents")
+        else:
+            env["RECOVERY_DECRYPTED"] = "1"
     for name, expected in hashes.items():
         check(digest(workspace / name) == expected, "Backup component changed")
     if keys:
         with (root / "recovered-contents").open("xb") as out:
             run("pg_restore", "--list", dump, stdout=out)
         check(digest(root / "recovered-contents") == hashes["contents"], "Restored catalog mismatch")
-        print("PASS encrypted bundle", sealed.stat().st_size, "bytes, all seven components verified", flush=True)
+        print("PASS encrypted bundle", sealed.stat().st_size, "bytes,",
+              "six scheduled components" if scheduled else "all seven components verified", flush=True)
     run("createdb", "phase_restore")
     run("pg_restore", "--exit-on-error", "--single-transaction", "--no-owner", "--no-acl",
         "--dbname=phase_restore", dump)

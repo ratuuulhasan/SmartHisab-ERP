@@ -20,7 +20,7 @@ def main():
                    PGDATABASE="postgres", MFA_MASTER_KEY=secrets.token_urlsafe(64), PGPASSWORD=secrets.token_urlsafe(36),
                    DJANGO_SETTINGS_MODULE="config.settings.development")
 
-        if any(flag in sys.argv for flag in ("--recovery", "--encrypted-recovery", "--export-review", "--access-review", "--finance-review", "--performance", "--hot-paths", "--api-review", "--deployment-review", "--billing-review", "--browser", "--owner-session", "--navigation-ui", "--device-ui", "--audit")):
+        if any(flag in sys.argv for flag in ("--recovery", "--encrypted-recovery", "--snapshot-recovery", "--export-review", "--access-review", "--finance-review", "--performance", "--hot-paths", "--api-review", "--deployment-review", "--billing-review", "--browser", "--owner-session", "--navigation-ui", "--device-ui", "--audit")):
             # A libpq service profile or host address must not redirect the disposable drill.
             for key in ("PGHOSTADDR", "PGSERVICE", "PGSERVICEFILE", "PGOPTIONS"):
                 env.pop(key, None)
@@ -47,18 +47,19 @@ def main():
                 env.update(PGDATABASE=name, DJANGO_SECRET_KEY=secrets.token_urlsafe(48))
                 run(sys.executable, "-c", "from scripts.check_browser import main; main(manual=True)")
                 return
-            if "--recovery" in sys.argv or "--encrypted-recovery" in sys.argv:
+            scheduled = "--snapshot-recovery" in sys.argv
+            if "--recovery" in sys.argv or "--encrypted-recovery" in sys.argv or scheduled:
                 if __package__:
                     from .recovery_drill import drill
                 else:
                     from recovery_drill import drill
-                if "--encrypted-recovery" in sys.argv:
+                if "--encrypted-recovery" in sys.argv or scheduled:
                     if __package__:
                         from .encrypted_recovery import test_keys
                     else:
                         from encrypted_recovery import test_keys
-                    with test_keys() as keys:
-                        drill(run, env, Path(temp), keys=keys)
+                    with test_keys(env if scheduled else None) as keys:
+                        drill(run, env, Path(temp), keys=keys, scheduled=scheduled)
                 else:
                     drill(run, env, Path(temp))
                 env["PGDATABASE"] = "phase_one"

@@ -83,3 +83,77 @@ def test_encrypted_digest_precedes_decryption(tmp_path):
     with pytest.raises(ValueError, match="checksum"):
         recover((unexpected, None), b"incomplete", "0" * 64, tmp_path / "out")
     assert not list(tmp_path.iterdir())
+
+
+def test_snapshot_requires_drain_and_private_paths(tmp_path, settings, monkeypatch):
+    from django.core.management import call_command
+    from django.core.management.base import CommandError
+
+    with pytest.raises(CommandError, match="drain"):
+        call_command("backup_snapshot")
+    media = tmp_path / "media"
+    media.mkdir(mode=0o700)
+    settings.MEDIA_ROOT = media
+    monkeypatch.setenv("BACKUP_ROOT", str(media))
+    monkeypatch.setenv("BACKUP_DOCUMENT_ROOT", str(tmp_path))
+    monkeypatch.setenv("RELEASE_COMMIT", "1" * 40)
+    monkeypatch.setenv("BACKUP_RECIPIENT", "partial")
+    with pytest.raises(CommandError, match="fingerprint"):
+        call_command("backup_snapshot", writes_paused=True)
+    monkeypatch.setenv("BACKUP_RECIPIENT", "A" * 40)
+    with pytest.raises(CommandError, match="Separate"):
+        call_command("backup_snapshot", writes_paused=True)
+    assert not list(media.iterdir())
+
+
+def test_snapshot_rejects_linked_media():
+    from django.core.management.base import CommandError
+    from apps.subscriptions.management.commands.backup_snapshot import media_filter
+
+    for kind in (tarfile.SYMTYPE, tarfile.LNKTYPE, tarfile.FIFOTYPE):
+        item = tarfile.TarInfo("private")
+        item.type = kind
+        with pytest.raises(CommandError, match="Unsupported"):
+            media_filter(item)
+
+
+def test_scheduled_layout_cannot_supply_its_own_review_manifest(tmp_path):
+    with pytest.raises(ValueError, match="layout"):
+        unpack(bundle(MEMBERS), tmp_path / "out", scheduled=True)
+    assert not list(tmp_path.iterdir())
+
+
+def test_failed_encryption_keeps_previous_archive(tmp_path, settings, monkeypatch):
+    from django.core.management import call_command
+    from django.core.management.base import CommandError
+    from apps.subscriptions.management.commands import backup_snapshot as backup
+
+    for name in ("media", "private", "public"):
+        (tmp_path / name).mkdir(mode=0o700)
+    settings.MEDIA_ROOT = tmp_path / "media"
+    settings.DEBUG = True
+    target = tmp_path / "private"
+    previous = target / "known-good.tar.gpg"
+    previous.write_bytes(b"keep")
+    monkeypatch.setenv("BACKUP_DOCUMENT_ROOT", str(tmp_path / "public"))
+    monkeypatch.setenv("BACKUP_ROOT", str(target))
+    monkeypatch.setenv("RELEASE_COMMIT", "1" * 40)
+    monkeypatch.setenv("BACKUP_RECIPIENT", "A" * 40)
+    monkeypatch.setenv("BACKUP_GNUPGHOME", "test-only")
+    monkeypatch.setenv("GPG_BIN", "test-gpg")
+    monkeypatch.setattr(backup, "call_command", lambda *a, **kw: None)
+    calls = []
+
+    def fake_run(argv, **kwargs):
+        calls.append(argv[0])
+        kwargs["stdout"].write(b"partial")
+        if argv[0] == "test-gpg":
+            assert "PGPASSWORD" not in kwargs["env"]
+            raise OSError("private-error-marker")
+
+    monkeypatch.setattr(backup.subprocess, "run", fake_run)
+    with pytest.raises(CommandError, match="Snapshot failed") as error:
+        call_command("backup_snapshot", writes_paused=True)
+    assert calls == ["pg_dump", "pg_restore", "test-gpg"]
+    assert "private-error-marker" not in str(error.value)
+    assert list(target.iterdir()) == [previous] and previous.read_bytes() == b"keep"

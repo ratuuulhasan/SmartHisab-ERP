@@ -153,3 +153,43 @@ logger.info("do-not-log", extra=dict(stream="messages", outcome="clear", count=0
     lines = [json.loads(line) for line in result.stderr.splitlines()]
     assert [(r["level"], r["outcome"], r["count"]) for r in lines] == [
         ("WARNING", "attention", 3), ("INFO", "clear", 0)]
+
+
+@database
+def test_recovery_watchdog_is_read_only_and_reports_recovery():
+    def poll(failing=True):
+        output = StringIO()
+        if failing:
+            with pytest.raises(CommandError, match="Operations attention"):
+                call_command("recovery_status", stdout=output)
+        else:
+            call_command("recovery_status", stdout=output)
+        return json.loads(output.getvalue())
+
+    assert poll()["backup"] == "unknown"
+    assert not HealthSample.objects.exists()
+    call_command("job_health", "--record")
+    call_command("record_recovery", "restore", "success")
+    call_command("record_recovery", "backup", "failure")
+    assert poll()["backup"] == "failed"
+    call_command("record_recovery", "backup", "success")
+    assert poll(False)["backup"] == "reported"
+    before = list(HealthSample.objects.order_by("pk").values())
+    now = timezone.now()
+    with patch("django.utils.timezone.now", return_value=now + timedelta(hours=27)):
+        late = poll()
+        assert late["backup"] == late["monitor"] == "stale"
+        assert late["restore"] == "reported"
+    assert list(HealthSample.objects.order_by("pk").values()) == before
+    health.record_http(500)
+    assert poll()["http_errors"] == 1
+
+
+def test_recovery_watchdog_redacts_database_failure():
+    from django.db import OperationalError
+
+    with patch("apps.subscriptions.management.commands.recovery_status.summary",
+               side_effect=OperationalError("private-connection-marker")):
+        with pytest.raises(CommandError, match="Health data unavailable") as error:
+            call_command("recovery_status")
+    assert "private-connection-marker" not in str(error.value)

@@ -524,3 +524,9 @@ UI-33.31 · 800 local requests, zero HTTP errors, p95 845.1/4319.6/7285.0 ms for
 UI-33.31 · Local ZIP a984dc052121 from d75cce1 matched SHA-256. Extracted-tree TLS 1.3 rehearsal passed, 52 collected files matched and stale, missing and extra assets rejected. Ten empty-queue cron commands passed. W005 and W021 remain open. Waiting for deployment regression.
 
 UI-33.31 · 30 December 2026 · [Local hosting review](docs/UI_33_HOSTING_CAPACITY.md). Archive a984dc052121 from d75cce1, 52 assets matched, 30 deployment tests passed, 800 local requests without HTTP errors. No authorized host. F01 blocked, F11 partial, pilot HOLD and commercial release NOT READY. Next proposed UI-33.32 backup, recovery and monitoring. Keep ZIP and checksum local.
+
+UI-33.32 · 30 December 2026 · Start at 713d99a. Add a cron-invokable coordinated snapshot and a read-only recovery alert using existing checkpoints. Exercise encrypted local restore with temporary GnuPG identities and disposable PostgreSQL. No live schedule, real keys, offsite copy or external alert delivery. Preserve requirements-dev.txt.
+
+UI-33.32 · 92 monitoring tests passed in 76.96s. The read-only recovery_status command reports missed heartbeat, unknown, failed and stale checks, 5xx and database unavailability without updating the observations. Snapshot rehearsal in progress.
+
+UI-33.32 · Six-component snapshot restore passed 20 tests in 23.44 s including failed encryption preserving the previous archive, protected paths, media type checks and external test manifest separation. Commit runtime sources for refreshed local packaging. No deployment.
