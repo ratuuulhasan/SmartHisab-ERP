@@ -1,5 +1,7 @@
 # Changelog
 
+UI-33.38 · Added workforce review runner and three regressions for separate commission accrual, revoked first approval and multi-material production through sale.
+
 UI-33.37 · Added tablet task navigation for cashier and returns supervisor and bilingual sidebar authorization coverage.
 
 UI-33.36 · Extended the PostgreSQL finance suite with historical employee sales, supplier movements, aging, inactivity, expiry and loss checks. Added independent accounting worksheet.

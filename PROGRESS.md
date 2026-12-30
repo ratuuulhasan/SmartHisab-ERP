@@ -558,3 +558,7 @@ UI-33.37 · From 2640f58. Local F13/F14 device suite 40 passed in 42.78 s. Exerc
 UI-33.37 · Standalone Chrome passed 78 checkpoints and final single-receipt database reconciliation. Static inventory matched 1,587 controls, 148 routes, 121 models. Bilingual role tests pending.
 
 UI-33.37 · 30 December 2026 · [Device and role review](docs/UI_33_ROLE_DEVICE_REVIEW.md). Device suite 40 passed, navigation suite 88 passed with overlap, 78 Chrome checkpoints passed. F13 and F14 partial. Pilot HOLD. Release NOT READY. No runtime changes or deployment. Next proposed UI-33.38 F12 payroll and manufacturing review.
+
+UI-33.38 · From d1d1970. F12 disposable PostgreSQL review. Expected 115 gross, 108 bank, 7 withheld and separate commission 1. Weighted material cost 15 + 5 = 20 for two finished units, subsequent sale 20 less 10 cost. No customer, payroll or external payment activity.
+
+UI-33.38 · 30 December 2026 · [Payroll and production review](docs/UI_33_WORKFORCE_REVIEW.md). 42 local PostgreSQL cases passed in 35.02 s. F12 partial pending independent HR, inventory, finance and correction acceptance. Pilot HOLD. Release NOT READY. No runtime changes, migration or deployment. Next proposed UI-33.39 evidence gap review and release scope decision.

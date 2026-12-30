@@ -20,7 +20,7 @@ def main():
                    PGDATABASE="postgres", MFA_MASTER_KEY=secrets.token_urlsafe(64), PGPASSWORD=secrets.token_urlsafe(36),
                    DJANGO_SETTINGS_MODULE="config.settings.development")
 
-        if any(flag in sys.argv for flag in ("--recovery", "--encrypted-recovery", "--snapshot-recovery", "--export-review", "--access-review", "--finance-review", "--performance", "--hot-paths", "--api-review", "--deployment-review", "--billing-review", "--browser", "--owner-session", "--navigation-ui", "--device-ui", "--audit")):
+        if any(flag in sys.argv for flag in ("--recovery", "--encrypted-recovery", "--snapshot-recovery", "--workforce-review", "--export-review", "--access-review", "--finance-review", "--performance", "--hot-paths", "--api-review", "--deployment-review", "--billing-review", "--browser", "--owner-session", "--navigation-ui", "--device-ui", "--audit")):
             # A libpq service profile or host address must not redirect the disposable drill.
             for key in ("PGHOSTADDR", "PGSERVICE", "PGSERVICEFILE", "PGOPTIONS"):
                 env.pop(key, None)
@@ -258,6 +258,13 @@ def main():
                     "tests/test_support_analytics.py", "tests/test_retention.py", "tests/test_release_gates.py",
                     "tests/test_subscription_sandbox.py::test_manual_only_with_stale_sandbox_config",
                     "tests/phase22_acceptance.py")
+                return
+            if "--workforce-review" in sys.argv:
+                run(sys.executable, "manage.py", "check")
+                run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")
+                run(sys.executable, "-m", "pytest", "-v", "--tb=short", "tests/test_staff_production.py",
+                    "tests/test_engagement.py", "tests/test_accounting_controls.py",
+                    "tests/test_operational_reports.py::test_reporting_cutoffs_and_supplier_group")
                 return
             if "--finance-review" in sys.argv:
                 run(sys.executable, "manage.py", "check")
