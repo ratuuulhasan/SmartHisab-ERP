@@ -1,5 +1,7 @@
 # Open issues
 
+UI-33.33 · 30 December 2026 · [Commercial verification](UI_33_COMMERCIAL_VERIFICATION.md). 78 PostgreSQL and 9 packaging tests passed. Use local ZIP 6b196a385475 instead of 236602bbb06b for future rehearsals. F02 and F15 blocked. Pilot HOLD. Commercial release NOT READY.
+
 UI-33.32 · [Local recovery evidence](UI_33_BACKUP_MONITORING.md) does not close hosted storage, key custody, offsite verification, alert delivery, recovery objectives or independent review. No live schedule installed. A host must drain all writers before capture. Use private encrypted scratch storage and a filesystem supporting hard links.
 
 UI-33.31 · [Hosting gaps](UI_33_HOSTING_CAPACITY.md). No authorized staging target. HSTS subdomain and preload decisions, actual proxy, mail, Passenger, cron, private aliases and capacity remain open. The local 100-session p95 was 7.285 seconds. No service guarantee.

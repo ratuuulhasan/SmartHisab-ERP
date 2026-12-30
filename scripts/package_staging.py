@@ -14,7 +14,9 @@ def main():
     git = ["git", "-c", "safe.directory=" + ROOT.as_posix()]
     commit = subprocess.check_output([*git, "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     subprocess.run([*git, "diff", "--quiet", commit, "--", *SOURCES], cwd=ROOT, check=True)
-    source = subprocess.check_output([*git, "archive", "--format=zip", commit, "--", *SOURCES], cwd=ROOT)
+    source = subprocess.check_output(
+        [*git, "-c", "core.autocrlf=false", "archive", "--format=zip", commit, "--", *SOURCES], cwd=ROOT
+    )
     output = BytesIO()
     with ZipFile(BytesIO(source)) as archive, ZipFile(output, "w") as package:
         for info in sorted(archive.infolist(), key=lambda i: i.filename):

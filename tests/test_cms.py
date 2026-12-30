@@ -38,6 +38,30 @@ def publish(editor, kind, slug, **fields):
     act(editor, url, 1, "publish")
 
 
+@pytest.mark.parametrize("slug", ["privacy", "terms", "refund", "retention"])
+@pytest.mark.parametrize("lang", ["bn", "en"])
+def test_policy_publication_boundary(editor, slug, lang):
+    endpoint = edit("page", slug, lang)
+    viewer = Client()
+    path = reverse("public:" + slug)
+    marker = f"Reviewed fixture {slug} {lang}"
+
+    def visible(language):
+        viewer.cookies["django_language"] = language
+        response = viewer.get(path)
+        assert response.status_code == 200
+        return marker.encode() in response.content
+
+    act(editor, endpoint, 0, title="Policy fixture", body=marker)
+    act(editor, endpoint, 1, "publish", expected=400)
+    assert not visible(lang)
+    act(editor, endpoint, 1, "publish", approved="yes")
+    assert visible(lang)
+    assert not visible("bn" if lang == "en" else "en")
+    act(editor, endpoint, 2, "withdraw")
+    assert not visible(lang)
+
+
 def test_platform_gate_and_revocation(client):
     url = edit("page", "about")
     assert client.get(url).status_code == 302

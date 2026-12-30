@@ -1,5 +1,7 @@
 # SmartHisab ERP commercial release checklist · 2026-12-21
 
+UI-33.33 · 30 December 2026 · [Commercial verification](UI_33_COMMERCIAL_VERIFICATION.md). 78 PostgreSQL and 9 packaging tests passed. Use local ZIP 6b196a385475 instead of 236602bbb06b for future rehearsals. F02 and F15 blocked. Pilot HOLD. Commercial release NOT READY.
+
 UI-33.32 · [Operational checklist](UI_33_BACKUP_MONITORING.md). Verify the drain, fresh encrypted offsite copy, independent digest, actual recovery, missed heartbeat and failure and recovery notifications on an authorized host before closing any gate.
 
 UI-33.31 · [Local rehearsal](UI_33_HOSTING_CAPACITY.md) completed. Require host-specific HTTPS, static and private routing, job, restore, rollback and agreed performance checks before hosted acceptance. Pilot HOLD.

@@ -534,3 +534,9 @@ UI-33.32 · Six-component snapshot restore passed 20 tests in 23.44 s including 
 UI-33.32 · Source 55891fb committed. Legacy seven-component encrypted recovery rerun passed 20 tests in 45.40 s, 129 tables, 120 sequences and two media files matched. Local package rehearsal pending.
 
 UI-33.32 · 30 December 2026 · [Backup and monitoring](docs/UI_33_BACKUP_MONITORING.md). Local archive 236602bbb06b from 55891fb. Monitoring 92 passed, snapshot and legacy restore 20 passed each. F03 blocked, F10 partial, 39.3 and 08.2 open. Pilot HOLD. Commercial release NOT READY. Local rehearsal passed, 421 archive members and 10 cron commands checked. HSTS W005/W021 pending host review. Next proposed UI-33.33 payment, legal and commercial verification.
+
+UI-33.33 · From c5dbdc5. Verify manual billing and bilingual policy publishing against disposable PostgreSQL and inspect the existing source package notices. No provider activity or policy changes.
+
+UI-33.33 · ZIP 236602bbb06b contained CRLF versions of Bootstrap and Chart.js. The committed bytes match the inventory. Disabled checkout line conversion for git archive only. Rechecking 6b196a385475 and preserving the earlier artifact locally.
+
+UI-33.33 · 30 December 2026 · [Commercial verification](docs/UI_33_COMMERCIAL_VERIFICATION.md). 78 PostgreSQL and 9 packaging tests passed. Use local ZIP 6b196a385475 instead of 236602bbb06b for future rehearsals. F02 and F15 blocked. Pilot HOLD. Commercial release NOT READY. TLS rehearsal passed. Next proposed UI-33.34 independent evidence and pilot entry review. No deployment.

@@ -1,5 +1,7 @@
 # Changelog
 
+UI-33.33 · Preserve reviewed asset bytes in Windows staging archives. Added offline package inventory checks and bilingual legal publication regression coverage.
+
 UI-33.32 · Added encrypted backup_snapshot for operator-paused writes and read-only recovery_status. Rehearsed both restore formats locally. No live schedule installed.
 
 UI-33.31 · Verify all collected staging assets against Django discovery and exercise altered, missing and unexpected files in isolation. Refreshed local package and capacity measurements. No runtime or schema change.
