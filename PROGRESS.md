@@ -548,3 +548,7 @@ UI-33.34 · 30 December 2026 · [Pilot entry review](docs/UI_33_PILOT_ENTRY.md).
 UI-33.35 · From 330c3c0. F05 local review of private payment proof after privilege loss, warehouse and receipt permissions, API, MFA and owner exports. Prepare independent review only. No hosted tests or approval.
 
 UI-33.35 · 30 December 2026 · [Security review packet](docs/UI_33_SECURITY_HANDOFF.md). 131 local PostgreSQL tests passed in 137.73 s. F05 partial, P22-08-R1A independent review, privileged MFA risk decision and hosted browser/proxy checks pending. Pilot HOLD. Release NOT READY. No runtime or migration changes. Next proposed UI-33.36 F07 and F09 independent finance review preparation.
+
+UI-33.36 · From 777d3fd. Extend F07/F09 local evidence with dated employee returns, supplier grouping, stock age and expiry. First day net sales 30 and payable 10.50, second day returns 10 and payable zero. Only synthetic data. No finance sign-off inferred.
+
+UI-33.36 · 30 December 2026 · [Finance review packet](docs/UI_33_FINANCE_HANDOFF.md). 94 local PostgreSQL tests passed in 77.82 s. F07 and F09 partial pending independent accounting and report definition acceptance. Pilot HOLD. Release NOT READY. No production code, migration or deployment changes. Next proposed UI-33.37 F13/F14 device and role workflow evidence review.

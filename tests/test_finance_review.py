@@ -229,3 +229,25 @@ def test_following_day_refunds_and_settlements(shop, counter, manager, monkeypat
         "Wallet fees": D("0.30"), "Card fees": D("0.40"), "Cost of goods sold": D("8.50"),
         "Sales": -20,
     }
+
+    # Re-read operational cutoffs after the later settlements, returns and retries.
+    for day, employee_net, supplier, stock_rows in (
+        (first, 30, (0, D("10.50"), 0, D("10.50")), [(a, 1, 4), (b, 3, 15)]),
+        (second, -10, (D("10.50"), 0, D("10.50"), 0),
+         [(a, D("1.5"), 6), (b, D("3.5"), D("17.50"))]),
+    ):
+        assert reports(shop, "employees", start=day, end=day)[0]["rows"] == [(shop[0].pk, employee_net)]
+        assert reports(shop, "suppliers", start=day, end=day)[0]["rows"] == [
+            (contact.supplier_group or "", *supplier)
+        ]
+        expected = sorted((shop[3].name, item.sku, qty, cost, day, 0, first)
+                          for item, qty, cost in stock_rows)
+        assert reports(shop, "aging", start=day, end=day)[0]["rows"] == expected
+        assert not reports(shop, "inactive", start=day, end=day)[0]["rows"]
+
+    # Positive return movements count as inbound. A day without sales or inbound
+    # qualifies only when both the last sale and the last inbound predate it.
+    third = second + timedelta(days=1)
+    assert reports(shop, "inactive", start=third, end=third)[0]["rows"] == [
+        (*row[:5], 1, first) for row in expected
+    ]

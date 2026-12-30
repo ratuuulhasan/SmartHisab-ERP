@@ -1,5 +1,7 @@
 # Engineering handover · Phase 22.10 · 2026-12-24
 
+UI-33.36 · 30 December 2026 · [Finance review packet](UI_33_FINANCE_HANDOFF.md). 94 local PostgreSQL tests passed in 77.82 s. F07 and F09 partial pending independent accounting and report definition acceptance. Pilot HOLD. Release NOT READY. Reproduce with python scripts/check_postgres.py --finance-review. No migration or deployment. Preserve requirements-dev.txt. Next proposed UI-33.37 F13/F14 device and role workflow evidence review.
+
 UI-33.35 · 30 December 2026 · [Security review packet](UI_33_SECURITY_HANDOFF.md). 131 local PostgreSQL tests passed in 137.73 s. F05 partial, P22-08-R1A independent review, privileged MFA risk decision and hosted browser/proxy checks pending. Pilot HOLD. Release NOT READY. No migration or deployment. Preserve requirements-dev.txt. Next proposed UI-33.36 F07 and F09 independent finance review preparation.
 
 UI-33.34 · 30 December 2026 · [Pilot entry review](UI_33_PILOT_ENTRY.md). Candidate 6b196a385475. File checks 23 passed. Blank register returned HOLD with 19 reference slots outstanding. No independent approvals supplied or customer days observed. Pilot HOLD, commercial release NOT READY. Next proposed UI-33.35 F05 security reviewer handoff. Preserve requirements-dev.txt. No live work authorized.
