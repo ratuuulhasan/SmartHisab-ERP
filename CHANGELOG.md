@@ -1,5 +1,7 @@
 # Changelog
 
+UI-33.35 · Added payment proof revocation and expiry regressions, included print authorization in access checks and prepared the independent security worksheet.
+
 UI-33.34 · Added an offline pilot evidence checklist, blank register and candidate matching tests. No runtime changes.
 
 UI-33.33 · Preserve reviewed asset bytes in Windows staging archives. Added offline package inventory checks and bilingual legal publication regression coverage.

@@ -1,5 +1,7 @@
 # Phase 18 security and reliability audit
 
+UI-33.35 · 30 December 2026 · [Security review packet](UI_33_SECURITY_HANDOFF.md). 131 local PostgreSQL tests passed in 137.73 s. F05 partial, P22-08-R1A independent review, privileged MFA risk decision and hosted browser/proxy checks pending. Pilot HOLD. Release NOT READY.
+
 ## Phase 22 payment export retest
 
 **P22-08-R1 · Local fix verified at ccf6fcc.** The owner JSON v2 export omits proof bytes and hashes. Its reason is empty unless the payment was rejected. All 77 release checks passed in 156.04 s, including both previous failures and six new status and download cases. P22-08-R1A still requires independent security review. The authenticated operator proof route retained no-store and recorded a proof access event. The tests exercised selected business scope with a second business owned by the same user. Separate expiry and foreign-tenant cases remain in the gate suite. Prior downloaded files cannot be recalled by this change. Review any actual prior exposure privately under the incident process.

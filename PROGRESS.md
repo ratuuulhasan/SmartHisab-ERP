@@ -544,3 +544,7 @@ UI-33.33 · 30 December 2026 · [Commercial verification](docs/UI_33_COMMERCIAL_
 UI-33.34 · From 9cffe02. Reconcile the 13 findings against pilot entry, verify missing evidence fails closed against the local candidate and keep signed records outside Git. No staging or customer activity.
 
 UI-33.34 · 30 December 2026 · [Pilot entry review](docs/UI_33_PILOT_ENTRY.md). Candidate 6b196a385475. File checks 23 passed. Blank register returned HOLD with 19 reference slots outstanding. No independent approvals supplied or customer days observed. Pilot HOLD, commercial release NOT READY. No migration, deployment or enrollment. Next proposed UI-33.35 F05 security reviewer handoff.
+
+UI-33.35 · From 330c3c0. F05 local review of private payment proof after privilege loss, warehouse and receipt permissions, API, MFA and owner exports. Prepare independent review only. No hosted tests or approval.
+
+UI-33.35 · 30 December 2026 · [Security review packet](docs/UI_33_SECURITY_HANDOFF.md). 131 local PostgreSQL tests passed in 137.73 s. F05 partial, P22-08-R1A independent review, privileged MFA risk decision and hosted browser/proxy checks pending. Pilot HOLD. Release NOT READY. No runtime or migration changes. Next proposed UI-33.36 F07 and F09 independent finance review preparation.

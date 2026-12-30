@@ -104,3 +104,39 @@ def test_expired_owner_ticket_export(client, permitted):
         rows = export.json()["tables"]["subscriptions.Reply"]
         assert [row["id"] for row in rows] == [reply.pk]
         assert base64.b64decode(rows[0]["attachment"]["base64"]) == reply.attachment
+
+
+@pytest.mark.parametrize("loss", ["demotion", "disabled", "expired"])
+def test_private_proof_rechecks_existing_session(client, loss):
+    from django.contrib.sessions.models import Session
+
+    admin, owner, shop, invoice = checkout()
+    payment = billing.submit(owner, shop.pk, invoice.pk, "PRIVATE-TEST", invoice.total,
+                             invoice.currency, method="bank", evidence=proof())
+    verified_session(client, admin)
+    path = f"/platform/proof/{payment.pk}/"
+    events = Event.objects.filter(business=shop, action="payment.proof_view")
+    response = client.get(path)
+    assert response.status_code == 200 and response.content == bytes(payment.evidence)
+    assert "sandbox" in response["Content-Security-Policy"]
+    assert response["X-Content-Type-Options"] == "nosniff"
+    assert events.count() == 1
+    if loss == "expired":
+        assert Session.objects.filter(pk=client.session.session_key).update(
+            expire_date=timezone.now() - timedelta(seconds=1)
+        ) == 1
+    elif loss == "disabled":
+        admin.is_active = False
+        admin.save(update_fields=["is_active"])
+    else:
+        admin.is_superuser = False
+        admin.is_staff = True
+        admin.save(update_fields=["is_superuser", "is_staff"])
+
+    denied = client.get(path)
+    assert denied.status_code in (302, 403)
+    assert bytes(payment.evidence) not in denied.content
+    assert events.count() == 1
+    for result in (response, denied):
+        assert {"private", "no-store"} <= set(result["Cache-Control"].split(", "))
+        assert "noindex" in result["X-Robots-Tag"]

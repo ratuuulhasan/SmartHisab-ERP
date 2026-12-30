@@ -269,7 +269,7 @@ def main():
                 return
             if "--export-review" in sys.argv or "--access-review" in sys.argv:
                 access_tests = ("tests/test_tenants.py", "tests/test_identity.py", "tests/test_mfa.py",
-                                "tests/test_api_review.py") if "--access-review" in sys.argv else ()
+                                "tests/test_api_review.py", "tests/test_receipt_access.py") if "--access-review" in sys.argv else ()
                 run(sys.executable, "manage.py", "check")
                 run(sys.executable, "manage.py", "makemigrations", "--check", "--dry-run")
                 run(sys.executable, "-m", "pytest", "-v", "--tb=short", "tests/phase22_acceptance.py",
