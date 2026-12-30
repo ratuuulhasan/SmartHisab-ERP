@@ -1,5 +1,7 @@
 # Changelog
 
+UI-33.39 · Reconciled first-release scope, remaining engineering decisions, independent evidence and proposed release sequence. No runtime change.
+
 UI-33.38 · Added workforce review runner and three regressions for separate commission accrual, revoked first approval and multi-material production through sale.
 
 UI-33.37 · Added tablet task navigation for cashier and returns supervisor and bilingual sidebar authorization coverage.

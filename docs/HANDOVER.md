@@ -1,5 +1,7 @@
 # Engineering handover · Phase 22.10 · 2026-12-24
 
+UI-33.39 · 30 December 2026 · [Release gap review](UI_33_RELEASE_GAPS.md). 81 release-scope tests passed. 8 partial, 4 blocked, 1 resolved by scope. All seven P0 gates remain open. Pilot HOLD. Commercial release NOT READY. Next proposed UI-33.40 decide posted payroll and production corrections before code changes. No migration, deployment or enrollment. Preserve requirements-dev.txt.
+
 UI-33.38 · 30 December 2026 · [Payroll and production review](UI_33_WORKFORCE_REVIEW.md). 42 local PostgreSQL cases passed in 35.02 s. F12 partial pending independent HR, inventory, finance and correction acceptance. Pilot HOLD. Release NOT READY. Run python scripts/check_postgres.py --workforce-review. No migration or deployment. Preserve requirements-dev.txt. Next proposed UI-33.39 evidence gap review and release scope decision.
 
 UI-33.37 · 30 December 2026 · [Device and role review](UI_33_ROLE_DEVICE_REVIEW.md). Device suite 40 passed, navigation suite 88 passed with overlap, 78 Chrome checkpoints passed. F13 and F14 partial. Pilot HOLD. Release NOT READY. No migration or deployment. Preserve requirements-dev.txt. Use physical check sheets when equipment is available. Next proposed UI-33.38 F12 payroll and manufacturing review.

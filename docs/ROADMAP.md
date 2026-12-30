@@ -1,5 +1,7 @@
 # Phase gates
 
+UI-33.39 · 30 December 2026 · [Release gap review](UI_33_RELEASE_GAPS.md). 81 release-scope tests passed. 8 partial, 4 blocked, 1 resolved by scope. All seven P0 gates remain open. Pilot HOLD. Commercial release NOT READY.
+
 ## P22-06 boundary
 
 Local remediation and external acceptance are tracked separately in [Phase 22.6 evidence](PHASE_22_6_EVIDENCE.md). Hold at Phase 22.6 while the seven P0 gates remain open. Require separate deployment and pilot authorization.

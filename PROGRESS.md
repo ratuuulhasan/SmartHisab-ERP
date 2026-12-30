@@ -562,3 +562,7 @@ UI-33.37 · 30 December 2026 · [Device and role review](docs/UI_33_ROLE_DEVICE_
 UI-33.38 · From d1d1970. F12 disposable PostgreSQL review. Expected 115 gross, 108 bank, 7 withheld and separate commission 1. Weighted material cost 15 + 5 = 20 for two finished units, subsequent sale 20 less 10 cost. No customer, payroll or external payment activity.
 
 UI-33.38 · 30 December 2026 · [Payroll and production review](docs/UI_33_WORKFORCE_REVIEW.md). 42 local PostgreSQL cases passed in 35.02 s. F12 partial pending independent HR, inventory, finance and correction acceptance. Pilot HOLD. Release NOT READY. No runtime changes, migration or deployment. Next proposed UI-33.39 evidence gap review and release scope decision.
+
+UI-33.39 · Baseline 72b1621. Reconcile retained scope with 13 findings, 150 historical criteria and pilot references. Release-scope checks running on disposable PostgreSQL. No new exclusions, deployment or pilot.
+
+UI-33.39 · 30 December 2026 · [Release gap review](docs/UI_33_RELEASE_GAPS.md). 81 release-scope tests passed. 8 partial, 4 blocked, 1 resolved by scope. All seven P0 gates remain open. Pilot HOLD. Commercial release NOT READY. Proposed UI-33.40 through UI-33.44. Start with owner decisions on posted payroll and production corrections. No runtime changes or deployment.
