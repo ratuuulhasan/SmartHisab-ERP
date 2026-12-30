@@ -1,5 +1,7 @@
 # Engineering handover · Phase 22.10 · 2026-12-24
 
+UI-33.37 · 30 December 2026 · [Device and role review](UI_33_ROLE_DEVICE_REVIEW.md). Device suite 40 passed, navigation suite 88 passed with overlap, 78 Chrome checkpoints passed. F13 and F14 partial. Pilot HOLD. Release NOT READY. No migration or deployment. Preserve requirements-dev.txt. Use physical check sheets when equipment is available. Next proposed UI-33.38 F12 payroll and manufacturing review.
+
 UI-33.36 · 30 December 2026 · [Finance review packet](UI_33_FINANCE_HANDOFF.md). 94 local PostgreSQL tests passed in 77.82 s. F07 and F09 partial pending independent accounting and report definition acceptance. Pilot HOLD. Release NOT READY. Reproduce with python scripts/check_postgres.py --finance-review. No migration or deployment. Preserve requirements-dev.txt. Next proposed UI-33.37 F13/F14 device and role workflow evidence review.
 
 UI-33.35 · 30 December 2026 · [Security review packet](UI_33_SECURITY_HANDOFF.md). 131 local PostgreSQL tests passed in 137.73 s. F05 partial, P22-08-R1A independent review, privileged MFA risk decision and hosted browser/proxy checks pending. Pilot HOLD. Release NOT READY. No migration or deployment. Preserve requirements-dev.txt. Next proposed UI-33.36 F07 and F09 independent finance review preparation.

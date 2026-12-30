@@ -1,5 +1,7 @@
 # Changelog
 
+UI-33.37 · Added tablet task navigation for cashier and returns supervisor and bilingual sidebar authorization coverage.
+
 UI-33.36 · Extended the PostgreSQL finance suite with historical employee sales, supplier movements, aging, inactivity, expiry and loss checks. Added independent accounting worksheet.
 
 UI-33.35 · Added payment proof revocation and expiry regressions, included print authorization in access checks and prepared the independent security worksheet.

@@ -318,6 +318,7 @@ try {
     await evaluate("const shoeBranch=document.querySelector('#branch');shoeBranch.selectedIndex=1;shoeBranch.form.requestSubmit()");
     await waitFor("Boolean(document.querySelector('#rail a[href^=\"/pos/\"]'))");
     assert.ok(await evaluate("!document.querySelector('#rail a[href^=\"/platform/\"]')"));
+    const cashierHome = await evaluate('location.href');
     const shoesPage=BASE_URL+'/catalogue/'+FOREIGN_BUSINESS+'/product/'+process.env.SHOE_PRODUCT+'/';
     await command('Page.navigate',{url:shoesPage},sessionId);
     await waitFor("document.querySelector('.matrix-total')?.textContent.includes('4 Pair')");
@@ -330,7 +331,10 @@ try {
     await inspectRetail('Bangla shoe stock');
     await evaluate("document.querySelector('.locale button').click()");
     await waitFor("document.documentElement.lang==='en' && !!document.querySelector('.stock-matrix')");
-    await command('Page.navigate',{url:BASE_URL+'/pos/'+FOREIGN_BUSINESS+'/'+process.env.SHOE_BRANCH+'/'},sessionId);
+    await command('Page.navigate',{url:cashierHome},sessionId);
+    const saleTask = '.staff-tasks a[href="/pos/'+FOREIGN_BUSINESS+'/'+process.env.SHOE_BRANCH+'/"]';
+    await openStaffTask(saleTask);
+    console.log('PASS Chrome UI-33.37 tablet cashier task to assigned POS');
     await waitFor("Boolean(document.querySelector('form[data-action=open]'))");
     await evaluate("const till=document.querySelector('form[data-action=open]');till.elements.opening.value='0';till.requestSubmit()");
     await waitFor("document.querySelector('#variant-choice')?.options.length===3");
@@ -577,6 +581,16 @@ try {
     console.log('PASS Chrome UI-22 composition-safe task search and empty results');
     assert.ok(await evaluate("!!document.querySelector('dialog[open]')"));
     await evaluate("document.querySelector('dialog[open]').close();window.scrollTo(0,0)");
+    async function openStaffTask(selector) {
+        await waitFor('Boolean(document.querySelector('+JSON.stringify(selector)+'))');
+        await resizeShop(768,1024);
+        await command('Emulation.setTouchEmulationEnabled',{enabled:true},sessionId);
+        try {
+            await tap(selector);
+        } finally {
+            await command('Emulation.setTouchEmulationEnabled',{enabled:false},sessionId);
+        }
+    }
     async function inspectRetail(area) {
       for(const width of [320,390,768,1366]){
         await command('Emulation.setDeviceMetricsOverride',{width,height:880,deviceScaleFactor:1,mobile:width<800},sessionId);
@@ -1068,7 +1082,18 @@ try {
     assert.ok(await evaluate("!document.querySelector('#team, #overview, #rail a[href^=\"/pos/\"], #rail a[href^=\"/platform/\"]')"));
     await inspectRetail('restricted staff');
     console.log('PASS Chrome restricted staff task list and hidden owner controls');
-    await command('Page.navigate',{url:returnUrl},sessionId);
+    await evaluate("document.querySelector('.locale button').click()");
+    await waitFor("document.documentElement.lang==='bn' && document.querySelector('.staff-tasks h2')?.innerText.includes('আমার কাজ')");
+    assert.ok(await evaluate("!document.querySelector('#team, #overview, #rail a[href^=\"/pos/\"], #rail a[href^=\"/platform/\"]')"));
+    await openStaffTask('.staff-tasks a[href^="/corrections/"]');
+    const requestLink = 'main li a[href="'+new URL(returnUrl).pathname+'"]';
+    await waitFor('Boolean(document.querySelector('+JSON.stringify(requestLink)+'))');
+    await evaluate('document.querySelector('+JSON.stringify(requestLink)+').click()');
+    await waitFor("document.documentElement.lang==='bn' && !!document.querySelector('form[action$=\"/approve/\"]')");
+    await evaluate("document.querySelector('.locale button').click()");
+    await waitFor("document.documentElement.lang==='en' && location.pathname==="+JSON.stringify(new URL(returnUrl).pathname));
+    await command('Emulation.clearDeviceMetricsOverride',{},sessionId);
+    console.log('PASS Chrome UI-33.37 Bangla tablet supervisor task to original return');
     await waitFor("Boolean(document.querySelector('form[action$=\"/approve/\"]'))");
     await evaluate("document.querySelector('form[action$=\"/approve/\"]').requestSubmit()");
     await waitFor("Boolean(document.querySelector('form[action$=\"/post/\"]'))");

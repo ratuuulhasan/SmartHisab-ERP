@@ -57,7 +57,7 @@ def test_published_header_and_footer_destinations(client, language):
 
 
 @pytest.mark.parametrize("language", ["en", "bn"])
-@pytest.mark.parametrize("role", ["owner", "cashier", "platform"])
+@pytest.mark.parametrize("role", ["owner", "cashier", "supervisor", "platform"])
 def test_sidebar_destinations(client, shop, staff, role, language):
     member, _, worker = staff
     client.cookies["django_language"] = language
@@ -65,9 +65,10 @@ def test_sidebar_destinations(client, shop, staff, role, language):
         verified_session(client, User.objects.create_superuser("operator@example.invalid", None))
         home = reverse("platform:dashboard")
     else:
-        member.role.grants = ["pos.sell", "warehouse.view"]
+        member.role.grants = (["correct.approve", "correct.post"] if role == "supervisor"
+                              else ["pos.sell", "warehouse.view"])
         member.role.save()
-        login(client, worker if role == "cashier" else shop)
+        login(client, shop if role == "owner" else worker)
         home = reverse("workspace:home")
     links = Page(client.get(home)).links["aside"]
     assert home in links
@@ -77,10 +78,15 @@ def test_sidebar_destinations(client, shop, staff, role, language):
     else:
         assert not any(url.startswith("/platform/") for url in links)
         assert client.get("/platform/").status_code == 403
-        assert reverse("pos", args=[shop[1].pk, shop[2].pk]) in links
+        pair = [shop[1].pk, shop[2].pk]
+        station = reverse("pos", args=pair)
+        assert (station in links) == (role != "supervisor")
+        assert (reverse("corrections", args=pair) in links) == (role != "cashier")
+        if role == "supervisor":
+            assert client.get(station).status_code == 403
         billing = reverse("billing", args=[shop[1].pk])
         assert (billing in links) == (role == "owner")
-        if role == "cashier":
+        if role in ("cashier", "supervisor"):
             assert client.get(billing).status_code in (403, 404)
             assert home + "#team" not in links
     pages = {}

@@ -552,3 +552,9 @@ UI-33.35 · 30 December 2026 · [Security review packet](docs/UI_33_SECURITY_HAN
 UI-33.36 · From 777d3fd. Extend F07/F09 local evidence with dated employee returns, supplier grouping, stock age and expiry. First day net sales 30 and payable 10.50, second day returns 10 and payable zero. Only synthetic data. No finance sign-off inferred.
 
 UI-33.36 · 30 December 2026 · [Finance review packet](docs/UI_33_FINANCE_HANDOFF.md). 94 local PostgreSQL tests passed in 77.82 s. F07 and F09 partial pending independent accounting and report definition acceptance. Pilot HOLD. Release NOT READY. No production code, migration or deployment changes. Next proposed UI-33.37 F13/F14 device and role workflow evidence review.
+
+UI-33.37 · From 2640f58. Local F13/F14 device suite 40 passed in 42.78 s. Exercise actual cashier POS and restricted supervisor return links via tablet touch instead of direct route entry. Chrome run pending. No physical equipment or real customers.
+
+UI-33.37 · Standalone Chrome passed 78 checkpoints and final single-receipt database reconciliation. Static inventory matched 1,587 controls, 148 routes, 121 models. Bilingual role tests pending.
+
+UI-33.37 · 30 December 2026 · [Device and role review](docs/UI_33_ROLE_DEVICE_REVIEW.md). Device suite 40 passed, navigation suite 88 passed with overlap, 78 Chrome checkpoints passed. F13 and F14 partial. Pilot HOLD. Release NOT READY. No runtime changes or deployment. Next proposed UI-33.38 F12 payroll and manufacturing review.
