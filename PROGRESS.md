@@ -530,3 +530,7 @@ UI-33.32 · 30 December 2026 · Start at 713d99a. Add a cron-invokable coordinat
 UI-33.32 · 92 monitoring tests passed in 76.96s. The read-only recovery_status command reports missed heartbeat, unknown, failed and stale checks, 5xx and database unavailability without updating the observations. Snapshot rehearsal in progress.
 
 UI-33.32 · Six-component snapshot restore passed 20 tests in 23.44 s including failed encryption preserving the previous archive, protected paths, media type checks and external test manifest separation. Commit runtime sources for refreshed local packaging. No deployment.
+
+UI-33.32 · Source 55891fb committed. Legacy seven-component encrypted recovery rerun passed 20 tests in 45.40 s, 129 tables, 120 sequences and two media files matched. Local package rehearsal pending.
+
+UI-33.32 · 30 December 2026 · [Backup and monitoring](docs/UI_33_BACKUP_MONITORING.md). Local archive 236602bbb06b from 55891fb. Monitoring 92 passed, snapshot and legacy restore 20 passed each. F03 blocked, F10 partial, 39.3 and 08.2 open. Pilot HOLD. Commercial release NOT READY. Local rehearsal passed, 421 archive members and 10 cron commands checked. HSTS W005/W021 pending host review. Next proposed UI-33.33 payment, legal and commercial verification.

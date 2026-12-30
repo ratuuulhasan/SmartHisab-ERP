@@ -1,5 +1,7 @@
 # UI-33.4 · Operational audit correlation · 08.2
 
+UI-33.32 · [Read-only recovery_status probe](UI_33_BACKUP_MONITORING.md) checks the stored monitor and recovery outcomes alongside queue and error counts. External delivery and a missing-probe alarm remain host responsibilities.
+
 ## Local scope
 
 The server generates one request ID for a request. The X-Request-ID header and DRF error body use that ID. Client headers, URLs and submitted fields do not supply the trace ID. The context resets even when a handler raises. The existing access channel logs writes and HTTP errors. HTTP response classes describe transport only. A redirect or a rendered form does not establish that an invoice posted.

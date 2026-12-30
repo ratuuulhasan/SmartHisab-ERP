@@ -1,5 +1,7 @@
 # Changelog
 
+UI-33.32 · Added encrypted backup_snapshot for operator-paused writes and read-only recovery_status. Rehearsed both restore formats locally. No live schedule installed.
+
 UI-33.31 · Verify all collected staging assets against Django discovery and exercise altered, missing and unexpected files in isolation. Refreshed local package and capacity measurements. No runtime or schema change.
 
 UI-33.30 · Show the selected receipt paper size and localized label, keep touch controls separate from print and respect the saved screen theme. Added local receipt regression and a Bangla device observation sheet.

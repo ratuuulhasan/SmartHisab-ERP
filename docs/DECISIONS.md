@@ -1,5 +1,7 @@
 # Decision record
 
+UI-33.32 · Keep the six-part encrypted backup and recovery observations separate. The host orchestrates the cutoff, key custody, independent register and offsite verification. The watchdog cannot refresh its own heartbeat. Preserve existing health thresholds and the separate seven-part test fixture.
+
 UI-33.31 · Match collectstatic first-source selection under the current filesystem backend. Check the full isolated static tree and use temporary copies for negative rehearsal. Preserve the existing application settings and HSTS choices pending host review.
 
 UI-33.30 · Local checks and hands-on preparation only. Keep the same receipt and paper URLs, mark selection in the interface and distinguish browser print emulation from physical paper acceptance.

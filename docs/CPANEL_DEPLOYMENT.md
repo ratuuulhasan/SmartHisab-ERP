@@ -1,5 +1,7 @@
 # Install SmartHisab ERP on Python-enabled cPanel
 
+UI-33.32 · See [backup automation and alerts](UI_33_BACKUP_MONITORING.md). After separate host approval run the read-only recovery_status probe independently, for example every five minutes. Keep job_health --record separate. Integrate backup_snapshot only through a single-instance host wrapper that has already drained all writers. Never schedule a bare write-pause assertion.
+
 UI-33.31 · [Local package and target requirements](UI_33_HOSTING_CAPACITY.md). For staging use a clean dedicated collected static directory per build. The read-only checker compares every collected asset against the configured Django finders and rejects missing, changed, linked or additional files. Do not mix unrelated host files into that directory.
 
 UI-33.22 · Use the [current local package and prerequisites](UI_33_HOSTING_REVIEW.md). The historical staging digest is superseded. Clear every sandbox variable including BKASH_SANDBOX_* for this rehearsal. Keep staging restricted at the edge. Do not install on a host without separate authorization.
